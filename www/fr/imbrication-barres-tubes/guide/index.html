@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Optimiser la découpe de barres et tubes acier : couper avec moins de chutes | JSM Metal Works</title>
+<meta name="description" content="Comment répartir les longueurs à couper dans des barres de 6 m, tubes et profilés avec le moins de chutes : trait de scie, équerrage et chutes, avec un cadre de portail calculé en entier et un optimiseur gratuit.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Couper des barres et tubes acier avec le moins de chutes">
+<meta property="og:description" content="Comment répartir les longueurs à couper dans des barres de 6 m, tubes et profilés avec le moins de chutes : trait de scie, équerrage et chutes, avec un cadre de portail calculé en entier et un optimiseur gratuit.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Couper des barres et tubes acier avec le moins de chutes",
+  "description": "Comment répartir les longueurs à couper dans des barres de 6 m, tubes et profilés avec le moins de chutes : trait de scie, équerrage et chutes, avec un cadre de portail calculé en entier et un optimiseur gratuit.",
+  "inLanguage": "fr",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Le plan est-il le meilleur possible ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "La page essaie deux méthodes et garde le plan qui achète le moins de longueur. Quand le plan utilise le moins de barres que permet la longueur totale, comme pour le cadre de portail ci-dessus, la page l’indique."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Puis-je travailler en pieds et pouces ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Oui. Passez les unités en pouces et tapez des longueurs comme 12' 6 1/2\". La liste de coupe et le plan imprimé suivent l’unité choisie."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Un escalier peut-il envoyer sa liste de coupe ici ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Oui. Sur JSM Staircase, le menu Exporter de chaque calculateur propose d’envoyer la liste de coupe de l’escalier vers l’outil barres, avec chaque profilé nommé."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Accueil",
+    "item": "https://jsm-metalworks.com/fr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Imbrication de barres et tubes",
+    "item": "https://jsm-metalworks.com/fr/imbrication-barres-tubes/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Guide",
+    "item": "https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/imbrication-barres-tubes/">Imbrication de barres et tubes</a> › Guide</nav>
+  <h1>Couper des barres et tubes acier avec le moins de chutes</h1>
+  <p class="lede">Un optimiseur de débit décide quelles longueurs vont sur quelle barre : vous achetez moins de barres et laissez moins de bouts courts. Voici comment il fonctionne, avec un vrai travail calculé en entier.</p>
+<h2 id="why">Pourquoi l’ordre de coupe compte</h2>
+<p>La plupart des ateliers coupent une liste dans l’ordre où elle est écrite : tous les montants, puis toutes les traverses, puis les écharpes. Chaque barre est remplie d’une seule longueur jusqu’à ce que la suivante ne rentre plus, et le bout part à la ferraille. Le nombre de barres à acheter dépend de la façon dont les longueurs se <strong>combinent</strong> sur chaque barre, pas de la longueur totale.</p>
+<h2 id="worked">Un cadre de portail calculé en entier</h2>
+<p>Le travail : une série de cadres de portail en tube carré 40×40×3, acheté en longueurs de 6 m, coupé à la scie avec une lame de 3 mm.</p>
+<div class="sum">8 montants de 1450 mm, 6 traverses de 980 mm, 10 écharpes de 620 mm.<br>
+Longueur totale des pièces : <strong>23 680 mm</strong>, donc aucun plan ne peut utiliser moins de 4 barres (4 × 6000 = 24 000).<br>
+Une longueur à la fois : 4 montants par barre (2 barres), 6 traverses par barre (1 barre), 9 écharpes par barre (2 barres) = <strong>5 barres</strong>.<br>
+Combinées par l’optimiseur : <strong>4 barres</strong>, avec 72 mm perdus dans le trait de scie et 248 mm de bouts courts au total.</div>
+<p>L’optimiseur place 3 montants, une traverse et une écharpe sur deux barres, une traverse et 8 écharpes sur la troisième, et 2 montants avec 3 traverses sur la quatrième. Une barre économisée sur un petit travail, et chaque bout restant fait moins de 150 mm : rien ne vaut la peine d’être gardé.</p>
+<p><a class="try" href="/fr/imbrication-barres-tubes/#nest=eyJ1bml0IjoibW0iLCJrZXJmIjozLCJ0cmltIjowLCJrZWVwTWluIjo1MDAsInN0b2NrIjpbeyJzZWN0aW9uIjoiVHViZSA0MHg0MHgzIiwibGVuIjo2MDAwLCJxdHkiOm51bGx9XSwicGFydHMiOlt7ImxhYmVsIjoiTW9udGFudCIsInNlY3Rpb24iOiJUdWJlIDQweDQweDMiLCJsZW4iOjE0NTAsInF0eSI6OH0seyJsYWJlbCI6IlRyYXZlcnNlIiwic2VjdGlvbiI6IlR1YmUgNDB4NDB4MyIsImxlbiI6OTgwLCJxdHkiOjZ9LHsibGFiZWwiOiLDiWNoYXJwZSIsInNlY3Rpb24iOiJUdWJlIDQweDQweDMiLCJsZW4iOjYyMCwicXR5IjoxMH1dfQ">Ouvrir ce travail dans l’outil barres</a></p>
+<h2 id="settings">Les trois réglages qui changent le résultat</h2>
+<ul>
+<li><strong>Trait de scie :</strong> la largeur de lame perdue à chaque coupe. Une scie à ruban prend 1,5 à 2 mm, un disque à tronçonner 2 à 3 mm, une scie circulaire à froid environ 3 mm. Dix coupes à 3 mm font 30 mm, de quoi faire rentrer une pièce ou non.</li>
+<li><strong>Équerrage :</strong> ce que vous coupez d’abord au bout d’une barre, pour l’équerrer ou enlever un bout abîmé. Il est retiré de chaque barre avant toute pièce.</li>
+<li><strong>Garder les chutes à partir de :</strong> le plus court bout qui mérite de retourner au rack. Les bouts plus longs sont listés comme chutes à garder ; la fois suivante, saisissez-les comme stock et ils sont utilisés en premier.</li>
+</ul>
+<h2 id="mixed">Plusieurs profilés et longueurs de barre</h2>
+<p>Donnez à chaque pièce et à chaque barre de stock un nom de profilé, comme « 40x40x3 » ou « UPN 140 ». Une pièce ne va que sur les barres de son profilé. Si vous pouvez acheter deux longueurs, par exemple 6 m et 7,5 m, indiquez les deux : chaque nouvelle barre prend la longueur qui laisse le moins de chutes.</p>
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Le plan est-il le meilleur possible ?</h3>
+  <p>La page essaie deux méthodes et garde le plan qui achète le moins de longueur. Quand le plan utilise le moins de barres que permet la longueur totale, comme pour le cadre de portail ci-dessus, la page l’indique.</p>
+  <h3>Puis-je travailler en pieds et pouces ?</h3>
+  <p>Oui. Passez les unités en pouces et tapez des longueurs comme 12' 6 1/2". La liste de coupe et le plan imprimé suivent l’unité choisie.</p>
+  <h3>Un escalier peut-il envoyer sa liste de coupe ici ?</h3>
+  <p>Oui. Sur JSM Staircase, le menu Exporter de chaque calculateur propose d’envoyer la liste de coupe de l’escalier vers l’outil barres, avec chaque profilé nommé.</p>
+  </section>
+  <p><a class="try" href="/fr/imbrication-barres-tubes/">Ouvrir l’outil barres et tubes</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

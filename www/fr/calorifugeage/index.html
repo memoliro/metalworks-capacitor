@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>
+/* Theme choice (Dark / Light) — applied before first paint so a saved
+   choice never flashes the other theme. Default: Dark. Stored values
+   migrate once, idempotently: "black" and "system" both become "dark"
+   ; "light", "dark" and "auto" (follows the device, chosen in Settings) stay.
+   Key "pt-theme-v1" is the landing's own: since round 35 the app uses
+   its own key ("pt-theme-app-v1"), so the two themes are independent. */
+try{
+ var __ptTheme=window.localStorage.getItem("pt-theme-v1");
+ if(__ptTheme==="black"||__ptTheme==="system"){__ptTheme="dark";try{window.localStorage.setItem("pt-theme-v1","dark");}catch(e2){}}
+ if(__ptTheme==="auto")__ptTheme=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+ if(__ptTheme!=="light"&&__ptTheme!=="dark")__ptTheme="dark";
+ document.documentElement.setAttribute("data-theme",__ptTheme);
+ var __ptMeta=document.querySelector('meta[name="color-scheme"]');
+ if(__ptMeta)__ptMeta.setAttribute("content",__ptTheme);
+}catch(e){}
+</script>
+<title>Calculateur de patrons de calorifugeage — 100 % gratuit | JSM Metalworks</title>
+<meta name="description" content="Patrons à plat gratuits pour le calorifugeage : tubes droits, coudes, tés, réductions, transitions, conduits et fonds. Entrez la cote nue et l’épaisseur d’isolant, imprimez en 1:1 ou exportez en DXF. Patron gratuit à imprimer.">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/app/s/2a5368348531.css">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/calorifugeage/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/cladding/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/calorifugeage/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/ummantelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/revestimiento/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/kaplama/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/cladding/" />
+<link rel="stylesheet" href="/app/s/c6cf2ed4a5a8.css">
+<link rel="stylesheet" href="/app/s/c68d53a39080.css">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body class="blue cat">
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="/fr/"><svg viewBox="112 87 1084 998" aria-hidden="true"><mask id="jsmcut" maskUnits="userSpaceOnUse" x="100" y="80" width="1110" height="1020"><rect x="100" y="80" width="1110" height="1020" fill="#fff"/><path d="M134 101L305 405M1174 101L1000 415M651 657L552 849" stroke="#000" stroke-width="17" fill="none"/></mask><path fill="#ccae6e" mask="url(#jsmcut)" d="M122 128Q122 108 134 101L305 405V1070Q305 1075 300 1075H127Q122 1075 122 1070ZM134 101Q139 97 150 97H346Q353 97 357 103L651 657L566 835L552 855Q547 854 543 847L305 405ZM958 103Q962 97 969 97H1158Q1168 97 1174 101L1000 415L762 851Q759 856 752 856H562Q551 856 552 848ZM1174 101Q1186 108 1186 128V1070Q1186 1075 1181 1075H1005Q1000 1075 1000 1070V415Z"/></svg><span class="brand-text"><span class="brand-name">JSM METALWORKS</span><span class="brand-tag">Outils pour la fabrication métallique</span></span></a>
+  <nav id="mainNav" aria-label="Principal">
+   <div class="drop">
+    <button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Outils</button>
+    <div class="menu" id="toolsMenu" hidden>
+     <a data-link="branches" href="/fr/#all-shapes">Piquages et tés</a>
+    </div>
+   </div>
+   <a href="/fr/#how">Comment ça marche</a>
+   <a href="/fr/contact/">Contact</a>
+  </nav>
+  <button type="button" id="themeBtn" class="theme-btn" aria-label="Changer de thème" title="Changer de thème"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+ </div>
+</header>
+
+<!-- ROUND 30: floating hamburger, bottom-right (same corner as the app's
+     settings gear). Shown ≤1000px only; header shows brand + theme icon there.
+     ROUND 34: the theme toggle lives in the header now, not in this menu. -->
+<button type="button" id="navFab" class="fab" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="mobileMenu" class="mobile-menu" aria-label="Menu" hidden>
+ <a data-link="branches" href="/fr/#all-shapes">Piquages et tés</a>
+ <a href="/fr/#how">Comment ça marche</a>
+</nav>
+
+<main id="top">
+<section class="hsec cat-hero"><div class="wrap">
+ <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/fr/">Accueil</a> <span>/</span> <a href="/fr/#all-shapes">Toutes les formes</a> <span>/</span> Patrons de calorifugeage</nav>
+ <h1 id="headline">Patrons de calorifugeage</h1>
+ <p class="sub">Patrons à plat pour la tôle de protection posée par-dessus l’isolant des tubes, conduits et raccords. Entrez les cotes de la pièce nue et l’épaisseur d’isolant; l’outil calcule la tôle. Patron gratuit à imprimer.</p>
+ <p class="cat-meta"><b>200</b> formes avec un mode Calorifugeage &middot; <b>10</b> groupes &middot; vraie grandeur 1:1 &middot; SVG, DXF, PDF et STEP</p>
+</div></section>
+<section class="hsec" style="border-top:0;padding-top:6px"><div class="wrap">
+ <h2 class="cl-h">Choisissez la pièce à couvrir</h2>
+ <p class="cl-n">Chaque outil s’ouvre en mode Calorifugeage.</p>
+ <div class="com-grid">
+   <a class="com-card cl-mode" href="/fr/coudes-a-onglets/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/mitred-elbow-90.webp?v=3" alt="Coudes — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Coudes</span><span class="cat-pill">12 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/coudes-segmentes/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/segmented-bend-90.webp?v=3" alt="Coudes segmentés — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Coudes segmentés</span><span class="cat-pill">11 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/cylindres/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/cylinder.webp?v=3" alt="Cylindres et coupes de tube — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Cylindres et coupes de tube</span><span class="cat-pill">22 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/piquages-et-tes/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/pipe-branch-tee.webp?v=3" alt="Piquages et tés — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Piquages et tés</span><span class="cat-pill">56 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/cones-et-reductions/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/concentric-reducer.webp?v=3" alt="Cônes et réductions — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Cônes et réductions</span><span class="cat-pill">16 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/culottes-en-y/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/pipe-to-pipe-double-y.webp?v=3" alt="Tubes en Y — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Tubes en Y</span><span class="cat-pill">8 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/transitions/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/rectangle-to-round-centred.webp?v=3" alt="Transitions — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Transitions</span><span class="cat-pill">41 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/conduits/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/rectangular-duct-elbow.webp?v=3" alt="Conduits rectangulaires — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Conduits rectangulaires</span><span class="cat-pill">21 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/tremies-et-goulottes/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/pyramid.webp?v=3" alt="Trémies, goulottes et pyramides — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Trémies, goulottes et pyramides</span><span class="cat-pill">10 formes</span></a>
+   <a class="com-card cl-mode" href="/fr/fonds-bombes/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/vessel-end-cap-hemispherical.webp?v=3" alt="Fonds bombés — patron à plat de calorifugeage, vue 3D" loading="lazy"></span><span class="cat-name">Fonds bombés</span><span class="cat-pill">3 formes</span></a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <h2 class="cl-h">Des patrons à la tôle</h2>
+ <div class="com-grid">
+   <a class="com-card cl-wide" href="/fr/imbrication-formes/"><span class="cat-thumb" aria-hidden="true"><img class="vt-pic" src="/blog/nesting-parts-inside-holes/assets/gores-flanges-discs.png?v=2" alt="Imbrication de formes — imbrication de tôles" loading="lazy"></span><span class="cat-name">Imbrication de formes</span><span class="cat-words">Ajoutez chaque pièce au projet, puis envoyez tout le travail à l’imbrication : elle place les pièces sur vos tôles et indique combien en acheter.</span><span class="cat-pill">Gratuit, dans le navigateur</span></a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <h2 class="cl-h">Données de tubes et tôlerie</h2>
+ <div class="com-grid">
+   <a class="com-card" href="https://jsm-metalworks.com/fr/dimensions-de-tubes/"><span class="cat-thumb" aria-hidden="true"><img class="vt-pic" src="/assets/home/fam/pipe-sizes.webp?v=3" alt="Dimensions de tubes — patron à plat de calorifugeage, vue 3D" width="288" height="288" loading="lazy"></span><span class="cat-name">Dimensions de tubes</span><span class="cat-words">Tables NPS et DN — diamètre extérieur, paroi et alésage pour tubes ASME et EN</span></a>
+   <a class="com-card" href="https://jsm-metalworks.com/fr/tole-a-plis-multiples/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/home/fam/multi-bend.webp?v=3" alt="Tôlerie à plis multiples — patron à plat de calorifugeage, vue 3D" width="288" height="288" loading="lazy"></span><span class="cat-name">Tôlerie à plis multiples</span><span class="cat-words">Enchaînez plusieurs plis de presse plieuse dans un seul flan — facteur K par pli</span></a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <div class="seo-close" style="max-width:860px;color:var(--dim);line-height:1.55">
+  <h2 style="font-size:18px;color:var(--text)">Comment fonctionne le mode Calorifugeage</h2>
+  <p>Entrez les cotes de la pièce nue et l’épaisseur de l’isolant. Le patron est développé sur l’extérieur de l’isolant : chaque diamètre, et chaque largeur et hauteur de conduit, augmente de deux fois l’épaisseur d’isolant. Les longueurs et les angles restent tels que vous les avez entrés. Une exception : un piquage ou un manchon qui part d’un conduit ou d’une boîte isolés est plus court d’une épaisseur d’isolant.</p>
+  <h3 style="font-size:15px;color:var(--text)">Questions fréquentes</h3>
+  <p><b>Les recouvrements sont-ils inclus?</b> Non. En Calorifugeage, le patron donne la cote nette de la tôle. Ajoutez vos recouvrements pour les moulures, vis ou rivets au traçage.</p>
+  <p><b>Quelle cote entrer pour le tube?</b> Le vrai diamètre extérieur du tube nu, pas sa dimension nominale. La table des dimensions de tubes le donne pour chaque NPS et DN.</p>
+  <p><b>Puis-je couper tout un travail dans les mêmes tôles?</b> Oui. Appuyez sur Ajouter au projet dans chaque outil, ouvrez le projet avec l’icône du panier et envoyez le tout à l’imbrication. Le calorifugeage et la tôlerie peuvent aller ensemble.</p>
+  <p><b>Faut-il vérifier la première pièce?</b> Oui. Coupez une pièce dans une retaille, essayez-la par-dessus l’isolant, puis coupez les autres.</p>
+  <h3 style="font-size:15px;color:var(--text)">À lire</h3>
+  <ul class="cl-arts"><li><a href="/fr/blog/qu-est-ce-que-le-calorifugeage/">Qu’est-ce que le calorifugeage?</a></li><li><a href="/fr/blog/cotes-de-calorifugeage-diametre-de-tole/">Cotes de calorifugeage : le diamètre de la tôle</a></li><li><a href="/fr/blog/couper-le-calorifugeage-coudes-tes-reductions/">Couper le calorifugeage des coudes, tés et réductions</a></li></ul>
+ </div>
+</div></section>
+</main>
+<script>/* cards on this page open their tools in Cladding: the shell remembers one mode for all tools */
+document.querySelectorAll("a.cl-mode").forEach(function(a){a.addEventListener("click",function(){try{var m=JSON.parse(localStorage.getItem("pt-mode-v1")||"{}")||{};m.all="clad";localStorage.setItem("pt-mode-v1",JSON.stringify(m));}catch(e){}});});</script>
+
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+
+<script>
+/* Old tool links keep working: #tool=<slug> lands on the shape's own page
+   (the /app/ monolith was retired when the pour completed). */
+var JSM_PUBLIC_PATHS = { "cylinder": "cylindres/cylindre-droit", "cylinder-top-angle": "cylindres/cylindre-droit", "cylinder-top-angle-side": "cylindres/cylindre-droit", "cylinder-angled-top": "cylindres/cylindre-droit", "cylinder-cut-both-ends": "cylindres/cylindre-droit", "cylinder-ridge-top": "cylindres/cylindre-droit", "cylinder-ridge-top-offset": "cylindres/cylindre-droit", "cylinder-round-top": "cylindres/cylindre-droit", "oblique-cylinder": "cylindres/cylindre-oblique", "oblique-cylinder-angle": "cylindres/cylindre-oblique", "oval-cylinder": "cylindres/cylindre-ovale", "oval-cylinder-top-cut": "cylindres/cylindre-ovale", "oval-cylinder-top-cut-along": "cylindres/cylindre-ovale", "oval-cylinder-top-base-cut": "cylindres/cylindre-ovale", "oval-cylinder-top-base-cut-along": "cylindres/cylindre-ovale", "oval-cylinder-top-base-cut-turned": "cylindres/cylindre-ovale", "pipe-cut-by-plane": "cylindres/tube-coupe-par-un-plan", "pipe-cut-by-plane-angle": "cylindres/tube-coupe-par-un-plan", "plate-cut-by-pipe": "cylindres/tube-coupe-par-un-plan", "plate-cut-by-pipe-angle": "cylindres/tube-coupe-par-un-plan", "two-pipes-cut-by-plate": "cylindres/tube-coupe-par-un-plan", "two-pipes-cut-by-plate-angle": "cylindres/tube-coupe-par-un-plan", "segmented-bend-90": "coudes-segmentes/coude-segmente-rond", "segmented-bend-angle": "coudes-segmentes/coude-segmente-rond", "segmented-bend-extended": "coudes-segmentes/coude-segmente-rond", "segmented-bend-oval-90": "coudes-segmentes/coude-segmente-ovale", "segmented-bend-oval-angle": "coudes-segmentes/coude-segmente-ovale", "segmented-bend-oval-extended": "coudes-segmentes/coude-segmente-ovale", "segmented-bend-tapered-90": "coudes-segmentes/coude-segmente-conique", "segmented-bend-tapered-angle": "coudes-segmentes/coude-segmente-conique", "segmented-bend-oval-opposite-90": "coudes-segmentes/coude-segmente-ovale-sur-le-cote", "segmented-bend-oval-opposite-angle": "coudes-segmentes/coude-segmente-ovale-sur-le-cote", "segmented-bend-oval-opposite-extended": "coudes-segmentes/coude-segmente-ovale-sur-le-cote", "pyramid": "tremies-et-goulottes/tremie-pyramidale", "pyramid-frustum": "tremies-et-goulottes/tremie-pyramidale", "pyramid-frustum-apex-height": "tremies-et-goulottes/tremie-pyramidale", "pyramid-top-cut": "tremies-et-goulottes/tremie-pyramidale", "rectangular-tube": "tremies-et-goulottes/tube-caisson", "rectangular-tube-top-cut": "tremies-et-goulottes/tube-caisson", "rectangular-tube-top-base-cut": "tremies-et-goulottes/tube-caisson", "rectangular-duct-straight": "conduits/conduit-droit", "rectangular-duct-reducer": "conduits/reduction-de-conduit", "rectangular-duct-reducer-straight-side": "conduits/reduction-de-conduit", "rectangular-duct-reducer-offset": "conduits/reduction-de-conduit", "rectangular-duct-elbow": "conduits/coude-de-conduit", "rectangular-duct-bend": "conduits/coude-de-conduit", "rectangular-duct-elbow-square-heel": "conduits/coude-de-conduit", "rectangular-duct-bend-reducing": "conduits/coude-de-conduit", "rectangular-duct-offset": "conduits/deport-de-conduit", "rectangular-duct-offset-radius": "conduits/deport-de-conduit", "rectangular-duct-branch": "conduits/piquage-de-conduit", "rectangular-duct-branch-radius": "conduits/piquage-de-conduit", "rectangular-duct-branch-angle": "conduits/piquage-de-conduit", "rectangular-duct-branch-angle-radius": "conduits/piquage-de-conduit", "rectangular-duct-y": "conduits/y-de-conduit", "rectangular-duct-y-180": "conduits/y-de-conduit", "rectangular-duct-y-asymmetric": "conduits/y-de-conduit", "rectangular-duct-splitter": "conduits/diviseur-de-conduit", "rectangular-duct-takeoff": "conduits/piquage-de-conduit-sabot", "plenum-box-side-spigot": "conduits/boite-de-plenum", "plenum-box-top-spigot": "conduits/boite-de-plenum", "prism": "tremies-et-goulottes/goulotte-prismatique", "prism-top-cut": "tremies-et-goulottes/goulotte-prismatique", "prism-top-base-cut": "tremies-et-goulottes/goulotte-prismatique", "pipe-to-pipe-two-branches": "te-de-tube/pipe-to-pipe-two-branches", "pipe-to-pipe-two-branches-angled": "te-de-tube/pipe-to-pipe-two-branches-angled", "pipe-to-pipe-two-branches-along": "te-de-tube/pipe-to-pipe-two-branches-along", "pipe-to-pipe-four-branches": "te-de-tube/pipe-to-pipe-four-branches", "pipe-to-cone-horizontal-branch":"piquage-tube-sur-cone/pipe-to-cone-horizontal-branch", "pipe-to-cone-horizontal-trunk":"piquage-tube-sur-cone/pipe-to-cone-horizontal-trunk", "pipe-to-cone-vertical-branch":"piquage-tube-sur-cone/pipe-to-cone-vertical-branch", "pipe-to-cone-vertical-trunk":"piquage-tube-sur-cone/pipe-to-cone-vertical-trunk", "breeches-4-pipes":"culottes/culotte-quatre-branches-egales", "breeches-5-pipes":"culottes/culotte-cinq-branches-egales", "pipe-to-pipe-double-y":"culottes/culotte-trois-branches-egales", "pipe-to-pipe-reducing-y":"culottes/culotte-de-reduction-branches-inclinees", "pipe-to-pipe-reducing-double-y":"culottes/culotte-de-reduction-branches-jumelles", "reducing-breech-parallel-top":"culottes/culotte-de-reduction-hauts-de-niveau", "reducing-breech-3-equal":"culottes/culotte-de-reduction-branches-egales", "reducing-breech-3-unequal":"culottes/culotte-de-reduction-branches-differentes", "concentric-reducer":"cones-et-reductions/reduction-concentrique", "eccentric-reducer":"cones-et-reductions/reduction-excentrique", "cone-cut-top":"cones-et-reductions/cone-coupe-par-un-plan", "cone-cut-top-base":"cones-et-reductions/cone-coupe-par-un-plan", "cone-cut-two-planes":"cones-et-reductions/cone-coupe-par-un-plan", "cone-cut-base-two-planes":"cones-et-reductions/cone-coupe-par-un-plan", "cone-cut-base":"cones-et-reductions/cone-coupe-par-un-plan", "oblique-cone-upright":"cones-et-reductions/cone-oblique", "oblique-cone-offset":"cones-et-reductions/cone-oblique", "oblique-cone-offset-xy":"cones-et-reductions/cone-oblique", "oblique-cone-levels":"cones-et-reductions/cone-oblique", "cone":"cones-et-reductions/tronc-de-cone", "cone-full":"cones-et-reductions/tronc-de-cone", "cone-apex-height":"cones-et-reductions/tronc-de-cone", "cone-angle":"cones-et-reductions/tronc-de-cone", "cone-levels":"cones-et-reductions/tronc-de-cone", "rectangle-to-rectangle-centred":"transitions/transition-rectangle-rectangle", "rectangle-to-rectangle-offset":"transitions/transition-rectangle-rectangle", "rectangle-to-rectangle-angled-top":"transitions/transition-rectangle-rectangle", "rectangle-to-rectangle-angled-top-base":"transitions/transition-rectangle-rectangle", "rectangle-to-round-centred":"transitions/transition-rectangle-rond", "rectangle-to-round-square-base":"transitions/transition-rectangle-rond", "rectangle-to-round-offset":"transitions/transition-rectangle-rond", "rectangle-to-round-angled-top":"transitions/transition-rectangle-rond", "rectangle-to-round-angled-base":"transitions/transition-rectangle-rond", "rectangle-to-round-one-angled-side":"transitions/transition-rectangle-rond", "rectangle-to-round-two-angled-sides":"transitions/transition-rectangle-rond", "rectangle-to-round-in-levels":"transitions/transition-rectangle-rond", "saddle":"te-de-tube/selle-de-tube-inclinee", "pipe-branch-tee":"te-de-tube/pipe-to-pipe-90-branch", "pipe-tee-header":"te-de-tube/pipe-to-pipe-90-trunk", "pipe-sizes":"dimensions-de-tubes", "multi-bend":"tole-a-plis-multiples", "vessel-end-cap-hemispherical":"fonds-bombes/fond-bombe-hemispherique", "vessel-end-cap-elliptical":"fonds-bombes/fond-bombe-semi-elliptique", "vessel-end-cap-torispherical":"fonds-bombes/fond-bombe-torispherique", "press-profile-l":"profiles-plies/profile-corniere", "press-profile-u":"profiles-plies/profile-en-u", "press-profile-z":"profiles-plies/profile-en-z", "press-profile-step":"profiles-plies/profile-a-gradins", "press-profile-hat":"profiles-plies/profile-omega", "press-profile-c":"profiles-plies/profile-en-c", "rain-head-conical":"cones-et-reductions/boite-de-descente-conique", "post-cap":"tetes-pluviales/chapeau-de-poteau", "tapered-rain-head":"tetes-pluviales/boite-de-descente-conique", "hopper-head":"tetes-pluviales/entonnoir-de-descente", "round-rain-head":"tetes-pluviales/boite-de-descente-ronde", "roof-flashing":"tetes-pluviales/solin-de-toit", "helix-tapered":"spires-et-rampes-helicoidales/spire-de-vis-conique", "cone-to-cone-horizontal-branch":"piquage-cone-sur-cone/cone-to-cone-horizontal-branch", "cone-to-cone-horizontal-trunk":"piquage-cone-sur-cone/cone-to-cone-horizontal-trunk", "cone-to-cone-vertical-branch":"piquage-cone-sur-cone/cone-to-cone-vertical-branch", "cone-to-cone-vertical-trunk":"piquage-cone-sur-cone/cone-to-cone-vertical-trunk", "cone-to-cone-angle-branch":"piquage-cone-sur-cone/cone-to-cone-angle-branch", "cone-to-cone-angle-trunk":"piquage-cone-sur-cone/cone-to-cone-angle-trunk", "cone-to-pipe-90-branch":"piquage-cone-sur-tube/cone-to-pipe-90-branch", "cone-to-pipe-90-trunk":"piquage-cone-sur-tube/cone-to-pipe-90-trunk", "cone-to-pipe-angle-branch":"piquage-cone-sur-tube/cone-to-pipe-angle-branch", "cone-to-pipe-angle-trunk":"piquage-cone-sur-tube/cone-to-pipe-angle-trunk","pipe-to-oblique-cone-horizontal-branch":"piquage-tube-sur-cone-oblique/pipe-to-oblique-cone-horizontal-branch","pipe-to-oblique-cone-horizontal-trunk":"piquage-tube-sur-cone-oblique/pipe-to-oblique-cone-horizontal-trunk","pipe-to-oblique-cone-vertical-branch":"piquage-tube-sur-cone-oblique/pipe-to-oblique-cone-vertical-branch","pipe-to-oblique-cone-vertical-trunk":"piquage-tube-sur-cone-oblique/pipe-to-oblique-cone-vertical-trunk","pipe-to-oblique-cone-angle-branch":"piquage-tube-sur-cone-oblique/pipe-to-oblique-cone-angle-branch","pipe-to-oblique-cone-angle-trunk":"piquage-tube-sur-cone-oblique/pipe-to-oblique-cone-angle-trunk","cone-to-oblique-cone-horizontal-branch":"piquage-cone-sur-cone-oblique/cone-to-oblique-cone-horizontal-branch","cone-to-oblique-cone-horizontal-trunk":"piquage-cone-sur-cone-oblique/cone-to-oblique-cone-horizontal-trunk","cone-to-oblique-cone-vertical-branch":"piquage-cone-sur-cone-oblique/cone-to-oblique-cone-vertical-branch","cone-to-oblique-cone-vertical-trunk":"piquage-cone-sur-cone-oblique/cone-to-oblique-cone-vertical-trunk","cone-to-oblique-cone-angle-branch":"piquage-cone-sur-cone-oblique/cone-to-oblique-cone-angle-branch","cone-to-oblique-cone-angle-trunk":"piquage-cone-sur-cone-oblique/cone-to-oblique-cone-angle-trunk","rectangle-to-pipe-90-branch":"piquage-rectangulaire-sur-tube/rectangle-to-pipe-90-branch","rectangle-to-pipe-90-trunk":"piquage-rectangulaire-sur-tube/rectangle-to-pipe-90-trunk","rectangle-to-pipe-angle-branch":"piquage-rectangulaire-sur-tube/rectangle-to-pipe-angle-branch","rectangle-to-pipe-angle-trunk":"piquage-rectangulaire-sur-tube/rectangle-to-pipe-angle-trunk","rectangle-to-pipe-tangent-90-branch":"piquage-rectangulaire-sur-tube/rectangle-to-pipe-tangent-90-branch","rectangle-to-pipe-tangent-90-trunk":"piquage-rectangulaire-sur-tube/rectangle-to-pipe-tangent-90-trunk","rectangle-to-pipe-tangent-angle-branch":"piquage-rectangulaire-sur-tube/rectangle-to-pipe-tangent-angle-branch","rectangle-to-pipe-tangent-angle-trunk":"piquage-rectangulaire-sur-tube/rectangle-to-pipe-tangent-angle-trunk","rectangle-to-cone-horizontal-branch":"piquage-rectangulaire-sur-cone/rectangle-to-cone-horizontal-branch","rectangle-to-cone-horizontal-trunk":"piquage-rectangulaire-sur-cone/rectangle-to-cone-horizontal-trunk","rectangle-to-cone-vertical-branch":"piquage-rectangulaire-sur-cone/rectangle-to-cone-vertical-branch","rectangle-to-cone-vertical-trunk":"piquage-rectangulaire-sur-cone/rectangle-to-cone-vertical-trunk","rectangle-to-cone-angle-branch":"piquage-rectangulaire-sur-cone/rectangle-to-cone-angle-branch","rectangle-to-cone-angle-trunk":"piquage-rectangulaire-sur-cone/rectangle-to-cone-angle-trunk","rectangle-to-oblique-cone-horizontal-branch":"piquage-rectangulaire-sur-cone-oblique/rectangle-to-oblique-cone-horizontal-branch","rectangle-to-oblique-cone-horizontal-trunk":"piquage-rectangulaire-sur-cone-oblique/rectangle-to-oblique-cone-horizontal-trunk","rectangle-to-oblique-cone-vertical-branch":"piquage-rectangulaire-sur-cone-oblique/rectangle-to-oblique-cone-vertical-branch","rectangle-to-oblique-cone-vertical-trunk":"piquage-rectangulaire-sur-cone-oblique/rectangle-to-oblique-cone-vertical-trunk","rectangle-to-oblique-cone-angle-branch":"piquage-rectangulaire-sur-cone-oblique/rectangle-to-oblique-cone-angle-branch","rectangle-to-oblique-cone-angle-trunk":"piquage-rectangulaire-sur-cone-oblique/rectangle-to-oblique-cone-angle-trunk","pipe-to-bend-concentric":"piquage-tube-sur-coude/pipe-to-bend-concentric","pipe-to-bend-offset":"piquage-tube-sur-coude/pipe-to-bend-offset","pipe-to-bend-angled":"piquage-tube-sur-coude/pipe-to-bend-angled", "round-to-round-angled-top":"transitions/transition-rond-rond", "round-to-round-axis-angled":"transitions/transition-rond-rond", "round-to-round-top-90":"transitions/transition-rond-rond", "oval-to-round-centred":"transitions/transition-ovale-rond", "oval-to-round-offset":"transitions/transition-ovale-rond", "oval-to-round-angled-top":"transitions/transition-ovale-rond", "oval-to-oval-centred":"transitions/transition-ovale-ovale", "oval-to-oval-offset":"transitions/transition-ovale-ovale", "oval-to-oval-angled-top":"transitions/transition-ovale-ovale", "oval-to-rectangle-centred":"transitions/transition-ovale-rectangle", "oval-to-rectangle-offset":"transitions/transition-ovale-rectangle", "oval-to-rectangle-angled-top":"transitions/transition-ovale-rectangle", "ellipse-to-round-centred":"transitions/transition-ellipse-rond", "ellipse-to-round-offset":"transitions/transition-ellipse-rond", "ellipse-to-round-angled-top":"transitions/transition-ellipse-rond", "ellipse-to-ellipse-centred":"transitions/transition-ellipse-ellipse", "ellipse-to-ellipse-offset":"transitions/transition-ellipse-ellipse", "ellipse-to-ellipse-angled-top":"transitions/transition-ellipse-ellipse", "ellipse-to-rectangle-centred":"transitions/transition-ellipse-rectangle", "ellipse-to-rectangle-offset":"transitions/transition-ellipse-rectangle", "ellipse-to-rectangle-angled-top":"transitions/transition-ellipse-rectangle", "hexagon-to-round-centred":"transitions/transition-hexagone-rond", "hexagon-to-round-offset":"transitions/transition-hexagone-rond", "octagon-to-round-centred":"transitions/transition-octogone-rond", "octagon-to-round-offset":"transitions/transition-octogone-rond", "register-boot-straight":"transitions/raccord-de-bouche", "register-boot-offset":"transitions/raccord-de-bouche", "register-boot-end":"transitions/raccord-de-bouche", "register-boot-side":"transitions/raccord-de-bouche" };
+if (/^#tool=[a-z0-9-]+$/.test(location.hash)) { var _tp = JSM_PUBLIC_PATHS[location.hash.slice(6)]; if (_tp) location.replace("/" + _tp + "/" + location.search); }
+
+/* ---- LINKS: real URLs, verified against the live catalogue ----
+   The tool app lives under /app/; this landing page is the root. */
+const LINKS = {
+  bends: "https://jsm-metalworks.com/fr/coudes-segmentes/coude-segmente-rond/",
+  reducers: "https://jsm-metalworks.com/fr/cones-et-reductions/reduction-concentrique/",
+  transitions: "https://jsm-metalworks.com/fr/transitions/transition-rectangle-rond/",
+  branches: "https://jsm-metalworks.com/fr/te-de-tube/",
+  caps: "https://jsm-metalworks.com/fr/fonds-bombes/fond-bombe-hemispherique/",
+  pipedata: "https://jsm-metalworks.com/fr/dimensions-de-tubes/",
+  sheet: "https://jsm-metalworks.com/fr/tole-a-plis-multiples/"
+};
+document.querySelectorAll("[data-link]").forEach(a=>{a.href=LINKS[a.dataset.link]||(a.dataset.link==="kofi"?"#":"https://jsm-metalworks.com/");});
+
+/* Review helper: open with ?h=2 or ?h=3 to compare headlines */
+const HEADLINES={"2":"Entrez les cotes. Coupez le patron.","3":"De D, R et A à un gabarit 1:1."};
+const h=new URLSearchParams(location.search).get("h");
+if(HEADLINES[h]) document.getElementById("headline").textContent=HEADLINES[h];
+
+/* Tools dropdown */
+const btn=document.getElementById("toolsBtn"), menu=document.getElementById("toolsMenu");
+const setMenu=o=>{menu.hidden=!o;btn.setAttribute("aria-expanded",o)};
+btn.addEventListener("click",()=>setMenu(menu.hidden));
+document.addEventListener("click",e=>{if(!e.target.closest(".drop")||e.target.closest(".menu a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){setMenu(false);btn.focus()}});
+
+/* ---- THEME (pt-theme-v1, landing only; the app has its own key, pt-theme-app-v1) ---- */
+var THEME_KEY="pt-theme-v1";
+var themeMeta=document.querySelector('meta[name="color-scheme"]');
+function migrateTheme(t){if(t==="black"||t==="system")return "dark";if(t==="light"||t==="dark"||t==="auto")return t;return "dark";}
+function readTheme(){try{return migrateTheme(window.localStorage.getItem(THEME_KEY));}catch(e){}return "dark";}
+function applyTheme(choice){choice=migrateTheme(choice);var shown=choice==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):choice;document.documentElement.setAttribute("data-theme",shown);if(themeMeta)themeMeta.setAttribute("content",shown);try{window.localStorage.setItem(THEME_KEY,choice);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");}
+document.getElementById("themeBtn").addEventListener("click",toggleTheme);
+applyTheme(readTheme());
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").addEventListener)matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){if(readTheme()==="auto")applyTheme("auto")});
+/* ---- /THEME ---- */
+
+/* ---- MOBILE MENU (floating bottom-right hamburger, ≤1000px) ---- */
+var fab=document.getElementById("navFab"), mMenu=document.getElementById("mobileMenu");
+function setMobileMenu(o){mMenu.hidden=!o;fab.setAttribute("aria-expanded",String(o));}
+fab.addEventListener("click",function(){setMobileMenu(mMenu.hidden);});
+mMenu.addEventListener("click",function(e){if(e.target.closest("a"))setMobileMenu(false);});
+document.addEventListener("click",function(e){if(!mMenu.hidden&&!e.target.closest("#navFab,#mobileMenu"))setMobileMenu(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mMenu.hidden){setMobileMenu(false);fab.focus();}});
+window.addEventListener("resize",function(){if(window.innerWidth>1000&&!mMenu.hidden)setMobileMenu(false);});
+/* ---- /MOBILE MENU ---- */
+
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Développement d'un coude à 90° — traçage et formule pour un coude à onglets en deux pièces | JSM Metal Works</title>
+<meta name="description" content="Comment un coude à onglets à 90° en deux pièces se développe par la méthode des lignes parallèles : le flan de la circonférence, la formule de longueur des lignes, le traçage, et un coude calculé en entier — Ø 300 avec des branches de 600 mm.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Développement d'un coude à 90° — traçage et formule">
+<meta property="og:description" content="Le développement par lignes parallèles d'un coude à 90° en deux pièces : pourquoi l'onglet devient une courbe, la longueur de chaque ligne autour du tube, et un coude de Ø 300 avec des branches de 600 mm calculé en entier.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Développement d'un coude à 90° — traçage et formule",
+  "description": "Comment un coude à onglets à 90° en deux pièces se développe par la méthode des lignes parallèles : le flan de la circonférence, la formule de longueur des lignes, le traçage, et un coude calculé en entier — Ø 300 avec des branches de 600 mm.",
+  "image": "https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Depuis l'établi · 18 décembre 2026 · 6 min de lecture</p>
+  <h1>Développement d'un coude à 90° — traçage et formule</h1>
+  <p class="lede">Un coude à onglets à 90° en deux pièces a l'air simple parce que ce ne sont que deux longueurs de tube jointes sur une seule coupe diagonale. Son développement à plat est tout aussi direct une fois les bonnes lignes suivies : déroulez la circonférence, gardez chaque ligne parallèle, et laissez l'onglet devenir une courbe douce. Cet article donne le tracé, la formule derrière chaque longueur de ligne, et un coude calculé en entier.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/elbow-development-marking-and-formula/elbow-diagram.png?v=2" alt="Le dessin du calculateur du coude à onglets à 90 degrés calculé : vue de face avec le diamètre 300 et deux branches de 600 mm à 90 degrés, et la vue en plan — patron à plat de tôlerie" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Le travail calculé tel que le calculateur lui-même le dessine — face et plan : Ø 300, les deux branches de 600 mm, 90°. Les pièces et le patron à plat ci-dessous sont les vues propres du calculateur du même travail.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#shape">Deux pièces et un onglet</a></li>
+    <li><a href="#parallel">Le tracé par lignes parallèles</a></li>
+    <li><a href="#formula">La formule de longueur des lignes</a></li>
+    <li><a href="#worked">Un coude à 90° calculé en entier</a></li>
+    <li><a href="#marking">Le traçage sur la tôle</a></li>
+    <li><a href="#watch">Ce qu'il faut surveiller</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="shape">Deux pièces et un onglet</h2>
+  <p>Un coude à 90° en deux pièces se fait de deux longueurs de tube droites. Une extrémité de chaque longueur reste ronde et ouverte ; l'autre extrémité est coupée sur un plan qui bissecte le coude fini. Mettez les deux faces coupées ensemble et la direction change de 90°. Il n'y a pas de tranches à répartir et pas de deuxième joint à calculer : tout le développement tourne sur la forme de cette seule coupe à mesure qu'elle voyage autour du tube.</p>
+  <p>La coupe est la plus courte là où elle traverse l'intérieur du coude — la gorge — et la plus longue là où elle traverse l'extérieur — le talon. Entre ces extrêmes, elle change continûment. Une ligne dessinée le long du tube à la gorge, au côté ou au talon a donc une longueur différente dans chaque position. Le patron à plat doit conserver toutes ces longueurs, dans le bon ordre, autour de la circonférence complète.</p>
+  <p>C'est pourquoi le patron fini a un bord droit et un bord courbe. Le bord droit est l'extrémité ouverte du tube. Le bord courbe n'est pas une approximation artistique de l'onglet ; c'est l'onglet lui-même, déroulé. Chaque point de la courbe est fixé par deux mesures : sa distance autour de la circonférence depuis le joint, et la longueur de la génératrice du tube à cette position.</p>
+  <figure>
+    <img src="/blog/elbow-development-marking-and-formula/elbow-pieces.png?v=2" alt="La vue des pièces du calculateur pour le coude calculé : pièce 1, branche de tube 1, deux pièces identiques, chacune de 942.5 par 750.0 mm — patron à plat de tôlerie" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>La vue des pièces du calculateur pour ce travail : Pièce 1 — branche de tube 1 — ×2 identiques, 942.5 × 750.0 mm. Le coude est deux copies de ce seul flan ; la disposition sur la tôle les empile sans écart.</figcaption>
+  </figure>
+
+  <h2 id="parallel">Le tracé par lignes parallèles</h2>
+  <p>Le développement de tube utilise la <strong>méthode des lignes parallèles</strong> parce que la surface est cylindrique. Les lignes qui courent le long d'un tube — ses génératrices — sont parallèles les unes aux autres dans la pièce finie, et elles restent parallèles quand la surface est déroulée. La circonférence devient une ligne horizontale droite, les génératrices deviennent une famille de lignes verticales en travers d'elle, et le développement se construit en portant la vraie longueur sur chaque génératrice.</p>
+  <p>Le tracé d'établi suit le même ordre :</p>
+  <ul>
+    <li>Divisez la circonférence du tube en parties égales. Plus de divisions donnent plus de points sur la courbe de l'onglet et une ligne plus régulière à travers eux.</li>
+    <li>Dessinez une génératrice à chaque division, d'équerre au bord de l'extrémité ouverte.</li>
+    <li>Portez la longueur calculée ou projetée sur chaque génératrice.</li>
+    <li>Joignez les extrémités par une seule courbe douce. Cette courbe est la ligne de coupe de l'onglet.</li>
+  </ul>
+  <p>L'exemple calculé ci-dessous utilise 24 divisions, alors la circonférence avance par incréments de 15°. Le tableau du calculateur donne une longueur à chaque pas. Pour le traçage à la main, les points à chaque 30° suffisent pour montrer clairement la forme de la formule, et ce sont les valeurs tabulées dans l'exemple calculé.</p>
+
+  <h2 id="formula">La formule de longueur des lignes</h2>
+  <p>Appelez le rayon du tube <strong>r</strong>, la longueur de branche <strong>L</strong>, et l'angle autour du tube depuis l'intérieur du coude <strong>θ</strong>. Pour un coude en deux pièces dont les branches se rencontrent à 90°, le plan de l'onglet se tient à 45° — la moitié de l'angle du coude — de chaque branche. Une génératrice déplacée du plan central vers le talon rencontre ce plan plus loin de l'extrémité ouverte ; une génératrice déplacée vers la gorge le rencontre plus tôt.</p>
+  <div class="sum">
+    Longueur à l'angle θ = L − r × tan(45°) × cos θ.<br>
+    Puisque tan 45° = 1, cela devient <strong>Longueur = L − r cos θ</strong> pour un coude à 90° en deux pièces.
+  </div>
+  <p>Les trois valeurs repères en découlent directement. À la gorge, θ = 0° et cos θ = 1, alors la longueur est L − r. À mi-chemin, θ = 90° et cos θ = 0, alors la longueur est exactement L. Au talon, θ = 180° et cos θ = −1, alors la longueur est L + r. La courbe est donc symétrique : ce que l'onglet enlève du côté de la gorge, il l'ajoute du côté du talon.</p>
+  <p>Pour un autre angle de coude A en deux pièces, la même géométrie donne L − r × tan(A ÷ 2) × cos θ. Le cas de 90° est le familier parce que tan 45° vaut exactement 1, et c'est pourquoi sa gorge et son talon diffèrent de la longueur de branche d'exactement un rayon chacun — pas d'un diamètre, une distinction qui compte à la scie.</p>
+
+  <h2 id="worked">Un coude à 90° calculé en entier</h2>
+  <p>Le travail est un coude en deux pièces en tube <strong>Ø 300</strong>, avec <strong>les deux branches de 600 mm</strong>, <strong>0.8 mm</strong> d'épaisseur, cotes prises sur la <strong>surface moyenne</strong>, a <strong>joint bout à bout</strong> sans surlongueur, <strong>24 divisions</strong>, et les joints placés ensemble à l'intérieur du coude. Entré dans le <a href="/fr/coudes-a-onglets/coude-a-onglets-90/">calculateur de coude à onglets</a> exactement tel qu'énoncé, il retourne le développement suivant :</p>
+  <div class="sum">
+    Circonférence = π × 300 = <strong>942.5 mm</strong> — la largeur de chaque pièce.<br>
+    Ligne la plus courte = 600 − 150 × tan 45° = <strong>450.0 mm</strong> à la gorge.<br>
+    Ligne au côté = <strong>600.0 mm</strong>.<br>
+    Ligne la plus longue = 600 + 150 × tan 45° = <strong>750.0 mm</strong> au talon.<br>
+    Flan de chaque pièce = <strong>942.5 × 750.0 mm</strong> ; les deux pièces ensemble occupent <strong>942.5 × 1500.0 mm</strong>.
+  </div>
+  <p>La longueur à chaque 30° depuis le joint est :</p>
+  <table class="mult">
+    <tr><th>Angle depuis le joint</th><th>Longueur</th></tr>
+    <tr><td>0° — gorge</td><td>450.0</td></tr>
+    <tr><td>30°</td><td>470.1</td></tr>
+    <tr><td>60°</td><td>525.0</td></tr>
+    <tr><td>90° — side</td><td>600.0</td></tr>
+    <tr><td>120°</td><td>675.0</td></tr>
+    <tr><td>150°</td><td>729.9</td></tr>
+    <tr><td>180° — talon</td><td>750.0</td></tr>
+  </table>
+  <p>La deuxième moitié de la circonférence reflète la première : 729.9, 675.0, 600.0 et de retour à 450.0 au joint. Le calculateur donne les 24 pas, 46 lignes de pliage à travers les deux pièces, une surface de coupe réelle de <strong>1.1310 m²</strong>, et une longueur de coupe totale de <strong>5,977.1 mm</strong>. Ce ne sont pas des estimations séparées ajoutées après coup ; elles viennent toutes de la même géométrie de patron.</p>
+  <p><a class="try" href="/fr/coudes-a-onglets/coude-a-onglets-90/">Ouvrir le calculateur de coude à onglets</a></p>
+  <p>Parce que les deux branches sont égales ici, les deux pièces sont identiques. Avec des branches inégales, la courbe de l'onglet garde la même montée et la même descente autour de la circonférence, mais chaque pièce se mesure depuis sa propre longueur de branche. Le calculateur garde les deux pièces séparées pour exactement cette raison.</p>
+  <figure>
+    <img src="/blog/elbow-development-marking-and-formula/elbow-pattern.png?v=2" alt="Le patron à plat du calculateur pour le coude calculé : deux pièces identiques empilées, chacune de 942.5 par 750.0 mm avec 23 lignes de pliage numérotées" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Le patron à plat du calculateur pour ce travail : les deux pièces identiques empilées sans écart, chacune de 942.5 × 750.0 mm — la largeur est la circonférence de Ø 300 — avec 23 lignes de pliage numérotées par pièce, 46 en tout. La courbe court de 450.0 mm au joint à 750.0 mm au talon.</figcaption>
+  </figure>
+
+  <h2 id="marking">Le traçage sur la tôle</h2>
+  <p>Commencez par l'extrémité ouverte, pas par la courbe. Dessinez le bord droit qui deviendra l'extrémité ouverte de la pièce, et marquez les positions des divisions le long de celui-ci depuis le joint. Dans le travail calculé, la pleine largeur est de 942.5 mm et les 24 divisions sont espacées d'environ 39.3 mm. À chaque marque, dessinez une ligne d'équerre au bord et portez la longueur de cette génératrice. Joignez les extrémités par une courbe régulière, puis dessinez les deux bords de joint.</p>
+  <p>L'instruction de traçage propre du calculateur dit la même chose dans l'ordre d'établi : le long du bord inférieur droit, marquez chaque position du tableau ; là, portez la longueur de cette ligne d'équerre au bord ; dessinez les bords latéraux et une seule courbe douce à travers les extrémités des lignes. Les deux pièces de ce travail sont symétriques par rapport à leurs axes, alors l'une ou l'autre face peut être marquée, avec la face marquée roulée à l'intérieur.</p>
+  <p>Coupez les deux pièces, roulez-les à Ø 300, et amenez les onglets ensemble avec les deux joints longitudinaux à l'intérieur du coude, tel que spécifié pour ce travail. Vérifiez l'angle entre les axes avant que le joint soit fermé : le développement peut être parfait et le coude quand même faux si les deux pièces sont roulées ou présentées hors d'équerre.</p>
+
+  <h2 id="watch">Ce qu'il faut surveiller</h2>
+  <ul>
+    <li><strong>Tracer depuis le mauvais bord.</strong> Les longueurs du tableau courent de l'extrémité ouverte à l'onglet. Portez-les depuis le bord courbe, ou depuis un bord de flan quelconque, et chaque génératrice est déplacée. L'extrémité ouverte droite est la référence.</li>
+    <li><strong>Utiliser le diamètre là où la formule demande le rayon.</strong> Sur ce travail, cette erreur déplacerait la gorge et le talon de 150 mm chacun — le patron courrait de 300.0 à 900.0 au lieu de 450.0 à 750.0. Le contrôle est simple : au côté du tube, la longueur doit revenir à la longueur de branche, 600.0.</li>
+    <li><strong>Trop peu de divisions.</strong> Une poignée de points joints par des cordes droites fait un onglet polygonal, pas l'intersection douce dont les deux faces ont besoin. Vingt-quatre divisions donnent une courbe régulière sur un tube de cette taille ; un travail plus grand en mérite davantage.</li>
+    <li><strong>Perdre la position du joint.</strong> Ici, les deux joints sont spécifiés en une seule ligne à l'intérieur du coude. Si une pièce est roulée avec son joint ailleurs, le patron forme toujours un tube, mais le joint atterrit là où le travail ne l'a pas mis.</li>
+    <li><strong>Mélanger les bases de cotes.</strong> Cet exemple est calculé sur la surface moyenne à 0.8 mm d'épaisseur. Les cotes intérieure, extérieure et moyenne sont proches sur la tôle mince, mais elles ne sont pas interchangeables quand le patron est vérifié au dixième.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Pourquoi le patron à plat est-il plus large que le tube est rond?</h3>
+    <p>Il n'est pas plus large que la circonférence du tube — c'est exactement la circonférence déroulée. Pour Ø 300, c'est π × 300 = 942.5 mm. Rouler la pièce à plat amène ses deux bords de joint de 450.0 mm ensemble et restaure la section ronde.</p>
+    <h3>Pourquoi l'onglet est-il une courbe si la coupe elle-même est plate?</h3>
+    <p>Le plan de coupe est plat, mais il traverse une surface cylindrique. Dérouler ce cylindre transforme l'intersection du plan en une courbe. Sur la pièce finie, la coupe se tient de nouveau dans un seul plan ; sur la tôle à plat, ses génératrices ont des longueurs différentes, alors son bord est courbe.</p>
+    <h3>La même formule fonctionne-t-elle pour un angle de coude autre que 90°?</h3>
+    <p>Oui, pour un coude en deux pièces : utilisez L − r × tan(A ÷ 2) × cos θ, où A est l'angle entre les branches. À 90°, le terme de tangente vaut 1. Les coudes en plusieurs pièces et les coudes segmentés sont un tracé différent parce que le virage se partage entre plusieurs onglets.</p>
+    <h3>Où le joint devrait-il aller?</h3>
+    <p>Là où le travail le spécifie. Dans l'exemple calculé, les deux joints sont en une seule ligne à l'intérieur du coude. Le développement doit se lire avec cette position de joint, parce que l'angle zéro du tableau est le joint à la gorge.</p>
+  </div>
+
+  <p class="updated">Publié le 18 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/coudes-a-onglets/coude-a-onglets-90/">Le calculateur de coude à onglets</a> · <a href="/fr/blog/coude-a-onglets-de-bout-en-bout/">Un coude à onglets, du début à la fin</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

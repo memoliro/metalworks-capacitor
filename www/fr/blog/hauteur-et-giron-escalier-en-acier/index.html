@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Hauteur et giron d'un escalier en acier — hauteur totale, contremarches égales, girons et le limon | JSM Metal Works</title>
+<meta name="description" content="Comment un escalier en acier se calcule avant qu'aucun métal soit coupé : la hauteur totale mesurée de plancher fini à plancher fini, sa division en contremarches égales, les girons et la reculée totale, les règles de confort empiriques, la longueur du limon à partir de la ligne de pente, et les erreurs de mesure qui mettent un limon à la ferraille — avec un escalier de 2,740 mm travaillé en entier.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/hauteur-et-giron-escalier-en-acier/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/hauteur-et-giron-escalier-en-acier/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/stahltreppe-steigung-und-auftritt/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/escalera-de-acero-contrahuella-y-huella/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/celik-merdiven-riht-ve-basamak/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Calculer un escalier en acier avant de le couper — hauteur et giron, et le limon">
+<meta property="og:description" content="Hauteur totale, contremarches égales, girons et reculée, les règles de confort empiriques et la longueur du limon — un escalier en acier de 2,740 mm travaillé en entier, avec le calculateur de hauteur et giron en direct sur la page.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/hauteur-et-giron-escalier-en-acier/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/stair-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/a0ca7057e5ef.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Calculer un escalier en acier avant de le couper — hauteur et giron, et le limon",
+  "description": "Comment un escalier en acier se calcule avant qu'aucun métal soit coupé : la hauteur totale mesurée de plancher fini à plancher fini, sa division en contremarches égales, les girons et la reculée totale, les règles de confort empiriques, la longueur du limon à partir de la ligne de pente, et les erreurs de mesure qui mettent un limon à la ferraille — avec un escalier de 2,740 mm travaillé en entier.",
+  "image": "https://jsm-metalworks.com/blog/steel-stair-rise-and-run/stair-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/hauteur-et-giron-escalier-en-acier/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Depuis l'établi · 17 décembre 2026 · 8 min de lecture</p>
+  <h1>Calculer un escalier en acier avant de le couper — hauteur et giron, et le limon</h1>
+  <p class="lede">Un escalier en acier se calcule deux fois : une fois en nombres et une fois en métal, et la deuxième fois coûte un limon si la première était fausse. Les escaliers sont le métier de notre site sœur — <a href="https://jsm-staircase.com/">JSM Staircase</a> les calcule toute la journée — mais la coupe tombe sur des établis comme celui-ci : limons, tôles de marches, balustrades. Cet article travaille les nombres comme un fabricant en a besoin, de la seule mesure dont tout dépend jusqu'à la longueur d'acier à commander, et finit avec les erreurs de mesure qui mettent les limons à la ferraille.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/steel-stair-rise-and-run/stair-diagram.png?v=2" alt="Profil latéral d'un escalier en acier : 15 contremarches de 182.7 mm montant une hauteur totale de 2740 mm, 14 girons de 265 mm faisant une reculée totale de 3710 mm, le limon sous les marches et la ligne de pente en tirets à 34.6 degrés — patron à plat de tôlerie" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>L'escalier que cet article travaille, en profil. Quinze contremarches égales montent la hauteur totale de 2,740 mm ; quatorze girons font la reculée totale de 3,710 mm ; la ligne de pente en tirets passant par les nez de marche place le limon sous les marches à 34.6°.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#first">La seule mesure dont tout dépend</a></li>
+    <li><a href="#divide">Diviser la hauteur : contremarches égales, un giron de moins</a></li>
+    <li><a href="#comfort">Les règles de confort, énoncées comme règles empiriques</a></li>
+    <li><a href="#worked">Un escalier travaillé en entier</a></li>
+    <li><a href="#tryit">Calculez-le ici</a></li>
+    <li><a href="#stringer">Des nombres au limon</a></li>
+    <li><a href="#watch">Ce qu'il faut surveiller</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="first">La seule mesure dont tout dépend</h2>
+  <p>Les <strong>hauteur totale</strong> est la distance verticale que l'escalier doit monter : de la surface du plancher fini en bas à la surface du plancher fini en haut. Chaque autre nombre du travail — la hauteur de contremarche, les positions des marches, le limon — est ce seul nombre divisé, multiplié ou projeté, alors une erreur en lui n'est pas une erreur : c'est la même erreur répétée à chaque marche.</p>
+  <p>Deux mots dans la définition font le gros du travail : <strong>plancher fini</strong>, aux deux bouts. Si le plancher inférieur recevra 15 mm de revêtement par-dessus le béton d'où vous avez mesuré, et que le plancher supérieur porte déjà 10 mm de bois par-dessus le niveau jusqu'où vous avez mesuré, l'escalier doit monter la différence entre les deux surfaces finies — pas la distance entre les deux structurelles. Mesurez à la structure aux deux bouts et les finitions, quand elles arrivent, tombent en entier dans la première et la dernière contremarche : une marche basse, une marche haute, sur un escalier où chaque autre marche est parfaite.</p>
+  <p>Mesurez-la là où l'escalier se tiendra, et plus d'une fois. Les planchers penchent, les dalles varient, et une hauteur totale prise au mur peut différer de celle à la position réelle de l'escalier d'assez pour compter — une contremarche ne fait qu'environ 180 mm, et 10 mm d'erreur, c'est un vingtième de chaque marche si elle est divisée dedans, ou une bosse bien visible si elle ne l'est pas. Un long niveau, un laser, ou un niveau à eau et un ruban : la méthode compte moins que mesurer le vrai écart, face finie à face finie, au vrai endroit.</p>
+
+  <h2 id="divide">Diviser la hauteur : contremarches égales, un giron de moins</h2>
+  <p>Tout après la hauteur totale est division. Choisissez un nombre de contremarches, et la <strong>hauteur de contremarche</strong> est la hauteur totale divisée par ce nombre — la même pour chaque marche, sans qu'aucune marche prenne un reste. C'est la première loi des escaliers et elle n'admet aucune exception : <strong>chaque contremarche d'une volée a la même hauteur.</strong> Vos jambes apprennent un escalier en deux marches et font confiance à la troisième pour correspondre ; la seule contremarche qui diffère — plus haute, plus basse, peu importe — est celle sur laquelle on trébuche, et les codes du bâtiment tiennent les contremarches à une uniformité serrée pour exactement cette raison.</p>
+  <p>Les <strong>Les girons</strong> — les surfaces horizontales sur lesquelles vous vous tenez — sont un de moins que les contremarches, parce que le plancher supérieur lui-même est le dernier giron. Quinze contremarches veulent dire quatorze girons, et la dernière contremarche monte du quatorzième giron sur le palier. La <strong>reculée totale</strong> est les girons additionnés : girons × profondeur de giron, la place horizontale que la volée occupe de la face de la première contremarche à la face de la dernière.</p>
+  <p>Alors la décision de conception est le nombre de contremarches, et elle tire dans deux sens. Trop peu de contremarches et chacune est haute — un escalier raide et fatigant qui peut enfreindre la contremarche maximale que votre code permet. Trop, et chaque contremarche est basse, le nombre de girons grimpe avec, et la reculée totale mange l'espace de plancher aux deux niveaux. Le nombre se choisit par la contremarche qu'il produit et la reculée qu'il coûte, et la section suivante porte sur le jugement des deux.</p>
+
+  <h2 id="comfort">Les règles de confort, énoncées comme règles empiriques</h2>
+  <p>La géométrie des escaliers a été réglée par les jambes au fil des siècles, et la sagesse établie se compresse en quelques règles empiriques. Elles sont énoncées ici comme exactement cela — des <strong>règles empiriques, pas un code</strong>. Elles vous disent si un escalier se sentira bien ; s'il est permis est une question séparée, à laquelle répond le code du bâtiment de chez vous.</p>
+  <p>La plus connue est la <strong>2R + G rule</strong> : deux fois la hauteur de contremarche plus la profondeur de giron devraient donner environ <strong>630 mm</strong> (une bande confortable est d'environ 600–650). Elle fonctionne parce qu'elle suit une foulée : un giron plus court veut une contremarche plus basse, un giron plus profond peut porter une contremarche plus haute, et la somme reste près de la longueur d'un pas naturel sur la pente. Autour d'elle se trouvent les proportions habituelles pour un escalier principal : une contremarche quelque part dans la fourchette <strong>150–200 mm</strong>, un giron de <strong>250–300 mm ou plus</strong>, et une pente — l'angle de la volée — autour de <strong>30–37°</strong>. En dessous de cette bande, les escaliers se sentent grands et mangent de la place ; au-dessus, ils commencent à ressembler à des échelles avec des prétentions.</p>
+  <p>Les codes tracent ensuite leurs propres lignes dures autour du même territoire — contremarche maximale, giron minimal, et ils diffèrent entre pays et entre une maison et un bâtiment public. Le calculateur ci-dessous vérifie les nombres contre le code que vous choisissez (l'IRC des États-Unis, le CNB du Canada pour les maisons ou pour les autres bâtiments, le Québec, et les règles du Royaume-Uni sont dans sa liste) et signale chaque candidat qui échoue. Traitez les règles empiriques comme l'outil de conception et la vérification du code comme la porte : concevez avec les premières, ne livrez jamais sans la seconde, et rappelez-vous que l'inspecteur local a le dernier mot dans les deux cas.</p>
+
+  <h2 id="worked">Un escalier travaillé en entier</h2>
+  <p>Le travail : une volée droite en acier entre deux planchers finis, à <strong>2,740 mm</strong> l'un de l'autre — un cheveu sous neuf pieds, à peu près la hauteur de plancher à plancher la plus courante qui soit. Voici le tout, dans l'ordre où le travail se calcule :</p>
+  <div class="sum">
+    Hauteur totale = <strong>2,740 mm</strong>, de plancher fini à plancher fini.<br>
+    Contremarches : essayez 15 → hauteur de contremarche = 2,740 ÷ 15 = <strong>182.7 mm</strong> chacune (le calculateur l'arrondit à 183).<br>
+    Girons : 15 − 1 = <strong>14 girons</strong>, à 265 mm → reculée totale = 14 × 265 = <strong>3,710 mm</strong>.<br>
+    Angle = l'angle dont la tangente est 182.7 ÷ 265 = <strong>34.6°</strong>.<br>
+    Vérification de confort : 2 × 182.7 + 265 = <strong>630.3</strong> — sur le 630 de la règle empirique.
+  </div>
+  <p>Et voici la partie honnête : 15 est un choix, pas la seule réponse. Passez la même hauteur totale au calculateur et il présente les nombres voisins, chacun vérifié contre le code — ce sont ses chiffres, exactement comme il les retourne pour cette hauteur sous l'IRC :</p>
+  <table class="mult">
+    <tr><th>Contremarches</th><th>Hauteur de contremarche</th><th>Giron</th><th>Reculée totale</th><th>Angle</th><th>2R + G</th></tr>
+    <tr><td>14</td><td>196</td><td>255</td><td>3,315</td><td>37.5°</td><td>646</td></tr>
+    <tr><td>15</td><td>183</td><td>265</td><td>3,710</td><td>34.6°</td><td>630</td></tr>
+    <tr><td>16</td><td>171</td><td>290</td><td>4,350</td><td>30.6°</td><td>633</td></tr>
+    <tr><td>17</td><td>161</td><td>310</td><td>4,960</td><td>27.5°</td><td>632</td></tr>
+  </table>
+  <p>Lisez le tableau comme un échange, parce que c'est ce qu'il est. Les quatre nombres passent les limites de contremarche et de giron de l'IRC pour cette hauteur — mais 14 contremarches se tient au bout raide, sa contremarche de 196 mm un cheveu sous le plafond de 7¾ pouces, et achète sa courte reculée avec vos mollets. Seize et dix-sept sont plus doux et placent leur 2R + G presque aussi bien, mais ils le paient en reculée : 4,350 mm et 4,960 mm de cage d'escalier contre 3,710. Le calculateur marque 15 <em>recommandé</em> parce que son 2R + G — 630 — se tient le plus près de la cible de la règle empirique. Que la pièce soit d'accord est la question du chantier : l'escalier le plus doux du monde ne sert à rien si sa reculée tombe dans l'embrasure de la porte.</p>
+  <p>Une vérification de plus qui vaut la peine, parce qu'elle surprend les gens : posez la même question en pouces. Le même plancher à 9′ 0″ revient avec <strong>16 contremarches de 6¾″, 15 girons de 11¼″, une reculée de 14′ ¾″ et un angle de 31°</strong> — un nombre différent pour le même trou dans le bâtiment. Rien n'est faux : le calculateur arrondit les girons aux incréments dans lesquels chaque système travaille — des pas de 5 mm en métrique, des quarts de pouce en impérial — et l'arrondi déplace la recommandation. Les incréments dans lesquels vous travaillez font partie de la réponse, ce qui vaut la peine d'être su avant de convertir une conception métrique finie en divisant par 25.4 et de couper au résultat.</p>
+
+  <h2 id="tryit">Calculez-le ici</h2>
+  <p>C'est le calculateur de hauteur et giron du site sœur, en direct sur cette page. Il s'ouvre sur l'exemple travaillé ci-dessus — le 2,740 mm est déjà dans la case. Entrez votre propre hauteur de plancher à plancher, choisissez le code, et si la cage d'escalier est serrée, l'espace que vous avez pour la reculée. Il recommande un nombre de contremarches et dessine cet escalier à l'échelle, avec la contremarche et le giron, la reculée totale, l'angle, la ligne de pente du limon, la vérification de confort 2R + G et les limites du code qu'il respecte. Les autres nombres sont dans la liste déroulante, chacun marqué selon qu'il respecte le code et entre dans l'espace. Le bouton sous le dessin ouvre l'escalier choisi dans le calculateur complet sur leur site, dans un nouvel onglet, avec vos nombres déjà remplis.</p>
+  <figure class="embed-fig">
+    <iframe id="stairCalc" src="https://jsm-staircase.com/fr/embed/hauteur-giron?u=mm&amp;theme=dark" title="Calculateur de hauteur et giron d'escalier" width="100%" height="760" style="max-width:720px;border:0" loading="lazy"></iframe>
+    <script>(function(){var f=document.getElementById("stairCalc");if(!f)return;var th=function(){var t=document.documentElement.dataset.theme==="light"?"light":"dark",s=f.getAttribute("src").replace(/theme=(light|dark)/,"theme="+t);if(s!==f.getAttribute("src"))f.setAttribute("src",s)};th();new MutationObserver(th).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});addEventListener("message",function(e){if(e.origin==="https://jsm-staircase.com"&&e.data&&e.data.type==="jsm-embed-height"&&e.source===f.contentWindow)f.style.height=e.data.h+"px"})})();</script>
+    <p><small>Calculateur d'escalier par <a href="https://jsm-staircase.com/stair-rise-and-run-calculator" target="_blank" rel="noopener">JSM Staircase</a></small></p>
+  </figure>
+  <p>Les calculateurs complets continuent à partir de là — escaliers droits, en L, en U, balancés et en colimaçon, avec les chiffres de limon et de giron pour l'établi. Vous tenez votre propre site d'escaliers ou de construction? Le même calculateur peut se trouver sur vos pages de la même façon qu'il se trouve ici — leur <a href="https://jsm-staircase.com/embed-stair-calculator">page d'intégration</a> a le code. C'est gratuit, et la ligne de crédit en dessous est tout le prix.</p>
+  <p><a class="try" href="https://jsm-staircase.com/stair-rise-and-run-calculator">Ouvrir les calculateurs d'escalier complets chez JSM Staircase</a></p>
+
+  <h2 id="stringer">Des nombres au limon</h2>
+  <p>Le limon — l'élément incliné qui porte les girons, une barre plate, un profilé en U ou une tôle pliée en acier — est tracé à partir de la <strong>ligne de pente</strong> : la ligne qui passe par les nez de marche, les coins avant supérieurs des girons, courant à l'angle de l'escalier. Sa longueur n'est pas la reculée totale, et la différence prend les gens au dépourvu, parce que la pente est toujours plus longue que le plan. Un pas de ligne de pente est la diagonale d'une contremarche et d'un giron : √(182.7² + 265²) = <strong>321.9 mm</strong>. Quatorze girons d'elle : 14 × 321.9 = <strong>4,506 mm</strong> de ligne de pente — contre une reculée totale de 3,710. Commandez ou coupez le stock de limon à partir de la reculée et il vous manque la plus grande partie d'un mètre avant même de penser aux coupes d'extrémité ; la ligne de pente, plus ce que les raccords du haut et du bas prennent, est la longueur à partir de laquelle travailler.</p>
+  <p>Le traçage découle de la même ligne. Divisez la ligne de pente en ses quatorze parties égales et placez chaque position de giron à partir des divisions — chaque support de giron, taquet ou pli se trouve alors sur une seule ligne divisée, et chaque position est indépendante. L'alternative, l'enchaînement — mesurer un giron à partir du dernier, quatorze fois le long de la barre — empile chaque petite erreur de traçage dans la suivante, alors le dernier giron porte les quatorze erreurs. Sur un escalier en bois, c'est un grincement ; sur un escalier en acier soudé, c'est un giron qui ne s'assoit pas à plat, découvert à l'installation.</p>
+  <p>Enfin, l'<strong>épaisseur de marche</strong> — la discrète. Les contremarches se mesurent jusqu'aux surfaces finies des marches, alors tout ce qui se trouve sur le limon — un bac de marche plié, un panneau de caillebotis, une marche en bois sur taquets d'acier — a une épaisseur qui appartient au calcul. Elle compte le plus en haut : la dernière contremarche se mesure de la surface finie de la marche du haut au palier fini, et si l'épaisseur de la marche n'a jamais été prévue, cette contremarche seule sort fausse de l'épaisseur de la marche — la contremarche fautive, intégrée par le ruban. Les bacs de marche eux-mêmes sont du travail d'établi, au fait : de la tôle pliée, calculée avec les mêmes sommes de pliage que toute autre pièce — l'<a href="/fr/blog/valeur-de-pliage-et-perte-au-pli/">article sur la valeur de pliage</a> travaille ce côté en entier.</p>
+
+  <h2 id="watch">Ce qu'il faut surveiller</h2>
+  <ul>
+    <li><strong>Mesurer jusqu'au plancher non fini.</strong> L'erreur d'escalier la plus courante qui soit, à l'un ou l'autre bout. Hauteur totale prise au béton ou au sous-plancher, finitions ajoutées plus tard — et toute l'épaisseur de finition tombe dans une contremarche, la première ou la dernière, sur un escalier par ailleurs parfait. Face finie à face finie, ou ajoutez les finitions au ruban avant de diviser.</li>
+    <li><strong>La contremarche fautive.</strong> Diviser la hauteur totale paresseusement — arrondir une contremarche, « perdre » le reste dans la dernière marche — enfreint la première loi. En acier, elle fait double dommage : chaque fixation de giron soudée à partir de cette contremarche hérite de l'erreur, et le risque de trébuchement est intégré en même temps.</li>
+    <li><strong>Oublier l'épaisseur de marche.</strong> La contremarche se mesure jusqu'à la surface finie de la marche. Calculez le limon et ses taquets comme si la marche n'avait aucune épaisseur et la contremarche du haut — celle que tout le monde remarque, en montant sur le palier — est fausse d'exactement cette épaisseur.</li>
+    <li><strong>Couper avant que la reculée soit vérifiée contre la pièce.</strong> L'escalier travaillé a besoin de 3,710 mm de reculée plus ses paliers ; les nombres plus doux ont besoin de jusqu'à 4,960. Un escalier calculé magnifiquement et coupé avant que quiconque l'ait vérifié contre l'ouverture de la cage d'escalier est une sculpture. La reculée d'abord, contre l'ouverture réelle, puis l'acier.</li>
+    <li><strong>Enchaîner les positions des girons.</strong> Mesurer chaque giron à partir du précédent empile chaque erreur de traçage dans la dernière marche. Divisez toute la ligne de pente en parties égales et marquez à partir des divisions — chaque position ne porte alors que sa propre erreur, c'est-à-dire presque aucune.</li>
+    <li><strong>Supposer que le plancher est de niveau.</strong> Une hauteur totale mesurée du côté haut d'un plancher en pente est un nombre différent de celui du côté bas, et l'escalier se tient sur les deux. Mesurez là où l'escalier tombe, aux deux limons s'ils sont écartés, et laissez le raccord du bas absorber ce que le plancher fait.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Pourquoi chaque contremarche doit-elle avoir la même hauteur?</h3>
+    <p>Parce que les gens montent les escaliers par rythme, pas en regardant : vos jambes apprennent la hauteur de marche en deux girons et lui font confiance pour le reste de la volée. La seule contremarche qui diffère est là où le trébuchement arrive, voilà pourquoi les codes limitent la variation des contremarches si serré. En fabrication, il y a une deuxième raison — des contremarches égales veulent dire que chaque position de giron se répète, alors le limon peut être divisé également au lieu d'être calculé marche par marche.</p>
+    <h3>Pourquoi y a-t-il un giron de moins que de contremarches?</h3>
+    <p>Parce que le plancher supérieur est le dernier giron. La contremarche finale monte du giron du haut sur le palier, alors une volée de quinze contremarches n'a besoin que de quatorze surfaces de giron propres. Oublier cela est une façon facile d'acheter un giron de trop — ou de tracer la reculée un giron trop longue.</p>
+    <h3>Quel angle un escalier devrait-il avoir?</h3>
+    <p>Comme règle empirique, environ 30–37° pour un escalier principal — l'exemple travaillé se tient à 34.6°, en plein dans la bande. Plus doux appartient aux escaliers grands et extérieurs, plus raide aux escaliers secondaires, aux échelles de bateau et aux accès de grenier. Votre code du bâtiment fixe les limites qui s'appliquent réellement à votre bâtiment ; le calculateur ne vérifie pas l'angle seul ; il vérifie la contremarche et le giron d'où l'angle vient, contre le code que vous sélectionnez.</p>
+    <h3>Le calculateur vérifie-t-il les codes du bâtiment?</h3>
+    <p>Il vérifie la contremarche et le giron de chaque nombre candidat contre les limites du code que vous choisissez — l'IRC des États-Unis, le CNB du Canada pour les maisons ou pour les autres bâtiments, le Québec, et les règles du Royaume-Uni — et signale ceux qui échouent, ce qui est une vraie vérification des nombres. Ce n'est pas une approbation : les codes contiennent plus que deux dimensions, et l'autorité locale a le dernier mot sur tout escalier réel.</p>
+  </div>
+
+  <p class="updated">Publié le 17 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="https://jsm-staircase.com/stair-rise-and-run-calculator">Les calculateurs d'escalier complets chez JSM Staircase</a> · <a href="/fr/blog/valeur-de-pliage-et-perte-au-pli/">La valeur de pliage, travaillée correctement</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

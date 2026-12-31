@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Imbrication de formes 100 % gratuite : placer les développés sur la tôle | JSM Metal Works</title>
+<meta name="description" content="Imbrication en forme réelle 100 % gratuite sur votre appareil : placez viroles de coude, cônes, transitions, brides et vos propres pièces DXF sur des tôles 3000 × 1500, courbes et trous compris. Écart, marge, rotation, export DXF.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/imbrication-formes/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/shapes/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-formes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/freiform-schachtelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/anidado-formas/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/shapes/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest nest-plates nest-shapes">
+<nav class="nest-tabs" aria-label="Outils d’imbrication"><a href="/fr/imbrication-barres-tubes/">Barres et tubes</a><a href="/fr/imbrication-toles/">Tôles et plaques</a><a href="/fr/imbrication-formes/" aria-current="page">Formes réelles</a></nav>
+<h1>Imbrication de formes</h1>
+<p class="lede">Placez vos développés sur la tôle selon leur contour réel, courbes et trous compris. Envoyez les pièces depuis n’importe quel outil Metal Works, ouvrez vos propres DXF, et obtenez les tôles à acheter et un DXF à découper. Gratuit, sur votre appareil, rien n’est envoyé.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Vos tôles et vos pièces">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Réglages</h2>
+    <div class="set-grid">
+      <div><label>Unités</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="gap">Écart entre pièces (<span class="u">mm</span>)</label><input id="gap" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="margin">Marge de bord (<span class="u">mm</span>)</label><input id="margin" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Garder les chutes à partir de (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="turn-row"><label>Rotation des pièces</label><div class="seg" id="turnSeg"><button type="button" data-turn="quarter" aria-pressed="true">Quarts de tour</button><button type="button" data-turn="any" aria-pressed="false">Tout angle</button><button type="button" data-turn="grain" aria-pressed="false">Garder le grain</button></div></div>
+    <label class="chk flip-chk"><input type="checkbox" id="flip"> <span>Autoriser à retourner les pièces (les deux faces de la tôle sont pareilles)</span></label>
+    <p class="hint">L’écart est la largeur de coupe plus le pont laissé entre les pièces. La marge de bord est la bande perdue le long de chaque bord. Garder le grain n’autorise que 0° et 180°, pour une tôle brossée ou à motif.</p>
+  </div>
+  <div class="blk">
+    <h2>Tôles de stock <span class="h-note">les formats que vous pouvez acheter</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-mat">Matière</th><th class="c-dim">Longueur</th><th class="c-dim">Largeur</th><th class="c-qty">Combien</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Ajouter un format de tôle</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Laissez Combien vide pour ne pas fixer de limite. Avec deux formats, chaque nouvelle tôle prend le format que les pièces restantes remplissent le mieux.</p>
+  </div>
+  <div class="blk">
+    <h2>Pièces à découper</h2>
+    <div class="shape-list" id="partsList"></div>
+    <div class="btns"><button class="btn sm" type="button" id="addRect">Ajouter un rectangle</button><button class="btn sm" type="button" id="addDisc">Ajouter un disque ou une bague</button><button class="btn sm" type="button" id="openDxf">Ouvrir un DXF</button><button class="btn sm" type="button" id="clearParts">Vider les pièces</button></div>
+    <input type="file" id="dxfFile" accept=".dxf,application/dxf,image/vnd.dxf" multiple hidden>
+    <p class="hint">Dans un outil Metal Works, choisissez Exporter, puis Envoyer à l’imbrication de tôles : ses pièces arrivent ici avec leur forme réelle, lignes de pliage comprises. Vous pouvez aussi déposer un DXF sur ce panneau. La matière sépare les différentes tôles.</p>
+  </div>
+  <div class="blk">
+    <h2>Sur cet appareil</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Garder mes pièces et réglages sur cet appareil</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">Désactivé tant que vous ne cochez pas. Les pièces et chutes enregistrées restent dans ce navigateur et ne le quittent jamais. Les chutes sont partagées avec l’imbrication de tôles rectangulaires.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Plan de découpe">
+  <h2>Plan de découpe</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>Comment fonctionne l’imbrication en forme réelle</h2>
+  <p>Une grille fine posée sur la tôle trouve vite les places libres. Chaque place est ensuite vérifiée sur les contours réels, et chaque pièce est poussée sur la tôle jusqu’à rencontrer la marge ou une autre pièce, exactement à l’écart saisi : les pièces qui doivent se toucher se touchent. Les trous restent libres, si bien qu’un petit disque peut se loger au centre d’une bride. Les pièces sont placées à partir d’un bout de la tôle, ce qui laisse la bande libre à l’autre bout comme chute réutilisable. La page essaie d’autres ordres de pièces pendant quelques secondes et montre le plan qui achète le moins de tôle.</p>
+  <h3>Quelles pièces puis-je imbriquer ?</h3>
+  <p>Tout développé d’un outil Metal Works : coudes à viroles et à onglets, cônes et réductions, transitions, piquages, trémies, flans pliés et le reste. Choisissez Exporter, puis Envoyer à l’imbrication de tôles sur la page de l’outil. Si cette page est déjà ouverte dans un autre onglet, les pièces s’y ajoutent : vous pouvez réunir tout un travail venant de plusieurs outils. Vous pouvez aussi ouvrir vos propres fichiers DXF, et ajouter des rectangles, des disques et des bagues par leurs cotes.</p>
+  <h3>Que deviennent les lignes de pliage ?</h3>
+  <p>Les lignes de pliage suivent chaque pièce. Elles apparaissent en pointillé sur le plan et vont sur leur propre calque PRESS dans le DXF, à part des contours CUT.</p>
+  <h3>Puis-je envoyer le plan à ma machine de découpe ?</h3>
+  <p>Télécharger le DXF donne chaque plan de tôle une fois, côte à côte, avec la tôle, les contours de coupe, les lignes de pliage et la chute sur leurs propres calques, en mm ou en pouces. Vérifiez-le dans votre logiciel FAO avant de découper, et ajoutez-y les amorces.</p>
+  <h3>Est-ce exact ?</h3>
+  <p>Chaque écart vaut au moins l’écart saisi, mesuré sur les contours réels, et les pièces qui peuvent se rejoindre sont poussées l’une vers l’autre jusqu’à cet écart. Avec un écart de 0, des rectangles qui pavent une tôle la remplissent sans perte. Le plan est une réponse pratique solide, pas la preuve du meilleur placement possible. Vérifiez les cotes sur votre dessin avant de découper.</p>
+
+<p class="guide-link"><a href="/fr/imbrication-formes/guide/">Guide: Imbriquer des développés selon leur forme réelle</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+<script src="/nesting/shapes-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/shape-engine.js"></script>
+<script src="/nesting/dxf-read.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/shapes.js"></script>
+</body>
+</html>

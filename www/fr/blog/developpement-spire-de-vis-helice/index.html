@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Patrons de spires de vis et d’hélices : flans en secteur, spires coniques et rampes | JSM Metal Works</title>
+<meta name="description" content="Comment les outils gratuits d’hélices tracent les spires de convoyeur à vis : le flan en secteur avec son coin retiré, les spires coniques avec un flan par tour, les spires inclinées et les rampes hélicoïdales, avec les chiffres de l’outil.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/developpement-spire-de-vis-helice/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/auger-flight-helix-development/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-spire-de-vis-helice/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/schneckenfluegel-wendel-abwicklung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-helice-sinfin/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/helezon-kanadi-ve-helis-acinimi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/auger-flight-helix-development/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Patrons à plat de spires de vis et d’hélices : le flan en secteur, les spires coniques et inclinées, et les rampes hélicoïdales">
+<meta property="og:description" content="Comment les outils gratuits d’hélices tracent les spires de convoyeur à vis : le flan en secteur avec son coin retiré, les spires coniques avec un flan par tour, les spires inclinées et les rampes hélicoïdales, avec les chiffres de l’outil.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/developpement-spire-de-vis-helice/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/auger-flight-helix-development/assets/auger-sector.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Patrons à plat de spires de vis et d’hélices : le flan en secteur, les spires coniques et inclinées, et les rampes hélicoïdales",
+  "description": "Comment les outils gratuits d’hélices tracent les spires de convoyeur à vis : le flan en secteur avec son coin retiré, les spires coniques avec un flan par tour, les spires inclinées et les rampes hélicoïdales, avec les chiffres de l’outil.",
+  "image": "https://jsm-metalworks.com/blog/auger-flight-helix-development/assets/auger-sector.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "fr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/developpement-spire-de-vis-helice/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Comment ça marche · 25 décembre 2026 · 8 min de lecture</p>
+  <h1>Patrons à plat de spires de vis et d’hélices : le flan en secteur, les spires coniques et inclinées, et les rampes hélicoïdales</h1>
+  <p class="lede">Une spire de vis est une surface gauche, et aucune tôle plane ne s’y plie exactement. Les <a href="/fr/spires-et-rampes-helicoidales/">outils d’hélices et de vis d’Archimède</a> indiquent chacun la méthode qu’ils emploient : la spire de vis est coupée en un secteur annulaire par tour puis étirée jusqu’au pas, tandis que les spires coniques, les spires inclinées et les rampes hélicoïdales sont triangulées en une tôle plane par tour. Chaque chiffre ci-dessous a été relevé sur les outils en ligne, à leurs cotes d’ouverture.</p>
+
+  <figure>
+    <img src="/blog/auger-flight-helix-development/assets/auger-sector.jpg" alt="Outil de spire de vis sur jsm-metalworks.com : vue de face d’un tour de spire, diamètre extérieur 900 mm, largeur de spire 80 mm, pas 1200 mm, à côté du flan en secteur à plat de diamètre extérieur 1079.33 mm, diamètre intérieur 919.33 mm et 33.9 degrés retirés" width="978" height="760" fetchpriority="high">
+    <figcaption>Un tour de spire de vis, Ø900 extérieur, largeur de spire 80 mm, pas de 1200 mm, aluminium de 0.8 mm. À gauche, le tour en vue de face ; à droite, le flan en secteur à couper, avec le coin retiré indiqué.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#tools">Quatre outils, deux méthodes</a></li>
+    <li><a href="#auger">La spire de vis : un secteur par tour</a></li>
+    <li><a href="#tapered">Spires coniques : un flan par tour</a></li>
+    <li><a href="#thickness">La règle d’épaisseur de la spire conique</a></li>
+    <li><a href="#angled">Spires inclinées et rampes hélicoïdales</a></li>
+    <li><a href="#marking">Tracer un tour triangulé</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="tools">Quatre outils, deux méthodes</h2>
+  <p>La page des hélices regroupe quatre formes en deux familles. La <strong>spire de vis</strong> est une spire enroulée autour d’un tube et coupée en secteur. La famille des <strong>rampes hélicoïdales</strong> regroupe les trois autres : la <a href="/fr/spires-et-rampes-helicoidales/rampe-helicoidale-triangulee/">rampe hélicoïdale en ruban</a>, la <a href="/fr/spires-et-rampes-helicoidales/spire-de-vis-inclinee/">spire inclinée</a> et la <a href="/fr/spires-et-rampes-helicoidales/spire-de-vis-conique/">spire effilée (conique)</a>. Les quatre partagent une même grille Dimensions ; les cotes qu’une forme n’utilise pas sont grisées.</p>
+  <p>Quelques points sont les mêmes sur chacune d’elles :</p>
+  <ul>
+    <li><strong>Moyen seulement.</strong> Avec une épaisseur supérieure à 0, Intérieur et Extérieur sont refusés : les hélices intérieure et extérieure d’un ruban gauche ne sont pas de simples décalages l’une de l’autre.</li>
+    <li><strong>Joint bout à bout, aucune surlongueur.</strong> Les boutons de joint sont verrouillés et aucune surlongueur de joint n’est ajoutée à aucun flan.</li>
+    <li><strong>Les divisions</strong> fixent les lignes de pliage : 24 divisions donnent 23 lignes de pliage par tour. La liste propose 12, 16, 24, 32 ou 48.</li>
+    <li><strong>Sorties :</strong> une impression 1:1, SVG, DXF et un patron STEP à plat, avec une vue Patron de toute la tôle et une vue Pièces de chaque flan.</li>
+  </ul>
+
+  <h2 id="auger">La spire de vis : un secteur par tour</h2>
+  <p>Ouvrez l’<a href="/fr/spires-et-rampes-helicoidales/spire-de-tariere-en-secteur/">outil de spire de vis</a> et vous saisissez trois cotes : le <strong>diamètre extérieur</strong>, la <strong>largeur de la spire</strong> et le <strong>pas</strong>. Le diamètre de l’arbre en découle, D moins deux fois la largeur. Le travail d’ouverture est <strong>D 900, W 80, P 1200</strong>, donc la spire repose sur un arbre de 740 mm.</p>
+  <p>Le flan n’est pas un anneau, mais un anneau dont on a retiré un coin. Le bord extérieur d’un tour est l’hélice de diamètre D et de pas P, ici de <strong>3071.5 mm</strong> de long ; le bord intérieur est l’hélice sur l’arbre, <strong>2616.2 mm</strong>. L’outil pose les deux bords à plat en arcs concentriques à leur vraie longueur, ce qui fixe les rayons :</p>
+  <div class="sum">
+    Rayon intérieur r = W × a ÷ (A − a) = 459.7 mm<br>
+    Rayon extérieur R = r + W = 539.7 mm<br>
+    Arc du secteur = A ÷ R = 326.1°, donc le coin retiré fait 33.9°
+  </div>
+  <p>Sur le patron, cela se lit <strong>Ø1079.33</strong> à l’extérieur et <strong>Ø919.33</strong> à l’intérieur, avec « 33.9° retirés » écrit dans le vide. La boîte du flan mesure 1079.3 × 1079.3 mm, la surface réelle 0.2275 m², et en aluminium de 0.8 mm il pèse 0.491 kg.</p>
+  <p>Les étapes de traçage sont courtes. Coupez le secteur à partir d’un seul centre, sur 326.1°, en laissant de côté le coin de 33.9°. Tracez les deux bords du vide en lignes radiales, puis les 23 lignes de pliage tous les 13.59°, chacune de 80.0 mm d’un arc à l’autre. Écartez ensuite les deux bords droits le long du pas de 1200 mm jusqu’à ce que le bord extérieur soit l’hélice Ø900. Sur cet outil, les divisions règlent seulement le nombre de lignes de pliage tracées ; elles ne changent pas le secteur.</p>
+  <p>Les notes de l’outil ajoutent un avertissement utile : comme les deux bords gardent leur vraie longueur, ce secteur <strong>se lit plus grand que les patrons par la méthode de l’anneau</strong> pour la même spire, et la différence augmente avec le pas. Un anneau plat n’atteint l’hélice qu’en étirant le métal.</p>
+
+  <h2 id="tapered">Spires coniques : un flan par tour</h2>
+  <figure>
+    <img src="/blog/auger-flight-helix-development/assets/tapered-flight.jpg" alt="Outil de spire de vis conique sur jsm-metalworks.com : vue de face d’une spire conique d’un diamètre de 1400 mm en bas à 500 mm en haut sur 900 mm de hauteur au pas de 90 mm, à côté de dix flans en anneau qui rapetissent tour après tour" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>Une spire conique de D1 1400 à D2 500 sur 900 mm au pas de 90 mm : dix tours, dix flans différents, disposés sur une même tôle.</figcaption>
+  </figure>
+  <p>Une spire conique s’enroule sur un cône, donc chaque tour a une taille différente. L’outil prend le <strong>diamètre du bas D1</strong>, le <strong>diamètre du haut D2</strong>, la <strong>largeur de la spire</strong>, le <strong>pas</strong> et la <strong>hauteur totale</strong> ; la conicité entre les deux diamètres est régulière. Le travail d’ouverture est D1 1400, D2 500, W 70, P 90, H 900, soit <strong>10 tours</strong> (H ÷ P).</p>
+  <p>Chaque tour est triangulé séparément, en une bande de triangles entre ses bords d’hélice intérieur et extérieur, donc chaque ligne de pliage est en vraie grandeur. Les Résultats donnent un flan pour chaque pièce : <strong>la pièce 1 mesure 1377.7 × 1355.3 mm</strong>, la pièce 2 1287.8 × 1265.4 mm, et ainsi de suite jusqu’à <strong>la pièce 10 à 569.2 × 546.8 mm</strong>. Cela fait 23 lignes de pliage sur chacune des 10 pièces, 1.9139 m² de surface réelle et 4.134 kg en aluminium de 0.8 mm.</p>
+
+  <h2 id="thickness">La règle d’épaisseur de la spire conique</h2>
+  <p>Sur cette seule forme, l’épaisseur de tôle change le patron, et l’outil dit exactement comment dans ses notes : <em>« En Moyen, une épaisseur supérieure à 0 rétrécit le cône à son bas seulement : le diamètre du bas utilisé est D1 − (D1 − D2) × t ÷ (2 × H) ; le diamètre du haut, la largeur de spire, le pas et la hauteur sont tels que saisis (rien ne change sur un cylindre). C’est une règle empirique, pas une formule publiée. Aucune surlongueur de joint n’est ajoutée. »</em></p>
+  <div class="sum">
+    Travail d’ouverture : 1400 − (1400 − 500) × 0.8 ÷ (2 × 900) = 1400 − 0.4 = 1399.6 mm utilisés pour le diamètre du bas
+  </div>
+  <p>Sur un cylindre, où D1 est égal à D2, la correction est nulle. Sur les trois autres formes, l’épaisseur change le poids mais pas le patron.</p>
+
+  <h2 id="angled">Spires inclinées et rampes hélicoïdales</h2>
+  <figure>
+    <img src="/blog/auger-flight-helix-development/assets/angled-flight.jpg" alt="Outil de spire de vis inclinée sur jsm-metalworks.com : une spire sur un tube de 70 mm avec une largeur de spire de 50 mm, une montée du bord de 90 mm, un pas de 150 mm et une hauteur de 600 mm, à côté de quatre flans triangulés identiques avec 23 lignes de pliage numérotées chacun" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>La spire inclinée : le bord extérieur se trouve 90 mm plus haut que le bord intérieur, donc la face penche comme un cône. Quatre tours, quatre flans.</figcaption>
+  </figure>
+  <p>La <strong>spire inclinée</strong> est une spire sur un tube dont le bord extérieur est relevé au-dessus du bord intérieur de la <strong>montée du bord R</strong>. Vous saisissez le <strong>diamètre du tube d</strong>, la largeur de la spire, R, le pas et la hauteur totale. R 0 donnerait une spire droite. L’inclinaison empêche le procédé du secteur, donc chaque tour est triangulé. Le travail d’ouverture, d 70, W 50, R 90, P 150, H 600, donne 4 tours et quatre flans identiques de 356.7 × 229.8 mm, 23 lignes de pliage chacun.</p>
+  <figure>
+    <img src="/blog/auger-flight-helix-development/assets/ramp-turns.jpg" alt="Outil de rampe hélicoïdale en ruban sur jsm-metalworks.com : vue de face d’une rampe de 1500 mm de diamètre extérieur, 250 mm de largeur de spire, 300 mm de pas et 1800 mm de haut, à côté de six flans de tour en anneau de 1507.60 par 1507.55 mm chacun" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>La rampe hélicoïdale à 1500 extérieur, 250 de large, 300 de pas et 1800 de haut : six tours, chaque flan de 1507.60 × 1507.55 mm.</figcaption>
+  </figure>
+  <p>La <strong>rampe hélicoïdale</strong> est le ruban compris entre deux hélices de même montée, une goulotte ou une spirale autoportante plutôt qu’une spire soudée sur un tube. Elle prend le <strong>diamètre extérieur</strong>, la largeur de la spire, le pas et la hauteur totale, et la largeur de la spire doit être inférieure à la moitié du diamètre pour que la rampe garde un vide au centre. À D 1500, W 250, P 300, H 1800, cela fait <strong>6 tours</strong>, chaque flan de 1507.6 mm de côté, 5.8415 m² en tout et 12.618 kg en aluminium de 0.8 mm.</p>
+  <p>Les formes triangulées refusent un travail de plus de 40 tours. Pour un travail de moins d’un tour, le patron est le vrai tour partiel, et sur un travail plus long, la pièce du haut est un vrai reste.</p>
+
+  <h2 id="marking">Tracer un tour triangulé</h2>
+  <p>Les trois formes triangulées partagent les mêmes étapes d’atelier, et les Résultats donnent pour chaque pièce un tableau avec les deux extrémités de chaque ligne de pliage :</p>
+  <ol class="steps">
+    <li>Coupez une pièce par tour. Sur la disposition sur tôle, la pièce 1, le tour le plus bas, est en bas et les autres s’empilent au-dessus sans écart.</li>
+    <li>Pour chaque pièce, reportez les deux extrémités de chaque rangée de son tableau (Intérieur x, y et Extérieur x, y) depuis le coin inférieur gauche de sa boîte. Tracez une courbe par les points intérieurs et une par les points extérieurs, ainsi que les bords droits de la fente aux deux extrémités. La fente est la première ligne, à droite de la pièce.</li>
+    <li>Numérotez les lignes de pliage de 1 à 23 à partir de la fente, dans le sens antihoraire. La numérotation recommence sur chaque pièce.</li>
+  </ol>
+  <p>Le contour de coupe relie les points de division par les arcs de cercle qu’il forme réellement. Les grands travaux s’impriment sur feuilles paginées à 1:1, ou partent en DXF vers la machine de découpe.</p>
+  <p><a class="try" href="/fr/spires-et-rampes-helicoidales/spire-de-tariere-en-secteur/">Ouvrir l’outil de spire de vis</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Pourquoi les diamètres du secteur ne sont-ils pas ceux de la spire ?</h3>
+    <p>Ce sont les cotes propres du flan. Étirer le secteur jusqu’au pas déplace les deux bords, donc les Ø1079.33 et Ø919.33 du patron sont les cotes à couper, et la spire Ø900 sur un arbre de 740 mm est ce qu’elles donnent.</p>
+    <h3>Puis-je couper les tours de la spire conique avec un seul gabarit ?</h3>
+    <p>Non. Chaque tour d’une spire conique a ses propres diamètres, donc chaque flan est différent. L’outil les numérote de la pièce 1 à la pièce 10 depuis le bas.</p>
+    <h3>Pourquoi seul Moyen est-il proposé ?</h3>
+    <p>La géométrie de l’hélice est calculée sur la surface moyenne, à mi-épaisseur de la tôle. L’outil refuse Intérieur et Extérieur dès que l’épaisseur dépasse 0.</p>
+    <h3>Une surlongueur de joint est-elle ajoutée ?</h3>
+    <p>Non. Chaque flan est en joint bout à bout sans surlongueur. Ajoutez ce que votre soudure ou votre agrafage demande sur le chantier.</p>
+  </div>
+
+
+  <p class="updated">Publié le 25 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/spires-et-rampes-helicoidales/">Tous les outils d’hélices et de vis d’Archimède</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

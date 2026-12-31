@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Calculs de déport de tube — déport réel, parcours, avancement et longueur de coupe, travaillés en entier | JSM Metal Works</title>
+<meta name="description" content="Comment un déport de tube se calcule : le déport réel à partir du déport et du roulis, le parcours et l'avancement pour les coudes de 45°, 60°, 30° et 22.5°, un déport roulant travaillé de bout en bout, et comment le parcours centre à centre devient la longueur de coupe.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/calculs-de-deport-de-tube/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/calculs-de-deport-de-tube/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/rohrversatz-berechnen/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/calculo-del-desvio-de-tubo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/boru-ofset-hesabi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Les déports de tube, travaillés correctement — déport réel, parcours, avancement et longueur de coupe">
+<meta property="og:description" content="Les trois longueurs sur lesquelles tout déport repose, les multiplicateurs pour les coudes standard, et un déport roulant travaillé en entier — 450 de côté, 200 vers le haut, sur des coudes de 45°.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/calculs-de-deport-de-tube/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Les déports de tube, travaillés correctement — déport réel, parcours, avancement et longueur de coupe",
+  "description": "Comment un déport de tube se calcule : le déport réel à partir du déport et du roulis, le parcours et l'avancement pour les angles de coude standard, un déport roulant travaillé de bout en bout, et comment le parcours centre à centre devient la longueur de coupe.",
+  "image": "https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/calculs-de-deport-de-tube/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Depuis l'établi · 17 décembre 2026 · 6 min de lecture</p>
+  <h1>Les déports de tube, travaillés correctement — déport réel, parcours, avancement et longueur de coupe</h1>
+  <p class="lede">Tôt ou tard, chaque tronçon rencontre quelque chose qu'il doit contourner — une poutre, un mur, un autre tube — et doit revenir parallèle de l'autre côté. Ce pas de côté est un déport, et il tient ou tombe sur trois longueurs. Cet article les travaille à partir des définitions, termine un déport roulant de bout en bout, et finit là où le travail d'établi finit : la longueur de coupe.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/pipe-offset-travel-and-run/offset-diagram.png?v=2" alt="Un déport de tube à plat : deux tronçons parallèles joints par une pièce diagonale de parcours à 45 degrés, avec l'avancement et le déport marqués en lignes tiretées — patron à plat de tôlerie" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Toute la géométrie en une image. Deux tronçons parallèles, la pièce diagonale de parcours entre les deux centres de coude (les points), l'avancement le long de la direction d'origine, et le déport entre les axes. Tout ce qui suit, ce sont ces quatre lignes et un angle.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#what">Ce qu'est un déport</a></li>
+    <li><a href="#lengths">Les trois longueurs sur lesquelles le travail repose</a></li>
+    <li><a href="#multipliers">Les coudes standard et leurs multiplicateurs</a></li>
+    <li><a href="#worked">Un déport roulant, travaillé en entier</a></li>
+    <li><a href="#cut">Du parcours à la longueur de coupe</a></li>
+    <li><a href="#clad">Les déports sous isolant et calorifugeage</a></li>
+    <li><a href="#watch">Ce qu'il faut surveiller</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="what">Ce qu'est un déport</h2>
+  <p>Un déport déplace un tronçon de tube de côté — ou de côté et vers le haut à la fois — tout en gardant les deux tronçons parallèles. Deux coudes et une pièce droite font le travail : le premier coude tourne le tronçon sur une diagonale, la pièce diagonale traverse l'écart, et le second coude le ramène sur sa direction d'origine, décalé d'exactement la quantité qu'il vous fallait.</p>
+  <p>Vous décrivez le travail avec trois entrées. Le <strong>déport</strong> est le déplacement latéral entre les deux tronçons. Le <strong>roulis</strong> est le déplacement vers le haut ou le bas — zéro pour un déport à plat, où tout le pas se fait dans un seul plan. Et l'<strong>angle de coude</strong> est l'angle des deux raccords, qui détermine avec quelle raideur la diagonale traverse. Un déport à plat est le cas simple ; dès que le déplacement a à la fois une partie latérale et une partie haut/bas, le déport est un <strong>déport roulant</strong>, et une étape de calcul supplémentaire apparaît — le sujet de l'exemple travaillé ci-dessous.</p>
+  <p>Une convention gouverne tout ce qui suit, et elle vaut la peine d'être énoncée avant tout nombre : <strong>chaque longueur d'un déport est mesurée sur les axes</strong> — centre du premier coude au centre du second, axe d'un tronçon à l'axe de l'autre. Ni paroi à paroi, ni face à face. Le centre à centre est la géométrie fixe du tracé ; les raccords dans votre main sont traités une seule fois, à la fin, quand le parcours devient une longueur de coupe.</p>
+
+  <h2 id="lengths">Les trois longueurs sur lesquelles le travail repose</h2>
+  <p><strong>Déport réel.</strong> La distance en ligne droite entre les deux axes de tronçon. Sur un déport à plat, c'est simplement le déport que vous avez demandé. Sur un déport roulant, le déplacement latéral et le roulis sont les deux côtés d'un triangle rectangle, et le déport réel est son hypoténuse : la racine carrée de (déport² + roulis²). C'est la longueur que la diagonale doit réellement traverser, alors c'est elle — jamais le chiffre latéral seul — sur laquelle le reste des calculs est construit.</p>
+  <p><strong>Parcours.</strong> La longueur de la pièce diagonale, mesurée centre à centre entre les deux coudes. Le déport réel et le parcours forment un triangle rectangle avec l'angle de coude à son coin, et le parcours est le déport réel divisé par le sinus de cet angle. C'est toujours la plus longue des trois longueurs.</p>
+  <p><strong>Avancement — aussi appelé l'avance.</strong> La distance dont le tube progresse le long de sa direction d'origine pendant qu'il fait la diagonale : le déport réel divisé par la tangente de l'angle de coude. L'avancement est la longueur qui décide si le déport entre dans l'espace que vous avez — c'est la quantité de place en ligne droite que le pas consomme avant que le tronçon soit revenu sur sa nouvelle ligne.</p>
+  <p>Un déport roulant rend un nombre de plus : la <strong>direction du déport</strong>, l'angle de la diagonale du déport réel par rapport au plan — l'angle dont la tangente est le roulis divisé par le déport. Elle vous dit de combien le raccord doit être roulé hors du plan pour que la diagonale pointe là où le déplacement va réellement. Sur un déport à plat, elle vaut 0°, et c'est le nombre qui transforme un déport roulant d'une devinette en un réglage.</p>
+  <p>Ce sont toutes les définitions. Tout le reste — le tableau, l'exemple, la longueur de coupe — est de l'arithmétique sur elles. Ce sont aussi exactement les nombres que le calcul de déport de tube rend, dans les mêmes mots : déport réel, parcours (centre–centre), avancement / avance, et direction du déport.</p>
+
+  <h2 id="multipliers">Les coudes standard et leurs multiplicateurs</h2>
+  <p>Parce que le parcours et l'avancement sont tous deux directement proportionnels au déport réel, chaque angle de coude standard a deux multiplicateurs qui valent la peine d'être connus : multipliez le déport réel par le premier pour obtenir le parcours, par le second pour obtenir l'avancement.</p>
+  <table class="mult">
+    <tr><th>Angle de coude</th><th>Parcours = déport réel ×</th><th>Avancement = déport réel ×</th></tr>
+    <tr><td>60°</td><td>1.1547</td><td>0.5774</td></tr>
+    <tr><td>45°</td><td>1.4142</td><td>1.0000</td></tr>
+    <tr><td>30°</td><td>2.0000</td><td>1.7321</td></tr>
+    <tr><td>22.5°</td><td>2.6131</td><td>2.4142</td></tr>
+  </table>
+  <p>Tout autre angle fonctionne de la même façon — divisez par son sinus pour le parcours, par sa tangente pour l'avancement.</p>
+  <p>Lisez le tableau comme un compromis, parce que c'est ce qu'il est. Un angle raide traverse le déplacement vite et mange peu de place le long du tronçon — à 60°, l'avancement vaut à peine plus de la moitié du déport réel — mais la diagonale change de direction brusquement. Un angle faible est doux et mange la place à un rythme étonnant : à 22.5°, le parcours vaut plus de deux fois et demie le déport réel, et l'avancement presque autant encore. Le 45° est là où il est pour une raison : l'avancement égale le déport réel exactement, et le parcours est le déport réel fois √2 — le déport le plus facile du livre à vérifier de tête.</p>
+
+  <h2 id="worked">Un déport roulant, travaillé en entier</h2>
+  <p>Le travail : un tronçon doit se décaler de <strong>450 mm de côté</strong> et <strong>200 mm up</strong> pour dégager ce qui est sur son chemin, et les raccords sur l'étagère sont des <strong>coudes de 45°</strong>. Les deux déplacements à la fois, alors c'est un déport roulant. Voici le tout, dans l'ordre où le calcul le travaille :</p>
+  <div class="sum">
+    Déport réel = √(450² + 200²) = √(202,500 + 40,000) = √242,500 = <strong>492.4 mm</strong>.<br>
+    Parcours = déport réel ÷ sin 45° = 492.4 ÷ 0.7071 = <strong>696.4 mm</strong> (492.4 × 1.4142, le multiplicateur du tableau).<br>
+    Avancement = déport réel ÷ tan 45° = 492.4 ÷ 1 = <strong>492.4 mm</strong>.<br>
+    Direction du déport = l'angle dont la tangente est 200 ÷ 450 = <strong>24.0° par rapport au plan</strong>.
+  </div>
+  <p>Relisez-les contre le travail. La pièce diagonale couvre 696.4 mm centre à centre ; pendant qu'elle traverse, le tronçon avance de 492.4 mm le long de sa direction d'origine — c'est la place qu'il faut au pas, mesurée avant que quoi que ce soit soit coupé ; et la paire de coudes est roulée de 24.0° par rapport au plan, pour que la diagonale pointe le long du vrai déplacement plutôt que le long du latéral. Travaillez les mêmes nombres à la main — déport 450, roulis 200, coudes de 45° — et vous tombez sur exactement ces quatre chiffres, à la même décimale.</p>
+  <p>Maintenant changez une chose. Mêmes déplacements, mais des coudes de 22.5°, parce que la diagonale doit rester douce : le déport réel ne bouge pas — c'est une propriété du déplacement, pas des raccords — mais le parcours s'étire à <strong>1,286.8 mm</strong> et l'avancement à <strong>1,188.9 mm</strong>. Sur des coudes de 60°, le même travail revient dans l'autre sens : parcours <strong>568.6 mm</strong>, avancement <strong>284.3 mm</strong>. Un travail, trois quantités de place très différentes — voilà pourquoi l'angle est une décision, pas un défaut.</p>
+  
+
+  <h2 id="cut">Du parcours à la longueur de coupe</h2>
+  <p>Le parcours est une longueur centre à centre, et aucune scie ne coupe un centre. La pièce qui va entre les deux coudes est plus courte que le parcours de la place que les coudes eux-mêmes prennent, et plus longue des jeux que vous soudez. Toute la règle, mot pour mot, tient en une ligne : <strong>pour obtenir la longueur de coupe de la pièce de parcours, soustrayez du parcours les retraits centre-à-extrémité des deux coudes, et ajoutez vos jeux de soudure.</strong></p>
+  <p>Pour l'exemple travaillé, ça se lit : longueur de coupe = 696.4 − retrait − retrait + jeu + jeu, avec les retraits lus sur les coudes réels dans votre main. La raison pour laquelle le travail se calcule ainsi — centre à centre d'abord, raccords ensuite — est que les retraits diffèrent entre marques de coudes, tailles et classes de pression, tandis que le parcours centre à centre est la géométrie fixe du tracé. Calculez la géométrie une fois, en nombres qui ne peuvent pas changer ; puis soustrayez les raccords que vous tenez réellement. Le même tracé sert n'importe quelle marque de coude, parce que seule la dernière étape sait de quelle marque il s'agit.</p>
+
+  <h2 id="clad">Les déports sous isolant et calorifugeage</h2>
+  <p>Le même calcul de parcours centre à centre est celui que vous utilisez quand le tronçon est isolé et calorifugé. Le déport est tracé d'abord sur l'axe du tube, exactement comme ci-dessus, et les coudes de calorifugeage sont ensuite coupés au diamètre de la tôle de protection par-dessus l'isolant. Le déplacement, l'angle et les trois longueurs ne changent pas parce que le tube a gagné une enveloppe — l'axe est l'axe, et le déport se calcule sur lui avant que les cotes de calorifugeage en soient tirées.</p>
+
+  <h2 id="watch">Ce qu'il faut surveiller</h2>
+  <ul>
+    <li><strong>Couper le parcours comme longueur de coupe.</strong> L'erreur de déport la plus courante qui soit. Le parcours est centre à centre ; coupez-le tel quel et la pièce sort longue des deux retraits, moins vos jeux — et le second tronçon tombe au-delà de sa ligne.</li>
+    <li><strong>Travailler un déport roulant comme un déport à plat.</strong> Calculez l'exemple travaillé sur son déplacement latéral seul — 450 au lieu du vrai 492.4 — et le parcours sort à 636.4 mm : 60 mm trop court, avec l'avancement qui tombe bas autant que court. S'il y a un roulis, le déport réel vient en premier, à chaque fois.</li>
+    <li><strong>Mesurer le déplacement à partir de la paroi du tube.</strong> Le déport va d'axe à axe. Un déplacement mesuré à partir de l'extérieur du tube est court du diamètre propre du tube avant même qu'un raccord soit atteint, et aucun ajustement aux coudes ne le rachètera.</li>
+    <li><strong>Un angle faible sans la place qu'il lui faut.</strong> Un déport de 22.5° consomme près de deux fois et demie son déport réel en avancement. Vérifiez l'avancement contre l'espace avant que les coudes soient choisis, pas après que la pièce est coupée.</li>
+    <li><strong>Rouler le raccord à l'œil.</strong> La direction du déport est un nombre, pas un jugement — 24.0° par rapport au plan dans l'exemple travaillé. Réglez le roulis au nombre et la diagonale pointe le long du déplacement ; devinez-le, et le tronçon quitte le plan dans lequel vous avez mesuré.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Quelle est la différence entre le parcours et l'avancement?</h3>
+    <p>Le parcours est la diagonale elle-même, mesurée centre à centre entre les deux coudes ; l'avancement (ou l'avance) est la distance dont le tube progresse le long de sa direction d'origine pendant qu'il fait cette diagonale. Le parcours est toujours le plus long des deux — à 45°, le parcours est le déport réel fois √2, tandis que l'avancement égale le déport réel.</p>
+    <h3>Qu'est-ce qui rend un déport « roulant »?</h3>
+    <p>Un déport à plat déplace le tronçon dans un seul plan. Dès que le déplacement a à la fois une composante latérale et une composante haut/bas, le déport roule : le déport réel est la diagonale des deux déplacements, et la direction du déport vous donne l'angle de cette diagonale par rapport au plan, pour que le raccord puisse être roulé en correspondance.</p>
+    <h3>Pourquoi centre à centre?</h3>
+    <p>Parce que les retraits diffèrent entre marques de coudes, tailles et classes de pression. Le parcours centre à centre est la géométrie fixe du tracé ; soustraire les retraits des coudes réels dans votre main donne la longueur de coupe pour ces raccords, quelle que soit leur marque.</p>
+    <h3>Pour quels angles ça fonctionne?</h3>
+    <p>Les coudes standard — 45°, 22.5°, 30° et 60° — et tout autre angle qu'il vous faut, de juste au-dessus de 0° jusqu'à 90°. Les mêmes trois longueurs reviennent pour chaque angle.</p>
+    
+  </div>
+
+  <p class="updated">Publié le 17 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

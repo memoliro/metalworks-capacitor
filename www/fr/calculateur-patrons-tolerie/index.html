@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Calculateur de patrons à plat de tôlerie — gratuit en ligne, patrons de tubes, cônes, coudes &amp; conduits | JSM Metalworks</title>
+<meta name="description" content="Calculateur de patrons à plat de tôlerie en ligne et gratuit avec les calculs montrés : déroulez cônes, tés, coudes à onglets segmentés, transitions carré-rond et conduits en vraie grandeur 1:1, avec export DXF, SVG et PDF — les développements de traçage de tôlerie utilisés en calorifugeage et en pose de tôle de protection. Sans compte, sans filigrane.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/calculateur-patrons-tolerie/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/sheet-metal-flat-pattern-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/calculateur-patrons-tolerie/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blech-abwicklung-rechner/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/calculadora-de-desarrollo-de-chapa/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-acinim-hesaplayici/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/sheet-metal-flat-pattern-calculator/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/57e96b2f5800.css">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the text wordmark
+   (this page's header carries no "M" mark). Desktop bar height kept at 66px by trimming
+   the bar's vertical padding by what the logo adds. Delete this block to revert. */
+header.top{padding:15px 0}
+header.top .logo{display:inline-flex;align-items:center;font-size:0;line-height:0}
+header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home/home.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<script>(function(){try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}})()</script>
+</head>
+<body class="blue guide">
+<section class="roll" id="roll" aria-label="Un patron à plat qui s’enroule pour former la pièce finie">
+ <canvas id="rollCanvas" role="img" aria-label="Une tôle de laiton, découpée selon son patron sur une table sombre tracée, s’enroule et vient s’ajuster sur un tube. Faites glisser pour tourner autour."></canvas>
+ <img class="roll-still" src="/assets/home/still.webp" alt="Un piquage en laiton roulé à partir de son patron et ajusté sur un tube d’acier" hidden>
+ <span class="roll-dim" id="rollW" aria-hidden="true"></span><span class="roll-dim" id="rollH" aria-hidden="true"></span>
+ <div class="wrap roll-copy">
+  <h1>Le calculateur de patrons à plat en tôlerie, expliqué</h1>
+  <p class="sub">Choisissez la forme, entrez les cotes de votre dessin et obtenez le patron à plat en vraie grandeur 1:1, avec les lignes de pliage numérotées, prêt à imprimer ou à découper. Roulez-en un ici, puis voyez comment chaque type se calcule.</p>
+ </div>
+ <div class="roll-desk"><div class="wrap">
+  <fieldset class="roll-jobs" id="rollJobs"><legend>Essayez-en un</legend>
+   <label><input type="radio" name="rj" value="tee" data-href="/fr/te-de-tube/" data-open="Ouvrir l’outil de piquage"><span>Piquage</span></label>
+   <label><input type="radio" name="rj" value="reducer" checked data-href="/fr/cones-et-reductions/reduction-concentrique/" data-open="Ouvrir l’outil de réduction"><span>Réduction</span></label>
+   <label><input type="radio" name="rj" value="elbow" data-href="/fr/coudes-a-onglets/coude-a-onglets-angle-libre/" data-open="Ouvrir l’outil de coude"><span>Coude</span></label>
+  </fieldset>
+  <div class="roll-dials" id="rollDials"></div>
+  <div class="roll-bend"><label for="rollBar">Tôle à plat</label><input type="range" id="rollBar" min="0" max="1000" value="0" aria-label="Enrouler la tôle à plat pour former la pièce finie"><span>Pièce finie</span></div>
+  <p class="roll-out">Taille du patron <b id="rollBlank"></b> <a id="rollOpen" href="/fr/cones-et-reductions/reduction-concentrique/">Ouvrir l’outil de réduction</a></p>
+ </div></div>
+</section>
+
+<div class="wrap">
+<section id="cone-lab">
+  <h2><span class="no">Labo 01 — Lignes radiales</span>Patron à plat de cône &amp; de réduction</h2>
+  <p class="sub">Une réduction concentrique est un tronc de cône, et déroulée, c'est une tranche d'anneau. Faites glisser les cotes et regardez le secteur se redessiner — c'est la géométrie exacte que le calculateur complet développe.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Grand diamètre D<output id="oD">400 mm</output></label>
+        <input type="range" id="inD" min="120" max="1000" step="5" value="400"></div>
+      <div class="ctrl"><label>Petit diamètre d <output id="od">250 mm</output></label>
+        <input type="range" id="ind" min="40" max="950" step="5" value="250"></div>
+      <div class="ctrl"><label>Hauteur H <output id="oH">300 mm</output></label>
+        <input type="range" id="inH" min="60" max="800" step="5" value="300"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Hauteur inclinée s</div><div class="v" id="rS">–</div></div>
+        <div class="ro"><div class="k">Rayon extérieur R</div><div class="v" id="rR">–</div></div>
+        <div class="ro"><div class="k">Rayon intérieur r</div><div class="v" id="rr">–</div></div>
+        <div class="ro"><div class="k">Angle du secteur θ</div><div class="v" id="rT">–</div></div>
+      </div>
+      <p class="note" id="arcCheck" style="margin-top:14px"></p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="coneSvg">Patron à plat</button><button type="button" class="on" data-vb="coneFold">Plié<span class="lg">— la pièce finie</span></button></div><svg id="coneSvg" viewBox="0 0 340 300" role="img" aria-label="Secteur du patron à plat du cône" style="display:none"></svg><canvas id="coneFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="formula">s = √(H² + ((D − d) / 2)²) &nbsp;·&nbsp; R = s × D / (D − d) &nbsp;·&nbsp; r = R − s &nbsp;·&nbsp; θ = 180° × D / R</div>
+  <p class="sub" style="margin-bottom:0">Vérifiez-le à la façon de l'atelier : l'arc extérieur doit égaler π × D. Si un tracé échoue à ce contrôle, quelque chose cloche avant même qu'une plaque soit coupée. Un cône peu profond place le centre du secteur loin hors de la feuille — le calculateur complet divise le patron en autant de pièces que votre feuille l'exige.</p>
+  <div class="tryrow">
+    <a class="try" href="/fr/cones-et-reductions/boite-de-descente-conique/">Tête pluviale conique →</a>
+    <a class="try" href="/fr/piquage-cone-sur-cone/">Cône vers cône →</a>
+    <a class="try" href="/fr/piquage-cone-sur-tube/">Cône vers tube →</a>
+  </div>
+</section>
+
+<section id="elbow-lab">
+  <h2><span class="no">Labo 02 — Lignes parallèles</span>Patron de coude à onglets (en tranches)</h2>
+  <p class="sub">Un coude segmenté se construit de tube droit coupé en angles — la réponse pour les conduits, les conduits de fumée et les tubes de gros diamètre où un coude pressé n'est pas une option. Les segments se comptent comme des pièces, avec les deux pièces d'extrémité comme des moitiés.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Angle du coude A <output id="oA">90°</output></label>
+        <input type="range" id="inA" min="30" max="120" step="5" value="90"></div>
+      <div class="ctrl"><label>Pièces n <output id="oN">5</output></label>
+        <input type="range" id="inN" min="3" max="8" step="1" value="5"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Rotations du segment complet</div><div class="v" id="rFull">–</div></div>
+        <div class="ro"><div class="k">Rotations du segment d'extrémité</div><div class="v" id="rEnd">–</div></div>
+        <div class="ro"><div class="k">Chaque joint coupé à</div><div class="v" id="rCut">–</div></div>
+        <div class="ro"><div class="k">Joints soudés</div><div class="v" id="rJ">–</div></div>
+      </div>
+      <p class="note" style="margin-top:14px">Le patron de chaque segment est une vague le long de la circonférence déroulée — une ordonnée fausse à la main laisse un écart au joint que vous remplirez de soudure. Le calculateur le dessine d'après la courbe exacte.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="elbowFlat">Patron à plat</button><button type="button" class="on" data-vb="elbowSvg">Plié<span class="lg">— la pièce finie</span></button></div><canvas id="elbowSvg" width="640" height="300"></canvas><svg id="elbowFlat" viewBox="0 0 340 300" role="img" aria-label="Un segment de coude déroulé" style="display:none"></svg></div>
+  </div>
+  <div class="formula">Segment complet = A / (n − 1) &nbsp;·&nbsp; Segment d'extrémité = la moitié de cela &nbsp;·&nbsp; Coupe du joint = A / (2(n − 1)) à partir de l'équerre</div>
+  <div class="tryrow">
+    <a class="try" href="/fr/coudes-a-onglets/coude-a-onglets-90/">Coude à onglets en deux pièces — 90° →</a>
+    <a class="try" href="/fr/coudes-a-onglets/coude-a-onglets-angle-libre/">Coude à onglets en deux pièces — tout angle →</a>
+    <a class="try" href="/fr/coudes-a-onglets/coude-a-onglets-par-rayon/">Coude d'après le rayon →</a>
+  </div>
+</section>
+
+<section id="tee-lab">
+  <h2><span class="no">Labo 03 — La selle</span>Patron de té &amp; de piquage de tube</h2>
+  <p class="sub">Un piquage se développe par lignes parallèles : le tube de piquage se déroule autour de sa circonférence, et chaque ligne court jusqu'où elle rencontre d'abord le tube principal — c'est ce qui dessine la courbe de selle. Le tube principal reçoit le trou correspondant, déroulé de la même façon.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Diamètre du piquage <output id="oDb">200 mm</output></label>
+        <input type="range" id="inDb" min="60" max="600" step="10" value="200"></div>
+      <div class="ctrl"><label>Diamètre principal <output id="oDt">350 mm</output></label>
+        <input type="range" id="inDt" min="100" max="900" step="10" value="350"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Largeur du patron — toujours</div><div class="v" id="rW">–</div></div>
+        <div class="ro"><div class="k">Lignes de pliage</div><div class="v">23 <em>+ joint</em></div></div>
+      </div>
+      <p class="note" style="margin-top:14px">La largeur ne change jamais : un piquage se déroule toujours à π × son diamètre. La profondeur de la selle est ce que les cotes décident — plus profonde à mesure que le piquage approche la dimension du tube principal. Le calculateur complet dessine la vraie courbe pour les deux pièces, le piquage et le tube principal troué.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="teeSvg">Patron à plat</button><button type="button" class="on" data-vb="teeFold">Plié<span class="lg">— la pièce finie</span></button></div><svg id="teeSvg" viewBox="0 0 340 300" role="img" aria-label="Patron à plat du piquage avec courbe de selle" style="display:none"></svg><canvas id="teeFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="tryrow">
+    <a class="try" href="/fr/te-de-tube/">Té de tube, 90° — patron du piquage →</a>
+    <a class="try" href="/fr/te-de-tube/">Té de tube, 90° — tube principal avec trou de piquage →</a>
+    <a class="try" href="/fr/te-de-tube/selle-de-tube-inclinee/">Piquage de tube, en angle →</a>
+    <a class="try" href="/fr/piquage-tube-sur-coude/">Tube dans un coude →</a>
+  </div>
+</section>
+
+<section id="helix-lab">
+  <h2><span class="no">Labo 04 — L'hélice</span>Spire hélicoïdale conique</h2>
+  <p class="sub">Une spire conique est un ruban enroulé autour d'un cône — le cœur des convoyeurs à vis et des vis d'Archimède sur un noyau conique. Chaque tour est un flan annulaire : un anneau avec un écart, sa taille rétrécissant à mesure que le cône se resserre. Faites glisser la vue pliée pour la tourner.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Pas P <output id="oHP">180 mm</output></label>
+        <input type="range" id="inHP" min="90" max="300" step="5" value="180"></div>
+      <div class="ctrl"><label>Largeur de spire W <output id="oHW">110 mm</output></label>
+        <input type="range" id="inHW" min="40" max="160" step="5" value="110"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Spire du bas, Ø extérieur</div><div class="v" id="rHOut">–</div></div>
+        <div class="ro"><div class="k">Tours dans 900 mm</div><div class="v" id="rHTop">–</div></div>
+      </div>
+      <p class="note" style="margin-top:14px">Une longueur de 900 mm est dessinée — un pas plus serré y enroule plus de tours. Le calculateur prend tout pas, toute montée et tout nombre de tours, et calcule le flan de chaque tour — le cas conique a une correction d'épaisseur empirique que l'outil énonce ouvertement dans ses notes.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="helixSvg">Patron à plat</button><button type="button" class="on" data-vb="helixFold">Plié<span class="lg">— la pièce finie</span></button></div><svg id="helixSvg" viewBox="0 0 340 300" role="img" aria-label="Patrons à plat de spires hélicoïdales, un ensemble d'anneaux" style="display:none"></svg><canvas id="helixFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="tryrow">
+    <a class="try" href="/fr/spires-et-rampes-helicoidales/spire-de-vis-conique/">Hélice conique →</a>
+    <a class="try" href="/fr/spires-et-rampes-helicoidales/rampe-helicoidale-triangulee/">Rampe hélicoïdale →</a>
+    <a class="try" href="/fr/spires-et-rampes-helicoidales/spire-de-tariere-en-secteur/">Spire de vis d'Archimède →</a>
+  </div>
+</section>
+
+<section id="mean">
+  <h2><span class="no">L'erreur de 9 mm</span>Intérieur, extérieur ou moyen?</h2>
+  <p class="sub">Quand la plaque est roulée, la face intérieure est comprimée et la face extérieure étirée. À peu près le milieu de l'épaisseur garde sa longueur, alors un patron devrait se développer sur la <b>moyenne</b> ligne. Développez une coque de son diamètre extérieur comme si c'était le moyen, et la circonférence sort π × t trop longue :</p>
+  <div class="lab mean">
+    <div>
+      <div class="ctrl"><label>Épaisseur de plaque t <output id="oT">3 mm</output></label>
+        <input type="range" id="inT" min="0.5" max="12" step="0.5" value="3"></div>
+      <p class="note">Sur une plaque de 3 mm, c'est 9.4 mm qu'aucun tirage ne refermera proprement. Sur une plaque de 10 mm, c'est 31.4 mm.</p>
+      <p class="note">Chaque calculateur ici demande sur quelle surface sont vos cotes — intérieure, moyenne ou extérieure — et convertit pour l'épaisseur que vous entrez, pour que vous entriez les cotes exactement comme le dessin les donne.</p>
+    </div>
+    <div class="stage" style="flex-direction:column;gap:8px">
+      <div class="bignum" id="errNum">9.4 mm</div>
+      <div style="font-family:var(--mono);color:var(--dim);font-size:15px">trop long — π × t, à chaque fois</div>
+    </div>
+  </div>
+</section>
+
+<section id="methods">
+  <h2><span class="no">Connaissez votre méthode</span>Les trois façons de développer un patron</h2>
+  <p class="sub">Chaque tracé se ramène à l'une de trois méthodes — ça vaut la peine de les connaître même quand un calculateur fait le travail. C'est comme ça qu'on vérifie un patron qui a l'air faux.</p>
+  <div class="methods">
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2"><line x1="6" y1="4" x2="6" y2="36"/><line x1="18" y1="4" x2="18" y2="36"/><line x1="30" y1="4" x2="30" y2="36"/><line x1="42" y1="4" x2="42" y2="36"/></g><path d="M2 20 Q 14 8, 26 20 T 50 20" fill="none" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Lignes parallèles</h3>
+      <p>Les cylindres et tout ce qui s'en coupe : extrémités de tube, coudes à onglets, tés entre deux tubes. Les lignes de surface courent en parallèle, alors le patron est un déroulé de la circonférence avec la coupe dessinée en travers.</p>
+    </div>
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2"><line x1="26" y1="38" x2="6" y2="6"/><line x1="26" y1="38" x2="18" y2="4"/><line x1="26" y1="38" x2="30" y2="4"/><line x1="26" y1="38" x2="46" y2="6"/></g><path d="M8 12 A 30 30 0 0 1 44 12" fill="none" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Lignes radiales</h3>
+      <p>Les cônes et les pyramides. Chaque ligne de surface court vers l'apex, alors le patron est un secteur de cercle, ses rayons et son angle réglés par la géométrie inclinée.</p>
+    </div>
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2" fill="none"><path d="M6 34 L20 8 L34 34 Z"/><path d="M20 8 L46 20 L34 34"/></g><path d="M6 34 L46 20" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Triangulation</h3>
+      <p>Tout ce qui n'est ni l'un ni l'autre — les transitions avant tout. La surface est brisée en triangles minces, chaque arête trouvée à sa vraie longueur, et les triangles sont disposés l'un après l'autre à partir du joint.</p>
+    </div>
+  </div>
+</section>
+
+<section id="globe-sec">
+  <h2><span class="no">Une application, chaque dessin</span>Conçu pour les ateliers du monde</h2>
+<p class="sub" style="margin-bottom:22px">Un dessin à Montréal, une presse plieuse à Manchester, un atelier de conduits à Melbourne — la géométrie ne change pas, mais la façon d'écrire les cotes, oui. JSM Metalworks parle la langue du dessin : millimètres ou pouces, dimensions nominales de tubes DN, et cotes prises à l'intérieur, à l'extérieur ou sur la ligne moyenne, converties pour l'épaisseur de plaque que vous entrez. Aucune installation, aucune licence liée à une seule machine — ça roule dans le navigateur, sur le PC du bureau et le téléphone à la presse. Au Québec, ce sont les ferblantiers qui font ce travail d'atelier au quotidien.</p>
+  <div class="globe-sec">
+    <div><canvas id="globe" width="760" height="760" aria-label="Globe rotatif — faites glisser pour tourner"></canvas></div>
+    <div>
+      <div class="gstats">
+        <div class="ro"><div class="k">Unités</div><div class="v">mm <em>&amp;</em> inch</div></div>
+        <div class="ro"><div class="k">Dimensions de tubes</div><div class="v">DN <em>&amp;</em> NPS</div></div>
+        <div class="ro"><div class="k">Référence de cotes</div><div class="v">Int. · Ext. · <em>Moyen</em></div></div>
+        <div class="ro"><div class="k">Fonctionne</div><div class="v">Tout <em>navigateur</em></div></div>
+      </div>
+      <p class="note" style="margin-top:16px">Il tourne tout seul — faites-le glisser pour le tourner vous-même. À mesure que chaque région passe, ses normes de dessin viennent avec :</p>
+      <div class="regioncard">
+        <div class="rk">Face à</div>
+        <div class="rn" id="regionName">Amérique du Nord</div>
+        <p id="regionText"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculators">
+  <h2><span class="no">L'établi complet</span>Plus de formes, et comment chacune est développée</h2>
+  <p class="sub">Au-delà des trois labos, voici les tracés qui reviennent le plus dans les ateliers de plaque et de conduits — 93 calculateurs en tout, chacun gratuit.</p>
+  <table class="shapes">
+    <tr><th>Forme</th><th>Usage typique</th><th>Méthode à la main</th><th></th></tr>
+    <tr><td><b>Piquage de tube, té</b></td><td>Raccords de piquage, collecteurs</td><td>Lignes parallèles, intersection</td><td><a href="/fr/te-de-tube/">Ouvrir →</a></td></tr>
+    <tr><td><b>Tube à cone</b></td><td>Buses sur trémies, entrées de cyclone</td><td>Lignes parallèles sur un cône</td><td><a href="/fr/piquage-tube-sur-cone/">Ouvrir →</a></td></tr>
+    <tr><td><b>Tube à cône oblique</b></td><td>Réductions excentriques, trémies décalées</td><td>Lignes parallèles, apex décalé</td><td><a href="/fr/piquage-tube-sur-cone-oblique/">Ouvrir →</a></td></tr>
+    <tr><td><b>Cône vers cône / cône vers tube</b></td><td>Piquages coniques, réductions vers tubes principaux</td><td>Radiales + lignes parallèles</td><td><a href="/fr/piquage-cone-sur-cone/">Ouvrir →</a></td></tr>
+    <tr><td><b>Tube dans un coude</b></td><td>Piquages et drains au dos d'un coude</td><td>Lignes parallèles sur un tore</td><td><a href="/fr/piquage-tube-sur-coude/">Ouvrir →</a></td></tr>
+    <tr><td><b>Conduit rectangulaire vers tube / cône</b></td><td>Prises de conduit, transitions de ventilateur</td><td>Lignes parallèles + triangulation</td><td><a href="/fr/piquage-rectangulaire-sur-tube/">Ouvrir →</a></td></tr>
+    <tr><td><b>Culottes et pièces en Y</b></td><td>Diviser ou joindre conduits et tubes</td><td>Triangulation</td><td><a href="/fr/culottes/culotte-trois-branches-egales/">Ouvrir →</a></td></tr>
+    <tr><td><b>À onglets elbows</b></td><td>Coudes de conduit et de fumée à grand rayon</td><td>Lignes parallèles, par segment</td><td><a href="/fr/coudes-a-onglets/coude-a-onglets-90/">Ouvrir →</a></td></tr>
+    <tr><td><b>Spires de vis d'Archimède &amp; hélices</b></td><td>Convoyeurs à vis, vis d'Archimède, rampes</td><td>Longueurs d'hélice, secteur plat</td><td><a href="/fr/spires-et-rampes-helicoidales/spire-de-vis-conique/">Ouvrir →</a></td></tr>
+    <tr><td><b>Profilés à la presse plieuse</b></td><td>Canaux, chapeaux, plateaux, pièces pliées</td><td>Tracé de pliage</td><td><a href="/fr/profiles-plies/profile-en-u/">Ouvrir →</a></td></tr>
+    <tr><td><b>Fonds bombés</b></td><td>Fonds de cuves et de réservoirs</td><td>Lignes radiales, tracé en pétales</td><td><a href="/fr/fonds-bombes/fond-bombe-torispherique/">Ouvrir →</a></td></tr>
+    <tr><td><b>Boîte de descente conique</b></td><td>Drainage de toit, hauts de trémie</td><td>Lignes radiales</td><td><a href="/fr/cones-et-reductions/boite-de-descente-conique/">Ouvrir →</a></td></tr>
+  </table>
+</section>
+
+<section id="checklist">
+  <h2><span class="no">Discipline d'atelier</span>Avant de couper la vraie plaque</h2>
+  <div class="checks" style="margin-top:22px">
+    <li><b>Vérifiez la référence de cotes.</b> Intérieur, extérieur ou moyen, assorti au dessin et à l'épaisseur de plaque.</li>
+    <li><b>Décidez où va le joint.</b> Ça affecte l'ajustement, l'allure, et comment le patron s'emboîte sur la feuille.</li>
+    <li><b>Marquez les lignes de pliage.</b> Les lignes de pliage numérotées disent à l'opérateur de presse où former, et dans quel ordre.</li>
+    <li><b>Laissez la saignée au logiciel de coupe.</b> Le patron est la vraie forme de la pièce; la saignée appartient au côté machine.</li>
+    <li><b>Éprouvez tout ce qui est nouveau en tôle mince d'abord.</b> Coupez-le, formez-le, vérifiez l'ajustement — puis engagez la vraie plaque.</li>
+    <li><b>Faites le contrôle d'arc.</b> Sur tout tracé de cône, l'arc extérieur doit revenir à π × D avant de couper.</li>
+  </div>
+</section>
+
+<section id="faq">
+  <h2><span class="no">Questions</span>Questions fréquentes</h2>
+  <div style="margin-top:20px">
+    <details><summary>Comment calcule-t-on un patron à plat de cône?</summary>
+      <p>Trouvez la hauteur inclinée s = √(H² + ((D − d) / 2)²), puis le rayon extérieur R = s × D / (D − d), le rayon intérieur r = R − s et l'angle du secteur θ = 180° × D / R. Pour une réduction de Ø400 à Ø250 mm, de 300 mm de haut, ça donne R = 824.6 mm, r = 515.4 mm et θ = 87.31°. Le labo du cône ci-dessus le fait en direct — ou ouvrez le calculateur complet.</p></details>
+    <details><summary>Devrais-je utiliser les cotes intérieures, extérieures ou moyennes?</summary>
+      <p>Développez les pièces roulées sur la ligne moyenne — le milieu de l'épaisseur de plaque — parce que c'est la longueur qui ne change pas quand la plaque est formée. Entrez les cotes comme votre dessin les donne, réglez la référence pour correspondre, et le calculateur les convertit pour votre épaisseur.</p></details>
+    <details><summary>Qu'est-ce qu'un coude en tranches?</summary>
+      <p>Un coude segmenté : un coude à grand rayon construit de tube droit coupé en angles. Pour un coude à 90° en 5 pièces, chacun des 4 joints est coupé à 11.25° de l'équerre — en général, A / (2(n − 1)) pour un angle de coude A en n pièces.</p></details>
+    <details><summary>Quelle est la largeur du patron à plat d'un piquage de tube?</summary>
+      <p>Toujours π × le diamètre du piquage — un piquage de Ø200 se déroule à 628.3 mm de large, peu importe ce qu'il joint. La profondeur de la courbe de selle est ce que les cotes du piquage et du tube principal décident, et c'est ce que le calculateur dessine.</p></details>
+    <details><summary>Y a-t-il un calculateur de patrons à plat de tôlerie gratuit?</summary>
+      <p>Oui — celui-ci. Chaque calculateur chez JSM Metalworks est gratuit, sans compte, sans filigrane et rien de retenu pour un niveau payant : les 217 formes, les dessins et les impressions.</p></details>
+    <details><summary>Quelle est la précision des patrons?</summary>
+      <p>Les patrons sont développés de la courbe exacte, pas d'une poignée de divisions. Chaque famille ici est vérifiée contre des patrons de référence captés — la plupart concordent au dernier 0.01 mm, le reste à 0.2 mm près.</p></details>
+    <details><summary>Ces patrons peuvent-ils servir au calorifugeage?</summary>
+      <p>Oui — les mêmes développements sont les patrons standard pour le calorifugeage métallique et la pose de tôle de protection sur isolant : tôles de protection de tubes, calorifugeage de coudes et de tés, calorifugeage de cônes et protections par-dessus les piquages isolés. Plusieurs calculateurs portent aussi un mode Calorifugeage qui grossit chaque cote de deux fois l'épaisseur d'isolant.</p></details>
+  </div>
+</section>
+
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script>
+/* Hero: four developable shapes, each folded -> unrolled -> flat pattern -> folded. Isometric at every step:
+   cones: the sector (angle 2*pi*sin a0) is wrapped on a cone of growing half-angle b (wrapped angle = psi / sin b; sin b -> 1 is flat);
+   pipes: the strip (width = circumference C) is wrapped on a cylinder of growing radius (curvature -> 0 is flat); the cut edges ride along. */
+(function(){
+  var cv=document.getElementById("heroFold"); if(!cv||!cv.getContext) return;
+  var cx=cv.getContext("2d"), cap=document.getElementById("heroCap"), W=cv.width, H=cv.height, N=96, PI=Math.PI;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+  function cone(name,S0,R1){
+    var T=2*PI*S0;
+    return { name:name, rzf:-PI/2, el:function(p){return (20+70*p)*PI/180;}, zoff:function(p){return 0.45*(1-p);},
+      pt:function(p,u,w){ var sb=S0+(1-S0)*p, cb=Math.sqrt(Math.max(0,1-sb*sb)), s=R1+(1-R1)*w, a=(u*T-T/2)/sb; return [s*sb*Math.cos(a), s*sb*Math.sin(a), -s*cb]; } };
+  }
+  function pipe(name,r,y0f,y1f){
+    var C=2*PI*r;
+    return { name:name, rzf:0, el:function(p){return (24*(1-p))*PI/180;}, zoff:function(p){return 0;},
+      pt:function(p,u,w){ var k=(2*PI/C)*(1-p), xx=(u-0.5)*C, a=k*xx, X,Y;
+        if(k<1e-4){X=xx;Y=k*xx*xx/2;} else {X=Math.sin(a)/k; Y=(1-Math.cos(a))/k;}
+        var th=(u-0.5)*2*PI, lo=y0f(th), hi=y1f(th); return [X, Y-(1-p)*r, lo+(hi-lo)*w-0.45]; } };
+  }
+  var Rm=0.62, tn=Math.tan(28*PI/180), SH=[
+    cone("Réduction conique",0.2425,0.625),
+    pipe("Selle de piquage de té",0.30,function(th){return -(Rm-Math.sqrt(Rm*Rm-0.30*0.30*Math.sin(th)*Math.sin(th)))*2.2;},function(){return 0.9;}),
+    cone("Capot de pluie",0.50,0.28),
+    pipe("Pièce de coude à onglets",0.27,function(th){return 0.27*tn*Math.cos(th);},function(th){return 0.9-0.27*tn*Math.cos(th);})
+  ];
+  function spinOf(sh,p,t){ return (1-p)*t*0.5 + sh.rzf*p; }
+  function view(sh,p,spin,q){ var c=Math.cos(spin),s=Math.sin(spin),x=q[0]*c-q[1]*s,y=q[0]*s+q[1]*c,z=q[2]+sh.zoff(p),ce=Math.cos(sh.el(p)),se=Math.sin(sh.el(p));
+    return [x, y*se+z*ce, -y*ce+z*se]; }
+  SH.forEach(function(sh){ /* fit the framing at both ends (spin 0) */
+    sh.fit=[0,1].map(function(p){ var i,j,mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+      for(i=0;i<=N;i+=2) for(j=0;j<=2;j++){ var v=view(sh,p,sh.rzf*p,sh.pt(p,i/N,j/2)); mnx=Math.min(mnx,v[0]);mxx=Math.max(mxx,v[0]);mny=Math.min(mny,v[1]);mxy=Math.max(mxy,v[1]); }
+      var bw=mxx-mnx,bh=mxy-mny; return {cx:(mnx+mxx)/2, cy:(mny+mxy)/2, sc:Math.min(W*0.70/bw, H*0.56/bh)}; });
+  });
+  function prog(t){ if(t<1.6) return 0; if(t<3.8) return ease((t-1.6)/2.2); if(t<6.6) return 1; if(t<8.8) return 1-ease((t-6.6)/2.2); return 0; }
+  var LOOP=9, lastLabel="";
+  function draw(sh,p,t,alpha){
+    cx.clearRect(0,0,W,H); cx.globalAlpha=alpha;
+    var f0=sh.fit[0],f1=sh.fit[1], fx=f0.cx+(f1.cx-f0.cx)*p, fy=f0.cy+(f1.cy-f0.cy)*p, sc=f0.sc+(f1.sc-f0.sc)*p, spin=spinOf(sh,p,t), quads=[], i, k;
+    function proj(q){ var v=view(sh,p,spin,q); return [W/2+(v[0]-fx)*sc, H*0.47-(v[1]-fy)*sc, v[2]]; }
+    var ce=Math.cos(sh.el(p)), se=Math.sin(sh.el(p));
+    for(i=0;i<N;i++){
+      var c=[sh.pt(p,i/N,0),sh.pt(p,i/N,1),sh.pt(p,(i+1)/N,1),sh.pt(p,(i+1)/N,0)], d=0;
+      var v=c.map(function(q){return view(sh,p,spin,q);}), u1=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]], v1=[v[3][0]-v[0][0],v[3][1]-v[0][1],v[3][2]-v[0][2]];
+      var n=[u1[1]*v1[2]-u1[2]*v1[1],u1[2]*v1[0]-u1[0]*v1[2],u1[0]*v1[1]-u1[1]*v1[0]], nl=Math.hypot(n[0],n[1],n[2])||1;
+      var P=c.map(proj); for(k=0;k<4;k++) d+=P[k][2];
+      quads.push({P:P,d:d/4,l:0.50+0.38*Math.abs(n[2]/nl)+0.12*(n[0]/nl)});
+    }
+    quads.sort(function(a,b){return a.d-b.d;});
+    quads.forEach(function(q){
+      var l=q.l, r=Math.round(80*l+(150-80*l)*p*0.55), g=Math.round(98*l+(115-98*l)*p*0.5), b=Math.round(122*l+(100-122*l)*p*0.7);
+      cx.beginPath(); cx.moveTo(q.P[0][0],q.P[0][1]); for(var k=1;k<4;k++) cx.lineTo(q.P[k][0],q.P[k][1]); cx.closePath();
+      cx.fillStyle="rgb("+r+","+g+","+b+")"; cx.fill();
+      cx.strokeStyle="rgba("+Math.round(32+172*p)+","+Math.round(40+134*p)+","+Math.round(52+58*p)+",.55)"; cx.lineWidth=1.1; cx.stroke();
+    });
+    cx.strokeStyle="rgba(217,164,65,"+(0.35+0.65*p)+")"; cx.lineWidth=2.2; cx.lineJoin="round"; cx.beginPath();
+    var o=[],m; for(m=0;m<=N;m++) o.push(proj(sh.pt(p,m/N,1))); for(m=N;m>=0;m--) o.push(proj(sh.pt(p,m/N,0)));
+    cx.moveTo(o[0][0],o[0][1]); for(m=1;m<o.length;m++) cx.lineTo(o[m][0],o[m][1]); cx.closePath(); cx.stroke();
+    cx.globalAlpha=1;
+    if(cap){ var st=p>0.6?"Patron à plat":(p<0.1?"Plié":"Déroulement"), txt=sh.name+" · "+st; if(txt!==lastLabel){ cap.textContent=txt; lastLabel=txt; } cap.className="cap"+(p>0.6?" on":""); }
+  }
+  if(reduce){ draw(SH[0],1,0,1); return; }
+  var t0=performance.now(), vis=true, raf=0;
+  function frame(now){ raf=0; if(!vis) return; var T=Math.max(0,(now-t0)/1000), k=Math.floor(T/LOOP), t=T-k*LOOP, sh=SH[k%SH.length];
+    draw(sh,prog(t),T,Math.max(0,Math.min(1,t/0.35,(LOOP-t)/0.35))); raf=requestAnimationFrame(frame); }
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; if(vis&&!raf) raf=requestAnimationFrame(frame); }).observe(cv);
+  raf=requestAnimationFrame(frame);
+})();
+</script>
+
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Comment calcule-t-on un patron à plat de cône?","acceptedAnswer":{"@type":"Answer","text":"Trouvez la hauteur inclinée s = √(H² + ((D − d) / 2)²), puis le rayon extérieur R = s × D / (D − d), le rayon intérieur r = R − s et l’angle du secteur θ = 180° × D / R. Pour une réduction de Ø400 à Ø250 mm, de 300 mm de haut, ça donne R = 824.6 mm, r = 515.4 mm et θ = 87.31°."}},
+{"@type":"Question","name":"Devrais-je utiliser les cotes intérieures, extérieures ou moyennes?","acceptedAnswer":{"@type":"Answer","text":"Développez les pièces roulées sur la ligne moyenne — le milieu de l’épaisseur de plaque — parce que c’est la longueur qui ne change pas quand la plaque est formée. Entrez les cotes comme le dessin les donne et réglez la référence pour correspondre."}},
+{"@type":"Question","name":"Qu'est-ce qu'un coude en tranches?","acceptedAnswer":{"@type":"Answer","text":"Un coude segmenté construit à partir de tube droit coupé en angles. Pour un coude à 90° en 5 pièces, chacun des 4 joints est coupé à 11.25° de l’équerre — en général A / (2(n − 1)) pour un angle de coude A en n pièces."}},
+{"@type":"Question","name":"Quelle est la largeur du patron à plat d'un piquage de tube?","acceptedAnswer":{"@type":"Answer","text":"Toujours π × le diamètre du piquage — un piquage de Ø200 se déroule à 628.3 mm de large. La profondeur de la courbe de selle est décidée par les cotes du piquage et du tube principal."}},
+{"@type":"Question","name":"Y a-t-il un calculateur de patrons à plat de tôlerie gratuit?","acceptedAnswer":{"@type":"Answer","text":"Oui — chaque calculateur chez JSM Metalworks est gratuit, sans compte, sans filigrane et sans rien de retenu : les 217 formes, les dessins et les impressions."}},
+{"@type":"Question","name":"Quelle est la précision des patrons?","acceptedAnswer":{"@type":"Answer","text":"Les patrons sont développés de la courbe exacte. Chaque famille est vérifiée contre des patrons de référence captés — la plupart concordent au dernier 0.01 mm, le reste à 0.2 mm près."}},
+{"@type":"Question","name":"Ces patrons peuvent-ils servir au calorifugeage?","acceptedAnswer":{"@type":"Answer","text":"Oui — les mêmes développements sont les patrons standard pour le calorifugeage métallique et la pose de tôle de protection sur isolant : tôles de protection de tubes, calorifugeage de coudes et de tés, calorifugeage de cônes et protections par-dessus les piquages isolés. Plusieurs calculateurs portent aussi un mode Calorifugeage qui grossit chaque cote de deux fois l'épaisseur d'isolant."}}
+]}
+</script>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- Lab 01: cone sector ---------- */
+function polar(cx, cy, r, deg){ var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function arcPath(cx, cy, rO, rI, th){
+  var p1 = polar(cx, cy, rO, -th/2), p2 = polar(cx, cy, rO, th/2),
+      p3 = polar(cx, cy, rI, th/2),  p4 = polar(cx, cy, rI, -th/2);
+  var laf = th > 180 ? 1 : 0;
+  return "M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) +
+         " A" + rO + " " + rO + " 0 " + laf + " 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1) +
+         " L" + p3[0].toFixed(1) + " " + p3[1].toFixed(1) +
+         " A" + rI + " " + rI + " 0 " + laf + " 0 " + p4[0].toFixed(1) + " " + p4[1].toFixed(1) + " Z";
+}
+function coneDraw(){
+  var D = +$("inD").value, d = +$("ind").value, H = +$("inH").value;
+  if (d >= D - 20){ d = D - 20; $("ind").value = d; }
+  $("oD").textContent = D + " mm"; $("od").textContent = d + " mm"; $("oH").textContent = H + " mm";
+  var s = Math.sqrt(H*H + Math.pow((D - d)/2, 2));
+  var R = s * D / (D - d), r = R - s, th = 180 * D / R;
+  $("rS").textContent = s.toFixed(1); $("rR").textContent = R.toFixed(1);
+  $("rr").textContent = r.toFixed(1); $("rT").textContent = th.toFixed(2) + "°";
+  var arc = Math.PI * D;
+  $("arcCheck").innerHTML = "Contrôle de l’arc : R × θ en radians = <b style='color:var(--gold-hi)'>" +
+    arc.toFixed(1) + " mm</b> = π × " + D + " — le tracé se referme.";
+  var cx = 170, cy = 292, scale = 252 / R, rO = R * scale, rI = r * scale;
+  var mid = polar(cx, cy, (rO + rI) / 2, 0), e1 = polar(cx, cy, rO + 16, -th/2), e2 = polar(cx, cy, rO + 16, th/2);
+  coneFoldDraw(D, d, H);
+  $("coneSvg").innerHTML =
+    '<path d="' + arcPath(cx, cy, rO, rI, th) + '" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2"/>' +
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + e1[0] + '" y2="' + e1[1] + '" stroke="#7fb3d5" stroke-width="1" stroke-dasharray="4 4"/>' +
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + e2[0] + '" y2="' + e2[1] + '" stroke="#7fb3d5" stroke-width="1" stroke-dasharray="4 4"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#a19d95"/>' +
+    '<text x="' + mid[0] + '" y="' + (mid[1] - 4) + '" fill="#ece9e3" font-family="ui-monospace,Menlo,monospace" font-size="14" text-anchor="middle">R ' + R.toFixed(0) + '</text>' +
+    '<text x="' + cx + '" y="18" fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">θ ' + th.toFixed(1) + "° · une pièce</text>";
+}
+["inD","ind","inH"].forEach(function(id){ $(id).addEventListener("input", coneDraw); });
+coneDraw();
+
+/* ---------- Lab 02: segmented elbow ---------- */
+function elbowDraw(){
+  var A = +$("inA").value, n = +$("inN").value;
+  $("oA").textContent = A + "°"; $("oN").textContent = n;
+  var full = A / (n - 1), cut = A / (2 * (n - 1));
+  $("rFull").textContent = full.toFixed(2) + "°";
+  $("rEnd").textContent = (full/2).toFixed(2) + "°";
+  $("rCut").innerHTML = "<em>" + cut.toFixed(2) + "°</em>";
+  $("rJ").textContent = (n - 1);
+  elbowFlatDraw(A, n);
+  if (window.V3D) V3D.setElbow(A, n);
+}
+["inA","inN"].forEach(function(id){ $(id).addEventListener("input", elbowDraw); });
+elbowDraw();
+
+/* ---------- Lab 03: tee saddle ---------- */
+function teeDraw(){
+  var Db = +$("inDb").value, Dt = +$("inDt").value;
+  if (Dt < Db + 40){ Dt = Db + 40; $("inDt").value = Dt; }
+  $("oDb").textContent = Db + " mm"; $("oDt").textContent = Dt + " mm";
+  $("rW").innerHTML = (Math.PI * Db).toFixed(1) + " <em>mm</em>";
+  var W = 280, x0 = 30, y0 = 84, depth = 26 + 120 * (Db / Dt), Hh = 186, d = "M" + x0 + " " + y0;
+  for (var i = 0; i <= 24; i++){
+    var x = x0 + W * i / 24;
+    var y = y0 + depth * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / 24));
+    d += " L" + x.toFixed(1) + " " + y.toFixed(1);
+  }
+  d += " L" + (x0 + W) + " " + (y0 + Hh) + " L" + x0 + " " + (y0 + Hh) + " Z";
+  var lines = "";
+  for (var j = 1; j < 24; j++){
+    var lx = x0 + W * j / 24;
+    lines += '<line x1="' + lx + '" y1="' + (y0 + 4) + '" x2="' + lx + '" y2="' + (y0 + Hh) + '" stroke="#5468c4" stroke-width="1"/>';
+  }
+  teeFoldDraw(Db, Dt);
+  $("teeSvg").innerHTML = lines +
+    '<path d="' + d + '" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2"/>' +
+    "<text x=\"170\" y=\"46\" fill=\"#d6d1c8\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"13\" text-anchor=\"middle\">largeur π × " + Db + ' = ' + (Math.PI*Db).toFixed(1) + ' mm · 24 divisions</text>' +
+    '<text x="170" y="' + (y0 + Hh + 22) + "\" fill=\"#d6d1c8\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"13\" text-anchor=\"middle\">la profondeur de la selle augmente à mesure que le piquage approche du tube principal</text>";
+}
+["inDb","inDt"].forEach(function(id){ $(id).addEventListener("input", teeDraw); });
+teeDraw();
+
+/* ---------- The 9 mm mistake ---------- */
+$("inT").addEventListener("input", function(){
+  var t = +$("inT").value;
+  $("oT").textContent = t + " mm";
+  $("errNum").textContent = (Math.PI * t).toFixed(1) + " mm";
+});
+$("inT").dispatchEvent(new Event("input"));
+
+/* ---------- View toggles: flat pattern / folded ---------- */
+document.querySelectorAll(".viewbtns").forEach(function(group){
+  var btns = group.querySelectorAll("button");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      btns.forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      var stage = group.parentElement;
+      stage.querySelectorAll("svg, canvas").forEach(function(s){ s.style.display = "none"; });
+      $(b.getAttribute("data-vb")).style.display = "";
+    });
+  });
+});
+
+/* ---------- Folded views ---------- */
+function coneFoldDraw(D, d, H){ if (window.V3D) V3D.setCone(D, d, H); }
+function elbowFlatDraw(A, n){
+  var cut = A / (2 * (n - 1)), D = 84, W = Math.PI * D, x0 = (340 - W) / 2, hh = 118, y0 = 92;
+  var amp = (D / 2) * Math.tan(cut * Math.PI / 180), top = "", bot = "", i, x, ph;
+  for (i = 0; i <= 48; i++){
+    ph = 2 * Math.PI * i / 48; x = x0 + W * i / 48;
+    top += (i ? " L" : "M") + x.toFixed(1) + " " + (y0 + amp - amp * Math.cos(ph)).toFixed(1);
+  }
+  for (i = 48; i >= 0; i--){
+    ph = 2 * Math.PI * i / 48; x = x0 + W * i / 48;
+    bot += " L" + x.toFixed(1) + " " + (y0 + hh + amp * Math.cos(ph) - amp + 0).toFixed(1);
+  }
+  var lines = "";
+  for (var j = 1; j < 12; j++){ var lx = x0 + W * j / 12; lines += '<line x1="' + lx.toFixed(1) + '" y1="' + (y0 - 4) + '" x2="' + lx.toFixed(1) + '" y2="' + (y0 + hh + 2 * amp) + '" stroke="#5468c4" stroke-dasharray="3 4"/>'; }
+  var tx = 'fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle"';
+  $("elbowFlat").innerHTML = lines +
+    '<path d="' + top + bot + ' Z" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<text x="170" y="36" ' + tx + ">une tranche complète, déroulée</text>" +
+    '<text x="170" y="' + (y0 + hh + 2 * amp + 36) + '" ' + tx + ">chaque joint coupé à " + cut.toFixed(2) + "° de l’équerre</text>" +
+    '<text x="' + x0 + '" y="' + (y0 + hh + 2 * amp + 16) + "\" fill=\"#a19d95\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"12\">talon</text>" +
+    '<text x="' + (x0 + W / 2) + '" y="' + (y0 + hh + 2 * amp + 16) + "\" fill=\"#a19d95\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"12\" text-anchor=\"middle\">gorge</text>" +
+    '<text x="' + (x0 + W) + '" y="' + (y0 + hh + 2 * amp + 16) + "\" fill=\"#a19d95\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"12\" text-anchor=\"end\">talon</text>";
+}
+function teeFoldDraw(Db, Dt){ if (window.V3D) V3D.setTee(Db, Dt); }
+
+/* ---------- Folded views in real 3D — drag to turn ---------- */
+var V3D = (function(){
+  var STEEL = [214,164,72], STEEL2 = [176,128,46], GOLD = [240,187,82], GOLD2 = [205,150,56],
+      DARK = [52,34,10], SILVER = [198,203,210], CORE = [70,48,18], CORE2 = [98,68,26];
+  function shade(c, k){ return "rgb(" + Math.min(255, Math.round(c[0]*k)) + "," + Math.min(255, Math.round(c[1]*k)) + "," + Math.min(255, Math.round(c[2]*k)) + ")"; }
+  function lathe(prof, seg, col){
+    var faces = [];
+    for (var i = 0; i < prof.length - 1; i++) for (var j = 0; j < seg; j++){
+      var a1 = j/seg*2*Math.PI, a2 = (j+1)/seg*2*Math.PI;
+      function P(r, y, a){ return [r*Math.sin(a), y, r*Math.cos(a)]; }
+      faces.push({ p: [P(prof[i][0], prof[i][1], a1), P(prof[i][0], prof[i][1], a2), P(prof[i+1][0], prof[i+1][1], a2), P(prof[i+1][0], prof[i+1][1], a1)], c: col });
+    }
+    return faces;
+  }
+  function discY(cx, y, cz, r, col){ var pts = []; for (var j = 0; j < 28; j++){ var a = j/28*2*Math.PI; pts.push([cx + r*Math.sin(a), y, cz + r*Math.cos(a)]); } return { p: pts, c: col }; }
+  function discX(x, cy, cz, r, col){ var pts = []; for (var j = 0; j < 28; j++){ var a = j/28*2*Math.PI; pts.push([x, cy + r*Math.sin(a), cz + r*Math.cos(a)]); } return { p: pts, c: col }; }
+  function xform(faces, fn){ return faces.map(function(f){ return { p: f.p.map(fn), c: f.c }; }); }
+  function rotZ(a){ var c = Math.cos(a), s = Math.sin(a); return function(p){ return [p[0]*c - p[1]*s, p[0]*s + p[1]*c, p[2]]; }; }
+  function move(dx, dy, dz){ return function(p){ return [p[0]+dx, p[1]+dy, p[2]+dz]; }; }
+  function torus(R, r, arcDeg, segA, segT, colFn){
+    var faces = [], arc = arcDeg * Math.PI/180;
+    function P(b, g){
+      var cx = R - R*Math.cos(b), cy = R*Math.sin(b), nx = -Math.cos(b), ny = Math.sin(b);
+      return [cx + r*Math.cos(g)*nx, cy + r*Math.cos(g)*ny, r*Math.sin(g)];
+    }
+    for (var i = 0; i < segA; i++) for (var j = 0; j < segT; j++){
+      var b1 = arc*i/segA, b2 = arc*(i+1)/segA, g1 = j/segT*2*Math.PI, g2 = (j+1)/segT*2*Math.PI;
+      faces.push({ p: [P(b1,g1), P(b1,g2), P(b2,g2), P(b2,g1)], c: colFn(i) });
+    }
+    return faces;
+  }
+  function recentre(faces){
+    var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+    faces.forEach(function(f){ f.p.forEach(function(p){ mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
+    var dx = -(mnx + mxx)/2, dy = -(mny + mxy)/2;
+    return { faces: xform(faces, move(dx, dy, 0)), w: mxx - mnx, h: mxy - mny };
+  }
+  var views = [];
+  function reg(id){
+    var cv = document.getElementById(id);
+    var v = { cv: cv, ctx: cv.getContext("2d"), faces: [], lines: [], rot: 0.7, tilt: 0.42, drag: false, lastX: 0, lastY: 0, scale: 0.3, cyOff: 0 };
+    cv.addEventListener("pointerdown", function(e){ v.drag = true; v.lastX = e.clientX; if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", function(e){ if (!v.drag) return; v.rot -= (e.clientX - v.lastX) * 0.01; v.lastX = e.clientX; });
+    ["pointerup","pointercancel"].forEach(function(t){ cv.addEventListener(t, function(){ v.drag = false; }); });
+    views.push(v); return v;
+  }
+  function render(v){
+    var W = v.cv.width, H = v.cv.height, ctx = v.ctx;
+    var cr = Math.cos(v.rot), sr = Math.sin(v.rot), tilt = v.tilt, ct = Math.cos(tilt), st = Math.sin(tilt);
+    function M(p){ var x = p[0]*cr - p[2]*sr, z = p[0]*sr + p[2]*cr, y = p[1]; return [x, y*ct - z*st, y*st + z*ct]; }
+    ctx.clearRect(0, 0, W, H);
+    var arr = v.faces.map(function(f){
+      var pts = f.p.map(M), z = 0;
+      pts.forEach(function(p){ z += p[2]; });
+      return { pts: pts, z: z/pts.length, c: f.c };
+    }).sort(function(a, b){ return a.z - b.z; });
+    arr.forEach(function(f){
+      var p = f.pts;
+      var ux = p[1][0]-p[0][0], uy = p[1][1]-p[0][1], uz = p[1][2]-p[0][2];
+      var vx = p[2][0]-p[0][0], vy = p[2][1]-p[0][1], vz = p[2][2]-p[0][2];
+      var nx = uy*vz-uz*vy, ny = uz*vx-ux*vz, nz = ux*vy-uy*vx, nl = Math.hypot(nx, ny, nz) || 1;
+      var dl = Math.max(0, (nx*0.35 + ny*0.8 + nz*0.45)/nl);
+      var k = 0.38 + 0.62 * Math.max(dl, Math.abs(nz/nl) * 0.55);
+      ctx.beginPath();
+      p.forEach(function(q, i){ var sx = W/2 + q[0]*v.scale, sy = H/2 + v.cyOff - q[1]*v.scale; i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+      ctx.closePath(); ctx.fillStyle = shade(f.c, k); ctx.fill();
+      ctx.strokeStyle = "rgba(8,9,11,.4)"; ctx.lineWidth = 0.7; ctx.stroke();
+    });
+    v.lines.forEach(function(L){
+      ctx.strokeStyle = L.col; ctx.lineWidth = L.w || 2.5;
+      var P = L.pts.map(M);
+      if (L.vis){
+        /* per-segment visibility against the model-space view direction V:
+           segments the model itself hides are not stroked */
+        var V = [sr*ct, st, cr*ct];
+        for (var i = 0; i < L.pts.length - 1; i++){
+          var a = L.pts[i], b = L.pts[i + 1];
+          if (!L.vis([(a[0] + b[0])/2, (a[1] + b[1])/2, (a[2] + b[2])/2], V)) continue;
+          ctx.beginPath();
+          ctx.moveTo(W/2 + P[i][0]*v.scale, H/2 + v.cyOff - P[i][1]*v.scale);
+          ctx.lineTo(W/2 + P[i + 1][0]*v.scale, H/2 + v.cyOff - P[i + 1][1]*v.scale);
+          ctx.stroke();
+        }
+      } else {
+        ctx.beginPath();
+        P.forEach(function(q, i){ var sx = W/2 + q[0]*v.scale, sy = H/2 + v.cyOff - q[1]*v.scale; i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+        ctx.stroke();
+      }
+    });
+  }
+  function loop(){
+    views.forEach(function(v){
+      if (!v.cv.offsetParent) return;
+      var r = v.cv.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > innerHeight + 80) return;
+      if (!v.drag) v.rot += 0.008;
+      render(v);
+    });
+    requestAnimationFrame(loop);
+  }
+  var coneV = reg("coneFold"), elbowV = reg("elbowSvg"), teeV = reg("teeFold"),
+      helixV = reg("helixFold");
+  function setCone(D, d, H){
+    coneV.faces = lathe([[D/2, -H/2],[d/2, H/2]], 44, STEEL)
+      .concat([discY(0, H/2 + 1, 0, d/2 + 5, GOLD), discY(0, H/2 + 2, 0, d/2, DARK)]);
+    coneV.scale = Math.min(600/D, 132/(H/2 + D*0.16)); coneV.cyOff = 8; coneV.lines = [];
+  }
+  function setElbow(A, n){
+    var full = A/(n - 1), bounds = [0, full/2];
+    for (var i = 1; i < n - 1; i++) bounds.push(full/2 + full*i);
+    bounds.push(A);
+    var segA = n * 7;
+    var faces = torus(300, 105, A, segA, 22, function(i){
+      var mid = (i + 0.5)/segA * A, s = 0;
+      while (s < bounds.length - 2 && mid > bounds[s + 1]) s++;
+      return (s === 0 || s === n - 1) ? GOLD : (s % 2 ? STEEL : STEEL2);
+    });
+    var rc = recentre(faces);
+    elbowV.faces = rc.faces; elbowV.scale = Math.min(560/rc.w, 250/rc.h); elbowV.cyOff = 0; elbowV.lines = [];
+  }
+  function setTee(Db, Dt){
+    var R = Dt/2, r = Db/2;
+    var main = xform(lathe([[R, -Dt*0.95],[R, Dt*0.95]], 40, STEEL), rotZ(Math.PI/2));
+    var branch = lathe([[r, R - Db*0.3],[r, R + Db*0.95]], 36, STEEL);
+    var faces = main.concat(branch).concat([
+      discX(-Dt*0.95, 0, 0, R, DARK), discX(Dt*0.95, 0, 0, R, STEEL2),
+      discY(0, R + Db*0.95 + 1, 0, r + 4, GOLD), discY(0, R + Db*0.95 + 2, 0, r, DARK)]);
+    /* centre the model on the origin, as the elbow and helix views do, and
+       carry the saddle curve through the same shift */
+    var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+    faces.forEach(function(f){ f.p.forEach(function(p){ mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
+    var dx = -(mnx + mxx)/2, dy = -(mny + mxy)/2;
+    teeV.faces = xform(faces, move(dx, dy, 0));
+    /* the saddle is the true intersection of the branch wall (x^2 + z^2 = r^2)
+       with the main wall (y^2 + z^2 = R^2) — the curve the flat pattern unwraps.
+       Only its camera-facing arc is drawn: the far half lies behind the branch,
+       and stroking it over the model made the loop float on the branch face. */
+    var pts = [];
+    for (var j = 0; j <= 48; j++){
+      var ph = j/48 * 2*Math.PI, zb = r*Math.cos(ph), xb = r*Math.sin(ph);
+      pts.push([xb + dx, Math.sqrt(Math.max(1, R*R - zb*zb)) + dy, zb]);
+    }
+    teeV.lines = [{ pts: pts, col: "#ffd27a", w: 3, vis: function(m, V){
+      var bx = m[0] - dx, my = m[1] - dy;
+      return (bx*V[0] + m[2]*V[2]) > -0.12*r && (my*V[1] + m[2]*V[2]) > -0.12*R;
+    } }];
+    /* scale so the whole tee fits the canvas at every turn angle: sweep the
+       projected extents over a full rotation at this view's tilt */
+    var ct2 = Math.cos(teeV.tilt), st2 = Math.sin(teeV.tilt), hx = 0, hy = 0;
+    for (var a = 0; a < 6.2832; a += 0.05){
+      var cr2 = Math.cos(a), sr2 = Math.sin(a);
+      teeV.faces.forEach(function(f){ f.p.forEach(function(p){
+        var x = p[0]*cr2 - p[2]*sr2, z = p[0]*sr2 + p[2]*cr2, y = p[1]*ct2 - z*st2;
+        if (Math.abs(x) > hx) hx = Math.abs(x);
+        if (Math.abs(y) > hy) hy = Math.abs(y);
+      }); });
+    }
+    teeV.scale = Math.min(302/hx, 136/hy); teeV.cyOff = 0;
+  }
+  function setHelix(D1, D2, W, P){
+    var LEN = 900, turns = LEN / P, H = LEN, rows = Math.max(24, Math.round(turns * 6)), faces = [], N = Math.round(turns * 72);
+    for (var q = 0; q < rows; q++){
+      var f1 = q/rows, f2 = (q + 1)/rows;
+      faces = faces.concat(lathe([[D1/2 + (D2/2 - D1/2)*f1, H*f1],[D1/2 + (D2/2 - D1/2)*f2, H*f2]], 60, CORE2));
+    }
+    function HP(r, th, h){ return [r*Math.sin(th), h, r*Math.cos(th)]; }
+    for (var i = 0; i < N; i++){
+      var t1 = i/N, t2 = (i + 1)/N, th1 = t1 * turns * 2*Math.PI, th2 = t2 * turns * 2*Math.PI;
+      var rc1 = (D1/2) + ((D2/2) - (D1/2)) * t1, rc2 = (D1/2) + ((D2/2) - (D1/2)) * t2;
+      faces.push({ p: [HP(rc1, th1, t1*H), HP(rc1 + W, th1, t1*H), HP(rc2 + W, th2, t2*H), HP(rc2, th2, t2*H)],
+        c: Math.floor(t1 * turns) % 2 ? GOLD : GOLD2 });
+    }
+    var rc = recentre(faces);
+    helixV.faces = rc.faces; helixV.tilt = 0.5; helixV.scale = Math.min(560/rc.w, 205/rc.h); helixV.cyOff = 2; helixV.lines = [];
+  }
+  requestAnimationFrame(loop);
+  return { setCone: setCone, setElbow: setElbow, setTee: setTee, setHelix: setHelix };
+})();
+window.V3D = V3D;
+
+/* ---------- Lab 04: tapered helix ---------- */
+function helixDraw(){
+  var D1 = 900, D2 = 500, P = +$("inHP").value, W = +$("inHW").value;
+  $("oHP").textContent = P + " mm"; $("oHW").textContent = W + " mm";
+  $("rHOut").innerHTML = (D1 + 2*W) + " <em>mm</em>"; $("rHTop").innerHTML = (900/P).toFixed(1) + " <em>tours</em>";
+  var cx = 170, cy = 152, sc = 128/((D1 + 2*W)/2), out = "", N = Math.max(1, Math.round(900/P));
+  for (var k = 0; k < N; k++){
+    var t = N > 1 ? k/(N - 1) : 0, Dc = D1 + (D2 - D1) * t, rm = ((Dc + W)/2) * sc;
+    var a0 = -Math.PI/2 + 0.35 + k * 0.5, a1 = a0 + 2*Math.PI - 0.7;
+    out += '<path d="M' + (cx + rm*Math.cos(a0)).toFixed(1) + ' ' + (cy + rm*Math.sin(a0)).toFixed(1) +
+      ' A' + rm.toFixed(1) + ' ' + rm.toFixed(1) + ' 0 1 1 ' + (cx + rm*Math.cos(a1)).toFixed(1) + ' ' + (cy + rm*Math.sin(a1)).toFixed(1) +
+      '" fill="none" stroke="' + (k % 2 ? "#d99a2b" : "#d9a441") + '" stroke-width="' + (W*sc).toFixed(1) + '" opacity="0.9"/>';
+  }
+  out += "<text x=\"170\" y=\"22\" fill=\"#d6d1c8\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"13\" text-anchor=\"middle\">un anneau par tour</text>";
+  out += "<text x=\"170\" y=\"292\" fill=\"#ffd27a\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"13\" text-anchor=\"middle\">spire du bas Ø " + (D1 + 2*W) + '</text>';
+  $("helixSvg").innerHTML = out;
+  if (window.V3D) V3D.setHelix(D1, D2, W, P);
+}
+["inHP","inHW"].forEach(function(id){ $(id).addEventListener("input", helixDraw); });
+
+
+coneDraw(); elbowDraw(); teeDraw(); helixDraw();
+
+
+/* ---------- Globe: the radio dot-globe, land dots, auto-turning, region standards ---------- */
+var LAND_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////+AAAAAAAAAAAAAAAAAAD/P//8AAwAAAAAAAAAAAAAAYJ8H//8AAAAAAAP4AAAAAAAD5K8Af/4AAAACAH/+AIAAAAADfm/gP/4AAAAEH/////gAA////v54H/gAAPgB////////4f////4+H8AAA/x/////////AP////IcDwAAD3//////////A/v//8BgBgAAHn////////x4AEA//8BwAAAADj///////wAAAAAf//B+AAACBH///////AGAAAAH//5/gAAPH////////gEAAAAH////AAAB/////////wAAAAAB///8QAAB/////////wAAAAAB///8AAAB//X//////gAAAAAD///wAAAB6eDn/////AAAAAAD///gAAAHgObn////8AAAAAAB///AAAAPAJ/3////IAAAAAAB//+AAAAC8AP/////EQAAAAAAf/8AAAAH8AP/////gAAAAAAAP/4AAAAP/u//////gAAAAAAAH8AAAAAP////////gAAAAAAAD4AAAAA///3x////AAAAAAAAB4AAAAA///3+H//+AAAAAAAAA4AAAAB///7/D+fwAAAAAAAAA9gQAAB///5+B8PAAAAAAAAAAPgAAAB///94B4PggAAAAAAAAA4AAAB////gAwHwAAAAAAAAAAIwAAA////QAwBgAAAAAAAAAAB/AAAf///wAAAAIAAAAAAAAAB/gAAP///wAAAAAAAAAAAAAAB/8AAAD//gAACCAAAAAAAAAAD/+AAAD//AAACOAAAAAAAAAAD//AAAD/+AAADOAAAAAAAAAAD//wAAD/8AAABAA4AAAAAAAAD//8AAB/8AAAAAAeAAAAAAAAB//8AAB/8AAAAAAIAAAAAAAAB//4AAA/8AAAAAAAAAAAAAAAA//4AAB/8QAAAADAAAAAAAAAA//wAAB/8wAAAAPkAAAAAAAAAP/wAAB/wwAAAAf+AAAAAAAAAP/wAAA/wgAAAB//AAAAAAAAAP/AAAA/wgAAAD//AAAAAAAAAP+AAAA/gAAAAD//gAAAAAAAAf8AAAAfgAAAAD//gAAAAAAAAf4AAAAfAAAAAD//gAAAAAAAAf4AAAAMAAAAADg/gAAAAAAAAfgAAAAAAAAAAAAPAAAAAAAAAfAAAAAAAAAAAAAAACAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAIAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAEAAPufwAAAAAAAAAHAAAAAAD/+f////4AAAAAAAA/AAAf///////////gAAAHA///AAH////////////gAB//////wAf////////////A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
+var GW = 144, GH = 72, landBits = [];
+(function(){
+  var bin = atob(LAND_B64), bytes = [];
+  for (var i = 0; i < bin.length; i++) bytes.push(bin.charCodeAt(i));
+  for (var j = 0; j < GW * GH; j++) landBits.push((bytes[j >> 3] >> (7 - (j & 7))) & 1);
+})();
+function seeded(){ var s = 1234567; return function(){ s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; }
+var rnd = seeded(), gpts = [];
+for (var gy = 0; gy < GH - 9; gy++){
+  for (var gx = 0; gx < GW; gx++){
+    if (!landBits[gy * GW + gx]) continue;
+    for (var k = 0; k < 2; k++){
+      var lon = ((gx + rnd()) / GW) * 360 - 180, lat = 90 - ((gy + rnd()) / GH) * 180;
+      var la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+      gpts.push([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
+    }
+  }
+}
+var REGIONS = [
+  { to: -168, name: "Asie–Pacifique", text: "Les dessins arrivent ici habituellement en <b>millimètres</b> avec des dimensions <b>DN</b> — pratique <b>JIS</b> au Japon, <b>AS/NZS</b> en Australie et en Nouvelle-Zélande. Le calculateur prend les cotes telles que dessinées et développe sur la ligne moyenne." },
+  { to: -52, name: "Amérique du Nord", text: "Les dessins arrivent ici habituellement en <b>pouces</b> avec des dimensions de tubes <b>NPS</b> — tubes <b>ASME B36.10</b> et pratique de conduits <b>SMACNA</b>. Passez le calculateur en pouces et tapez les cotes telles que dessinées." },
+  { to: -30, name: "Amérique du Sud", text: "Un établi mixte : les <b>millimètres</b> sont courants, et les dimensions <b>NPS</b> comme <b>DN</b> se présentent — pratique <b>ABNT</b> au Brésil. Dans les deux cas, le calculateur convertit pour votre épaisseur de plaque." },
+  { to: 45, name: "Europe et Afrique", text: "Les dessins arrivent ici habituellement en <b>millimètres</b> avec des dimensions <b>DN</b> — tubes <b>EN 10255</b> et conduits <b>EN 1506 / EN 12237</b>. Cotes à l’intérieur, à l’extérieur ou sur la moyenne — le calculateur convertit." },
+  { to: 100, name: "Moyen-Orient et Asie", text: "Les dessins arrivent ici habituellement en <b>millimètres</b> avec des dimensions <b>DN</b> — pratique <b>ISO / EN</b> dans le Golfe, normes <b>GB</b> en Chine. Même géométrie, même développement sur la ligne moyenne." },
+  { to: 181, name: "Asie–Pacifique", text: "Les dessins arrivent ici habituellement en <b>millimètres</b> avec des dimensions <b>DN</b> — pratique <b>JIS</b> au Japon, <b>AS/NZS</b> en Australie et en Nouvelle-Zélande. Le calculateur prend les cotes telles que dessinées et développe sur la ligne moyenne." }
+];
+var cv = $("globe"), ctx = cv.getContext("2d");
+var rot = 0.9, tilt = 0.42, vel = 0.0016, dragging = false, lastX = 0, lastT = 0, W2 = 380, curRegion = "";
+function regionFor(lon){
+  for (var i = 0; i < REGIONS.length; i++) if (lon <= REGIONS[i].to) return REGIONS[i];
+  return REGIONS[REGIONS.length - 1];
+}
+function drawGlobe(){
+  ctx.clearRect(0, 0, 760, 760);
+  var R = 330;
+  var grad = ctx.createRadialGradient(W2 - 90, W2 - 90, 60, W2, W2, R);
+  grad.addColorStop(0, "#2b485c"); grad.addColorStop(1, "#12181d");
+  ctx.beginPath(); ctx.arc(W2, W2, R, 0, 6.2832); ctx.fillStyle = grad; ctx.fill();
+  ctx.strokeStyle = "rgba(127,150,171,.4)"; ctx.lineWidth = 1.5; ctx.stroke();
+  var cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+  for (var i = 0; i < gpts.length; i++){
+    var p = gpts[i];
+    var x = p[0] * cr - p[2] * sr, z = p[0] * sr + p[2] * cr, y = p[1];
+    var y2 = y * ct - z * st, z2 = y * st + z * ct;
+    if (z2 < -0.05) continue;
+    var a = 0.22 + 0.78 * ((z2 + 0.05) / 1.05);
+    ctx.fillStyle = (i % 101 === 0) ? "rgba(255,226,155," + (a * 0.98) + ")" : "rgba(216,182,106," + (a * 0.92) + ")";
+    var s = 1.2 + 1.7 * a;
+    ctx.fillRect(W2 + x * R - s/2, W2 - y2 * R - s/2, s, s);
+  }
+  var lonC = rot * 180 / Math.PI;
+  while (lonC > 180) lonC -= 360; while (lonC < -180) lonC += 360;
+  var reg = regionFor(lonC);
+  if (reg.name !== curRegion){
+    curRegion = reg.name;
+    $("regionName").textContent = reg.name;
+    $("regionText").innerHTML = reg.text;
+  }
+}
+function tick(t){
+  if (!dragging){ rot += vel; if (t - lastT > 4000) vel += (0.0016 - vel) * 0.02; }
+  drawGlobe();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function posX(e){ return (e.touches ? e.touches[0].clientX : e.clientX); }
+cv.addEventListener("pointerdown", function(e){ dragging = true; lastX = posX(e); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", function(e){
+  if (!dragging) return;
+  var dx = posX(e) - lastX; lastX = posX(e);
+  rot -= dx * 0.008; vel = -dx * 0.0004; lastT = performance.now();
+});
+["pointerup","pointercancel"].forEach(function(ev){ cv.addEventListener(ev, function(){ dragging = false; lastT = performance.now(); }); });
+})();
+</script>
+<script src="/app/s/40c8faa15954.js"></script>
+<script src="/assets/home/roll.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Imbrication de barres et tubes 100 % gratuite : optimiser la découpe | JSM Metal Works</title>
+<meta name="description" content="Imbrication de barres et tubes 100 % gratuite : placez vos longueurs de coupe dans des barres de 6 m ou 12 m avec le moins de chutes. Trait de scie, équerrage, longueurs mixtes, profils et chutes réutilisables. Hors ligne, rien n’est envoyé.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest">
+<nav class="nest-tabs" aria-label="Outils d’imbrication"><a href="/fr/imbrication-barres-tubes/" aria-current="page">Barres et tubes</a><a href="/fr/imbrication-toles/">Tôles et plaques</a><a href="/fr/imbrication-formes/">Formes réelles</a></nav>
+<h1>Imbrication de barres et tubes</h1>
+<p class="lede">Placez les longueurs dont vous avez besoin dans des barres de stock avec le moins de chutes possible. L’outil calcule combien de barres acheter et où couper chacune. Gratuit, sur votre appareil, et rien n’est envoyé.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Vos barres et vos pièces">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Réglages</h2>
+    <div class="set-grid">
+      <div><label>Unités</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="kerf">Trait de scie (<span class="u">mm</span>)</label><input id="kerf" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="trim">Équerrage (<span class="u">mm</span>)</label><input id="trim" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Garder les chutes à partir de (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint">Le trait de scie est la largeur de lame perdue à chaque coupe. L’équerrage est coupé d’abord à chaque bout de barre, pour une extrémité d’équerre et propre.</p>
+  </div>
+  <div class="blk">
+    <h2>Barres de stock <span class="h-note">les longueurs que vous pouvez acheter</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-sec">Profil</th><th class="c-len">Longueur</th><th class="c-qty">Combien</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Ajouter une longueur de barre</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Laissez Combien vide pour ne pas fixer de limite. Avec deux longueurs, le plan choisit le mélange qui consomme le moins d’acier.</p>
+  </div>
+  <div class="blk">
+    <h2>Pièces à couper</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Nom</th><th class="c-sec">Profil</th><th class="c-len">Longueur</th><th class="c-qty">Qté</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Ajouter une pièce</button><button class="btn sm" type="button" id="pasteBtn">Coller une liste</button><button class="btn sm" type="button" id="clearParts">Vider les pièces</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">Une pièce par ligne : nom, longueur, quantité, profil. Les lignes copiées d’un tableur fonctionnent aussi.</label>
+      <textarea id="pasteText" placeholder="Poteau, 1050, 6, 50x50x3&#10;Lisse, 2440, 2, 50x50x3&#10;1250 x 4"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Ajouter ces pièces</button></div>
+    </div>
+    <p class="hint">Le profil sépare les sections différentes, par exemple un U de 150 et un tube de 50&times;50. Une pièce ne va que sur une barre de son propre profil, ou sur une barre sans profil.</p>
+  </div>
+  <div class="blk">
+    <h2>Sur cet appareil</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Garder mes pièces et réglages sur cet appareil</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">Désactivé tant que vous ne cochez pas. Les pièces et chutes enregistrées restent dans ce navigateur et n’en sortent jamais.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Plan de coupe">
+  <h2>Plan de coupe</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>Comment fonctionne l’imbrication</h2>
+  <p>Chaque pièce prend sa longueur plus un trait de scie, sauf la dernière pièce d’une barre quand elle tombe exactement au bout. La longueur utile d’une barre est sa longueur moins l’équerrage. Deux méthodes tournent à chaque modification : l’une remplit chaque barre neuve autant que les pièces restantes le permettent, l’autre place d’abord les pièces les plus longues. Le plan qui consomme le moins de stock s’affiche, et à consommation égale, celui qui laisse la perte en chutes moins nombreuses et plus longues l’emporte.</p>
+  <p>Les barres identiques sont regroupées, si bien qu’un plan se lit «&nbsp;5 &times; barre de 6 m&nbsp;» avec un seul dessin. Les chutes égales ou supérieures à votre longueur à garder sont listées pour réemploi&nbsp;; les plus courtes sont du rebut.</p>
+  <h3>Puis-je utiliser les chutes d’un travail précédent&nbsp;?</h3>
+  <p>Oui. Après un plan, choisissez Enregistrer ces chutes. La fois suivante, choisissez Les utiliser d’abord comme stock, et les morceaux enregistrés sont coupés avant toute barre neuve. L’enregistrement est votre choix et reste sur cet appareil.</p>
+  <h3>Puis-je mélanger des barres de 6 m et de 12 m&nbsp;?</h3>
+  <p>Oui. Ajoutez les deux longueurs sous Barres de stock. Chaque barre neuve prend la longueur que les pièces restantes remplissent le mieux. Indiquez Combien quand il ne vous reste que quelques barres d’une longueur au râtelier.</p>
+  <h3>Est-ce que ça marche en pieds et en pouces&nbsp;?</h3>
+  <p>Passez Unités sur in. Les longueurs peuvent s’écrire 148 1/2, 12' 4-1/2&quot;, 20' ou 3,5 m.</p>
+  <h3>Le résultat est-il exact&nbsp;?</h3>
+  <p>Le plan est une réponse pratique solide, pas la preuve de la meilleure solution possible. Avec une seule longueur de barre sans limite, la page indique si le plan utilise déjà le plus petit nombre de barres possible. Vérifiez les longueurs sur votre dessin avant de couper.</p>
+<p class="guide-link"><a href="/fr/imbrication-barres-tubes/guide/">Guide: Couper des barres et tubes acier avec le moins de chutes</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+<script src="/nesting/nester-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/nester.js"></script>
+</body>
+</html>

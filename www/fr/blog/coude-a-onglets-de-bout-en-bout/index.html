@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Un coude à onglets à partir du rayon et de l'angle — patron, feuille d'établi et fichier 3D vérifié à la main | JSM Metal Works</title>
+<meta name="description" content="Un travail d'atelier ordinaire parcouru en entier : un coude à onglets en deux pièces (Ø250, R 900, 50°) des cotes au patron à plat, à la feuille d'établi, au DXF et à un modèle STEP — et le calcul à la main qui prouve le fichier exporté avant qu'aucun métal soit coupé.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/coude-a-onglets-de-bout-en-bout/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/coude-a-onglets-de-bout-en-bout/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/gehrungsbogen-von-anfang-bis-ende/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/codo-a-inglete-de-principio-a-fin/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gonyeli-dirsek-bastan-sona/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Un coude à onglets, du début à la fin — et comment je vérifie le fichier avant de lui faire confiance">
+<meta property="og:description" content="Cotes entrées, patron lu, dessin vérifié, feuille imprimée, fichiers sortis — puis une mesure et un calcul à la main pour prouver le modèle 3D exporté. Un coude de Ø250, R 900, 50°, travaillé en entier.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/coude-a-onglets-de-bout-en-bout/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png">
+<meta property="article:published_time" content="2026-12-16">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/858b8b326052.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Un coude à onglets, du début à la fin — et comment je vérifie le fichier avant de lui faire confiance",
+  "description": "Un travail d'atelier ordinaire parcouru en entier : un coude à onglets en deux pièces (Ø250, R 900, 50°) des cotes au patron à plat, à la feuille d'établi, au DXF et à un modèle STEP — et le calcul à la main qui prouve le fichier exporté avant qu'aucun métal soit coupé.",
+  "image": "https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/coude-a-onglets-de-bout-en-bout/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Depuis l'établi · 16 décembre 2026 · 6 min de lecture</p>
+  <h1>Un coude à onglets, du début à la fin — et comment je vérifie le fichier avant de lui faire confiance</h1>
+  <p class="lede">La plupart des semaines dans un atelier de tôlerie, ce sont les mêmes quelques formes qui reviennent par la porte. En voici une — un coude à onglets en deux pièces — menée des cotes sur un bout de papier à un patron à plat, une feuille d'établi et un fichier 3D, avec la vérification que je fais avant de faire confiance à quoi que ce soit.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png?v=2" alt="Le modèle 3D exporté du coude de cet article, rendu à partir du fichier STEP réellement téléchargé — patron à plat de tôlerie" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Le bout du chemin : le coude fini sous forme de fichier solide, rendu à partir de l'export réel du travail ci-dessous — onglet, paroi et ligne de joint, tout y est. Comment il y est arrivé, et comment je l'ai prouvé, c'est le reste de cet article.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#shapes">Les formes qui reviennent chaque semaine</a></li>
+    <li><a href="#job">Le travail : régler les cotes</a></li>
+    <li><a href="#pattern">Lire le patron à plat</a></li>
+    <li><a href="#drawing">Le dessin de la pièce finie</a></li>
+    <li><a href="#sheet">La feuille qui va à l'établi</a></li>
+    <li><a href="#files">Fichiers sortis : le DXF, puis le modèle 3D</a></li>
+    <li><a href="#check">La vérification : une mesure, un calcul</a></li>
+    <li><a href="#watch">Ce qu'il faut surveiller</a></li>
+  </ol></nav>
+
+  <h2 id="shapes">Les formes qui reviennent chaque semaine</h2>
+  <p>Demandez à quiconque trace de la tôle pour gagner sa vie ce qu'il fabrique vraiment, semaine après semaine, et la liste est courte. Cinq formes couvrent la plus grande partie du travail :</p>
+  <ul>
+    <li><strong>Transition carré-rond</strong> — joint un conduit rectangulaire ou une trémie à un tube rond. Surveillez les coins : ils sont développés par triangulation, et une ligne de coin bâclée revient comme une torsion que vous ne pouvez pas redresser.</li>
+    <li><strong>Coude à onglets</strong> — fait tourner un tronçon selon un angle, construit de pièces droites coupées à l'onglet. Surveillez la position du joint, et si vos cotes sont intérieures, extérieures ou moyennes — le flan se déplace de l'épaisseur.</li>
+    <li><strong>Cône / réduction concentrique</strong> — fait passer un conduit rond à une taille inférieure ou supérieure, en restant centré. Surveillez le sommet : chaque longueur du patron dépend de ce seul point, alors une petite erreur là grandit sur toute la pièce.</li>
+    <li><strong>Piquage — té ou pièce en Y</strong> — un tube qui en joint un autre. Surveillez la courbe de selle là où le piquage rencontre le tube principal ; cette ligne décide s'il s'assoit serré ou s'il baille.</li>
+    <li><strong>Le déport</strong> — déplace un tronçon de côté et le ramène parallèle. Surveillez les calculs d'axe : deux coudes qui doivent s'annuler exactement, sinon le tronçon s'écarte de sa ligne.</li>
+  </ul>
+  <p>Le coude est celui que je vais parcourir, parce que son chemin est tout le chemin — patron, dessin, feuille, fichier de coupe, et un modèle solide au bout.</p>
+
+  <h2 id="job">Le travail : régler les cotes</h2>
+  <p>Le travail est un coude à onglets en deux pièces tracé à partir du rayon et de l'angle : <strong>tube de Ø250 mm, rayon d'axe de 900 mm, coude de 50°, aluminium de 0.8 mm, cotes mesurées sur la moyenne, joints sur une même ligne — tous deux à l'intérieur du coude</strong>. Deux pièces, un onglet entre elles, un joint bout à bout sans surlongueur.</p>
+  <p>L'outil que j'utilise pour le traçage est <a href="/fr/coudes-a-onglets/coude-a-onglets-par-rayon/">ce calculateur gratuit en ligne de patrons à plat</a> — mais l'outil n'est pas le sujet de cet article. Les étapes le sont, et ce sont les mêmes étapes quel que soit ce qui trace le patron, y compris un crayon et un compas à verge.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/tool-job.png?v=2" alt="L'outil de coude avec le travail réglé : tube de Ø250, rayon de coude de 900, angle de coude de 50 degrés, joints du même côté à l'intérieur du coude — patron à plat de tôlerie" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>Le travail tel qu'il se présente à l'écran : diamètre 250, rayon 900, angle 50, mode Tôlerie, et le type de coupe réglé à « joints du même côté, à l'intérieur du coude ». Tout ce qui suit — patron, feuille et les deux fichiers — lit ce seul ensemble de choix.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/step-strip.png?v=2" alt="Les six étapes du travail dans l'ordre : régler le travail, lire le patron, vérifier le dessin, imprimer la feuille, exporter les fichiers, vérifier le solide" width="1188" height="660" loading="lazy" decoding="async">
+    <figcaption>Le chemin en six images, toutes tirées de ce seul travail. Le reste de l'article les parcourt dans l'ordre.</figcaption>
+  </figure>
+
+  <h2 id="pattern">Lire le patron à plat</h2>
+  <p>Un coude en deux pièces à partir du rayon et de l'angle vous donne <strong>deux flans identiques</strong> — coupez deux fois la même pièce. Chaque flan fait <strong>785.4 mm de large</strong>, ce qui n'a rien de mystérieux : c'est la circonférence du tube au diamètre moyen, π × 250. Son grand bord — le talon, l'extérieur du coude — court sur <strong>478.0 mm</strong> ; son bord court, la gorge, <strong>361.4 mm</strong> ; et chaque tronçon mesure <strong>419.7 mm</strong> de son extrémité ouverte au point de rencontre à l'onglet. Retenez ces trois nombres ; le dernier est la clé de la vérification à la fin.</p>
+  <p>Le long de chaque flan courent <strong>23 lignes de pliage numérotées</strong>. La circonférence est divisée en stations, la courbe d'onglet est tracée dans la longueur à chaque station, et les lignes sont là où vous travaillez le métal quand vous roulez ou pressez le flan en rond — quelques millimètres à la fois, station par station, pour que la courbe monte régulière au lieu de se casser. Les numéros gardent les stations en ordre et vous disent quel bout du flan est lequel quand les deux pièces se rejoignent.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/flat-pattern-full.png?v=2" alt="Le patron à plat du travail : deux flans identiques, chacun de 785.40 mm de large et 477.97 mm au talon, avec les lignes de pliage numérotées" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>Les deux flans, plein écran. Le bord supérieur ondulé est l'onglet, déroulé : le plus long au talon, le plus court à la gorge, et les lignes numérotées sont les stations par lesquelles il a été tracé.</figcaption>
+  </figure>
+
+  <h2 id="drawing">Le dessin de la pièce finie</h2>
+  <p>Avant que quoi que ce soit soit coupé, le dessin mérite une minute. La vue de face porte la géométrie qui compte : le <strong>50°</strong> est le coude mesuré à partir de l'axe du premier tronçon, alors l'angle entre les deux axes est de <strong>130°</strong> — le nombre qu'il vous faut quand le coude doit tomber entre deux tronçons fixes. Le <strong>R 900</strong> court jusqu'au point central d'où pivotent les deux tronçons, et la vue de dessus montre la bouche ronde que la pièce suivante doit rencontrer. Au total, la pièce finie mesure <strong>526.8 × 785.2 × 250.0 mm</strong> — la taille de l'espace dans lequel elle doit entrer, vérifiée maintenant, tant que ça ne coûte encore rien.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/drawing.png?v=2" alt="Le dessin de la pièce finie : vue de face avec l'angle de 50 degrés, le rayon R 900 et le D 250 marqués, et la vue de dessus en dessous — patron à plat de tôlerie" width="858" height="1728" loading="lazy" decoding="async">
+    <figcaption>Face et dessus. La courbe en tirets à l'intérieur de la vue de face est l'intérieur du coude — la ligne de gorge d'où vient le bord court du patron.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/elbow-3d-view.png?v=2" alt="Le même coude dans la vue 3D de l'outil, avec la ligne de joint descendant le long du tronçon intérieur — patron à plat de tôlerie" width="858" height="1676" loading="lazy" decoding="async">
+    <figcaption>La même pièce tournée dans la main, dans la vue 3D de l'outil. La ligne fine le long du tronçon est le joint — à l'intérieur du coude, là où ce travail le place.</figcaption>
+  </figure>
+
+  <h2 id="sheet">La feuille qui va à l'établi</h2>
+  <p>La Grande feuille met tout le travail sur une page A3 : les deux flans, le dessin, les résultats et un cartouche. Les pièces sont dessinées à <strong>1:8</strong> et les vues à <strong>1:12.5</strong>, et les deux échelles sont imprimées sur la feuille, pour que personne ne prenne une mesure à l'échelle sur le papier par erreur. Quand il me faut plutôt un flan en vraie grandeur, le même travail s'imprime en mosaïque à 1:1 sur plusieurs feuilles.</p>
+  <p>Au pied de la feuille se trouve une barre noire qui <strong>doit mesurer 100 mm</strong> sur l'impression. Mesurez-la avant de faire confiance à quoi que ce soit d'autre sur la page — les imprimantes remettent à l'échelle en silence, et une feuille 2% trop petite vous fera courir après un problème d'ajustement qui n'existe pas.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/wide-sheet.png?v=2" alt="La Grande feuille (A3) du travail : les deux flans, le dessin de la pièce finie, les résultats et le cartouche sur une page, avec la barre de vérification d'impression de 100 mm au pied — patron à plat de tôlerie" width="1304" height="903" loading="lazy" decoding="async">
+    <figcaption>La feuille d'établi pour ce travail. Tout ce qui s'y trouve — le tronçon de 419.7 mm, les 130° entre axes, les 1.424 kg d'aluminium — vient du même ensemble de cotes que le patron et les fichiers.</figcaption>
+  </figure>
+
+  <h2 id="files">Fichiers sortis : le DXF, puis le modèle 3D</h2>
+  <p>Deux fichiers sortent du travail. Le <strong>DXF</strong> amène le patron à la table de coupe — le contour et les lignes de pliage, en vraie grandeur. Le <strong>Modèle 3D</strong> est un fichier STEP de la pièce finie : le solide, avec sa paroi de 0.8, son onglet, et son joint placé là où le patron le met — construit à partir du travail exactement tel qu'il se présente à l'écran, type de coupe inclus.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/export-menu.png?v=2" alt="Le menu Export : Imprimer, SVG, DXF, STEP, Modèle 3D et Grande feuille (A3) — patron à plat de tôlerie" width="436" height="826" loading="lazy" decoding="async">
+    <figcaption>Un menu, un travail. Le DXF est le patron à plat pour la coupe ; « Modèle 3D » est la pièce finie sous forme de solide.</figcaption>
+  </figure>
+
+  <h2 id="check">La vérification : une mesure, un calcul</h2>
+  <p>Voici la partie du chemin que je ne sauterai pas. Un fichier exporté peut avoir l'air juste et être quand même discrètement faux — construit sur la mauvaise surface, une épaisseur à côté — et vous le découvrez à l'assemblage, qui est l'endroit le plus coûteux pour le découvrir. Alors avant que le STEP approche d'un vrai travail, je l'ouvre dans mon logiciel de CAO et je mesure quelque chose que le fichier ne peut pas truquer : <strong>la peau extérieure d'un tronçon</strong>.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/cad-measure.png?v=2" alt="Le solide exporté avec la peau extérieure d'un tronçon mesurée : 330,668.22 millimètres carrés — patron à plat de tôlerie" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Le fichier exporté, ouvert et mesuré : la peau extérieure du tronçon bleu donne 330,668.22 mm². (Rendu à partir du fichier réellement téléchargé, avec la face mesurée mise en évidence — la même face, le même nombre.)</figcaption>
+  </figure>
+
+  <p>Le logiciel de CAO dit <strong>330,668.22 mm²</strong>. Maintenant le calcul, à la main, comme vous le feriez au dos de la feuille :</p>
+  <div class="sum">
+    Un tronçon à onglet est un morceau de cylindre, alors sa peau extérieure est la circonférence extérieure multipliée par la longueur centrale du tronçon.<br>
+    Diamètre extérieur : 250 moyen + la paroi de 0.8 = <strong>250.8 mm</strong>.<br>
+    Longueur centrale : le tronçon court de son extrémité ouverte au point de rencontre le long de l'axe — rayon × tan(la moitié du coude) = 900 × tan 25° = <strong>419.68 mm</strong> (les 419.7 sur la tôle).<br>
+    Peau = π × 250.8 × 419.68 = <strong>330,668 mm²</strong>.
+  </div>
+  <p>Le fichier s'accorde avec le calcul, à l'unité près. Ce n'est pas rien : ça veut dire que le solide a été construit sur la bonne surface, au bon rayon, avec l'onglet au bon endroit.</p>
+  <p>Une chose de plus que les nombres expliquent. La surface propre du patron pour une pièce est de 329,613 mm² — environ <strong>0.3% de moins</strong> de moins que la face CAO. Ce n'est une erreur ni dans l'un ni dans l'autre. Le patron est développé sur la surface <em>moyenne</em>, Ø250 ; la face que j'ai mesurée est la peau <em>extérieure</em>, Ø250.8 — et 250.8 ÷ 250 = 1.0032, les 0.3% exactement. La différence, c'est la paroi, qui apparaît précisément là où elle doit et nulle part ailleurs. Si l'export avait été construit sur la mauvaise surface, les deux chiffres auraient différé d'autant, et je l'aurais su avant qu'aucun métal soit coupé.</p>
+  <p><strong>Ne faites pas confiance à un export que vous n'avez pas vérifié.</strong> Une mesure et un calcul, c'est tout ce qu'il faut.</p>
+
+  <h2 id="watch">Ce qu'il faut surveiller</h2>
+  <ul>
+    <li><strong>Le placement du joint est un choix, pas un détail.</strong> En ligne — les deux joints à l'intérieur du coude — ou alterné, un dedans et un dehors. Le patron et les deux fichiers suivent le choix à l'écran. Changez d'avis après l'export, et vous exportez de nouveau.</li>
+    <li><strong>Moyenne, intérieur ou extérieur.</strong> Le même coude tracé sur des cotes intérieures au lieu de moyennes sort différent d'une épaisseur sur ses longueurs. Sachez à laquelle votre atelier travaille avant de commencer, et gardez la même du patron au fichier.</li>
+    <li><strong>La barre de vérification, à chaque impression.</strong> 100 mm, mesurée à la règle, avant qu'une seule cote soit prise sur le papier.</li>
+  </ul>
+  <p>C'est tout le chemin : cotes entrées, patron lu, dessin vérifié, feuille imprimée, fichiers sortis — et le fichier lui-même vérifié avant qu'on lui fasse confiance. Les autres formes de la liste parcourent le même chemin. Seules les entrées changent.</p>
+
+  <p class="updated">Publié le 16 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/coudes-a-onglets/">La famille des coudes</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

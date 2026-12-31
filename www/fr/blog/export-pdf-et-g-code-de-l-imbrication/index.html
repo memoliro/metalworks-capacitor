@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Export PDF et G-code de l’imbrication : la fiche d’atelier et le fichier de découpe | JSM Metal Works</title>
+<meta name="description" content="Télécharger un plan d’imbrication en PDF à imprimer (résumé, liste de découpe, un plan à l’échelle par tôle) et en G-code pour la machine de découpe (G21 ou G20, G90, un fichier par tôle, trous d’abord), et ce que la v1 laisse de côté.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/export-pdf-et-g-code-de-l-imbrication/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/export-pdf-et-g-code-de-l-imbrication/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/exportar-pdf-y-codigo-g-del-anidado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Export PDF et G-code : la fiche pour l’atelier, le fichier pour la machine">
+<meta property="og:description" content="Télécharger un plan d’imbrication en PDF à imprimer (résumé, liste de découpe, un plan à l’échelle par tôle) et en G-code pour la machine de découpe (G21 ou G20, G90, un fichier par tôle, trous d’abord), et ce que la v1 laisse de côté.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/export-pdf-et-g-code-de-l-imbrication/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/c31cdb4cf3ec.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Export PDF et G-code : la fiche pour l’atelier, le fichier pour la machine",
+  "description": "Télécharger un plan d’imbrication en PDF à imprimer (résumé, liste de découpe, un plan à l’échelle par tôle) et en G-code pour la machine de découpe (G21 ou G20, G90, un fichier par tôle, trous d’abord), et ce que la v1 laisse de côté.",
+  "image": "https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "fr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/export-pdf-et-g-code-de-l-imbrication/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Pas à pas · 23 décembre 2026 · 10 min de lecture</p>
+  <h1>Export PDF et G-code : la fiche pour l’atelier, le fichier pour la machine</h1>
+  <p class="lede">Les trois outils d’imbrication du site vous donnent désormais deux fichiers de plus. Le PDF est la fiche d’atelier : une page de résumé, la liste de découpe et un plan à l’échelle par tôle, prêts à imprimer. Le G-code est un programme de découpe simple, un fichier par plan de tôle, pour l’imbrication de tôles et l’imbrication de formes. Les deux sont créés sur votre appareil à partir du plan affiché, et rien n’est envoyé.</p>
+
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png?v=2" alt="Page de plan du PDF de l’imbrication de formes : six brides avec un disque dans chaque trou et huit disques libres sur une tôle de 2000 par 1000 mm, une chute de 558.1 par 1000 mm à droite, échelle 1:8 sur A4 avec une barre d’échelle de 250 mm" width="960" height="596" fetchpriority="high">
+    <figcaption>Page 2 du PDF pour le lot de brides du guide de l’imbrication de formes : la tôle dessinée à l’échelle 1:8 sur A4, les numéros de pièces comme à l’écran, la chute à garder et une barre d’échelle de 250 mm pour mesurer. Les images de cet article viennent de la page anglaise ; sur la page française, le PDF est en français.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#what">Deux fichiers, deux lecteurs</a></li>
+    <li><a href="#steps">Pas à pas</a></li>
+    <li><a href="#pdf">Ce que contient le PDF</a></li>
+    <li><a href="#gcode">Ce que contient le G-code</a></li>
+    <li><a href="#leftout">Ce que la v1 laisse de côté, exprès</a></li>
+    <li><a href="#tested">Comment les exports ont été vérifiés</a></li>
+    <li><a href="#try">L’essayer sur votre lot</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="what">Deux fichiers, deux lecteurs</h2>
+  <p>Un plan d’imbrication est lu deux fois : par la personne qui achète les tôles et trie les pièces, puis par la machine qui les découpe. Les deux exports sont faits pour ces deux lecteurs.</p>
+  <ul>
+    <li><strong>Le PDF est pour les gens.</strong> C’est la fiche que l’on imprime et que l’on affiche près de la scie ou de la table : combien de tôles ou de barres acheter, quelle part est perdue, quelles pièces vont sur quelle tôle, et un dessin de chaque plan. Il existe sur les trois outils : <a href="/fr/imbrication-barres-tubes/">barres et tubes</a>, <a href="/fr/imbrication-toles/">tôles et plaques</a> et <a href="/fr/imbrication-formes/">formes réelles</a>.</li>
+    <li><strong>Le G-code est pour la machine.</strong> C’est un programme RS274 simple, enregistré en fichier .nc, qui suit tous les contours des pièces d’un plan de tôle. Il existe sur l’imbrication de tôles et l’imbrication de formes, un fichier par plan de tôle. L’imbrication de barres n’a pas de G-code, puisque les barres se coupent à longueur.</li>
+  </ul>
+  <p>Les deux fichiers viennent du plan que vous voyez sur la page. Rien n’est recalculé autrement, si bien que le PDF et le G-code disent ce que dit l’écran.</p>
+
+  <h2 id="steps">Pas à pas</h2>
+  <ol>
+    <li><strong>Préparez le lot.</strong> Dans l’un des trois outils, saisissez vos formats et vos pièces, envoyez des pièces depuis un outil de développé Metalworks, ou ouvrez un DXF.</li>
+    <li><strong>Lisez le plan.</strong> Vérifiez les tôles ou barres à acheter, la perte, les chutes et chaque plan. La page essaie d’autres plans pendant quelques secondes : attendez qu’elle se stabilise. Les fichiers reprennent toujours le plan affiché au moment où vous exportez.</li>
+    <li><strong>Téléchargez le PDF.</strong> Ouvrez le menu Exporter sous le plan et choisissez Télécharger le PDF. Le fichier est prêt tout de suite.</li>
+    <li><strong>Téléchargez le G-code</strong> (tôles et formes). Dans le même menu Exporter, choisissez Télécharger le G-code. Un petit cadre s’ouvre sous le plan, avec un champ de vitesse d’avance et un bouton par plan de tôle. Saisissez votre vitesse d’avance, puis appuyez sur le bouton de la tôle voulue. Un plan utilisé sur plusieurs tôles n’a qu’un fichier, et son bouton dit combien de fois le découper, par exemple Tôle 2, à découper 3×.</li>
+  </ol>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/export-menu.png?v=2" alt="Le menu Export sous un plan de l’imbrication de formes, sur la page anglaise, ouvert sur la copie de la liste de découpe et du lien, l’impression, le PDF, le DXF, le G-code et le CSV, et à côté le cadre G-code : vitesse d’avance (mm/min) à 1000 et un bouton, Sheet 1 (Tôle 1 sur la page française)" width="922" height="398" loading="lazy" decoding="async">
+    <figcaption>Sur l’imbrication de formes en ligne, ici sur la page anglaise : le menu d’export sous le plan, et le cadre G-code qu’il ouvre, avec le champ de vitesse d’avance, un bouton par plan de tôle et un rappel de ce que le fichier contient ou non.</figcaption>
+  </figure>
+  <p>La vitesse d’avance part de 1000 mm/min pour un lot en millimètres et de 40 in/min pour un lot en pouces. Si vous changez les unités du lot, l’avance est convertie avec elles. Une avance nulle ou négative est refusée : aucun fichier ne part sans avance.</p>
+
+  <h2 id="pdf">Ce que contient le PDF</h2>
+  <p>La première page est le résumé. On y trouve le nom de l’outil, la date et l’adresse de la page, l’écart et la marge de bord utilisés, et les mêmes quatre chiffres qu’à l’écran : tôles à acheter, surface de tôle, perte écarts compris, et chutes à garder. Viennent ensuite la ligne de couverture et la liste de découpe.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-summary.png?v=2" alt="Page de résumé du PDF : 1 tôle neuve à acheter, 2.00 m² de tôle, 53.9 % de perte écarts compris, 1 chute à garder, pièces couvrant 46.1 % de la tôle, et une ligne de liste de découpe : 1× tôle 2000 par 1000 mm, 6 brides et 14 disques, chute à garder 558.1 par 1000 mm — imbrication de tôles" width="960" height="297" loading="lazy" decoding="async">
+    <figcaption>Page 1 pour le lot de brides : 1 tôle de 2000 × 1000 mm, 53.9 % de perte écarts compris, des pièces qui couvrent 46.1 %, et une ligne dans la liste de découpe avec la chute de 558.1 × 1000 mm à garder.</figcaption>
+  </figure>
+  <p>La liste de découpe a une ligne par plan de tôle : son numéro, le nombre de tôles qui l’utilisent, le format et la part utilisée, les pièces avec leurs numéros, et la chute qui vaut la peine d’être gardée. Ensuite, chaque plan a sa propre page, comme celle en haut de cet article :</p>
+  <ul>
+    <li><strong>Le dessin, exactement comme prévu.</strong> Les pièces sont là où elles sont à l’écran, trous ouverts, avec les mêmes numéros et couleurs, la marge de bord en pointillés et la chute grisée et cotée.</li>
+    <li><strong>Une vraie échelle.</strong> Le dessin est imprimé à une échelle ronde, par exemple 1:8, qui est écrite, avec une barre d’échelle à côté : vous pouvez mesurer une distance sur le papier avec un réglet. Les lots en millimètres s’impriment sur A4 paysage, les lots en pouces sur Letter paysage.</li>
+    <li><strong>Numéros de pièces et lignes de pliage.</strong> Chaque pièce porte son numéro de la liste des pièces. Les lignes de pliage arrivées avec un patron à plat sont dessinées en pointillés.</li>
+  </ul>
+  <p>Le PDF est rédigé dans la langue de la page utilisée : l’outil en français donne une fiche en français. Chaque page se termine par un rappel simple : vérifiez toutes les cotes avant de découper.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-bars.png?v=2" alt="Page de plans de barres du PDF pour du tube carré 40x40x3 : 2 barres de 6 m avec trois montants de 1450 mm, une lisse de 980 mm et une écharpe de 620 mm, rebut de 35 mm ; 1 barre avec une lisse et huit écharpes, rebut de 33 mm ; 1 barre avec deux montants et trois lisses, rebut de 145 mm — imbrication de tôles" width="960" height="316" loading="lazy" decoding="async">
+    <figcaption>Le PDF de l’imbrication de barres dessine chaque barre en bande, morceau par morceau, avec le rebut au bout : ici l’exemple du guide des barres, quatre barres de 6 m en tube carré 40x40x3.</figcaption>
+  </figure>
+  <p>Pour les barres et tubes, les pages de plans s’appellent plans de barres, et plusieurs barres partagent une page. Chaque barre montre ses morceaux dans l’ordre le long de la barre, le nombre de barres coupées ainsi et le rebut qui reste.</p>
+
+  <h2 id="gcode">Ce que contient le G-code</h2>
+  <p>Chaque fichier .nc correspond à un plan de tôle. Voici le début et la fin du premier fichier pour l’exemple du guide de l’imbrication de tôles :</p>
+<pre><code>%
+(Plate and sheet nesting - JSM Metalworks)
+(jsm-metalworks.com/nesting/plates/ - 2026-12-23)
+(Layout 1 of 2: sheet 2500 x 1250 mm)
+(This layout is used on 1 sheet: run this program once per sheet)
+(Units mm, absolute. X0 Y0 = bottom-left corner of the sheet, Y up, as in the DXF)
+(Outlines only: no kerf compensation, no lead-ins. Holes are cut before their part's outline)
+(Feed F1000 mm/min. 22 parts on this sheet)
+G21
+G90
+M5
+(Part 1 of 22: Cap plate 800 x 500 turned)
+(Part 1 outline)
+G0 X10 Y440
+M3
+G1 X510 Y440 F1000
+G1 X510 Y1240
+G1 X10 Y1240
+G1 X10 Y440
+M5
+(Part 2 of 22: Cap plate 800 x 500 turned)
+...
+G0 X0 Y0
+M30
+%</code></pre>
+  <p>Ce que fait chaque partie :</p>
+  <ul>
+    <li><strong>L’en-tête</strong> est une suite de commentaires entre parenthèses : le lot, la date, le numéro du plan et le nombre de tôles qui l’utilisent, l’emplacement du zéro, ce que le fichier laisse de côté, la vitesse d’avance et le nombre de pièces. Les commentaires sont en anglais quelle que soit la langue, en lettres simples uniquement.</li>
+    <li><strong>Unités et positions.</strong> <code>G21</code> pour un lot en millimètres, <code>G20</code> pour un lot en pouces, jamais les deux dans un fichier. <code>G90</code> fixe des positions absolues. X0 Y0 est le coin bas gauche de la tôle, Y vers le haut, exactement comme dans le DXF du même plan : les deux fichiers se superposent. Les coordonnées ont 3 décimales en millimètres et 4 en pouces.</li>
+    <li><strong>Un contour à la fois.</strong> Pour chaque contour : un déplacement rapide <code>G0</code> jusqu’au point de départ, <code>M3</code> pour mettre l’outil de coupe en marche, des mouvements <code>G1</code> sur tout le tour jusqu’au départ, puis <code>M5</code> pour l’arrêter. La vitesse d’avance saisie est donnée sur le premier mouvement de coupe. Les courbes sont découpées en nombreux petits segments droits.</li>
+    <li><strong>Les trous d’abord.</strong> Les trous d’une pièce sont découpés avant son contour, pour que la pièce reste tenue par la tôle pendant qu’on découpe son intérieur. Une pièce posée dans le trou d’une autre pièce est découpée avant cette pièce.</li>
+    <li><strong>La fin.</strong> <code>G0 X0 Y0</code> pour revenir au coin, <code>M30</code> pour terminer le programme.</li>
+  </ul>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/gcode-plot.png?v=2" alt="Le G-code du lot de brides redessiné sur une tôle de 2000 par 1000 mm : trajets de coupe dorés pour 20 pièces et 6 trous, déplacements rapides en pointillés et points de départ numérotés de 1 à 26 — imbrication de tôles" width="960" height="509" loading="lazy" decoding="async">
+    <figcaption>Le G-code du lot de brides redessiné à partir du fichier lui-même : 26 contours pour 20 pièces, en or là où il coupe et en pointillés là où il se déplace. Les contours 1 à 6 sont les disques posés dans les trous des brides, puis le trou de chaque bride passe avant son contour.</figcaption>
+  </figure>
+  <p>Cet ordre compte sur le lot de brides. Six disques sont posés dans les six trous des brides. Si le trou d’une bride était découpé d’abord, le disque à l’intérieur perdrait la tôle qui l’entoure et pourrait tomber ou basculer avant d’être découpé. Donc les disques passent d’abord, puis le trou de chaque bride, puis le contour de chaque bride.</p>
+
+  <h2 id="leftout">Ce que la v1 laisse de côté, exprès</h2>
+  <p>Cette première version découpe les contours exactement comme prévu, et rien de plus. Trois choses sont laissées de côté exprès, et l’en-tête du fichier le dit :</p>
+  <ul>
+    <li><strong>Pas de compensation de saignée.</strong> La coupe suit le contour lui-même. Une pièce sort donc plus petite d’une demi-largeur de coupe sur chaque côté, et un trou plus grand d’autant. Réglez le décalage dans votre commande numérique, ou passez le DXF dans votre logiciel de FAO, quand cela compte.</li>
+    <li><strong>Pas d’amorces d’entrée ni de sortie.</strong> Chaque contour commence et finit sur lui-même. Beaucoup d’ateliers préfèrent percer hors de la pièce puis entrer, ce que l’on ajoute dans la commande ou la FAO.</li>
+    <li><strong>Pas de codes propres à une machine.</strong> Pas de hauteur de torche, de temporisation de perçage, de mouvements en Z ni de dialecte de commande. <code>M3</code> et <code>M5</code> sont la mise en marche et l’arrêt courants, mais les machines n’attendent pas toutes la même chose.</li>
+  </ul>
+  <p>Voyez donc le fichier comme un point de départ propre : faites-le tourner à vide ou sur une chute d’abord, et vérifiez-le sur votre propre machine avant de découper une tôle entière.</p>
+
+  <h2 id="tested">Comment les exports ont été vérifiés</h2>
+  <p>Avant cet article, les exports du site en ligne ont subi un test de relecture : les fichiers ont été téléchargés, ouverts et mesurés par rapport aux plans dont ils venaient.</p>
+  <ul>
+    <li>Chaque nombre imprimé dans le PDF correspondait exactement au plan affiché.</li>
+    <li>Les dessins de plans du PDF, retracés à partir du fichier, tombaient à moins de 0.07 mm du plan affiché.</li>
+    <li>Les trajets du G-code, retracés, tombaient à moins de 0.07 mm des positions des pièces sur la page.</li>
+    <li>Les trous ont été découpés avant le contour de leur pièce, à chaque fois.</li>
+    <li>Les unités n’ont jamais été mélangées : les lots en millimètres ont donné des fichiers en millimètres, les lots en pouces des fichiers en pouces.</li>
+  </ul>
+  <p>Les images de cet article sont aussi ces fichiers : les pages du PDF et le dessin du G-code viennent du même plan de brides, exporté par l’outil lui-même.</p>
+
+  <h2 id="try">L’essayer sur votre lot</h2>
+  <p>Les trois outils d’imbrication sont gratuits, sans compte, et tournent sur votre appareil. Chacun a un guide avec un exemple complet que l’on ouvre d’un clic et que l’on peut exporter tout de suite : <a href="/fr/imbrication-barres-tubes/guide/">barres</a>, <a href="/fr/imbrication-toles/guide/">tôles</a> et <a href="/fr/imbrication-formes/guide/">formes réelles</a>.</p>
+  <p><a class="try" href="/fr/imbrication-toles/">Ouvrir l’imbrication de tôles et plaques</a></p>
+  <p>À lire aussi sur l’imbrication : <a href="/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/">pourquoi le contour réel bat le rectangle</a>, <a href="/fr/blog/imbriquer-des-pieces-dans-les-trous/">imbriquer des pièces dans les trous</a>, <a href="/fr/blog/grande-plaque-petites-pieces-et-dxf/">une grande plaque avec 220 petites pièces, et des contours DXF</a>, et <a href="/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/">comment l’imbrication de formes a été testée</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Quelque chose est-il envoyé quand j’exporte ?</h3>
+  <p>Non. Le PDF et le G-code sont créés sur votre appareil à partir du plan de la page, comme le plan lui-même.</p>
+  <h3>Puis-je envoyer le G-code directement à ma machine ?</h3>
+  <p>C’est un programme simple, sans compensation de saignée ni amorces : vérifiez-le d’abord. Faites-le tourner à vide ou sur une chute, et réglez le décalage de coupe dans la commande si la cote de la pièce compte. Pour un vrai travail de FAO, passez le DXF dans votre logiciel de FAO.</p>
+  <h3>Pourquoi l’imbrication de barres n’a-t-elle pas de G-code ?</h3>
+  <p>Les barres et tubes se coupent à longueur à la scie : le plan est la liste de coupe. Le PDF de l’imbrication de barres dessine chaque barre avec ses morceaux dans l’ordre et le rebut au bout.</p>
+  <h3>Quelle différence entre le PDF et Imprimer ?</h3>
+  <p>Imprimer envoie la page à votre imprimante telle qu’elle s’affiche dans le navigateur. Le PDF est une vraie fiche d’atelier, avec une page de résumé, une liste de découpe et un plan à l’échelle par tôle, que l’on peut garder, envoyer ou imprimer plus tard.</p>
+  </section>
+
+  <p class="updated">Publié le 23 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/imbrication-toles/">L’imbrication de tôles et plaques</a> · <a href="/fr/imbrication-formes/">L’imbrication de formes</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

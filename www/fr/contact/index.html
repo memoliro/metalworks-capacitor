@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Contact | JSM Metalworks</title>
+<meta name="description" content="Contactez JSM Metalworks : une question sur une forme, un résultat qui semble faux, une forme que vous aimeriez voir, ou un dessin à partager.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/contact/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/contact/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/contact/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/kontakt/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/contacto/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/iletisim/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/contact/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc wide">
+<h1>Contact</h1>
+<p class="lede">Une question sur une forme, un résultat qui semble faux, une forme que vous aimeriez voir, ou un dessin que vous aimeriez partager? Écrivez ici et nous répondrons par courriel.</p>
+<div class="cgrid">
+<form class="cform" id="cform" novalidate>
+  <div class="row">
+    <div><label for="cName">Votre nom (facultatif)</label><input id="cName" name="name" type="text" autocomplete="name" maxlength="120"></div>
+    <div><label for="cEmail">Votre courriel (seulement si vous voulez une réponse)</label><input id="cEmail" name="email" type="email" autocomplete="email" maxlength="200"></div>
+  </div>
+  <div class="row">
+    <div><label for="cTopic">À propos</label><select id="cTopic" name="topic"><option value="general">Une question générale</option><option value="wrong">Signaler un résultat faux</option><option value="shape">Une forme ou un calcul</option><option value="request">Une forme que j'aimerais voir</option><option value="bug">Quelque chose sur le site ne fonctionne pas</option><option value="other">Autre chose</option></select></div>
+    <div><label for="cSubject">Objet (facultatif)</label><input id="cSubject" name="subject" type="text" maxlength="160"></div>
+  </div>
+  <div id="wrongFields" hidden>
+    <div><label for="cTool">Quel outil?</label><input id="cTool" name="tool" type="text" maxlength="160" placeholder="Par exemple : deux tubes, par déports"></div>
+    <div><label for="cInputs">Les valeurs entrées, exactement comme vous les avez saisies, avec les unités</label><textarea id="cInputs" name="inputs" maxlength="2000" rows="4" placeholder="D 150 mm, X1 500 mm, H1 800 mm, T 25 degrés, 24 divisions, surface moyenne"></textarea></div>
+    <div class="row">
+      <div><label for="cBad">Quel chiffre semble faux?</label><input id="cBad" name="badNumber" type="text" maxlength="600" placeholder="Par exemple : la hauteur du patron"></div>
+      <div><label for="cExp">Qu'attendiez-vous?</label><input id="cExp" name="expected" type="text" maxlength="600" placeholder="La valeur, et d'où elle vient"></div>
+    </div>
+  </div>
+  <div><label for="cMsg" id="cMsgLabel">Message</label><textarea id="cMsg" name="message" maxlength="5000" required></textarea></div>
+  <div>
+    <label for="cFiles">Joindre un fichier (facultatif)</label>
+    <input id="cFiles" name="files" type="file" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.dxf,image/png,image/jpeg,image/gif,image/webp,application/pdf">
+    <p class="note">Une capture d'écran, une photo d'un dessin, un PDF ou un DXF. Jusqu'à 3 fichiers, 4 MB chacun. <span id="fNote"></span></p>
+  </div>
+  <div class="hp" aria-hidden="true"><label for="cWeb">Laissez ce champ vide</label><input id="cWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <p class="note"><b>À propos de vos fichiers.</b> Les fichiers que vous joignez servent seulement à examiner votre demande. Ils arrivent en pièces jointes dans notre boîte de réception de contact, ne sont jamais publiés ni partagés, et vous pouvez nous demander en tout temps de supprimer les vôtres. Nous utilisons votre nom et votre courriel seulement pour répondre ; voyez la <a href="/fr/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+  <div class="cstatus" id="cStatus" role="status" aria-live="polite"></div>
+  <button type="submit" id="cSend">Envoyer le message</button>
+</form>
+<aside class="caside" id="caside" aria-label="Signaler un résultat faux">
+  <h2>Signaler un résultat faux</h2>
+  <p>Un résultat qui semble faux est le message le plus utile que nous puissions recevoir. Pour que nous puissions le vérifier vite, dites-nous, s'il vous plaît :</p>
+  <ol>
+    <li><b>L'outil</b> &mdash; son nom, tel qu'affiché en haut de la page.</li>
+    <li><b>Les valeurs entrées, exactement comme saisies</b> &mdash; chaque champ, avec son unité (millimètres ou pouces, degrés), et les réglages d'épaisseur, de matériau et de joint.</li>
+    <li><b>Quel chiffre semble faux</b> &mdash; la largeur ou la hauteur du patron, une ligne de pliage, une surface, un poids.</li>
+    <li><b>Ce que vous attendiez</b> &mdash; la valeur que vous cherchiez, et d'où elle vient (votre dessin, un calcul à la main, une autre source).</li>
+  </ol>
+  <p>Une capture d'écran de la page ou une photo de votre dessin aide beaucoup ; joignez-la au formulaire. Choisissez <b>Signaler un résultat faux</b> sous « À propos » et le formulaire vous demande ces quatre choses.</p>
+</aside>
+</div>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+<script>
+(function(){
+  var f=document.getElementById("cform"), st=document.getElementById("cStatus"), btn=document.getElementById("cSend"), opened=Date.now();
+  var topic=document.getElementById("cTopic"), wf=document.getElementById("wrongFields"), ml=document.getElementById("cMsgLabel"), fl=document.getElementById("cFiles"), fn=document.getElementById("fNote");
+  var OKX=/\.(png|jpe?g|gif|webp|pdf|dxf)$/i, MAXF=4*1024*1024, MAXN=3;
+  function show(kind,msg){st.className="cstatus "+kind;st.textContent=(kind==="ok"?"✓  ":"")+msg;}
+  function sync(){var w=topic.value==="wrong";wf.hidden=!w;ml.textContent=w?"Autre chose que nous devrions savoir (facultatif)":"Message";}
+  topic.addEventListener("change",sync);
+  try{var q=new URLSearchParams(location.search).get("topic");if(q&&topic.querySelector("option[value=\""+q+'"]'))topic.value=q;}catch(e){}
+  sync();
+  function filesErr(){
+    var list=fl.files;if(!list||!list.length)return "";
+    if(list.length>MAXN)return "Joignez au plus 3 fichiers, s'il vous plaît.";
+    for(var i=0;i<list.length;i++){if(!OKX.test(list[i].name))return "Les fichiers peuvent être des images (PNG, JPG, GIF, WebP), des PDF ou des DXF.";if(list[i].size>MAXF)return "Chaque fichier peut faire au plus 4 MB.";}
+    return "";
+  }
+  fl.addEventListener("change",function(){fn.textContent=filesErr();});
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var w=topic.value==="wrong";
+    var mail=f.email.value.trim();
+    if(mail&&!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(mail)){show("err","Entrez une adresse courriel valide, s'il vous plaît, pour que nous puissions répondre.");f.email.focus();return;}
+    if(w){
+      if(!f.tool.value.trim()){show("err","Nommez l'outil, s'il vous plaît.");f.tool.focus();return;}
+      if(!f.inputs.value.trim()){show("err","Donnez les valeurs entrées exactement comme vous les avez saisies, avec leurs unités, s'il vous plaît.");f.inputs.focus();return;}
+      if(!f.badNumber.value.trim()){show("err","Dites quel chiffre semble faux, s'il vous plaît.");f.badNumber.focus();return;}
+    } else if(f.message.value.trim().length<5){show("err","Écrivez un message, s'il vous plaît.");f.message.focus();return;}
+    var fe=filesErr();if(fe){show("err",fe);return;}
+    var fd=new FormData(f);fd.set("opened",String(opened));fd.set("page",document.referrer||"");
+    btn.disabled=true;btn.textContent="Envoi…";st.className="cstatus";
+    fetch("/api/contact",{method:"POST",body:fd})
+      .then(function(r){return r.json().catch(function(){return {ok:false};});})
+      .then(function(j){
+        if(j&&j.ok){f.reset();sync();fn.textContent="";var M="Merci — votre message a été envoyé. Nous répondrons par courriel.";show("ok",mail?M:M.split(". ")[0].replace(/\.?$/,"."));opened=Date.now();}
+        else show("err",(j&&j.error)||"Envoi impossible pour le moment. Réessayez dans quelques minutes, s'il vous plaît.");
+      })
+      .catch(function(){show("err","Envoi impossible pour le moment. Vérifiez votre connexion et réessayez, s'il vous plaît.");})
+      .then(function(){btn.disabled=false;btn.textContent="Envoyer le message";});
+  });
+})();
+</script>
+</body>
+</html>

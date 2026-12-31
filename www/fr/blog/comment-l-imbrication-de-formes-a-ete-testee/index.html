@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Comment l’imbrication de formes a été testée : 1 276 placements, zéro chevauchement | JSM Metal Works</title>
+<meta name="description" content="Ce qui a été vérifié avant la mise en ligne de l’imbrication de formes gratuite : 1 276 placements audités, zéro chevauchement, zéro écart non tenu et zéro pièce hors tôle, les cas d’essai et ce que chacun visait, et les deux plans que les essais ont permis d’améliorer.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/wie-die-freiform-schachtelung-getestet-wurde/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/como-se-probo-el-anidado-de-formas-reales/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Comment l’imbrication de formes a été testée : 1 276 placements, zéro chevauchement">
+<meta property="og:description" content="Ce qui a été vérifié avant la mise en ligne de l’imbrication de formes gratuite : 1 276 placements audités, zéro chevauchement, zéro écart non tenu et zéro pièce hors tôle, les cas d’essai et ce que chacun visait, et les deux plans que les essais ont permis d’améliorer.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Comment l’imbrication de formes a été testée : 1 276 placements, zéro chevauchement",
+  "description": "Ce qui a été vérifié avant la mise en ligne de l’imbrication de formes gratuite : 1 276 placements audités, zéro chevauchement, zéro écart non tenu et zéro pièce hors tôle, les cas d’essai et ce que chacun visait, et les deux plans que les essais ont permis d’améliorer.",
+  "image": "https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "fr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Depuis les essais · 23 décembre 2026 · 5 min de lecture</p>
+  <h1>Comment l’imbrication de formes a été testée : 1 276 placements, zéro chevauchement</h1>
+  <p class="lede">Un plan d’imbrication n’est utile que si on peut découper sans revérifier chaque pièce à la main. Avant sa mise en ligne, l’<a href="/fr/imbrication-formes/">imbrication de formes</a> gratuite a donc subi des essais de charge menés à part du code qui fait les plans, avec chaque placement audité. Voici ce qui a été vérifié, ce qui en est sorti, et ce que les essais ont changé.</p>
+
+  <figure>
+    <img src="/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png?v=2" alt="Tôle 1 du travail d’essai mixte : deux longs limons en biais, des couronnes, des engrenages, des tranches, des pièces en T, des croix, des trapèzes et beaucoup de petits disques sur une tôle de 3000 par 1500 mm — imbrication de tôles" width="640" height="423" fetchpriority="high">
+    <figcaption>Tôle 1 du travail d’essai mixte : 16 de ses 19 types de pièces ensemble sur une tôle de 3000 × 1500 mm, utilisée à 71 %. Un engrenage (5) est dans une grande couronne (2), avec un petit disque (19) dans son alésage.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#checks">Ce qui a été vérifié sur chaque pièce</a></li>
+    <li><a href="#results">Les résultats</a></li>
+    <li><a href="#cases">Les cas d’essai</a></li>
+    <li><a href="#short">Ce que les essais ont changé</a></li>
+    <li><a href="#exact">Ce qu’« exact » veut dire ici</a></li>
+    <li><a href="#tools">Les trois outils d’imbrication</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="checks">Ce qui a été vérifié sur chaque pièce</h2>
+  <p>Chaque travail d’essai est passé dans l’outil, et le plan obtenu a été audité placement par placement. Trois choses ont été vérifiées pour chaque pièce sur chaque tôle :</p>
+  <ul>
+    <li><strong>Aucun chevauchement.</strong> Aucune pièce ne doit recouvrir une autre, nulle part le long de son contour.</li>
+    <li><strong>Aucun écart non tenu.</strong> Deux pièces ne doivent jamais s’approcher à moins de l’écart saisi, mesuré sur les contours réels.</li>
+    <li><strong>Sur la tôle.</strong> Chaque pièce doit être entièrement sur la tôle, à l’intérieur de la marge de bord.</li>
+  </ul>
+  <p>Les travaux d’essai étaient difficiles exprès : des pièces qui ne tiennent que si elles s’emboîtent, des pièces qui ne tiennent que dans des trous, d’énormes et de minuscules pièces dans un même travail, des contours de centaines de points, et des foules de formes différentes.</p>
+
+  <h2 id="results">Les résultats</h2>
+  <div class="sum">Sur l’ensemble des séries d’essais de charge : <strong>1 276 placements audités</strong>.<br>
+  <strong>0 chevauchement. 0 écart non tenu. 0 pièce hors tôle.</strong><br>
+  Les pièces qui pouvaient se rejoindre ont été poussées exactement à l’écart fixé, les trous ont servi de vraie place d’imbrication, et les contours DXF libres sont passés point par point.</div>
+
+  <h2 id="cases">Les cas d’essai</h2>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>Essai</th><th>Ce qu’il visait</th><th>Ce qui en est sorti</th></tr></thead>
+    <tbody>
+      <tr><td>Pièces en U</td><td>Des pièces qui ne tiennent que si elles s’emboîtent</td><td>4 sur 1 tôle au lieu de 2 (<a href="/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/#u">voir le plan</a>)</td></tr>
+      <tr><td>Croissants et disques</td><td>Des courbes dans des courbes, à l’écart</td><td>Les disques dans les creux, exactement à l’écart ; une chute de 474.2 mm gardée (<a href="/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/#crescent">voir</a>)</td></tr>
+      <tr><td>Couronne dans une couronne</td><td>Les trous comme place d’imbrication</td><td>La couronne de 650 mm dans le trou de celle de 900 mm, à l’écart (<a href="/fr/blog/imbriquer-des-pieces-dans-les-trous/#ring">voir</a>)</td></tr>
+      <tr><td>Tailles mélangées</td><td>Une énorme pièce et 220 petites</td><td>Tout sur 1 tôle, couverte à 91.3 % (<a href="/fr/blog/grande-plaque-petites-pieces-et-dxf/#scale">voir</a>)</td></tr>
+      <tr><td>Engrenage DXF</td><td>Un contour libre de 240 points</td><td>Imbriqué six fois, chaque point gardé (<a href="/fr/blog/grande-plaque-petites-pieces-et-dxf/#dxf">voir</a>)</td></tr>
+      <tr><td>Limons</td><td>Des pièces longues et droites et les modes de rotation</td><td>1 tôle, l’empilement exact ; Tout angle aussi depuis la mise à jour du 23 décembre (<a href="/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/#turning">voir</a>)</td></tr>
+      <tr><td>Foule mixte</td><td>19 types de pièces à la fois, puis doublés</td><td>71 % et 73 % utilisés sur les premières tôles, des pièces sur trois niveaux dans les trous (<a href="/fr/blog/imbriquer-des-pieces-dans-les-trous/#deep">voir</a>)</td></tr>
+      <tr><td>Travail de démonstration</td><td>Tranches, brides, disques et plaques sur des tôles de 10 × 4 pi</td><td>Des disques voyagent gratuitement dans les creux des tranches et les trous des brides (<a href="/fr/blog/imbriquer-des-pieces-dans-les-trous/#job">voir</a>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="short">Ce que les essais ont changé</h2>
+  <p>Sûr ne veut pas dire meilleur, et les essais ont regardé les deux. Chaque plan pouvait être découpé sans risque, mais deux genres de travaux sont sortis sur plus de tôles que nécessaire :</p>
+  <ul>
+    <li><strong>Des bandes longues en Tout angle.</strong> Six limons de 2600 × 120 mm tenaient sur 1 tôle en Quarts de tour, mais sur 2 en Tout angle, parce que les bandes étaient posées en biais (<a href="/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/#turning">les deux plans sont montrés ici</a>).</li>
+    <li><strong>Des trapèzes qui devraient aller par paires.</strong> Des trapèzes qui s’emboîtent tête-bêche par paires n’étaient pas toujours appariés.</li>
+  </ul>
+  <p>Les deux ont mené à une mise à jour du moteur, en ligne depuis le 23 décembre 2026. Les six limons tiennent maintenant sur 1 tôle en Tout angle aussi, vérifié sur l’outil en ligne.</p>
+
+  <h2 id="exact">Ce qu’« exact » veut dire ici</h2>
+  <p>Ici, exact veut dire que l’écart saisi est l’écart obtenu : jamais moins, mesuré sur les contours réels, et les pièces qui peuvent se rejoindre se rejoignent à cet écart. À un écart de 0, des pièces qui pavent une tôle la remplissent sans perte.</p>
+  <p>Cela ne veut pas dire que le plan est prouvé le meilleur possible. L’imbrication n’a pas de réponse parfaite rapide. La page essaie de nombreux ordres de pièces pendant quelques secondes et montre le plan qui achète le moins de tôle. Et comme pour tout outil, vérifiez les cotes sur votre dessin, et le DXF dans votre logiciel de FAO, avant de couper.</p>
+
+  <h2 id="tools">Les trois outils d’imbrication</h2>
+  <p>Les trois sont gratuits, sans compte, et tournent sur votre appareil :</p>
+  <ul>
+    <li><strong><a href="/fr/imbrication-barres-tubes/">Imbrication de barres et tubes</a></strong> pour les barres, tubes et fers plats coupés à longueur (<a href="/fr/imbrication-barres-tubes/guide/">guide</a>).</li>
+    <li><strong><a href="/fr/imbrication-toles/">Imbrication de tôles et plaques</a></strong> pour les rectangles sur des tôles (<a href="/fr/imbrication-toles/guide/">guide</a>).</li>
+    <li><strong><a href="/fr/imbrication-formes/">Imbrication de formes</a></strong> pour les contours réels, les trous et les pièces DXF (<a href="/fr/imbrication-formes/guide/">guide</a>).</li>
+  </ul>
+  <p><a class="try" href="/fr/imbrication-formes/">Ouvrir l’imbrication de formes</a></p>
+
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Les images ont-elles été faites pour cet article ?</h3>
+  <p>Non. Chaque plan montré sur ce blog est un vrai résultat de l’outil en ligne pendant les essais, avec les cotes données dans le texte.</p>
+  <h3>Puis-je refaire les mêmes essais ?</h3>
+  <p>Oui. Saisissez les cotes de n’importe lequel de ces articles dans l’<a href="/fr/imbrication-formes/">imbrication de formes</a>, ou utilisez Copier le lien de ce travail sur un plan à vous pour le garder et le partager.</p>
+  <h3>Et si je trouve un plan qui semble faux ?</h3>
+  <p>Utilisez Copier le lien de ce travail et envoyez-le par la <a href="/fr/contact/">page de contact</a>. Le lien contient tout le travail, donc on peut l’ouvrir et le vérifier exactement comme vous l’avez vu.</p>
+  </section>
+
+  <p class="updated">Publié le 23 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/imbrication-formes/">L’imbrication de formes</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

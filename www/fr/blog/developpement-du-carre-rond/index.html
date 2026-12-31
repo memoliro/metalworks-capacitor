@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Développement du carré-rond — la méthode de triangulation, calculée en entier | JSM Metal Works</title>
+<meta name="description" content="Comment une pièce de transition carré-rond se développe par triangulation : les vraies longueurs à partir du plan et de la hauteur, le tableau des éléments et des diagonales, et une pièce calculée en entier — base de 600 × 400 vers un haut de Ø 300, de 350 de haut.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/developpement-du-carre-rond/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-du-carre-rond/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abwicklung-eckig-auf-rund/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-cuadrado-a-redondo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kareden-yuvarlaga-acinim/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Développement du carré-rond — méthode de triangulation">
+<meta property="og:description" content="Le développement par triangulation d'une pièce de transition : triangles plats, coins en cône oblique, vraies longueurs à partir du plan et de la hauteur, et une pièce de 600 × 400 à Ø 300 calculée en entier.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/developpement-du-carre-rond/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Développement du carré-rond — méthode de triangulation",
+  "description": "Comment une pièce de transition carré-rond se développe par triangulation : les vraies longueurs à partir du plan et de la hauteur, le tableau des éléments et des diagonales, et une pièce calculée en entier — base de 600 × 400 vers un haut de Ø 300, de 350 de haut.",
+  "image": "https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/developpement-du-carre-rond/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Depuis l'établi · 18 décembre 2026 · 6 min de lecture</p>
+  <h1>Développement du carré-rond — méthode de triangulation</h1>
+  <p class="lede">Une transition carré-rond joint deux formes qui ne se déroulent pas de la même façon : un rectangle à une extrémité, un cercle à l'autre, et une surface entre eux faite de triangles plats et de pièces de coin courbes. La triangulation est la méthode qui la traite honnêtement — divisez la surface en triangles, trouvez chaque côté à sa vraie longueur, et avancez le patron à plat un triangle à la fois.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/square-to-round-development/transition-diagram.png?v=2" alt="Le dessin du calculateur du travail carré-rond calculé : vue de face avec le haut de diamètre 300, la hauteur de 350 mm et la face de 400 mm, et vue en plan avec la base de 600 par 400, le haut de diamètre 300 et le rayon de coin de 30 mm — patron à plat de tôlerie" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Le travail calculé tel que le calculateur lui-même le dessine — face et plan. Les quatre côtés sont des triangles plats ; chaque coin fait partie d'un cône oblique dont l'apex se tient sur le coin de la base. Chaque figure de cet article est le dessin, les pièces ou le patron à plat propres du calculateur pour ce travail.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#surface">De quoi la surface est faite</a></li>
+    <li><a href="#triangulation">Pourquoi la triangulation fonctionne</a></li>
+    <li><a href="#true">Vraie grandeur : le seul calcul</a></li>
+    <li><a href="#worked">Un carré-rond calculé en entier</a></li>
+    <li><a href="#marking">Le traçage</a></li>
+    <li><a href="#watch">Ce qu'il faut surveiller</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="surface">De quoi la surface est faite</h2>
+  <p>Regardez un rectangle-rond centré de côté et il se lit comme un simple cône. Regardez de plus près et la surface change de caractère à mesure qu'elle voyage autour. Le long du milieu de chaque côté droit, la transition peut se former comme un panneau triangulaire plat. À chaque coin, la surface doit tourner d'un coin rectangulaire à un arc rond ; cette région de coin fait partie d'un cône oblique. Une transition complète est donc un anneau de triangles plats en alternance avec quatre pièces de coin courbes.</p>
+  <p>C'est ce mélange qui fait qu'aucune des méthodes de développement plus simples ne convient à la pièce entière. Les lignes parallèles appartiennent aux surfaces dont les génératrices restent parallèles, comme un tube. Les lignes radiales appartiennent à un cône avec un seul apex. Une transition a beaucoup de lignes inclinées, courant entre deux contours différents, et la plupart d'entre elles ne sont ni parallèles ni rayonnant depuis un seul point. Il lui faut une méthode qui peut prendre chaque ligne inclinée à ses propres conditions.</p>
+  <figure>
+    <img src="/blog/square-to-round-development/transition-pieces.png?v=2" alt="La vue des pièces du calculateur pour le travail calculé dans sa disposition en huit pièces : deux pièces triangulaires plates de 353.6 mm de haut, deux triangles plats de 380.8 mm de haut, et quatre pièces de coin — patron à plat de tôlerie" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Le même travail dans la disposition en huit pièces du calculateur. A et B sont les triangles latéraux plats — A porte le joint, et sa hauteur est la pente du joint elle-même, 353.6 mm ; B, debout sur les côtés courts, fait 380.8 mm de haut. C et D sont les pièces de coin : des parties de cônes obliques, pas des triangles.</figcaption>
+  </figure>
+
+  <h2 id="triangulation">Pourquoi la triangulation fonctionne</h2>
+  <p><strong>Triangulation</strong> divise la surface en un éventail de triangles étroits. Chaque triangle est fixé par trois points : deux sur un contour et un sur l'autre, ou l'inverse. Si les trois longueurs de côtés sont connues à leur vraie grandeur, le triangle peut se dessiner à plat sans distorsion. Joignez assez de ces triangles bord à bord et le patron à plat reproduit la surface — approximativement à travers les pièces de coin courbes, et de plus près à mesure que les divisions se raffinent.</p>
+  <p>Le tableau du calculateur nomme les deux longueurs qui font le travail. Un <strong>élément</strong> est une ligne en vraie grandeur d'un point du contour de base au point correspondant sur le cercle du haut. Une <strong>diagonale</strong> joint ce point du haut au point de base suivant, fermant le triangle. Avancez élément, puis diagonale, puis élément, et l'éventail se construit lui-même : chaque nouveau triangle partage un côté avec celui qui le précède, alors le patron ne peut pas dériver vers une autre forme à mi-chemin.</p>
+  <p>Les pièces de coin sont là où l'approximation vit. Un triangle étroit est plat ; la vraie surface de coin est doucement courbe. Avec assez de divisions, la différence devient assez petite pour se former sans forcer, et le bord du haut se ferme sur le cercle qu'il doit rencontrer. Cet échange — plus de lignes pour une courbe plus régulière — est le même que chaque méthode de développement fait ; la triangulation le rend simplement visible, un triangle à la fois.</p>
+
+  <h2 id="true">Vraie grandeur : le seul calcul</h2>
+  <p>Presque chaque ligne inclinée d'une transition se voit raccourcie en plan. Le plan montre son parcours horizontal correctement, mais la ligne monte aussi la hauteur de la pièce, et cette montée n'est pas dans la vue en plan. La vraie longueur est l'hypoténuse de ces deux-là :</p>
+  <div class="sum">
+    Vraie longueur = √(longueur en plan² + hauteur²).
+  </div>
+  <p>Le joint du travail calculé donne le contrôle le plus net. À travers le milieu d'un côté de 600 mm, le bord de la base est à 200 mm du centre et le haut de Ø 300 en est à 150 mm, alors la séparation en plan est de 50 mm. La pièce fait 350 mm de haut. La vraie longueur de pente du joint est donc √(50² + 350²) = √125,000 = <strong>353.6 mm</strong> — exactement le chiffre que le calculateur retourne. Chaque élément et chaque diagonale du tableau est cette même somme appliquée à sa propre longueur en plan.</p>
+  <p>C'est l'étape qui ne peut ni se sauter ni s'estimer. Une ligne dont la longueur en plan est de 200 mm dans une transition de 350 mm de haut n'est pas une ligne de 200 mm ; c'est une ligne de 403.1 mm. Marquez le patron avec des longueurs en plan et la pièce finie arrive courte dans toutes les directions à la fois, sans un seul joint à blâmer.</p>
+
+  <h2 id="worked">Un carré-rond calculé en entier</h2>
+  <p>Le travail : une transition centrée d'une base rectangulaire de <strong>600 × 400 mm</strong> avec un haut rond de <strong>rayon de coin de 30 mm</strong> vers un <strong>Ø 300 mm</strong>, <strong>350 mm</strong> de haut, en <strong>0.8 mm</strong> sur la <strong>surface moyenne</strong>, avec <strong>sans recouvrement</strong>. Réglé dans le <a href="/fr/transitions/transition-rectangle-rond/">calculateur rectangle-rond</a> exactement tel qu'énoncé, il retourne un patron à plat de <strong>1,371.3 × 613.9 mm</strong>, une surface réelle de patron de <strong>0.5390 m²</strong>, <strong>28 lignes de pliage</strong>, et une longueur de coupe de <strong>3,597.3 mm</strong>.</p>
+  <p>Les premières lignes de son tableau d'éléments et de diagonales se lisent :</p>
+  <table class="mult">
+    <tr><th>Ligne</th><th>Élément L</th><th>Diagonale D</th></tr>
+    <tr><td>1</td><td>444.9</td><td>449.5</td></tr>
+    <tr><td>2</td><td>427.2</td><td>430.9</td></tr>
+    <tr><td>3</td><td>413.5</td><td>415.9</td></tr>
+    <tr><td>4</td><td>405.0</td><td>406.0</td></tr>
+    <tr><td>5</td><td>402.7</td><td>402.1</td></tr>
+    <tr><td>6</td><td>406.9</td><td>404.7</td></tr>
+    <tr><td>7</td><td>417.0</td><td>417.0</td></tr>
+    <tr><td>14</td><td>444.9</td><td>444.9</td></tr>
+    <tr><td>28</td><td>444.9</td><td>—</td></tr>
+  </table>
+  <p>Lisez la forme dans ces nombres. Les éléments raccourcissent à mesure que l'éventail traverse une région de coin, atteignent leur minimum près du milieu d'un côté, et rallongent de nouveau vers le coin suivant. À la ligne 7, l'élément et la diagonale sont égaux — l'éventail passe un point symétrique — et à la ligne 14, l'élément est de retour à sa valeur de départ, 444.9. Le dernier élément ferme le patron au joint, et c'est pourquoi il ne porte aucune diagonale suivante.</p>
+  <p>Deux contrôles vont avec le tableau. Le calculateur donne la corde du cercle du haut comme <strong>39.3 mm</strong>, et la pente du joint comme <strong>353.6 mm à 16.0826°</strong>. Par-dessus tout, la courbe à travers les points du haut doit mesurer la circonférence du haut quand la pièce est formée : π × 300 = <strong>942.5 mm</strong>. Si le bord du haut développé ne se ferme pas sur cette longueur, un élément ou une diagonale a été mal lu, peu importe l'allure du reste du patron.</p>
+  <figure>
+    <img src="/blog/square-to-round-development/transition-pattern.png?v=2" alt="Le patron à plat du calculateur pour le travail carré-rond calculé : 1,371.3 par 613.9 mm avec 28 lignes de pliage numérotées et un éventail de lignes de triangulation à chaque coin" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Le patron à plat du calculateur pour ce travail : 1,371.3 × 613.9 mm avec ses 28 lignes de pliage numérotées. L'éventail à chaque coin est un cône de coin qui s'ouvre ; les larges régions plates entre les éventails sont les triangles latéraux.</figcaption>
+  </figure>
+  <p><a class="try" href="/fr/transitions/transition-rectangle-rond/">Ouvrir le calculateur rectangle-rond</a></p>
+
+  <h2 id="marking">Le traçage</h2>
+  <p>La triangulation est une méthode au compas. Commencez au joint — dans ce patron, la ligne de hauteur du triangle plat du milieu. Réglez le compas au premier élément et tracez le premier point du haut. Réglez-le à la première diagonale et tracez depuis ce point pour fixer le point de base suivant. Puis l'élément suivant, puis la diagonale suivante, en lisant le tableau ligne par ligne. Chaque tracé ferme un triangle contre le travail déjà marqué, alors les erreurs apparaissent immédiatement au lieu de s'accumuler en silence jusqu'à la dernière ligne.</p>
+  <p>Le long des parcours droits de la base, les triangles plats n'ont aucune ligne de pliage entre leurs extrémités — les lignes de pliage de chaque côté sont leurs bords — alors l'éventail n'est pas une rangée de pas identiques. Suivez l'ordre du tableau plutôt qu'un rythme. Quand l'éventail est complet, joignez les points du haut par une seule courbe douce et vérifiez sa longueur contre 942.5 mm avant de couper. Les notes de traçage du calculateur font la même exigence : la longueur de la courbe du haut doit se vérifier contre π × D.</p>
+  <p>Formez les triangles plats sur leurs lignes de pliage et laissez les régions de coin prendre leur courbe graduellement. Le rayon de coin à la base — 30 mm dans ce travail — fait partie de l'entrée, pas un détail à improviser à la presse : il fixe où les pièces de coin commencent et comment leurs éléments courent.</p>
+
+  <h2 id="watch">Ce qu'il faut surveiller</h2>
+  <ul>
+    <li><strong>Tracer avec des longueurs en plan.</strong> L'erreur classique de triangulation. Chaque côté incliné monte toute la hauteur de la pièce ; tant que √(plan² + H²) n'a pas été appliqué, le nombre est une ombre de la ligne, pas la ligne.</li>
+    <li><strong>Avancer sur la mauvaise diagonale.</strong> Chaque triangle a deux diagonales ; une seule appartient au sens de parcours de l'éventail. Passez à l'autre et le patron se replie sur lui-même en plan bien avant de le faire à l'établi.</li>
+    <li><strong>Trop peu de divisions sur l'extrémité ronde.</strong> Le bord du haut est une courbe construite de cordes. Trop peu de points et le haut formé devient polygonal — il ne s'assiéra pas sur une bride ou un tube de Ø 300 sans forcer, et le contrôle de circonférence vous l'aura déjà dit.</li>
+    <li><strong>Oublier le rayon de coin.</strong> Une supposition de coin vif déplace chaque élément de coin. Sur ce travail, les coins de la base ont un rayon de 30 mm, et les pièces de coin sont des quarts de cône oblique, pas des triangles plats avec un pli.</li>
+    <li><strong>Supposer que le haut est centré quand il ne l'est pas.</strong> Cet exemple calculé est centré, alors son tableau se répète symétriquement. Décalez le haut rond et chaque élément change ; aucune moitié du tableau ne peut s'emprunter à l'autre.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Pourquoi ne pas développer une transition par lignes parallèles ou par lignes radiales?</h3>
+    <p>Parce que sa surface n'est ni un cylindre ni un seul cône. Les panneaux latéraux plats, les coins en cône oblique et les lignes entre eux se comportent chacun différemment. La triangulation ne fait aucune supposition sur la surface entière — elle n'a besoin que des trois vraies longueurs de chaque triangle — alors elle traite le mélange.</p>
+    <h3>Quelle est la différence entre un élément et une diagonale?</h3>
+    <p>Un élément joint des points correspondants sur les deux contours — point de base à point du haut. Une diagonale joint un point du haut au point de base suivant. Avec le segment de contour entre les points de base, ils forment un triangle de l'éventail.</p>
+    <h3>Le carré-rond fonctionne-t-il en sens inverse — rond en bas, carré en haut?</h3>
+    <p>Oui. La même triangulation décrit la même surface lue depuis l'autre extrémité. Entrez les deux contours et la hauteur, et le développement est le patron de la transition, quel que soit le sens dans lequel elle s'installe.</p>
+    <h3>Quelle est la précision d'un coin triangulé?</h3>
+    <p>Aussi précis que ses divisions. Chaque triangle plat est exact ; la courbe du coin est approximée par les triangles qui le traversent, et l'approximation se resserre à mesure que les divisions se multiplient. Le contrôle de circonférence sur le bord du haut est le verdict pratique.</p>
+  </div>
+
+  <p class="updated">Publié le 18 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/transitions/transition-rectangle-rond/">Le calculateur rectangle-rond</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

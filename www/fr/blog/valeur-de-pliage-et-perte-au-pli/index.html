@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Valeur de pliage — facteur K, retrait, perte au pli et longueur du flan à plat | JSM Metal Works</title>
+<meta name="description" content="Comment se calcule la longueur d'un flan à plat pour un pli de tôle : la valeur de pliage et la fibre neutre, le facteur K en termes simples, le retrait et la perte au pli, un pli calculé en entier, et les erreurs qui font sortir les pièces trop longues ou trop courtes.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/valeur-de-pliage-et-perte-au-pli/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/valeur-de-pliage-et-perte-au-pli/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/biegezugabe-und-biegeverkuerzung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/bukum-payi-ve-bukum-dusumu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="La valeur de pliage, faite dans les règles — facteur K, retrait, perte au pli et le flan à plat">
+<meta property="og:description" content="Pourquoi le flan n'est jamais simplement les deux branches additionnées : la fibre neutre, le facteur K, le retrait et la perte au pli, avec un pli calculé en entier — des branches de 50 + 50 en acier doux de 2 mm.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/valeur-de-pliage-et-perte-au-pli/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/96a972b1ff02.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "La valeur de pliage, faite dans les règles — facteur K, retrait, perte au pli et le flan à plat",
+  "description": "Comment se calcule la longueur d'un flan à plat pour un pli de tôle : la valeur de pliage et la fibre neutre, le facteur K en termes simples, le retrait et la perte au pli, un pli calculé en entier, et les erreurs qui font sortir les pièces trop longues ou trop courtes.",
+  "image": "https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/valeur-de-pliage-et-perte-au-pli/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Depuis l'établi · 17 décembre 2026 · 8 min de lecture</p>
+  <h1>La valeur de pliage, faite dans les règles — facteur K, retrait, perte au pli et le flan à plat</h1>
+  <p class="lede">Chaque pièce pliée commence comme un flan à plat, et le flan n'est jamais les deux branches finies simplement additionnées. Le pli lui-même consomme de la longueur — une partie gagnée, une partie perdue — et trois nombres en rendent compte : la valeur de pliage, le retrait et la perte au pli. Cet article les calcule à partir du métal, met une valeur sur le facteur K sans le mystère, termine un pli d'un bout à l'autre, et finit avec les erreurs qui font sortir les pièces de la presse plieuse trop longues ou trop courtes.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/bend-allowance-and-bend-deduction/bend-diagram.png?v=2" alt="Coupe d'un pli à 90 degrés en acier doux de 2 mm : deux branches extérieures de 50 mm qui se rencontrent à un point de moule, le rayon intérieur R3, la fibre neutre en tirets à travers le pli, et le retrait de 5.0 mm marqué depuis l'apex — patron à plat de tôlerie" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Le pli que cet article calcule, en coupe. Les deux branches extérieures se mesurent jusqu'au point de moule — l'apex où leurs faces extérieures se rencontreraient si le coin était vif. À l'intérieur du pli, la fibre neutre en tirets est la seule ligne qui ne s'étire ni ne se comprime, et sa longueur à travers le pli est la valeur de pliage.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#flat">Pourquoi le flan n'est pas les deux branches additionnées</a></li>
+    <li><a href="#three">Les trois nombres : valeur, retrait, perte</a></li>
+    <li><a href="#k">Le facteur K, en termes simples</a></li>
+    <li><a href="#worked">Un pli calculé en entier</a></li>
+    <li><a href="#tryit">Calculez-le ici</a></li>
+    <li><a href="#metals">Mêmes branches, autre métal</a></li>
+    <li><a href="#watch">Ce qu'il faut surveiller</a></li>
+    <li><a href="#many">Un pli ou plusieurs</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="flat">Pourquoi le flan n'est pas les deux branches additionnées</h2>
+  <p>Quand la tôle se plie, l'extérieur du pli s'étire et l'intérieur se comprime. Quelque part entre les deux faces, il y a une couche qui ne fait ni l'un ni l'autre — la <strong>fibre neutre</strong>. Elle n'est pas exactement au milieu de l'épaisseur ; elle se situe un peu vers la face intérieure, et c'est précisément là où elle se situe que le facteur K décrit. Mais le point pratique vient d'abord : la longueur de la pièce finie, mesurée le long de cette couche neutre, se conserve. Le flan à plat est cette même couche, déroulée. Alors une longueur de flan se calcule toujours le long de la fibre neutre — droite le long des branches, autour de l'arc à travers le pli.</p>
+  <p>C'est pourquoi la somme naïve échoue. Additionnez les deux branches extérieures d'une équerre pliée et vous avez mesuré un chemin qui monte le long d'une face extérieure, tourne autour d'un coin imaginaire vif, et redescend de l'autre côté — un chemin plus long que celui que la couche neutre parcourt vraiment, parce que l'extérieur d'un pli est étiré, pas conservé. La différence est petite sur un pli et décisive sur une pièce qui en compte six. Tout le travail de la valeur de pliage consiste à mettre un nombre exact sur cette différence, pli par pli.</p>
+  <p>Une convention gouverne tout ce qui suit, et elle correspond à la façon dont les pièces sont dessinées et mesurées : <strong>les branches sont des cotes extérieures, mesurées jusqu'au point de moule</strong> — l'apex où les deux faces extérieures se rencontreraient si le coin venait en pointe vive au lieu d'un rayon. C'est la convention que le calculateur de cette page utilise, et celle sur laquelle l'exemple calculé ci-dessous repose. (Si vos branches se mesurent plutôt jusqu'aux points de tangence, le même travail se fait en additionnant la valeur plutôt qu'en soustrayant la perte — les deux routes se réconcilient dans l'exemple calculé, et les confondre est l'une des erreurs classiques de la dernière section.)</p>
+
+  <h2 id="three">Les trois nombres : valeur, retrait, perte</h2>
+  <p><strong>Valeur de pliage (BA).</strong> La longueur de la fibre neutre à travers le pli — l'arc, déroulé. C'est l'angle du pli, en radians, fois le rayon de la fibre neutre : BA = angle × (R + K × t), où R est le rayon intérieur, t l'épaisseur, et K le facteur K. À 90°, l'angle en radians est π/2, alors la valeur est un quart de la circonférence du cercle de la fibre neutre. C'est la longueur que le pli apporte au flan à plat.</p>
+  <p><strong>Retrait — aussi appelé retrait extérieur (OSSB).</strong> La distance du point de moule jusqu'à l'endroit où le pli commence vraiment — le point de tangence où la branche plate se termine et où la courbe commence. C'est (R + t) × tan(angle ÷ 2) : la géométrie des deux faces extérieures et de l'arc entre elles. À 90°, la tangente de 45° vaut exactement 1, alors le retrait est simplement R + t — la somme la plus nette de tout le sujet. Le retrait est aussi un nombre d'établi, pas seulement un nombre de flan : la ligne de pliage se marque à un retrait en retrait de l'extrémité de la branche.</p>
+  <p><strong>Perte au pli (BD).</strong> La quantité dont la somme naïve surestime le flan : BD = 2 × retrait − valeur de pliage. Deux retraits parce que la mesure au point de moule compte la région du coin deux fois, une fois depuis chaque branche ; la valeur est ce que le pli utilise vraiment ; la différence est ce qui s'enlève. <strong>Flan à plat = branche A + branche B − perte au pli.</strong> Cette seule ligne, avec un K honnête, est tout le calcul — tout le reste de cet article consiste à l'alimenter avec les bons nombres.</p>
+  <p>Notez ce que l'angle fait. Ouvrez le pli calculé ci-dessous à 45° et les mêmes branches demandent un flan de 98.9 mm, pas 96.1 : la valeur tombe à 3.0 et la perte à 1.1, parce qu'un pli moins prononcé courbe moins de métal et coupe moins le coin. Angle, rayon, épaisseur et K — changez-en un seul et le flan bouge. Il n'y a pas de « enlever 4 mm par pli » universel qui survive au contact d'un rayon différent.</p>
+
+  <h2 id="k">Le facteur K, en termes simples</h2>
+  <p>Le facteur K est un seul nombre : <strong>là où la fibre neutre se situe, en fraction de l'épaisseur, mesurée depuis la face intérieure du pli.</strong> K = 0 la mettrait sur la face intérieure elle-même ; K = 1 sur la face extérieure ; K = 0.5 exactement à mi-chemin. Les plis réels la mettent entre environ 0.3 et 0.5. Un matériau doux, recuit, laisse l'intérieur se comprimer davantage, alors la fibre se situe plus près de la face intérieure et K est bas ; un matériau dur résiste, la fibre reste plus près du milieu, et K est plus élevé. C'est toute l'idée — une position, exprimée en fraction.</p>
+  <p>Il s'ensuit que K est <strong>une estimation, pas une constante de matériau</strong>. Il bouge avec le rapport du rayon à l'épaisseur, avec l'état du matériau, et avec la façon dont le pli est formé — le pliage en l'air, le pliage en fond de matrice et le pliage en frappe ne laissent pas la fibre à la même place. Les valeurs que le calculateur porte sont des points de départ, les mêmes que celles avec lesquelles l'outil complet à plis multiples s'ouvre :</p>
+  <table class="mult">
+    <tr><th>Matériau</th><th>K de départ</th></tr>
+    <tr><td>Acier doux</td><td>0.440</td></tr>
+    <tr><td>Inox 304</td><td>0.460</td></tr>
+    <tr><td>Aluminium 5052-H32</td><td>0.415</td></tr>
+    <tr><td>Aluminium 6061-T6</td><td>0.435</td></tr>
+    <tr><td>Aluminium 6061-O</td><td>0.365</td></tr>
+  </table>
+  <p>Lisez l'écart : l'état le plus doux de la liste se situe à 0.365 et l'inox à 0.460 — il n'y a pas un seul « K de l'aluminium », et encore moins un seul K pour le métal. Quelle importance le choix a-t-il? À 2 mm d'épaisseur sur un pli à 90°, chaque 0.01 de K déplace la valeur d'environ 0.03 mm. Ça a l'air de rien jusqu'à ce que ce soit multiplié par chaque pli de la pièce et comparé à une tolérance : prenez K à 0.30 pour l'exemple calculé ci-dessous — une valeur parfois citée pour la tôle douce — et le flan sort à 95.7 mm au lieu de 96.1, quatre dixièmes trop court sur un seul pli. La réponse professionnelle est un coupon d'essai : pliez une chute du matériau réel au rayon réel sur la presse réelle, mesurez les branches et le plat, et déduisez-en le K — K = [(BA ÷ angle en radians) − R] ÷ t. L'outil complet a une section coupon qui fait cette arithmétique pour vous et fait la moyenne de plusieurs coupons.</p>
+
+  <h2 id="worked">Un pli calculé en entier</h2>
+  <p>Le travail : une simple paire de branches d'équerre — <strong>branches extérieures de 50 mm et 50 mm</strong>, en <strong>acier doux de 2 mm</strong>, pliée à <strong>90°</strong> sur un <strong>rayon intérieur de 3 mm</strong>, avec le K de départ de l'acier doux de <strong>0.440</strong>. Voici le tout, dans l'ordre où le calculateur le calcule :</p>
+  <div class="sum">
+    Valeur de pliage = (π ÷ 2) × (R + K × t) = 1.5708 × (3 + 0.440 × 2) = 1.5708 × 3.88 = <strong>6.1 mm</strong>.<br>
+    Retrait = (R + t) × tan(90° ÷ 2) = (3 + 2) × 1 = <strong>5.0 mm</strong>.<br>
+    Perte au pli = 2 × retrait − valeur de pliage = 2 × 5.0 − 6.1 = <strong>3.9 mm</strong>.<br>
+    Flan à plat = 50 + 50 − 3.9 = <strong>96.1 mm</strong>.
+  </div>
+  <p>Maintenant vérifiez-le dans l'autre sens, le long de la fibre neutre, parce qu'une somme que vous ne pouvez pas vérifier est une somme à laquelle vous ne devriez pas couper. Chaque branche mesurée jusqu'à son point de tangence vaut 50 − 5.0 = 45.0 mm ; deux branches tangentes plus la valeur : 45.0 + 45.0 + 6.1 = <strong>96.1 mm</strong>. Les deux routes — les branches extérieures moins la perte, les branches tangentes plus la valeur — aboutissent au même flan, comme il se doit ; c'est le même chemin mesuré depuis des extrémités différentes. Et les nombres d'établi découlent du même travail : marquez la ligne de pliage à 5.0 mm en retrait de l'endroit où un coin vif se tiendrait — un retrait depuis le point de moule — et coupez le flan à 96.1.</p>
+  <p>Entrez les mêmes nombres dans le calculateur ci-dessous — branches 50 et 50, épaisseur 2, rayon 3, 90°, acier doux — et il retourne exactement ces chiffres, à la même décimale. Il s'ouvre sur ce travail même, alors la vérification prend dix secondes.</p>
+
+  <h2 id="tryit">Calculez-le ici</h2>
+  <p>C'est le calculateur lui-même, en direct sur cette page — la version à un seul pli de l'outil à plis multiples du site, avec le même moteur et les mêmes préréglages de matériaux. Changez n'importe quelle valeur et le flan, la valeur et la perte suivent. Il s'ouvre sur l'exemple calculé ci-dessus.</p>
+  <figure class="embed-fig">
+    <iframe src="https://jsm-metalworks.com/embed/bend-allowance/?units=mm&amp;theme=dark" width="100%" height="680" style="border:0;max-width:720px" loading="lazy" title="Bend allowance calculator by JSM Metal Works"></iframe>
+    <p><small>Sheet metal calculator by <a href="https://jsm-metalworks.com" target="_blank" rel="noopener">JSM Metal Works</a></small></p>
+  </figure>
+  <p>Vous tenez votre propre site de fabrication, de CVC ou de maker? Le même calculateur peut siéger sur vos pages de la même façon — la <a href="/fr/calculateur-de-pliage-a-integrer/">page d'intégration</a> a le code et les options. Il est gratuit, et la ligne de crédit sous lui est tout le prix.</p>
+
+  <h2 id="metals">Mêmes branches, autre métal</h2>
+  <p>Gardez le travail fixe — branches de 50 + 50, 2 mm d'épaisseur, R3, 90° — et ne changez que le préréglage de matériau. Le retrait ne bouge jamais (c'est de la géométrie pure : rayon et épaisseur), mais la valeur, la perte et le flan suivent tous K :</p>
+  <table class="mult">
+    <tr><th>Matériau</th><th>K</th><th>Valeur de pliage</th><th>Perte au pli</th><th>Flan à plat</th></tr>
+    <tr><td>Acier doux</td><td>0.440</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Inox 304</td><td>0.460</td><td>6.2</td><td>3.8</td><td>96.2</td></tr>
+    <tr><td>Aluminium 5052-H32</td><td>0.415</td><td>6.0</td><td>4.0</td><td>96.0</td></tr>
+    <tr><td>Aluminium 6061-T6</td><td>0.435</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Aluminium 6061-O</td><td>0.365</td><td>5.9</td><td>4.1</td><td>95.9</td></tr>
+  </table>
+  <p>Trois dixièmes de millimètre séparent le flan le plus long du plus court — sur des branches identiques, à rayon identique. Sur une équerre unique, personne ne le saura jamais. Sur une pièce qui doit s'ajuster à une pièce conjuguée, ou sur le quatrième pli d'un bac où les erreurs se sont additionnées dans le même sens, c'est la différence entre une pièce qui s'assemble et une pièce qu'on recoupe. Le métal est une entrée du calcul, pas un détail.</p>
+
+  <h2 id="watch">Ce qu'il faut surveiller</h2>
+  <ul>
+    <li><strong>Additionner les branches et couper ça.</strong> L'erreur de flan la plus courante qui soit. Coupez l'exemple calculé à 50 + 50 = 100 mm et la pièce sort de la presse 3.9 mm trop longue — toute la perte au pli, encore dans le métal. La perte s'enlève toujours ; c'est ce qu'elle est.</li>
+    <li><strong>Un K emprunté au mauvais métal — ou au mauvais état.</strong> « Aluminium » n'est pas un K : le tableau ci-dessus met le 6061-O à 0.365 et le 6061-T6 à 0.435, et un 0.30 générique met le flan calculé 0.4 mm trop court sur un pli. Les erreurs d'un mauvais K se répètent à l'identique sur chaque pli de la pièce, alors elles s'additionnent au lieu de se compenser.</li>
+    <li><strong>Mesurer les branches jusqu'au mauvais point.</strong> La route de la perte demande des branches extérieures jusqu'au point de moule ; la route de la valeur demande des branches jusqu'aux points de tangence. Mettez des branches tangentes dans la route de la perte et les retraits s'enlèvent deux fois — la pièce arrive trop courte d'environ deux retraits par pli. Choisissez une convention par travail et tenez-vous-y.</li>
+    <li><strong>Oublier le retrait à l'établi.</strong> Le flan peut être juste et la pièce quand même fausse : la ligne de pliage se marque à un retrait en retrait du point de moule (5.0 mm dans l'exemple), pas à la longueur de la branche. Marquez-la à 50 depuis l'extrémité et le pli commence tard, une branche longue et l'autre courte, sur un flan d'exactement la bonne longueur.</li>
+    <li><strong>Un K de tableau pour un autre rayon ou une autre méthode.</strong> K dérive avec le rapport rayon-épaisseur et avec la méthode de formage — une valeur prouvée en pliage en l'air sur un rayon généreux ne tiendra pas pour un pli serré en fond de matrice. Quand le travail compte, le coupon sur votre propre presse surclasse tout tableau, celui-ci inclus.</li>
+  </ul>
+
+  <h2 id="many">Un pli ou plusieurs</h2>
+  <p>La réponse à un seul pli est la réponse complète plus souvent que le catalogue de logiciels ne le suggère. Une équerre, une cornière simple, une attache ou un couvercle à un pli : un pli, une perte, coupez le flan. Le calculateur ci-dessus suffit, et l'exemple calculé est toute la méthode. C'est aussi le bon outil pour vérifier — chiffrer un travail, contrôler la cote de flan d'un dessin, confirmer une valeur de tableau contre votre propre rayon.</p>
+  <p>Là où il cesse de suffire, c'est le deuxième pli. Un profilé en U, un bac, une boîte : chaque pli prend sa propre perte, les plis interagissent par les branches qu'ils partagent, les directions alternent, et les rayons et les K peuvent différer pli par pli. C'est le travail de l'outil complet — il enchaîne jusqu'à vingt plis, garde un rayon et un K par pli, calibre K à partir de vos coupons d'essai, et produit le patron imprimable et le DXF. La route entre les deux est un seul toucher : le calculateur ci-dessus transporte votre pli dedans, nombres et tout.</p>
+  <p><a class="try" href="/fr/tole-a-plis-multiples/">Ouvrir le calculateur complet à plis multiples</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Qu'est-ce que la valeur de pliage, en une phrase?</h3>
+    <p>La longueur de la fibre neutre à travers le pli — l'arc de métal que le pli consomme vraiment, mesuré le long de la seule couche qui ne s'étire ni ne se comprime. Additionnez-la aux branches tangentes, ou passez par la perte depuis les branches extérieures ; les deux décrivent le même flan.</p>
+    <h3>Quelle est la différence entre la valeur de pliage et la perte au pli?</h3>
+    <p>Ce sont deux vues du même pli. La valeur s'additionne aux branches mesurées jusqu'aux points de tangence ; la perte se soustrait des branches mesurées jusqu'au point de moule. Perte = 2 × retrait − valeur, alors les deux routes s'accordent toujours — dans l'exemple calculé, 45.0 + 45.0 + 6.1 et 50 + 50 − 3.9 donnent tous deux 96.1 mm.</p>
+    <h3>Quel facteur K devrais-je utiliser?</h3>
+    <p>Commencez par le préréglage de votre matériau et de votre état réels — 0.440 pour l'acier doux, 0.460 pour l'inox 304, 0.415 pour le 5052-H32, 0.435 pour le 6061-T6, 0.365 pour le 6061-O — puis, pour un travail qui doit s'ajuster, calibrez-le : pliez un coupon du matériau réel au rayon réel sur votre presse, mesurez-le, et déduisez K de la mesure. Aucune valeur de tableau, la nôtre incluse, ne connaît votre outillage.</p>
+    <h3>Pourquoi ma pièce est-elle sortie à la mauvaise taille?</h3>
+    <p>Presque toujours l'une de trois : le flan a été coupé à la somme des branches sans aucune perte enlevée ; les branches ont été mesurées jusqu'aux points de tangence mais calculées comme des branches au point de moule (ou l'inverse), alors les retraits ont été comptés deux fois ou pas du tout ; ou le K venait d'un autre matériau, état ou rayon que le travail. La liste à surveiller ci-dessus les prend dans l'ordre.</p>
+  </div>
+
+  <p class="updated">Publié le 17 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/tole-a-plis-multiples/">Le calculateur de tôle à plis multiples</a> · <a href="/fr/calculateur-de-pliage-a-integrer/">Intégrer ce calculateur</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

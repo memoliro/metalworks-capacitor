@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Imbrication de tôles 100 % gratuite : placer les pièces sur les plaques | JSM Metal Works</title>
+<meta name="description" content="Imbrication de tôles 100 % gratuite : placez vos pièces rectangulaires sur des tôles de 3000 × 1500 ou 2500 × 1250 avec le moins de chutes. Écart de coupe, marge de bord, sens du grain, formats mixtes, matières, chutes réutilisables et DXF. Hors ligne, rien n’est envoyé.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/imbrication-toles/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest nest-plates">
+<nav class="nest-tabs" aria-label="Outils d’imbrication"><a href="/fr/imbrication-barres-tubes/">Barres et tubes</a><a href="/fr/imbrication-toles/" aria-current="page">Tôles et plaques</a><a href="/fr/imbrication-formes/">Formes réelles</a></nav>
+<h1>Imbrication de tôles et plaques</h1>
+<p class="lede">Placez les pièces dont vous avez besoin sur des tôles standard avec le moins de chutes possible. L’outil calcule combien de tôles acheter et dessine l’emplacement de chaque pièce. Gratuit, sur votre appareil, et rien n’est envoyé.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Vos tôles et vos pièces">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Réglages</h2>
+    <div class="set-grid">
+      <div><label>Unités</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="gap">Écart entre pièces (<span class="u">mm</span>)</label><input id="gap" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="margin">Marge de bord (<span class="u">mm</span>)</label><input id="margin" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Garder les chutes à partir de (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="turn-row"><label>Rotation des pièces</label><div class="seg" id="turnSeg"><button type="button" data-turn="1" aria-pressed="true">Tourner librement</button><button type="button" data-turn="0" aria-pressed="false">Garder le sens</button></div></div>
+    <p class="hint">L’écart est la largeur de coupe plus le pont que vous laissez entre les pièces. La marge de bord est la bande perdue le long de chaque bord de tôle. Une chute est gardée quand son petit côté atteint la taille à garder. Garder le sens empêche de tourner les pièces de 90°, pour une tôle brossée ou à motif.</p>
+  </div>
+  <div class="blk">
+    <h2>Tôles de stock <span class="h-note">les formats que vous pouvez acheter</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-mat">Matière</th><th class="c-dim">Longueur</th><th class="c-dim">Largeur</th><th class="c-qty">Combien</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Ajouter un format de tôle</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Laissez Combien vide pour ne pas fixer de limite. Avec deux formats, chaque tôle neuve prend le format que les pièces restantes remplissent le mieux.</p>
+  </div>
+  <div class="blk">
+    <h2>Pièces à découper</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Nom</th><th class="c-mat">Matière</th><th class="c-dim">Longueur</th><th class="c-dim">Largeur</th><th class="c-qty">Qté</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Ajouter une pièce</button><button class="btn sm" type="button" id="pasteBtn">Coller une liste</button><button class="btn sm" type="button" id="clearParts">Vider les pièces</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">Une pièce par ligne : nom, longueur x largeur, quantité, matière. Les lignes copiées d’un tableur fonctionnent aussi.</label>
+      <textarea id="pasteText" placeholder="Gousset, 250 x 150, 16, acier 10 mm&#10;Platine, 400, 400, 4&#10;300 x 120 x 10"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Ajouter ces pièces</button></div>
+    </div>
+    <p class="hint">La matière sépare les différentes tôles, par exemple de l’acier de 10 mm et de l’inox de 3 mm. Une pièce ne va que sur une tôle de sa propre matière, ou sur une tôle sans matière. Une pièce de forme s’imbrique par le rectangle qui l’entoure.</p>
+  </div>
+  <div class="blk">
+    <h2>Sur cet appareil</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Garder mes pièces et réglages sur cet appareil</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">Désactivé tant que vous ne cochez pas. Les pièces et chutes enregistrées restent dans ce navigateur et n’en sortent jamais.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Plan de découpe">
+  <h2>Plan de découpe</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>Comment fonctionne l’imbrication</h2>
+  <p>Chaque pièce est placée comme un rectangle augmenté de l’écart sur deux côtés, si bien que deux pièces voisines sont exactement à un écart l’une de l’autre et que les pièces extérieures tombent exactement sur la marge de bord. Pour chaque tôle neuve, chaque format est essayé avec plusieurs règles de placement et plusieurs ordres de pièces, et la tôle la plus remplie est gardée. Quand un format prend toutes les pièces restantes, le plus petit de ces formats l’emporte. Le plan est aussi calculé avec un seul format à la fois, et celui qui achète le moins de surface de tôle s’affiche.</p>
+  <p>Les tôles identiques sont regroupées, si bien qu’un plan se lit «&nbsp;3 &times; tôle 3000 &times; 1500 mm&nbsp;» avec un seul dessin. Sur chaque tôle, le plus grand rectangle libre est montré comme chute. Il est listé pour réemploi quand son petit côté atteint votre taille à garder.</p>
+  <h3>Peut-on imbriquer des pièces de forme&nbsp;?</h3>
+  <p>Ici, chaque pièce s’imbrique par le rectangle qui l’entoure, ce qui convient aux platines, goussets, équerres et flans. Pour les pièces rondes ou de forme, courbes et trous compris, utilisez l’<a href="/fr/imbrication-formes/">imbrication de formes</a>.</p>
+  <h3>Puis-je utiliser les chutes d’un travail précédent&nbsp;?</h3>
+  <p>Oui. Après un plan, choisissez Enregistrer ces chutes. La fois suivante, choisissez Les utiliser d’abord comme stock, et les morceaux enregistrés sont remplis avant toute tôle neuve. L’enregistrement est votre choix et reste sur cet appareil.</p>
+  <h3>Puis-je envoyer le plan à ma machine de découpe&nbsp;?</h3>
+  <p>Télécharger le DXF donne chaque plan de tôle une fois, côte à côte, avec la tôle, les pièces et la chute sur leurs propres calques, en mm ou en pouces. Vérifiez-le dans votre logiciel de FAO avant de découper, et ajoutez-y les amorces.</p>
+  <h3>Est-ce que ça marche en pieds et en pouces&nbsp;?</h3>
+  <p>Passez Unités sur in. Les tailles peuvent s’écrire 23 3/4, 4', 96 ou 1,2 m, et les formats proposés deviennent 4' &times; 8', 4' &times; 10' et 5' &times; 10'.</p>
+  <h3>Le résultat est-il exact&nbsp;?</h3>
+  <p>Le plan est une réponse pratique solide, pas la preuve de la meilleure solution possible. Avec un seul format de tôle sans limite, la page indique quand le plan utilise déjà le plus petit nombre de tôles que la surface des pièces permet. Vérifiez les tailles sur votre dessin avant de découper.</p>
+
+<p class="guide-link"><a href="/fr/imbrication-toles/guide/">Guide: Imbriquer des pièces rectangulaires sur une tôle acier</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+<script src="/nesting/plates-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/plate-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/plates.js"></script>
+</body>
+</html>

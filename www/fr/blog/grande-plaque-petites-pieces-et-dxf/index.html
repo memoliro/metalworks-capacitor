@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Une grande plaque, 220 petites pièces et des contours DXF libres sur une tôle | JSM Metal Works</title>
+<meta name="description" content="Deux cas difficiles pour l’imbrication, en vrais plans : une plaque entaillée de 2900 × 1400 et 220 petites pièces sur une tôle de 3000 × 1500 couverte à 91.3 %, et un engrenage de 240 points ouvert depuis un DXF et imbriqué six fois.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/grande-plaque-petites-pieces-et-dxf/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/grande-plaque-petites-pieces-et-dxf/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/grosse-platte-kleinteile-und-dxf/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/placa-grande-piezas-pequenas-y-dxf/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/buyuk-plaka-kucuk-parcalar-ve-dxf/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Une grande plaque, 220 petites pièces et des contours DXF libres">
+<meta property="og:description" content="Deux cas difficiles pour l’imbrication, en vrais plans : une plaque entaillée de 2900 × 1400 et 220 petites pièces sur une tôle de 3000 × 1500 couverte à 91.3 %, et un engrenage de 240 points ouvert depuis un DXF et imbriqué six fois.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/grande-plaque-petites-pieces-et-dxf/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/assets/big-plate-small-parts.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Une grande plaque, 220 petites pièces et des contours DXF libres",
+  "description": "Deux cas difficiles pour l’imbrication, en vrais plans : une plaque entaillée de 2900 × 1400 et 220 petites pièces sur une tôle de 3000 × 1500 couverte à 91.3 %, et un engrenage de 240 points ouvert depuis un DXF et imbriqué six fois.",
+  "image": "https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/assets/big-plate-small-parts.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "fr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/grande-plaque-petites-pieces-et-dxf/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Comment ça marche · 23 décembre 2026 · 4 min de lecture</p>
+  <h1>Une grande plaque, 220 petites pièces et des contours DXF libres</h1>
+  <p class="lede">Deux choses piègent les outils d’imbrication : des pièces de tailles très différentes dans un même travail, et des contours de centaines de points. Les deux sont arrivées pendant les essais de l’<a href="/fr/imbrication-formes/">imbrication de formes</a> gratuite. Voici les vrais plans, avec les cotes saisies.</p>
+
+  <figure>
+    <img src="/blog/mixed-sizes-and-dxf-nesting/assets/big-plate-small-parts.png?v=2" alt="Une plaque entaillée de 2900 par 1400 mm qui remplit une tôle de 3000 par 1500 mm, avec 200 petites pièces dans l’entaille et le long du bord haut, et 20 languettes en haut à gauche — imbrication de tôles" width="648" height="415" fetchpriority="high">
+    <figcaption>Une plaque entaillée de 2900 × 1400 mm, 200 petites pièces de 30 × 20 mm et 20 languettes de 300 × 8 mm, toutes sur une tôle de 3000 × 1500 mm : couverte à 91.3 %. Les petites pièces remplissent l’entaille et la bande au-dessus de la plaque.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#scale">Une grande plaque et 220 petites pièces</a></li>
+    <li><a href="#why">Pourquoi les tailles mélangées sont difficiles</a></li>
+    <li><a href="#dxf">Un engrenage de 240 points depuis un DXF</a></li>
+    <li><a href="#rules">Ce qu’il faut à un DXF</a></li>
+    <li><a href="#own">Apporter vos propres pièces</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="scale">Une grande plaque et 220 petites pièces</h2>
+  <p>Le travail de l’image du haut : <strong>1 plaque de 2900 × 1400 mm avec une entaille dans un bord, 200 pièces de 30 × 20 mm et 20 languettes de 300 × 8 mm, sur une tôle de 3000 × 1500 mm, écart 2 mm, quarts de tour.</strong></p>
+  <div class="sum">Résultat : <strong>les 221 pièces sur 1 tôle, couverte à 91.3 %.</strong><br>
+  La grande plaque prend la tôle. Les 200 petites pièces remplissent l’entaille et la bande de 98 mm en haut. Les languettes sont couchées le long du bord haut. Il reste une bande de 98 × 1500 mm au bout de la tôle : 3000 − 2900 − l’écart de 2 mm.</div>
+  <p>C’est ce qu’on ferait à la main avec une platine entaillée et un sac de petites pattes : poser la platine, puis remplir les vides autour avec le petit. L’outil y est arrivé tout seul.</p>
+
+  <h2 id="why">Pourquoi les tailles mélangées sont difficiles</h2>
+  <p>Un outil d’imbrication doit décider quelle pièce va où en premier. Posez les petites d’abord, et elles peuvent s’éparpiller sur la tôle sans laisser de place à la grande. Posez la grande d’abord, et les petites doivent trouver les restes, y compris des recoins comme l’intérieur d’une entaille.</p>
+  <p>Cet outil place les pièces depuis un bout de la tôle, pour que la bande libre reste à l’autre bout comme chute utilisable, vérifie chaque position sur les contours réels, et essaie d’autres ordres de pièces pendant quelques secondes. Il montre ensuite le plan qui achète le moins de tôle. Dans cet essai, le plan gagnant couche la plaque sur la tôle et case toutes les petites pièces autour.</p>
+
+  <h2 id="dxf">Un engrenage de 240 points depuis un DXF</h2>
+  <p>Le second essai porte sur la forme plutôt que sur le mélange. Un contour d’engrenage dessiné en CAO et enregistré en DXF, <strong>de 579.8 mm de diamètre avec 240 points sur son contour, 6 exemplaires sur une tôle de 2000 × 1500 mm, écart 5 mm, tout angle.</strong></p>
+  <figure>
+    <img src="/blog/mixed-sizes-and-dxf-nesting/assets/dxf-gear.png?v=2" alt="Six contours d’engrenage de 579.8 mm, imbriqués en trois colonnes décalées sur une tôle de 2000 par 1500 mm, avec une chute de 402.2 par 1500 mm à droite" width="648" height="580" loading="lazy" decoding="async">
+    <figcaption>Six engrenages d’un même DXF, chacun avec ses 240 points de contour. La colonne du milieu est décalée d’un demi-engrenage, calée entre ses voisines. Une chute de 402.2 × 1500 mm est gardée au bout.</figcaption>
+  </figure>
+  <p>Deux choses comptent ici. D’abord, le contour n’est pas simplifié : les 240 points de chaque engrenage passent, donc ce qui est imbriqué est ce qui a été dessiné. Ensuite, les colonnes décalées. En carrés de 579.8 mm, six engrenages tiennent aussi sur une tôle, trois en long et deux en large, mais ils prennent 3 × 579.8 + 2 × 5 = 1 749.4 mm de la longueur et laissent une bande d’environ 250 mm. Selon leur contour réel, la colonne du milieu descend entre les autres, le travail finit plus tôt, et la chute fait <strong>402.2 mm</strong> de large.</p>
+
+  <h2 id="rules">Ce qu’il faut à un DXF</h2>
+  <ul>
+    <li><strong>Des contours fermés.</strong> Chaque contour fermé devient une pièce. Les trous à l’intérieur restent des trous, où d’autres pièces peuvent se loger.</li>
+    <li><strong>Les formes libres passent.</strong> Courbes, dents, entailles et formes irrégulières arrivent telles que dessinées, avec leurs points intacts.</li>
+    <li><strong>Pas de huit.</strong> Un contour qui se recoupe, ou qui n’a pas d’aire, est mis de côté et nommé sous le plan, pour que vous sachiez lequel corriger.</li>
+  </ul>
+
+  <h2 id="own">Apporter vos propres pièces</h2>
+  <p>Cliquez sur Ouvrir un DXF dans l’<a href="/fr/imbrication-formes/">imbrication de formes</a>, ou déposez le fichier sur le panneau des pièces. Vous pouvez mêler des pièces DXF, des pièces envoyées depuis n’importe quel outil de développé Metalworks (Exporter, puis Envoyer à l’imbrication de tôles) et des rectangles, disques et bagues saisis par cotes. Si la page est déjà ouverte dans un autre onglet, les pièces envoyées s’y ajoutent : un travail entier peut se rassembler depuis plusieurs outils.</p>
+  <p>Quand le plan est bon, Télécharger le DXF donne chaque tôle avec les contours de coupe, les lignes de pliage et la chute sur leurs propres calques. Vérifiez-le dans votre logiciel de FAO avant de couper. Le <a href="/fr/imbrication-formes/guide/">guide</a> déroule un exemple complet.</p>
+  <p><a class="try" href="/fr/imbrication-formes/">Ouvrir l’imbrication de formes</a></p>
+  <p>D’autres résultats des mêmes essais : <a href="/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/">pourquoi le contour réel bat le rectangle</a>, <a href="/fr/blog/imbriquer-des-pieces-dans-les-trous/">imbriquer des pièces dans les trous</a>, et <a href="/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/">comment l’outil a été testé</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Mon DXF est-il envoyé quelque part ?</h3>
+  <p>Non. Le fichier est lu sur votre appareil et n’en sort jamais.</p>
+  <h3>Faut-il l’imbrication de formes pour des rectangles ?</h3>
+  <p>Non. Si toutes les pièces sont des rectangles, l’<a href="/fr/imbrication-toles/">imbrication de tôles et plaques</a> est plus simple et donne la même réponse.</p>
+  <h3>Combien de temps prend un gros travail ?</h3>
+  <p>Le premier plan s’affiche vite, puis la page essaie d’autres ordres de pièces pendant quelques secondes et le remplace si elle trouve mieux.</p>
+  </section>
+
+  <p class="updated">Publié le 23 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/imbrication-formes/">L’imbrication de formes</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

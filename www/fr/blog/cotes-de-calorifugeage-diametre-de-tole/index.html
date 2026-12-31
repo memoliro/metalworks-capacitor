@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Cotes de calorifugeage : comment le diamètre de la tôle de protection est calculé | JSM Metal Works</title>
+<meta name="description" content="Le diamètre de la tôle de protection est le diamètre du tube plus deux fois l'épaisseur d'isolant. La règle, un exemple travaillé en entier (Ø350 + 25 mm → Ø400 de tôle de protection, 1,276.6 mm de largeur de coupe), les bagues d'extrémité, et les cotes qui ne grandissent pas.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/cotes-de-calorifugeage-diametre-de-tole/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/cotes-de-calorifugeage-diametre-de-tole/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/ummantelung-masse-manteldurchmesser/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/medidas-de-revestimiento-y-diametro-de-chaqueta/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kaplama-olculeri-ve-ceket-capi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Cotes de calorifugeage : comment le diamètre de la tôle de protection est calculé">
+<meta property="og:description" content="Diamètre de la tôle de protection = diamètre du tube + 2 × épaisseur d'isolant. Une règle, un exemple travaillé en entier, et la liste de ce qui ne grandit pas : longueurs, positions, rayons et angles.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/cotes-de-calorifugeage-diametre-de-tole/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png">
+<meta property="article:published_time" content="2026-12-19">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cotes de calorifugeage : comment le diamètre de la tôle de protection est calculé",
+  "description": "Le diamètre de la tôle de protection est le diamètre du tube plus deux fois l'épaisseur d'isolant. La règle, un exemple travaillé en entier (Ø350 + 25 mm → Ø400 de tôle de protection, 1,276.6 mm de largeur de coupe), les bagues d'extrémité, et les cotes qui ne grandissent pas.",
+  "image": "https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+
+  <p class="post-meta">Depuis l'atelier · 19 décembre 2026 · 4 min de lecture</p>
+  <h1>Cotes de calorifugeage : comment le diamètre de la tôle de protection est calculé</h1>
+  <p class="lede">Chaque erreur de calorifugeage que j'ai vue — les miennes comprises — était la même erreur : une tôle de protection coupée à la dimension du tube, ou majorée de l'épaisseur d'isolant une fois au lieu de deux. La tôle de protection ne repose pas sur le tube. Elle repose sur l'<em>extérieur de l'isolant</em>, et chaque cote du travail découle de ce seul fait. Cet article donne la règle, travaille un exemple en entier, puis dresse la liste des cotes qui ne <strong>grandissent</strong> pas — parce que savoir lesquelles sont lesquelles, c'est l'essentiel du métier.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png?v=2" alt="Le calculateur de cylindre en mode Calorifugeage : le patron à plat pour un tube de 350 mm avec 25 mm d'isolant et 700 mm de longueur, développé au diamètre majoré de 400 mm en un rectangle de 1256.6 par 700 mm avec des lignes de pliage numérotées" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>L'exemple travaillé en patron : tube de Ø350, isolant de 25 mm, 700 mm de long. En mode Calorifugeage, l'outil Cylindre développe la tôle de protection au Ø400 majoré — une circonférence de 1,256.6 mm — et le recouvrement s'ajoute quand la tôle de protection est coupée, pour une largeur de coupe de 1,276.6 mm.</figcaption>
+  </figure>
+
+  <nav class="post-toc"><b>Sommaire</b><ol>
+    <li><a href="#one-rule">La seule règle</a></li>
+    <li><a href="#worked">L'exemple travaillé, en entier</a></li>
+    <li><a href="#rings">Bagues d'extrémité et couvercles</a></li>
+    <li><a href="#not-grow">Ce qui ne grandit pas</a></li>
+    <li><a href="#laps">Recouvrements, bourrelets et vis</a></li>
+    <li><a href="#both-ways">Travaillé des deux façons — les outils</a></li>
+  </ol></nav>
+
+  <h2 id="one-rule">La seule règle</h2>
+  <p>L'isolant enveloppe le tube de <strong>tous côtés</strong>. Un tube de diamètre <strong>D</strong> avec un isolant de <strong>t</strong> d'épaisseur présente une surface cylindrique de diamètre <strong>D + 2t</strong> — le diamètre du tube plus l'épaisseur d'isolant du côté proche et du côté éloigné. Ce diamètre majoré est le <strong>diamètre de la tôle de protection</strong>, et c'est le diamètre sur lequel la tôle de protection est développée :</p>
+  <div class="sum">
+    Diamètre de la tôle de protection = diamètre du tube + 2 &times; épaisseur d'isolant.
+  </div>
+  <p>C'est sur le « deux fois » que les travaux se trompent. Majorer de l'épaisseur une seule fois — D + t — est le glissement naturel, et il produit une tôle de protection trop petite d'une épaisseur tout autour : elle ne se fermera pas, et le joint ne se rencontrera pas. Si vous ne retenez qu'une phrase de cet article, retenez celle-ci : <strong>l'isolant est des deux côtés du tube, alors il entre deux fois dans le calcul</strong>.</p>
+  <p>Tout ce qui est rond dans le travail obéit à la même règle, parce que tout ce qui est rond repose sur le même ensemble :</p>
+  <ul>
+    <li>Un piquage de Ø200 sur le même travail se calorifuge à Ø250.</li>
+    <li>Une réduction de Ø350 à Ø200 se calorifuge de Ø400 à Ø250 — les deux extrémités majorées, de la même quantité.</li>
+    <li>Un coude en Ø350 se calorifuge comme un coude en Ø400, sur le <strong>même rayon d'axe</strong> — le rayon se mesure jusqu'au centre du tube, et le centre ne se déplace pas. Seul le tube devient plus gros.</li>
+  </ul>
+
+  <h2 id="worked">L'exemple travaillé, en entier</h2>
+  <p>Le travail le plus simple qui soit : un parcours droit de <strong>tube Ø350</strong>, <strong>700 mm</strong> de celui-ci à couvrir, avec <strong>25 mm</strong> d'isolant.</p>
+  <div class="sum">
+    Diamètre de la tôle de protection = 350 + 2 &times; 25 = <strong>400&nbsp;mm</strong>.<br>
+    Circonférence à la tôle de protection = &pi; &times; 400 = <strong>1,256.6&nbsp;mm</strong>.<br>
+    Ajoutez le recouvrement du joint — un joint à recouvrement de 20&nbsp;mm : largeur de coupe = 1,256.6 + 20 = <strong>1,276.6&nbsp;mm</strong>.<br>
+    Longueur de coupe = <strong>700 mm</strong> — les longueurs ne grandissent pas (voir ci-dessous).
+  </div>
+  <p>Le flan de la tôle de protection est donc un rectangle <strong>1,276.6 &times; 700&nbsp;mm</strong>, roulée à Ø400 et fermée sur le recouvrement. C'est exactement ce que font les outils de ce site en mode Calorifugeage : vous entrez la dimension du tube et l'épaisseur d'isolant, et chaque cote du travail est majorée par la règle avant que le patron soit développé. Essayez-le sur le simple <a href="/fr/cylindres/cylindre-droit/">outil Cylindre</a>: entrez Ø350, réglez le mode à Calorifugeage, réglez Isolant à 25, et le patron sort à la circonférence de Ø400 — le calcul ci-dessus, dessiné.</p>
+
+  <h2 id="rings">Bagues d'extrémité et couvercles</h2>
+  <p>Là où un parcours se termine — à une bride, une vanne, la fin de l'isolant — la face d'extrémité de l'isolant est fermée par une bague plate (un anneau) de calorifugeage, ou par un couvercle bombé sur les plus grandes dimensions. Les cotes de la bague viennent du même ensemble, lues sur les deux surfaces qu'elle couvre :</p>
+  <div class="sum">
+    Diamètre extérieur de la bague = le diamètre de la tôle de protection (D + 2t).<br>
+    Diamètre intérieur de la bague = le diamètre du tube (D).
+  </div>
+  <p>Pour l'exemple travaillé : une bague de <strong>Ø400 à l'extérieur, Ø350 à l'intérieur</strong> — un anneau de 25 mm de large, exactement l'épaisseur d'isolant, comme il se doit : la bague couvre la face d'extrémité de l'isolant et rien d'autre. Les outils dessinent et coupent ces bagues comme partie du travail en mode Calorifugeage ; une bague travaillée du diamètre de la tôle de protection sur les deux bords, ou du diamètre du tube sur les deux bords, est la même erreur d'une couche en miniature.</p>
+
+  <h2 id="not-grow">Ce qui ne grandit pas</h2>
+  <p>La règle fait grandir les <strong>diamètres</strong> — les cotes mesurées en travers de l'ensemble. Les cotes mesurées <em>le long</em> du tube, et les cotes qui appartiennent à la géométrie propre du tube, restent exactement telles qu'entrées :</p>
+  <ul>
+    <li><strong>Les longueurs le long du tube.</strong> Un parcours de 700 mm a besoin d'une tôle de protection de 700 mm (plus la surlongueur d'extrémité que le détail demande). L'isolant n'ajoute rien le long de l'axe.</li>
+    <li><strong>Les hauteurs et les positions.</strong> La hauteur d'un piquage au-dessus du tube principal, la position d'un trou le long du parcours — inchangées. Le trou devient <em>plus large</em> (il est ouvert pour le piquage majoré), mais il ne devient pas <em>plus long</em>, et il ne se déplace pas.</li>
+    <li><strong>Le rayon d'axe d'un coude.</strong> Le coude tourne autour du même centre ; le tube dessus est plus gros, le trajet est le même.</li>
+    <li><strong>Les angles.</strong> Un piquage à 90° reste un piquage à 90° à toute épaisseur d'isolant. Les angles ne grandissent jamais.</li>
+  </ul>
+
+  <figure>
+    <img src="/blog/cladding-sizes-jacket-diameter/trunk-pattern.png?v=2" alt="Le calculateur tube à tube, variante Tube principal en mode Calorifugeage : le patron de la tôle de protection du tube principal de 1256.6 par 700 mm pour un tube principal de 350 mm avec 25 mm d'isolant, avec le trou pour le piquage majoré de 250 mm ouvert dedans et les lignes de pliage s'arrêtant au trou" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Majoré en travers, inchangé en long : la tôle de protection du tube principal pour un tube principal de Ø350 avec 25 mm d'isolant est développée sur le Ø400 majoré — 1,256.6 mm de large — et reste à 700 mm de long. Le trou du piquage est ouvert au Ø250 majoré, dans la même position qu'il tient sur le tube nu.</figcaption>
+  </figure>
+
+  <h2 id="laps">Recouvrements, bourrelets et vis</h2>
+  <p>Les surlongueurs qui ferment et raidissent la tôle de protection ne sont pas <strong>grandissent</strong> majorées non plus — elles appartiennent à la tôle, pas à l'ensemble. Un recouvrement de joint de 20 mm fait 20 mm sur une tôle de protection de Ø100 comme sur une de Ø1000 ; le recouvrement de l'exemple travaillé ci-dessus s'ajoute après la majoration, à sa pleine valeur, sans être majoré avec le diamètre. Il en va de même des bourrelets roulés dans les bords d'un tronçon droit pour le raidir, et de l'espacement des vis le long d'un joint : des détails de tôle, réglés par la tôle et par la pratique de l'atelier, identiques dans les deux modes.</p>
+  <p>Dans les outils, le joint se règle sur le travail en mode Tôlerie : choisissez le type de joint et la surlongueur de recouvrement et les cotes de tôle les portent. En mode Calorifugeage, le patron reste la tôle de protection nette aux cotes majorées, et le recouvrement s'ajoute quand la tôle de protection est coupée, comme dans l'exemple travaillé — la majoration change les cotes, jamais la logique de jointage.</p>
+
+  <figure>
+    <img src="/blog/cladding-sizes-jacket-diameter/reducer-3d.png?v=2" alt="Le calculateur de réduction concentrique en mode Calorifugeage, vue 3D : une réduction de 350 à 200 mm avec 25 mm d'isolant et 300 mm de hauteur, la tôle de protection dorée par-dessus l'anneau d'isolant jaune à l'extrémité ouverte" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Les deux extrémités grandissent par la même règle : la tôle de protection de la réduction court de Ø400 à la grande extrémité à Ø250 à la petite extrémité — Ø350 → Ø400, Ø200 → Ø250 — par-dessus 25 mm d'isolant.</figcaption>
+  </figure>
+
+  <h2 id="both-ways">Travaillé des deux façons — les outils</h2>
+  <p>Chaque calculateur de ce site qui porte le mode <strong>Calorifugeage</strong> fait ce calcul pour vous : entrez une fois les dimensions du tube et l'épaisseur d'isolant, et le dessin, la vue 3D et le patron à plat sortent tous aux cotes de la tôle de protection — la majoration appliquée à chaque diamètre, aux trous, aux tranches et aux bagues, et à rien d'autre. Les <a href="/fr/coudes-segmentes/coude-segmente-rond/">coude segmenté</a>, le <a href="/fr/coudes-a-onglets/coude-a-onglets-90/">coude à onglets</a>, le <a href="/fr/te-de-tube/">té de tube</a> et le <a href="/fr/cones-et-reductions/reduction-concentrique/">réductions</a> fonctionnent tous ainsi. Si vous arrivez là-dessus à froid, <a href="/fr/blog/qu-est-ce-que-le-calorifugeage/">Qu'est-ce que le calorifugeage?</a> sépare les couches elles-mêmes ; et <a href="/fr/blog/couper-le-calorifugeage-coudes-tes-reductions/">Couper le calorifugeage</a> emmène les cotes majorées dans les formes — jeux de tranches, trous de tés et tôles de protection de réductions.</p>
+
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

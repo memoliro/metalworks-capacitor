@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Formule de développement du cône — la méthode des lignes radiales, calculée en entier | JSM Metal Works</title>
+<meta name="description" content="Le développement par lignes radiales d'un tronc de cône : trouver l'apex, la génératrice, les deux rayons du secteur et l'angle du secteur, avec les contrôles d'arcs — une réduction de Ø 500 à Ø 250, de 400 de haut, calculée en entier.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/formule-de-developpement-du-cone/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/formule-de-developpement-du-cone/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/kegel-abwicklung-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/formula-del-desarrollo-de-cono/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/koni-acinim-formulu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Formule de développement du cône — méthode des lignes radiales">
+<meta property="og:description" content="Le développement par lignes radiales d'un tronc de cône : l'apex, la génératrice, les rayons et l'angle du secteur, et les contrôles d'arcs — de Ø 500 à Ø 250, de 400 de haut, calculé en entier.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/formule-de-developpement-du-cone/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Formule de développement du cône — méthode des lignes radiales",
+  "description": "Le développement par lignes radiales d'un tronc de cône : trouver l'apex, la génératrice, les deux rayons du secteur et l'angle du secteur, avec les contrôles d'arcs — une réduction de Ø 500 à Ø 250, de 400 de haut, calculée en entier.",
+  "image": "https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/formule-de-developpement-du-cone/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Depuis l'établi · 18 décembre 2026 · 6 min de lecture</p>
+  <h1>Formule de développement du cône — méthode des lignes radiales</h1>
+  <p class="lede">Chaque cône, entier ou tronqué, se développe en un morceau de cercle. C'est toute la promesse de la méthode des lignes radiales : trouver l'apex d'où le cône vient, tracer deux arcs depuis lui, et le secteur entre eux s'enroule en le tronc sans étirement et sans forcer. Cet article calcule la formule pas à pas et termine une réduction en entier.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/cone-development-formula/cone-diagram.png?v=2" alt="Le dessin du calculateur du tronc de cône calculé : vue de face du diamètre 500 au diamètre 250, de 400 mm de haut, et la vue en plan avec les deux cercles — patron à plat de tôlerie" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Le travail calculé tel que le calculateur lui-même le dessine — face et plan : de Ø 500 à Ø 250, de 400 mm de haut. Le patron à plat ci-dessous est le secteur propre du calculateur pour le même travail.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#frustum">Le tronc fait partie d'un cône complet</a></li>
+    <li><a href="#formula">La formule, pas à pas</a></li>
+    <li><a href="#worked">Un cône calculé en entier</a></li>
+    <li><a href="#marking">Le traçage</a></li>
+    <li><a href="#watch">Ce qu'il faut surveiller</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="frustum">Le tronc fait partie d'un cône complet</h2>
+  <p>Un tronc de cône — un tronc — est ce qui reste quand le haut d'un cône complet est coupé parallèlement à sa base. Le travail de la tôle le rencontre constamment : réductions, trémies, manchons coniques, toute pièce qui change de diamètre tout en restant ronde et à côtés droits. La coupe enlève la pointe, mais elle n'enlève pas la géométrie. Prolongez les côtés inclinés et ils se rencontrent toujours à l'apex d'origine, à une hauteur définie au-dessus de la grande extrémité.</p>
+  <p>Cet apex est la clé du développement. Chaque ligne le long du côté d'un cône passe par lui, et c'est pourquoi le tracé de cône s'appelle la <strong>méthode des lignes radiales</strong> : dans le patron à plat, toutes ces lignes de côté rayonnent depuis le point d'apex. Un point à une distance fixe le long de la pente reste à une distance fixe de l'apex une fois déroulé, alors chaque bord circulaire du cône devient un arc de cercle dans le patron, centré sur l'apex.</p>
+  <p>Un cône complet se développe donc en un secteur simple — un coin de disque. Un tronc se développe comme le même secteur avec un secteur plus petit et semblable enlevé de sa pointe : un secteur annulaire, borné par deux arcs et deux bords radiaux droits. Tout dans la formule existe pour dimensionner cette seule forme.</p>
+
+  <h2 id="formula">La formule, pas à pas</h2>
+  <p>Prenez le grand diamètre comme <strong>D1</strong>, le petit diamètre comme <strong>D2</strong>, et la hauteur verticale comme <strong>H</strong>. Quatre étapes produisent tout le patron.</p>
+  <p><strong>1. Génératrice.</strong> Le côté descend de D1 à D2 sur la hauteur H, alors son retrait radial est (D1 − D2) ÷ 2. La génératrice — la vraie longueur du côté — est l'hypoténuse : s = √(H² + ((D1 − D2) ÷ 2)²). C'est elle, et non la hauteur verticale, qui est la longueur qui apparaît dans le patron.</p>
+  <p><strong>2. Hauteur du sommet.</strong> Par les triangles semblables, l'apex se tient à H × D1 ÷ (D1 − D2) au-dessus de la grande extrémité. Le même rapport met à l'échelle chaque longueur mesurée le long de la pente.</p>
+  <p><strong>3. Les deux rayons.</strong> Le rayon extérieur du patron est la distance inclinée de l'apex à la grande extrémité : R = s × D1 ÷ (D1 − D2). Le rayon intérieur est la distance inclinée de l'apex à la petite extrémité : r = s × D2 ÷ (D1 − D2). Comme contrôle, R − r doit égaler la génératrice s — le côté du tronc est la partie du côté du cône complet entre les deux arcs.</p>
+  <p><strong>4. Angle du secteur.</strong> L'arc extérieur du patron est la grande circonférence, π × D1, enroulée autour d'un cercle de rayon R. L'angle du secteur est donc 360° × D1 ÷ (2 × R) — ou, en mots, la circonférence divisée par le rayon, convertie en degrés. Aucun autre angle du travail n'est l'angle du secteur ; en particulier, ce n'est pas l'angle d'apex du cône, et confondre les deux est l'erreur de tracé de cône la plus courante qui soit.</p>
+
+  <h2 id="worked">Un cône calculé en entier</h2>
+  <p>Le travail : un tronc de cône de <strong>Ø 500</strong> à la grande extrémité à <strong>Ø 250</strong> à la petite extrémité, <strong>400 mm</strong> de haut, en <strong>0.8 mm</strong> de tôle avec les cotes sur la <strong>surface moyenne</strong>. Calculé par la formule :</p>
+  <div class="sum">
+    Génératrice = √(400² + ((500 − 250) ÷ 2)²) = √(160,000 + 15,625) = <strong>419.1 mm</strong>.<br>
+    Hauteur du sommet = 400 × 500 ÷ (500 − 250) = <strong>800.0 mm</strong>.<br>
+    Rayon extérieur R = 419.1 × 500 ÷ 250 = <strong>838.2 mm</strong>.<br>
+    Rayon intérieur r = 419.1 × 250 ÷ 250 = <strong>419.1 mm</strong> — et 838.2 − 419.1 = 419.1, la génératrice, comme il se doit.<br>
+    Angle du secteur = 360 × 500 ÷ (2 × 838.2) = <strong>107.4°</strong>.
+  </div>
+  <p>Entrez le même travail dans le <a href="/fr/cones-et-reductions/tronc-de-cone/">calculateur de cône</a> et il retourne exactement ces chiffres, avec les contrôles qui prouvent le secteur avant qu'aucun métal soit coupé : l'arc extérieur mesure <strong>1,570.8 mm = π × 500</strong>, l'arc intérieur <strong>785.4 mm = π × 250</strong>, le demi-angle à l'apex est de 17.4°, et la surface latérale nette est de <strong>0.4937 m²</strong>. Les contrôles d'arcs sont le verdict propre du développement — un secteur dont les arcs sont les deux circonférences ne peut pas s'enrouler en autre chose que les deux diamètres pour lesquels il a été fait.</p>
+  <p>Pour marquer les points autour du secteur, le tableau des ordonnées du calculateur fait avancer les arcs et l'angle ensemble :</p>
+  <table class="mult">
+    <tr><th>Position</th><th>Arc extérieur</th><th>Arc intérieur</th><th>Angle</th></tr>
+    <tr><td>0%</td><td>0.0</td><td>0.0</td><td>0.0°</td></tr>
+    <tr><td>25%</td><td>392.7</td><td>196.3</td><td>26.8°</td></tr>
+    <tr><td>50%</td><td>785.4</td><td>392.7</td><td>53.7°</td></tr>
+    <tr><td>75%</td><td>1,178.1</td><td>589.0</td><td>80.5°</td></tr>
+    <tr><td>100%</td><td>1,570.8</td><td>785.4</td><td>107.4°</td></tr>
+  </table>
+  <p>Une distinction compte avant que ces chiffres nets deviennent un flan. Le calcul fait pour ce travail portait son <strong>recouvrement de 5 mm</strong> standard sur les quatre côtés, et le recouvrement appartient à l'extérieur des lignes du secteur net : avec le recouvrement inclus, l'encombrement du flan est de <strong>1,358.9 × 599.0 mm</strong>, sa surface <strong>0.5097 m²</strong>, et sa longueur de coupe <strong>3,234.3 mm</strong>. Citez le secteur net quand vous vérifiez la géométrie ; citez le flan avec recouvrement quand vous commandez ou coupez la tôle.</p>
+  <figure>
+    <img src="/blog/cone-development-formula/cone-pattern.png?v=2" alt="Le patron à plat du calculateur pour le cône calculé : un flan en secteur de 1,358.9 par 599.0 mm avec le recouvrement de 5 mm dessiné en tirets autour du secteur net" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Le patron à plat du calculateur pour ce travail, recouvrement inclus : le flan mesure 1,358.9 × 599.0 mm, avec le recouvrement de 5 mm dessiné comme la surlongueur en tirets. À l'intérieur du recouvrement se tient le secteur net calculé ci-dessus — R 838.2 mm, r 419.1 mm, 107.4° — dont les arcs sont les deux circonférences, 1,570.8 et 785.4 mm.</figcaption>
+  </figure>
+  <p><a class="try" href="/fr/cones-et-reductions/tronc-de-cone/">Ouvrir le calculateur de cône</a></p>
+
+  <h2 id="marking">Le traçage</h2>
+  <p>Marquez le point d'apex et réglez un compas à verge au rayon extérieur, 838.2 mm. Tracez l'arc extérieur. Sans bouger l'apex, réglez le compas à verge au rayon intérieur, 419.1 mm, et tracez l'arc intérieur. Dessinez les deux bords radiaux à l'angle du secteur, 107.4°, et le corps net du tronc est sur la tôle.</p>
+  <p>Si l'angle est malcommode à régler, travaillez plutôt à partir de l'arc : faites marcher un ruban le long de l'arc extérieur et fermez le secteur quand il mesure 1,570.8 mm. Les notes de traçage du calculateur donnent les deux routes et les deux contrôles — avant de couper, l'arc intérieur doit mesurer 785.4 mm et les bords radiaux 419.1 mm, la génératrice. Une erreur à l'apex ou dans un rayon apparaît dans ces mesures pendant qu'elle est encore au crayon, pas après que la pièce est roulée.</p>
+  <p>Sur les grands travaux, l'apex peut tomber complètement hors de la tôle. La géométrie s'en moque : prolongez le compas à verge, travaillez à partir d'une latte épinglée à la vraie position de l'apex hors du bord de la tôle, ou disposez le secteur à partir du tableau des ordonnées. Ce qui ne peut pas se faire, c'est de déplacer l'apex pour la commodité — chaque arc et chaque ligne radiale du patron se mesure depuis ce seul point.</p>
+
+  <h2 id="watch">Ce qu'il faut surveiller</h2>
+  <ul>
+    <li><strong>Utiliser la hauteur verticale comme génératrice.</strong> Sur ce travail, c'est 400 à la place de 419.1 — chaque rayon rétrécit en proportion, et la pièce roulée sort petite aux deux extrémités. Le côté du cône est l'hypoténuse, toujours.</li>
+    <li><strong>Confondre l'angle du secteur avec l'angle du cône.</strong> Le demi-angle du cône ici est de 17.4° ; l'angle du secteur est de 107.4°. Tracez 17.4° de secteur et vous avez fait un coin étroit qui s'enroule en une pointe, pas en une réduction.</li>
+    <li><strong>Traiter un tronc comme un secteur simple.</strong> Oubliez l'arc intérieur et le flan inclut le haut manquant du cône — 419.1 mm de rayon supplémentaire tout autour. Le patron d'un tronc de cône est un secteur avec le milieu enlevé.</li>
+    <li><strong>Compter le recouvrement deux fois — ou pas du tout.</strong> Le secteur net est la surface finie. Le recouvrement s'ajoute à l'extérieur de ses lignes, une fois, là où le joint en a besoin. Le recouvrement de 5 mm du travail calculé est la différence entre la surface nette de 0.4937 m² et le flan de 0.5097 m².</li>
+    <li><strong>Mélanger les diamètres intérieur, extérieur et moyen.</strong> La formule met tout à l'échelle à partir des deux diamètres, alors une erreur de base se met à l'échelle aussi. Cet exemple est sur la surface moyenne d'un bout à l'autre ; choisissez une base pour le travail et gardez-la.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Qu'est-ce qui change pour un cône complet sans troncature?</h3>
+    <p>Le petit diamètre devient zéro, le rayon intérieur devient zéro, et le patron est un secteur simple : rayon égal à la génératrice complète, angle 360° × D ÷ (2 × génératrice). C'est la même formule avec l'arc intérieur rétréci jusqu'au point d'apex.</p>
+    <h3>Une réduction concentrique se développe-t-elle de la même façon?</h3>
+    <p>Oui — une réduction concentrique est un tronc : deux extrémités rondes sur un même axe, jointes par un cône droit. La méthode des lignes radiales est son développement, et la même famille de calculateurs la couvre. Une réduction excentrique, dont les extrémités sont décalées, est une surface différente et un tracé différent.</p>
+    <h3>Pourquoi l'arc extérieur doit-il égaler la circonférence exactement?</h3>
+    <p>Parce que le roulage n'étire ni ne comprime le bord. La grande extrémité du cône fini est un cercle de Ø 500, dont le bord mesure π × 500 = 1,570.8 mm. L'arc à plat qui le devient doit mesurer la même chose, sinon la pièce roulée ne peut pas se fermer sur Ø 500.</p>
+    <h3>Quelle taille un cône peut-il atteindre avant que la méthode de l'apex cesse de fonctionner?</h3>
+    <p>La géométrie n'a pas de limite de taille ; l'établi, oui. Quand l'apex tombe au-delà de la tôle ou de la portée du compas à verge, disposez le secteur à partir d'ordonnées calculées au lieu de le tracer à l'arc, et gardez les contrôles d'arcs — ils ne dépendent pas de la façon dont les lignes ont été dessinées.</p>
+  </div>
+
+  <p class="updated">Publié le 18 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/cones-et-reductions/tronc-de-cone/">Le calculateur de cône</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Optimiseur de liste de coupe pour barres et tubes : moins de barres, moins de chutes | JSM Metal Works</title>
+<meta name="description" content="Comment l’imbrication gratuite de barres et tubes transforme une liste de coupe en liste d’achat et en plan : trait de scie, équerrage, chutes à garder, deux vrais travaux, barres de 6 m et 7.5 m mêlées, profils séparés et exports.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/optimiser-liste-de-coupe-barres-et-tubes/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/optimiser-liste-de-coupe-barres-et-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/stangen-und-rohre-zuschnittliste-optimieren/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/optimizador-lista-de-corte-barras-y-tubos/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/cubuk-ve-boru-kesim-listesi-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Optimiseur de liste de coupe pour barres et tubes : comment l’imbrication de barres planifie chaque coupe">
+<meta property="og:description" content="Comment l’imbrication gratuite de barres et tubes transforme une liste de coupe en liste d’achat et en plan : trait de scie, équerrage, chutes à garder, deux vrais travaux, barres de 6 m et 7.5 m mêlées, profils séparés et exports.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/optimiser-liste-de-coupe-barres-et-tubes/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Optimiseur de liste de coupe pour barres et tubes : comment l’imbrication de barres planifie chaque coupe",
+  "description": "Comment l’imbrication gratuite de barres et tubes transforme une liste de coupe en liste d’achat et en plan : trait de scie, équerrage, chutes à garder, deux vrais travaux, barres de 6 m et 7.5 m mêlées, profils séparés et exports.",
+  "image": "https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "fr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/optimiser-liste-de-coupe-barres-et-tubes/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Comment ça marche · 25 décembre 2026 · 8 min de lecture</p>
+  <h1>Optimiseur de liste de coupe pour barres et tubes : comment l’imbrication de barres planifie chaque coupe</h1>
+  <p class="lede">Une liste de coupe dit quoi couper. Elle ne dit pas combien de barres acheter ni quelles longueurs partagent une barre. L’<a href="/fr/imbrication-barres-tubes/">imbrication de barres et tubes</a> le calcule pour les barres, les tubes et les profilés, sur votre appareil, sans rien envoyer. Les deux travaux ci-dessous ont été lancés sur l’outil en ligne et chaque chiffre est celui qu’il a affiché.</p>
+
+  <figure>
+    <img src="/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg" alt="Imbrication de barres et tubes sur jsm-metalworks.com avec un travail de cadre de portail en tube carré 40x40x3 : trait de scie 3 mm, stock de 6000 mm, plan de coupe de 4 barres neuves, 24 m de stock, 1.3% de perte, avec des poteaux de 1450 mm, des lisses de 980 mm et des entretoises de 620 mm disposés sur chaque barre" width="1000" height="488" fetchpriority="high">
+    <figcaption>Le cadre de portail du guide de l’outil : 8 poteaux, 6 lisses et 10 entretoises en tube carré 40x40x3 dans des barres de 6 m. Quatre barres, 1.3% de perte, et la page indique que c’est le plus petit nombre de barres possible.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#why">Pourquoi l’ordre des coupes compte</a></li>
+    <li><a href="#inputs">Ce que vous saisissez</a></li>
+    <li><a href="#gate">Un cadre de portail, calculé sur l’outil en ligne</a></li>
+    <li><a href="#mixed">Deux profils, deux longueurs de barre, équerrage</a></li>
+    <li><a href="#read">Lire le plan</a></li>
+    <li><a href="#out">Chutes, exports et transferts</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="why">Pourquoi l’ordre des coupes compte</h2>
+  <p>La plupart des ateliers coupent une liste dans l’ordre où elle est écrite : tous les poteaux, puis toutes les lisses, puis les entretoises. Chaque barre prend une même longueur jusqu’à ce que la suivante ne tienne plus, et le bout part à la ferraille. Le nombre de barres à acheter dépend de la façon dont les longueurs se <em>mélangent</em> sur chaque barre, pas de la longueur totale.</p>
+  <p>L’outil fait tourner deux méthodes à chaque modification. L’une remplit chaque barre neuve autant que les pièces restantes le permettent ; l’autre place d’abord les pièces les plus longues. Il affiche le plan qui consomme le moins de stock, et à consommation égale, celui qui laisse la perte en chutes moins nombreuses et plus longues.</p>
+
+  <h2 id="inputs">Ce que vous saisissez</h2>
+  <p>Trois blocs à gauche, le plan de coupe à droite.</p>
+  <ul>
+    <li><strong>Réglages :</strong> unités (mm ou in), <strong>Trait de scie</strong>, la largeur de lame perdue à chaque coupe, <strong>Équerrage</strong>, coupé d’abord sur chaque barre pour une extrémité d’équerre et propre, et <strong>Garder les chutes à partir de</strong>, le plus court bout qui vaille la peine d’être remis au rack.</li>
+    <li><strong>Barres de stock :</strong> profil, longueur et combien. Des boutons rapides ajoutent des barres de 6 m, 6.1 m ou 12 m. Laissez Combien vide pour ne pas fixer de limite ; remplissez-le quand il ne reste que quelques barres d’une longueur au rack.</li>
+    <li><strong>Pièces à couper :</strong> nom, profil, longueur et quantité. <strong>Coller une liste</strong> accepte une pièce par ligne (nom, longueur, quantité, profil), et les lignes copiées d’un tableur fonctionnent aussi.</li>
+  </ul>
+  <p>Le <strong>profil</strong> sépare les sections différentes. Une pièce ne va que sur une barre de son propre profil, comme un U de 150 ou un tube carré 50x50x3, ou sur une barre dont le profil est laissé vide. Chaque pièce prend sa longueur plus un trait de scie, sauf la dernière pièce d’une barre quand elle tombe exactement au bout, et la longueur utile d’une barre est sa longueur moins l’équerrage.</p>
+  <p>En pouces, les longueurs peuvent se saisir sous la forme 148 1/2, 12' 4-1/2", 20' ou 3.5 m, et le plan suit l’unité choisie.</p>
+
+  <h2 id="gate">Un cadre de portail, calculé sur l’outil en ligne</h2>
+  <p>Le travail du <a href="/fr/imbrication-barres-tubes/guide/">guide de l’imbrication</a> : des cadres de portail en <strong>tube carré 40x40x3</strong>, achetés en barres de <strong>6 m</strong>, coupés avec un trait de scie de <strong>3 mm</strong>, sans équerrage, chutes gardées à partir de 500 mm.</p>
+  <ul>
+    <li>8 poteaux de 1450 mm</li>
+    <li>6 lisses de 980 mm</li>
+    <li>10 entretoises de 620 mm</li>
+  </ul>
+  <p>Les pièces totalisent 23.68 m, donc aucun plan ne peut utiliser moins de quatre barres de 6 m. En coupant une longueur à la fois, il en faut cinq : deux barres de poteaux, une de lisses, deux d’entretoises. La réponse de l’outil, telle qu’il l’a affichée :</p>
+  <div class="sum">4 barres neuves à acheter, 24 m de stock, 1.3% de perte trait de scie compris, 0 chute à garder. « 4 × 6 m. Pièces 23.68 m, traits de scie 72 mm. C’est le plus petit nombre de barres possible. »</div>
+  <ul>
+    <li><strong>2 × barre de 6 m :</strong> 3 poteaux, une lisse et une entretoise, rebut 35 mm.</li>
+    <li><strong>1 × barre de 6 m :</strong> une lisse et 8 entretoises, rebut 33 mm.</li>
+    <li><strong>1 × barre de 6 m :</strong> 2 poteaux et 3 lisses, rebut 145 mm.</li>
+  </ul>
+  <p>Vous pouvez vérifier la première barre à la main : 3 × 1450 + 980 + 620 font 5950 mm de pièces, cinq coupes à 3 mm font 15 mm, et 6000 moins 5965 laisse les 35 mm affichés. Un rebut de 248 mm plus 72 mm de traits de scie, sur 24 000 mm, donne les 1.3%. Tous les bouts sont sous la longueur à garder de 500 mm, donc rien n’est listé pour le rack, et la ligne « le plus petit nombre de barres possible » apparaît parce qu’une seule longueur de barre sans limite permet à la page de le prouver.</p>
+
+  <h2 id="mixed">Deux profils, deux longueurs de barre, équerrage</h2>
+  <figure>
+    <img src="/blog/bar-and-tube-cut-list-nesting/assets/two-sections-plan.jpg" alt="Plan de coupe de l’imbrication de barres pour un travail mixte : 5 barres neuves, 33 m de stock, 14.2% de perte, 3 chutes à garder ; deux barres en U de 150 de 6 m chacune avec un limon de 4200 mm et une chute de 1788 mm, et du tube carré 50x50x3 coupé dans deux barres de 7500 mm et une barre de 6 m" width="763" height="778" loading="lazy" decoding="async">
+    <figcaption>Un travail de type escalier en deux profils. Les limons en U de 150 et les poteaux, lisses et entretoises en tube carré sont planifiés séparément, chacun sur son propre stock, et les bouts hachurés sont les chutes.</figcaption>
+  </figure>
+  <p>Un travail plus difficile, lancé sur la page en ligne : trait de scie de <strong>2 mm</strong>, équerrage de <strong>10 mm</strong>, chutes gardées à partir de <strong>400 mm</strong>. Le stock est du profilé en U de 150 en 6 m et du tube carré 50x50x3 en 6 m et en 7.5 m. Pièces : 2 limons de 4200 mm en U de 150 ; 7 poteaux de 1100 mm, 3 lisses de 2350 mm et 6 entretoises de 860 mm en tube carré.</p>
+  <p>Le plan : <strong>5 barres neuves, 33 m de stock, 14.2% de perte, 3 chutes à garder</strong>, présenté profil par profil.</p>
+  <ul>
+    <li><strong>U de 150 (C150) :</strong> 2 × 6 m, pièces 8.4 m, traits de scie 4 mm, le plus petit nombre de barres possible. Chaque barre donne un limon et une <strong>chute à garder de 1788 mm</strong> : 6000 moins l’équerrage de 10 mm, le limon de 4200 mm et un trait de 2 mm.</li>
+    <li><strong>Tube carré 50x50x3 :</strong> 2 × 7500 mm + 1 × 6 m, pièces 19.91 m, traits de scie 32 mm. Une barre de 7.5 m prend 6 poteaux et une entretoise (rebut 16 mm), l’autre 2 lisses et 3 entretoises (rebut 200 mm), et la barre de 6 m une lisse, un poteau et 2 entretoises, ce qui laisse une <strong>chute à garder de 812 mm</strong>.</li>
+  </ul>
+  <p>Avec deux longueurs disponibles, chaque barre neuve prend celle que les pièces restantes remplissent le mieux. Ici, cela donne un mélange, deux barres longues et une courte, plutôt que trois de l’une ou de l’autre.</p>
+  <p>Les 14.2% semblent élevés, mais le chiffre de perte compte tout ce qui n’est pas une pièce, équerrages et chutes gardées compris. L’essentiel, 1788 + 1788 + 812 mm, retourne au rack comme stock pour le travail suivant.</p>
+
+  <h2 id="read">Lire le plan</h2>
+  <p>Quatre vignettes se trouvent en haut : barres neuves à acheter, longueur de stock totale, perte trait de scie compris, et chutes à garder. En dessous, chaque profil a son propre titre et sa ligne de résumé. Les barres identiques sont regroupées, « 2 × barre de 6 m » avec un seul dessin, donc vous coupez ce schéma deux fois. Chaque barre est dessinée à l’échelle avec ses pièces dans l’ordre depuis la gauche, l’équerrage en fine tranche au début et le bout hachuré, marqué <em>chute à garder</em>, <em>rebut</em> ou <em>sans chute</em>.</p>
+  <p>La page prévient aussi en clair quand une pièce est plus longue que toutes les barres de stock utilisables (il faut une barre plus longue ou une éclisse), quand un profil n’a aucun stock indiqué, ou quand un Combien limité est épuisé.</p>
+
+  <h2 id="out">Chutes, exports et transferts</h2>
+  <p>Quand un plan a des chutes à garder, un bouton <strong>Enregistrer ces chutes</strong> apparaît à côté d’Exporter. Les chutes enregistrées restent sur cet appareil ; la fois suivante, choisissez <strong>Les utiliser d’abord comme stock</strong> et elles sont coupées avant toute barre neuve. <strong>Garder mes pièces et réglages sur cet appareil</strong> reste désactivé tant que vous ne le cochez pas.</p>
+  <p>Le menu <strong>Exporter</strong> contient <strong>Copier la liste de coupe</strong> (une liste en texte brut, barre par barre), <strong>Copier le lien de ce travail</strong>, <strong>Imprimer</strong>, <strong>Télécharger le PDF</strong> et <strong>Télécharger le CSV</strong>. Le PDF, avec chaque barre dessinée en bande, est traité dans <a href="/fr/blog/export-pdf-et-g-code-de-l-imbrication/">export PDF et G-code des outils d’imbrication</a> ; les barres n’ont pas de G-code, car elles sont coupées à longueur à la scie.</p>
+  <p>Les pièces peuvent aussi arriver d’une autre page. Un lien vers l’outil transporte le travail dans l’adresse, et la page affiche « Pièces chargées depuis un lien » au-dessus des réglages. Sur JSM Staircase, le menu Exporter des calculateurs propose <strong>Envoyer à l’imbrication de barres</strong>, qui apporte ici la liste de coupe de l’escalier avec chaque profil nommé ; la page indique alors d’où viennent les pièces et vous demande de vérifier les barres de stock et le trait de scie avant de lire le plan. Les patrons à plat des outils Metal Works sont envoyés à l’<a href="/fr/imbrication-formes/">imbrication de formes</a>, et les plaques rectangulaires s’imbriquent dans l’<a href="/fr/imbrication-toles/">imbrication de tôles</a>.</p>
+  <p><a class="try" href="/fr/imbrication-barres-tubes/">Ouvrir l’imbrication de barres et tubes</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Le plan est-il le meilleur possible ?</h3>
+    <p>C’est une réponse pratique solide, pas une preuve. Avec une seule longueur de barre sans limite, la page vous indique quand le plan utilise déjà le plus petit nombre de barres que permet la longueur totale, comme pour le cadre de portail et le U de 150 ci-dessus.</p>
+    <h3>Quel trait de scie dois-je saisir ?</h3>
+    <p>Le guide de l’outil donne 1.5 à 2 mm pour une scie à ruban, 2 à 3 mm pour un disque à tronçonner et environ 3 mm pour une scie à froid. Dix coupes à 3 mm font 30 mm, assez pour décider si une pièce tient.</p>
+    <h3>Puis-je mélanger des barres de 6 m et de 12 m ?</h3>
+    <p>Oui. Ajoutez les deux sous Barres de stock et chaque barre neuve prend la longueur que les pièces restantes remplissent le mieux. Remplissez Combien quand vous n’avez que quelques barres d’une longueur.</p>
+  </div>
+
+
+  <p class="updated">Publié le 25 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/imbrication-barres-tubes/guide/">Guide de l’imbrication de barres</a> · <a href="/fr/imbrication-toles/">Imbrication de tôles</a> · <a href="/fr/imbrication-formes/">Imbrication de formes</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

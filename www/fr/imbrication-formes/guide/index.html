@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Imbriquer des développés sur une tôle : guide de l’imbrication de formes | JSM Metal Works</title>
+<meta name="description" content="Comment imbriquer viroles de coudes, cônes, brides et panneaux de calorifuge par leur contour réel : trous utilisés pour les petites pièces, écart et marge, rotation, DXF en entrée et en sortie, avec des brides calculées en entier.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/imbrication-formes/guide/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/shapes/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-formes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/freiform-schachtelung/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/anidado-formas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/shapes/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Imbriquer des développés selon leur forme réelle">
+<meta property="og:description" content="Comment imbriquer viroles de coudes, cônes, brides et panneaux de calorifuge par leur contour réel : trous utilisés pour les petites pièces, écart et marge, rotation, DXF en entrée et en sortie, avec des brides calculées en entier.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/imbrication-formes/guide/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Imbriquer des développés selon leur forme réelle",
+  "description": "Comment imbriquer viroles de coudes, cônes, brides et panneaux de calorifuge par leur contour réel : trous utilisés pour les petites pièces, écart et marge, rotation, DXF en entrée et en sortie, avec des brides calculées en entier.",
+  "inLanguage": "fr",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/imbrication-formes/guide/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Les lignes de pliage suivent-elles ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Oui. Les lignes de pliage et de presse suivent chaque pièce, apparaissent en pointillé sur le plan et vont sur leur propre calque PRESS dans le DXF."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Puis-je découper directement depuis le DXF ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Télécharger le DXF donne chaque tôle avec les contours de coupe, les lignes de pliage et la chute sur leurs propres calques. Vérifiez-le dans votre logiciel de FAO et ajoutez-y les amorces avant de découper."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quelque chose est-il envoyé ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Non. L’imbrication tourne sur votre appareil ; les pièces et les chutes ne sont enregistrées sur votre appareil que si vous cochez « Garder mes pièces et réglages sur cet appareil »."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Accueil",
+    "item": "https://jsm-metalworks.com/fr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Imbrication de formes",
+    "item": "https://jsm-metalworks.com/fr/imbrication-formes/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Guide",
+    "item": "https://jsm-metalworks.com/fr/imbrication-formes/guide/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/imbrication-formes/">Imbrication de formes</a> › Guide</nav>
+  <h1>Imbriquer des développés selon leur forme réelle</h1>
+  <p class="lede">Viroles de coudes, flans de cônes, brides et panneaux de calorifuge gaspillent de la tôle quand chacun est enfermé dans un rectangle. L’imbrication de formes les place selon leur contour réel : les courbes s’emboîtent et les petites pièces se logent dans les trous.</p>
+<h2 id="why">Pourquoi les rectangles gaspillent la tôle sur les pièces courbes</h2>
+<p>Une virole de coude à onglets, un flan de cône ou une bride en couronne ne remplit qu’une partie du rectangle qui l’entoure. Enfermez-les dans des rectangles et imbriquez ceux-ci : les coins de chaque rectangle sont découpés dans du bon métal pour rien. Imbriquez les contours réels : le bord courbe d’une virole se cale contre la suivante, et le trou d’une bride devient de la place pour une autre pièce.</p>
+<h2 id="worked">Un lot de brides calculé en entier</h2>
+<p>Le travail : 6 brides en couronne de 400 mm de diamètre avec un trou de 240 mm, et 14 disques pleins de 200 mm, dans des tôles de 2000 × 1000 mm avec un écart de 5 mm et une marge de 10 mm.</p>
+<div class="sum">En rectangles (400 × 400 pour une bride, 200 × 200 pour un disque) dans l’outil tôles : <strong>2 tôles</strong>, la seconde ne portant que les 2 derniers disques.<br>
+Selon leur forme réelle : les 20 pièces sur <strong>1 tôle</strong>. <strong>6 disques se logent dans les trous des brides</strong>, avec au moins l’écart de 5 mm tout autour, et une bande de plus d’un demi-mètre reste au bout de la tôle comme chute.</div>
+<p>Les disques rentrent parce que le trou fait 240 mm et un disque 200 mm : 20 mm de jeu de chaque côté, plus que l’écart. La page vérifie chaque écart sur les contours réels, donc rien ne s’approche à moins de l’écart saisi.</p>
+<p><a class="try" href="/fr/imbrication-formes/#nest=eyJraW5kIjoic2hhcGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6InF1YXJ0ZXIiLCJmbGlwIjpmYWxzZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjAwMCwiaCI6MTAwMCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IkJyaWRlIiwibWF0ZXJpYWwiOiIiLCJxdHkiOjYsIm8iOiJ1djQsZmZrLC0xNywxMGMsLTNrLDEwNywtNXgsenYsLTg5LHplLC1hayx5dCwtY3QseTEsLWYwLHg0LC1oNSx3MiwtajgsdXYsLWw2LHRrLC1uMixzNCwtb3YscWosLXFqLG92LC1zNCxuMiwtdGssbDYsLXV2LGo4LC13MixoNSwteDQsZjAsLXkxLGN0LC15dCxhaywtemUsODksLXp2LDV4LC0xMDcsM2ssLTEwYywxNywtMTBjLC0xNywtMTA2LC0zaywtencsLTV4LC16ZSwtODksLXl0LC1haywteTEsLWN0LC14NCwtZjAsLXcyLC1oNSwtdXYsLWo4LC10aywtbDYsLXM0LC1uMiwtcWosLW92LC1vdiwtcWosLW4yLC1zNCwtbDYsLXRrLC1qNywtdXYsLWg1LC13MiwtZjEsLXg0LC1jdCwteTEsLWFqLC15dCwtOGEsLXplLC01eCwtenYsLTNrLC0xMDcsLTE3LC0xMGMsMTcsLTEwYywzaywtMTA2LDV4LC16dyw4YSwtemUsYWosLXl0LGN0LC15MSxmMSwteDQsaDUsLXcyLGo3LC11dixsNiwtdGssbjIsLXM0LG92LC1xaixxaiwtb3YsczQsLW4yLHRrLC1sNix1diwtajcsdzIsLWg1LHg0LC1mMSx5MSwtY3QseXQsLWFqLHplLC04YSx6dywtNXgsMTA2LC0zaywxMGMsLTE3LDEwYywxNywxMDcsM2ssenYsNXgsemUsOGEseXQsYWoseTEsY3QseDQsZjEsdzIsaDUsdXYsajcsdGssbDYsczQsbjIscWosb3Ysb3YscWosbjIsczQsbDYsdGssajgsdXYsaDUsdzIsZjAseDQsY3QseTEsYWsseXQsODksemUsNXgsencsM2ssMTA2IiwiaCI6WyJvbm0sZW1pLC0zcywtc3UsLTZiLC1zZSwtOHIsLXJxLC1iNCwtcXYsLWRnLC1wdCwtZm0sLW9qLC1ocCwtbjIsLWpvLC1sZywtbGYsLWpuLC1uMywtaHEsLW9qLC1mbSwtcHQsLWRnLC1xdiwtYjQsLXJxLC04ciwtc2UsLTZiLC1zdSwtM3MsLXQyLC0xYSwtdDIsMWEsLXN1LDNzLC1zZSw2YiwtcnEsOHIsLXF2LGI0LC1wdCxkZywtb2osZm0sLW4yLGhxLC1sZyxqbiwtam4sbGcsLWhxLG4yLC1mbSxvaiwtZGcscHQsLWI0LHF2LC04cixycSwtNmIsc2UsLTNzLHN1LC0xYSx0MiwxYSx0MiwzcyxzdSw2YixzZSw4cixycSxiNCxxdixkZyxwdCxmbSxvaixocSxuMyxqbixsZixsZyxqbyxuMixocCxvaixmbSxwdCxkZyxxdixiNCxycSw4cixzZSw2YixzdSwzcyx0MiwxYSx0MiwtMWEsc3UsLTNzLHNlLC02YixycSwtOHIscXYsLWI0LHB0LC1kZyxvaiwtZm0sbjMsLWhwLGxmLC1qbyxqbywtbGYsaHAsLW4zLGZtLC1vaixkZywtcHQsYjQsLXF2LDhyLC1ycSw2Yiwtc2UsM3MsLXN1LDFhLC10MiJdfSx7ImxhYmVsIjoiRGlzcXVlIiwibWF0ZXJpYWwiOiIiLCJxdHkiOjE0LCJvIjoiZmZrLDdwcywtMWMscjgsLTQwLHF6LC02bixxZywtOTYscG8sLWJvLG9uLC1lMCxuZSwtZzksbHcsLWliLGs3LC1rNyxpYiwtbHcsZzksLW5lLGUwLC1vbixibywtcG8sOTYsLXFnLDZuLC1xeiw0MCwtcjgsMWMsLXI4LC0xYywtcXosLTQwLC1xZywtNm4sLXBvLC05Niwtb24sLWJvLC1uZSwtZTAsLWx3LC1nOSwtazcsLWliLC1pYiwtazcsLWc5LC1sdywtZTAsLW5lLC1ibywtb24sLTk2LC1wbywtNm4sLXFnLC00MCwtcXosLTFjLC1yOCwxYywtcjgsNDAsLXF6LDZuLC1xZyw5NiwtcG8sYm8sLW9uLGUwLC1uZSxnOSwtbHcsaWIsLWs3LGs3LC1pYixsdywtZzksbmUsLWUwLG9uLC1ibyxwbywtOTYscWcsLTZuLHF6LC00MCxyOCwtMWMscjgsMWMscXosNDAscWcsNm4scG8sOTYsb24sYm8sbmUsZTAsbHcsZzksazcsaWIsaWIsazcsZzksbHcsZTAsbmUsYm8sb24sOTYscG8sNm4scWcsNDAscXoifV19">Ouvrir ce travail dans l’imbrication de formes</a></p>
+<h2 id="parts">D’où viennent les pièces</h2>
+<ul>
+<li><strong>D’un outil Metalworks :</strong> sur n’importe quel outil de développé (coudes, cônes, transitions, piquages, trémies et les autres), choisissez Exporter, puis Envoyer à l’imbrication de tôles. Les pièces arrivent avec leurs lignes de pliage.</li>
+<li><strong>De vos propres dessins :</strong> ouvrez un DXF. Les contours fermés deviennent des pièces ; les trous restent des trous.</li>
+<li><strong>Par cotes :</strong> ajoutez rectangles, disques et couronnes directement sur la page.</li>
+</ul>
+<h2 id="settings">Les réglages qui changent le plan</h2>
+<p><strong>Rotation des pièces :</strong> les Quarts de tour conviennent à la plupart des travaux ; Tout angle serre davantage les formes difficiles ; Garder le grain n’autorise que 0° et 180°, pour la tôle brossée ou à motif. L’<strong>écart</strong> est la largeur de coupe plus le pont laissé, et la <strong>marge de bord</strong> est la bande perdue le long de chaque bord, comme dans l’outil tôles.</p>
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Les lignes de pliage suivent-elles ?</h3>
+  <p>Oui. Les lignes de pliage et de presse suivent chaque pièce, apparaissent en pointillé sur le plan et vont sur leur propre calque PRESS dans le DXF.</p>
+  <h3>Puis-je découper directement depuis le DXF ?</h3>
+  <p>Télécharger le DXF donne chaque tôle avec les contours de coupe, les lignes de pliage et la chute sur leurs propres calques. Vérifiez-le dans votre logiciel de FAO et ajoutez-y les amorces avant de découper.</p>
+  <h3>Quelque chose est-il envoyé ?</h3>
+  <p>Non. L’imbrication tourne sur votre appareil ; les pièces et les chutes ne sont enregistrées sur votre appareil que si vous cochez « Garder mes pièces et réglages sur cet appareil ».</p>
+  </section>
+  <p><a class="try" href="/fr/imbrication-formes/">Ouvrir l’imbrication de formes</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Imbrication de formes : pourquoi le contour réel bat le rectangle | JSM Metal Works</title>
+<meta name="description" content="Comment l’imbrication de formes place les pièces selon leur contour réel plutôt que selon le rectangle qui les entoure : quatre pièces en U sur une tôle au lieu de deux, des croissants avec des disques dans leur creux, l’écart expliqué et les trois modes de rotation, à partir de vrais plans faits par l’outil gratuit.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/freiform-schachtelung-kontur-statt-rechteck/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/anidado-formas-reales-contorno-o-rectangulo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Imbrication de formes : pourquoi le contour réel bat le rectangle">
+<meta property="og:description" content="Comment l’imbrication de formes place les pièces selon leur contour réel plutôt que selon le rectangle qui les entoure : quatre pièces en U sur une tôle au lieu de deux, des croissants avec des disques dans leur creux, l’écart expliqué et les trois modes de rotation, à partir de vrais plans faits par l’outil gratuit.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Imbrication de formes : pourquoi le contour réel bat le rectangle",
+  "description": "Comment l’imbrication de formes place les pièces selon leur contour réel plutôt que selon le rectangle qui les entoure : quatre pièces en U sur une tôle au lieu de deux, des croissants avec des disques dans leur creux, l’écart expliqué et les trois modes de rotation, à partir de vrais plans faits par l’outil gratuit.",
+  "image": "https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "fr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/blog/">Blog</a></nav>
+  <p class="post-meta">Comment ça marche · 23 décembre 2026 · 7 min de lecture</p>
+  <h1>Imbrication de formes : pourquoi le contour réel bat le rectangle</h1>
+  <p class="lede">La plupart des outils d’imbrication enferment chaque pièce dans un rectangle et rangent les rectangles. C’est bien pour des plaques, et du gaspillage pour tout ce qui est courbe, entaillé ou creux. L’imbrication de formes place chaque pièce selon son contour réel. Chaque image ci-dessous est un vrai plan sorti de l’outil gratuit d’<a href="/fr/imbrication-formes/">imbrication de formes</a> pendant ses essais, avec les cotes saisies.</p>
+
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/u-channels.png?v=2" alt="Quatre pièces en U de 600 par 400 mm, imbriquées par paires sur une seule tôle de 1400 par 520 mm avec un écart de 0" width="648" height="334" fetchpriority="high">
+    <figcaption>Quatre pièces en U de 600 × 400 mm sur une tôle de 1400 × 520 mm. En rectangles, seules deux tiennent sur cette tôle. Selon leur contour réel, chaque paire s’emboîte et les quatre tiennent, avec une bande de 40 mm en reste.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Dans cet article"><b>Dans cet article</b><ol>
+    <li><a href="#box">Le problème des rectangles</a></li>
+    <li><a href="#u">Pièces en U : deux fois moins de tôles</a></li>
+    <li><a href="#crescent">Croissants : même tôle, bien meilleure chute</a></li>
+    <li><a href="#gap">Ce que veut dire l’écart</a></li>
+    <li><a href="#turning">Rotation des pièces : trois modes</a></li>
+    <li><a href="#try">L’essayer sur vos pièces</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="box">Le problème des rectangles</h2>
+  <p>Un outil d’imbrication par rectangles ne voit jamais votre pièce. Il voit le plus petit rectangle qui la contient, et il range ces rectangles. Pour une plaque simple, c’est la même chose. Pour une tranche de coude, un flan de cône, une pièce en U ou une couronne, le rectangle est surtout du vide : les coins de chaque rectangle sont du bon métal que le plan ne peut pas utiliser.</p>
+  <p>L’imbrication de formes travaille sur le contour lui-même. Une courbe peut se caler contre la suivante, une entaille peut prendre un coin de la pièce voisine, et un trou reste ouvert pour qu’une pièce plus petite s’y loge. L’outil du site vérifie chaque position sur les contours réels, puis pousse chaque pièce le long de la tôle jusqu’à ce qu’elle touche la marge de bord ou une autre pièce, à l’écart saisi.</p>
+
+  <h2 id="u">Pièces en U : deux fois moins de tôles</h2>
+  <p>Le travail de l’image du haut : <strong>4 pièces en U de 600 × 400 mm hors tout, sur une tôle de 1400 × 520 mm, écart 0, tout angle, retournement autorisé.</strong></p>
+  <div class="sum">En rectangles : un rectangle de 600 × 400 tient deux fois dans la longueur de 1400 mm, mais une seule fois dans la largeur de 520 mm. Soit <strong>2 pièces par tôle, donc 2 tôles</strong> pour le travail.<br>
+  Selon le contour réel : un U à l’endroit, le suivant retourné et glissé dedans, chacun avec une branche dans l’ouverture de l’autre. Deux paires côte à côte : <strong>les 4 pièces sur 1 tôle</strong>, couverte à 54.5 %, avec une bande de 1400 × 40 mm en haut.</div>
+  <p>Rien de savant là-dedans. Un tôlier (ou un ferblantier, au Québec) qui trace des U à la main ferait pareil. Mais un outil à rectangles ne le peut pas, parce qu’il ne sait jamais que l’intérieur du U est vide.</p>
+
+  <h2 id="crescent">Croissants : même tôle, bien meilleure chute</h2>
+  <p>Le contour réel ne réduit pas toujours le nombre de tôles. Parfois, le gain est ce qui reste. Le travail : <strong>2 croissants de 474.5 × 600 mm hors tout et 2 disques de 200 mm, sur une tôle de 1200 × 700 mm, écart 10 mm.</strong></p>
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/crescents.png?v=2" alt="Deux croissants face à face, pointes croisées, deux disques de 200 mm entre eux, et une chute de 474.2 par 700 mm à droite d’une tôle de 1200 par 700 mm — imbrication de tôles" width="648" height="470" loading="lazy" decoding="async">
+    <figcaption>Les deux croissants se font face, pointes croisées, et les deux disques se logent entre leurs creux. Tout tient dans les 726 premiers millimètres de la tôle.</figcaption>
+  </figure>
+  <p>En rectangles, ces pièces tiennent aussi sur une tôle : deux rectangles de croissant côte à côte et les disques empilés à côté prennent 474.5 + 10 + 474.5 + 10 + 200 = 1 169 mm des 1 200 mm de longueur. Il reste une bande d’environ 30 mm, bonne pour la ferraille. Selon leur forme réelle, elles prennent environ 726 mm, et le plan garde une <strong>chute de 474.2 × 700 mm</strong> pour le travail suivant. Même tôle achetée, mais un morceau de métal qui vaut la peine d’être gardé au lieu d’une languette.</p>
+
+  <h2 id="gap">Ce que veut dire l’écart</h2>
+  <p>L’écart, c’est la largeur de coupe plus le pont de métal que vous voulez laisser entre les pièces. Sur une table plasma, quelques millimètres ; pour des pièces qui partagent une ligne de coupe, il peut valoir 0. Deux règles tiennent pour chaque plan :</p>
+  <ul>
+    <li><strong>Deux pièces ne s’approchent jamais à moins de l’écart.</strong> Il est mesuré sur les contours réels, courbe contre courbe, pas entre des rectangles.</li>
+    <li><strong>Les pièces qui peuvent se rejoindre sont poussées jusqu’à se trouver exactement à l’écart.</strong> À un écart de 0, elles se touchent. Les pièces en U ci-dessus partagent leurs bords sans rien entre elles.</li>
+  </ul>
+  <p>La marge de bord est autre chose : c’est la bande perdue le long de chaque bord de la tôle, pour les pinces ou une rive brute. « Garder les chutes à partir de » fixe le plus petit reste qui vaut la peine d’être gardé, pour que le plan ne vous propose pas chaque languette.</p>
+
+  <h2 id="turning">Rotation des pièces : trois modes</h2>
+  <p>La façon dont une pièce peut tourner change le plan, donc l’outil le demande :</p>
+  <ul>
+    <li><strong>Quarts de tour :</strong> 0°, 90°, 180° et 270°. Le choix habituel pour les plaques, le fer plat et tout ce qui se pave.</li>
+    <li><strong>Tout angle :</strong> d’autres angles aussi, pour que les pièces courbes et irrégulières s’appuient l’une contre l’autre, comme les croissants ci-dessus.</li>
+    <li><strong>Garder le grain :</strong> seulement 0° et 180°, pour la tôle brossée, à motif ou à sens de laminage, où chaque pièce doit être orientée pareil.</li>
+  </ul>
+  <p>Une case à part autorise à retourner une pièce, pour les tôles dont les deux faces sont pareilles.</p>
+  <p>Voici un essai qui montre pourquoi le choix compte : <strong>6 limons d’escalier de 2600 × 120 mm sur des tôles de 3000 × 1500 mm, écart 5 mm.</strong></p>
+  <div class="pair">
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-quarter-turns.png?v=2" alt="Quarts de tour : six bandes de 2600 par 120 mm empilées sur une tôle de 3000 par 1500 mm, avec une chute de 3000 par 750 mm au-dessus — imbrication de tôles" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Quarts de tour : les six empilés droit sur 1 tôle, et une chute de 3000 × 750 mm gardée au-dessus.</figcaption>
+    </figure>
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-any-angle.png?v=2" alt="Tout angle pendant les essais : trois bandes posées en biais par tôle, deux tôles en tout — imbrication de tôles" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Tout angle, au moment des essais : les bandes posées en biais, trois par tôle, donc 2 tôles. Depuis la mise à jour du 23 décembre, Tout angle donne aussi le plan sur 1 tôle.</figcaption>
+    </figure>
+  </div>
+  <p>En quarts de tour, la réponse est exacte : six bandes de 120 mm plus cinq écarts de 5 mm font 745 mm, et le reste de la tôle, 3000 × 750 mm, est gardé comme chute. Au moment de ces essais, Tout angle a cherché une position en biais et a fini sur deux tôles. Ce résultat a mené à une mise à jour, en ligne depuis le 23 décembre 2026 : Tout angle essaie désormais aussi la pose droite, et les mêmes six limons sortent sur <strong>1 tôle avec la même chute de 3000 × 750 mm</strong>. Le plan de droite est gardé pour montrer ce que l’essai a révélé.</p>
+
+  <h2 id="try">L’essayer sur vos pièces</h2>
+  <p>L’<a href="/fr/imbrication-formes/">imbrication de formes</a> est gratuite, sans compte, et tourne sur votre appareil : rien n’est envoyé. Les pièces arrivent de trois façons : depuis n’importe quel outil de développé Metalworks avec Exporter, puis Envoyer à l’imbrication de tôles ; depuis votre propre DXF ; ou en rectangles, disques et bagues saisis par cotes. Le <a href="/fr/imbrication-formes/guide/">guide</a> calcule un lot de brides en entier.</p>
+  <p>Si toutes vos pièces sont des rectangles, l’<a href="/fr/imbrication-toles/">imbrication de tôles et plaques</a> est plus simple. Pour les barres, tubes et fers plats coupés à longueur, utilisez l’<a href="/fr/imbrication-barres-tubes/">imbrication de barres et tubes</a>.</p>
+  <p><a class="try" href="/fr/imbrication-formes/">Ouvrir l’imbrication de formes</a></p>
+  <p>D’autres résultats de ces essais : <a href="/fr/blog/imbriquer-des-pieces-dans-les-trous/">imbriquer des pièces dans les trous</a>, <a href="/fr/blog/grande-plaque-petites-pieces-et-dxf/">une grande plaque avec 220 petites pièces, et des contours DXF</a>, et <a href="/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/">comment l’outil a été testé</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>L’imbrication de formes fait-elle toujours gagner des tôles ?</h3>
+  <p>Non. Quand les pièces sont des rectangles, elle donne la même réponse qu’un outil à rectangles. Elle gagne le plus sur les pièces courbes, entaillées et creuses. Parfois, comme avec les croissants, le nombre de tôles est le même et le gain est une plus grande chute.</p>
+  <h3>Le plan est-il le meilleur possible ?</h3>
+  <p>C’est une réponse pratique solide, pas une preuve mathématique du meilleur. La page essaie d’autres ordres de pièces pendant quelques secondes et montre le plan qui achète le moins de tôle.</p>
+  <h3>Puis-je envoyer le plan à ma machine de découpe ?</h3>
+  <p>Télécharger le DXF donne chaque tôle avec les contours de coupe, les lignes de pliage et la chute sur leurs propres calques. Vérifiez-le dans votre logiciel de FAO et ajoutez-y les amorces avant de couper.</p>
+  </section>
+
+  <p class="updated">Publié le 23 décembre 2026 · <a href="/fr/blog/">Autres articles du blog</a> · <a href="/fr/imbrication-formes/">L’imbrication de formes</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

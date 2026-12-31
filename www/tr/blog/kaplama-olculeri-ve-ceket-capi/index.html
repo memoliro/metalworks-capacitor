@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Kaplama ölçüleri: ceket çapı nasıl hesaplanır | JSM Metal Works</title>
+<meta name="description" content="Ceket çapı, boru çapı artı iki kat yalıtım kalınlığıdır. Kural, baştan sona işlenmiş bir örnek (Ø350 + 25 mm → Ø400 ceket, 1,276.6 mm kesim genişliği), uç halkaları ve büyümeyen ölçüler.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/kaplama-olculeri-ve-ceket-capi/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/cotes-de-calorifugeage-diametre-de-tole/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/ummantelung-masse-manteldurchmesser/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/medidas-de-revestimiento-y-diametro-de-chaqueta/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kaplama-olculeri-ve-ceket-capi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Kaplama Ölçüleri: Ceket Çapı Nasıl Hesaplanır">
+<meta property="og:description" content="Ceket çapı = boru çapı + 2 × yalıtım kalınlığı. Tek kural, baştan sona işlenmiş bir örnek ve büyümeyenlerin listesi: uzunluklar, konumlar, yarıçaplar ve açılar.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/kaplama-olculeri-ve-ceket-capi/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png">
+<meta property="article:published_time" content="2026-12-19">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kaplama Ölçüleri: Ceket Çapı Nasıl Hesaplanır",
+  "description": "Ceket çapı, boru çapı artı iki kat yalıtım kalınlığıdır. Kural, baştan sona işlenmiş bir örnek (Ø350 + 25 mm → Ø400 ceket, 1,276.6 mm kesim genişliği), uç halkaları ve büyümeyen ölçüler.",
+  "image": "https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+
+  <p class="post-meta">Tezgahtan · 19 Aralık 2026 · 4 dk okuma</p>
+  <h1>Kaplama Ölçüleri: Ceket Çapı Nasıl Hesaplanır</h1>
+  <p class="lede">Gördüğüm her kaplama hatası — benimkiler dahil — aynı hataydı: boru ölçüsünde kesilmiş bir ceket ya da yalıtım kalınlığıyla bir kat büyütülmüş, iki kat değil. Ceket borunun üzerine oturmaz. Oturduğu yer <em>yalıtımın dışıdır</em>, ve işteki her ölçü bu tek gerçekten çıkar. Bu yazı kuralı verir, bir örneği baştan sona işler ve sonra şu ölçüleri listeler: <strong>büyümeyenleri</strong> — çünkü hangisinin hangisi olduğunu bilmek, zanaatın büyük kısmıdır.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png?v=2" alt="Kaplama modunda Silindir hesaplayıcısı: 350 mm boru, 25 mm yalıtım ve 700 mm uzunluk için açınım şablonu; büyümüş 400 mm çapta, numaralı büküm çizgileriyle 1256.6'ya 700 mm bir dikdörtgen olarak açılmış" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>İşlenmiş örnek, açınım olarak: &Oslash;350 boru, 25&nbsp;mm yalıtım, 700&nbsp;mm uzunluk. Kaplama modunda Silindir aracı ceketi büyümüş &Oslash;400'de açar — 1,256.6&nbsp;mm çevre — ve bindirme, ceket kesilirken eklenir; kesim genişliği 1,276.6&nbsp;mm olur.</figcaption>
+  </figure>
+
+  <nav class="post-toc"><b>İçindekiler</b><ol>
+    <li><a href="#one-rule">Tek kural</a></li>
+    <li><a href="#worked">İşlenmiş örnek, baştan sona</a></li>
+    <li><a href="#rings">Uç halkaları ve kapaklar</a></li>
+    <li><a href="#not-grow">Büyümeyenler</a></li>
+    <li><a href="#laps">Bindirmeler, boncuklar ve vidalar</a></li>
+    <li><a href="#both-ways">İki yoldan da işlenmiş — araçlar</a></li>
+  </ol></nav>
+
+  <h2 id="one-rule">Tek kural</h2>
+  <p>Yalıtım boruyu <strong>her yanından</strong>. Çapı <strong>D</strong> sarar ve kalınlığı <strong>t</strong> olan yalıtım, çapı <strong>D + 2t</strong> — borunun çapı artı yakın ve uzak taraftaki yalıtım kalınlığı. O büyümüş çap, <strong>ceket çapı</strong>, ve kaplamanın üzerinde açıldığı çap budur:</p>
+  <div class="sum">
+    Ceket çapı = boru çapı + 2 &times; yalıtım kalınlığı.
+  </div>
+  <p>&ldquo;İki katı&rdquo; işlerin yanlış gittiği yerdir. Kalınlıkla bir kez büyütmek — D + t — doğal kaymadır ve her tarafta bir kalınlık küçük bir ceket üretir: kapanmaz ve birleşim buluşmaz. Bu yazıdan tek bir cümle alacaksanız, onu alın: <strong>yalıtım borunun her iki tarafındadır, dolayısıyla toplama iki kez girer</strong>.</p>
+  <p>İşteki her yuvarlak şey aynı kurala uyar, çünkü her yuvarlak şey aynı birikimin üzerine oturur:</p>
+  <ul>
+    <li>Aynı işte &Oslash;200 bir branşman, &Oslash;250'de kaplanır.</li>
+    <li>&Oslash;350'den &Oslash;200'e bir redüksiyon, &Oslash;400'den &Oslash;250'ye kaplanır — her iki uç da aynı miktarda büyümüş.</li>
+    <li>&Oslash;350'deki bir dirsek, &Oslash;400'deki bir dirsek olarak, <strong>aynı merkez çizgisi yarıçapıyla</strong> kaplanır — yarıçap borunun merkezine kadar ölçülür ve merkez hareket etmez. Sadece boru kalınlaşır.</li>
+  </ul>
+
+  <h2 id="worked">İşlenmiş örnek, baştan sona</h2>
+  <p>Var olan en sade iş: <strong>&Oslash;350 boru</strong>, <strong>700&nbsp;mm</strong> 'lik kısmı, <strong>25&nbsp;mm</strong> yalıtımla kaplanacak.</p>
+  <div class="sum">
+    Ceket çapı = 350 + 2 &times; 25 = <strong>400&nbsp;mm</strong>.<br>
+    Ceketteki çevre = &pi; &times; 400 = <strong>1,256.6&nbsp;mm</strong>.<br>
+    Birleşim bindirmesini ekleyin — 20&nbsp;mm bindirme birleşimi: kesim genişliği = 1,256.6 + 20 = <strong>1,276.6&nbsp;mm</strong>.<br>
+    Kesim uzunluğu = <strong>700&nbsp;mm</strong> — uzunluklar büyümez (aşağıya bakın).
+  </div>
+  <p>Dolayısıyla ceket kesilmiş parçası bir dikdörtgendir <strong>1,276.6 &times; 700&nbsp;mm</strong>, &Oslash;400'e kıvrılır ve bindirmede kapatılır. Bu, bu sitedeki araçların Kaplama modunda tam olarak yaptığı şeydir: boru ölçüsünü ve yalıtım kalınlığını yazarsınız ve işteki her ölçü, açınım geliştirilmeden önce kurala göre büyütülür. Bunu sade <a href="/tr/silindirler/duz-silindir/">Silindir aracı</a>: &Oslash;350 girin, modu Kaplama'ya ayarlayın, Yalıtım'ı 25 yapın; açınım &Oslash;400 çevresinde çıkar — yukarıdaki toplam, çizilmiş hâliyle.</p>
+
+  <h2 id="rings">Uç halkaları ve kapaklar</h2>
+  <p>Bir hattın bittiği yerde — bir flanşta, bir vanada, yalıtımın sonunda — yalıtımın uç yüzü, kaplamadan düz bir halkayla (bir halka kesiti) ya da daha büyük ölçülerde bombeli bir kapakla kapatılır. Halkanın ölçüleri aynı birikimden gelir, kapsadığı iki yüzeyden okunur:</p>
+  <div class="sum">
+    Halka dış çapı = ceket çapı (D + 2t).<br>
+    Halka iç çapı = boru çapı (D).
+  </div>
+  <p>İşlenmiş örnek için: bir halka, <strong>&Oslash;400 dış, &Oslash;350 iç</strong> — 25&nbsp;mm genişliğinde bir halka kesiti, tam olarak yalıtım kalınlığı, olması gerektiği gibi: halka, yalıtımın uç yüzünü kaplar, başka hiçbir şeyi değil. Araçlar bu halkaları Kaplama modunda işin bir parçası olarak çizer ve keser; halkanın her iki kenardan ceket çapıyla ya da her iki kenardan boru çapıyla işlenmesi, aynı tek katman hatasının minyatürüdür.</p>
+
+  <h2 id="not-grow">Büyümeyenler</h2>
+  <p>Kural, <strong>çaplar</strong> — birikim boyunca ölçülen ölçüleri — büyütür. Boru <em>boyunca</em> ölçülen ölçüler ve borunun kendi geometrisine ait ölçüler, tam olarak yazıldığı gibi kalır:</p>
+  <ul>
+    <li><strong>Boru boyunca uzunluklar.</strong> 700&nbsp;mm'lik bir hat, 700&nbsp;mm'lik bir ceket gerektirir (artı detayın istediği uç payı). Yalıtım, eksen boyunca hiçbir şey eklemez.</li>
+    <li><strong>Yükseklikler ve konumlar.</strong> Bir branşmanın ana borunun üzerindeki yüksekliği, bir deliğin hat boyunca konumu — değişmez. Delik büyütülür <em>daha geniş</em> (büyümüş branşman için açılır), ama daha <em>uzun</em>olmaz ve hareket etmez.</li>
+    <li><strong>Bir dirseğin merkez çizgisi yarıçapı.</strong> Dirsek aynı merkezin etrafında döner; üzerindeki boru daha kalındır, yol aynıdır.</li>
+    <li><strong>Açılar.</strong> 90&deg;'lik bir branşman, her yalıtım kalınlığında 90&deg;'lik bir branşmandır. Açılar asla büyümez.</li>
+  </ul>
+
+  <figure>
+    <img src="/blog/cladding-sizes-jacket-diameter/trunk-pattern.png?v=2" alt="Borudan boruya hesaplayıcısı, Kaplama modunda Ana boru varyantı: 25 mm yalıtımlı 350 mm ana boru için ana boru ceket açınımı 1256.6'ya 700 mm; büyümüş 250 mm branşman için delik içinde açılmış ve büküm çizgileri delikte durur" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Enine büyümüş, boyuna değişmemiş: 25&nbsp;mm yalıtımlı &Oslash;350 ana boru için ana boru ceketi, büyümüş &Oslash;400 üzerinde açılır — 1,256.6&nbsp;mm genişliğinde — ve 700&nbsp;mm uzunluğunda kalır. Branşman deliği, büyümüş &Oslash;250'de, çıplak boruda tuttuğu konumun aynısında açılır.</figcaption>
+  </figure>
+
+  <h2 id="laps">Bindirmeler, boncuklar ve vidalar</h2>
+  <p>Ceketi kapatan ve sertleştiren paylar da <strong>büyümeyenleri</strong> büyütülmez — saca aittirler, birikime değil. 20&nbsp;mm'lik bir birleşim bindirmesi, &Oslash;100 bir cekette de 20&nbsp;mm'dir, &Oslash;1000 bir cekette de; yukarıdaki işlenmiş örnekteki bindirme, büyümeden sonra, tam değeriyle eklenir, çapla birlikte büyütülmez. Aynı şey, düz bir parçanın kenarlarına onu sertleştirmek için çekilen bombeli boncuklar ve bir birleşim boyunca vida aralığı için de geçerlidir: sac detayları, sac ve atölyenin pratiği tarafından belirlenir, her iki modda da aynıdır.</p>
+  <p>Araçlarda, birleşim Sac modunda iş üzerinde ayarlanır: birleşim tipini ve bindirme payını seçin, sac ölçüleri bunları taşır. Kaplama modunda açınım, büyümüş ölçülerde net ceket olarak kalır ve bindirme, işlenmiş örnekte olduğu gibi ceket kesilirken eklenir — büyüme ölçüleri değiştirir, birleştirme mantığını asla değiştirmez.</p>
+
+  <figure>
+    <img src="/blog/cladding-sizes-jacket-diameter/reducer-3d.png?v=2" alt="Kaplama modunda konsantrik redüksiyon hesaplayıcısı, 3D görünüm: 350'den 200 mm'ye bir redüksiyon, 25 mm yalıtım ve 300 mm yükseklik; açık uçtaki sarı yalıtım halkasının üzerinde altın ceket" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Her iki uç da aynı kuralla büyür: redüksiyon ceketi büyük uçta &Oslash;400'den küçük uçta &Oslash;250'ye uzanır — &Oslash;350&nbsp;&rarr;&nbsp;&Oslash;400, &Oslash;200&nbsp;&rarr;&nbsp;&Oslash;250 — 25&nbsp;mm yalıtımın üzerinde.</figcaption>
+  </figure>
+
+  <h2 id="both-ways">İki yoldan da işlenmiş — araçlar</h2>
+  <p>Bu sitedeki, <strong>Kaplama</strong> modunu taşıyan her hesaplayıcı bu aritmetiği sizin için yapar: boru ölçülerini ve yalıtım kalınlığını bir kez yazın; çizim, 3D görünüm ve açınım şablonunun tamamı ceket ölçülerinde çıkar — büyüme her çapa, deliklere, dilimlere ve halkalara uygulanır, başka hiçbir şeye uygulanmaz. Şunların tamamı: <a href="/tr/dilimli-dirsekler/yuvarlak-dilimli-dirsek/">dilimli dirsek</a>,  <a href="/tr/gonyeli-dirsekler/gonyeli-dirsek-90/">gönyeli dirsek</a>,  <a href="/tr/borudan-boruya/">boru tesi</a> ve  <a href="/tr/koniler-ve-reduksiyonlar/konsantrik-reduksiyon/">redüksiyonlar</a> — hepsi bu şekilde çalışır. Buna soğuk başlıyorsanız, <a href="/tr/blog/kaplama-nedir/">Kaplama nedir?</a> katmanların kendisini ayırır; ve <a href="/tr/blog/kaplama-dirsek-te-ve-reduksiyon-kesimi/">Kaplamayı kesmek</a> büyümüş ölçüleri şekillere taşır — dilim setleri, te delikleri ve redüksiyon ceketleri.</p>
+
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

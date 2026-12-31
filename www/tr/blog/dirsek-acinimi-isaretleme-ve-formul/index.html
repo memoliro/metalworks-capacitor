@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>90° dirsek açınımı — iki parçalı gönyeli dirsek için işaretleme ve formül | JSM Metal Works</title>
+<meta name="description" content="İki parçalı 90° gönyeli dirseğin paralel çizgi yöntemiyle nasıl açıldığı: çevre kesilmiş parçası, çizgi uzunluğu formülü, işaretleme ve baştan sona işlenmiş bir dirsek — 600 mm kollarla Ø 300.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="90° Dirsek Açınımı — İşaretleme ve Formül">
+<meta property="og:description" content="İki parçalı 90° dirseğin paralel çizgi açınımı: gönyenin neden bir eğriye dönüştüğü, borunun etrafındaki her çizginin uzunluğu ve 600 mm kollarla baştan sona işlenmiş bir Ø 300 dirsek.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "90° Dirsek Açınımı — İşaretleme ve Formül",
+  "description": "İki parçalı 90° gönyeli dirseğin paralel çizgi yöntemiyle nasıl açıldığı: çevre kesilmiş parçası, çizgi uzunluğu formülü, işaretleme ve baştan sona işlenmiş bir dirsek — 600 mm kollarla Ø 300.",
+  "image": "https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Tezgahtan · 18 Aralık 2026 · 6 dk okuma</p>
+  <h1>90° Dirsek Açınımı — İşaretleme ve Formül</h1>
+  <p class="lede">İki parçalı 90° gönyeli bir dirsek basit görünür, çünkü tek bir çapraz kesimde birleşmiş iki boru uzunluğundan ibarettir. Düz açınımı da doğru çizgiler izlendiğinde aynı ölçüde doğrudandır: çevreyi açın, her çizgiyi paralel tutun ve gönyenin düzgün bir eğriye dönüşmesine izin verin. Bu yazı yerleşimi, her çizgi uzunluğunun arkasındaki formülü ve baştan sona işlenmiş bir dirseği verir.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/elbow-development-marking-and-formula/elbow-diagram.png?v=2" alt="Hesaplayıcının, işlenmiş 90 derecelik gönyeli dirsek çizimi: 300 çap ve 90 derecede iki 600 mm kolla ön görünüş ve üst görünüş — sac açınımı" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>İşlenmiş iş, hesaplayıcının kendisinin çizdiği hâliyle — önden ve üstten: Ø 300, her iki kol 600 mm, 90°. Aşağıdaki parçalar ve açınım şablonu, aynı işin hesaplayıcının kendi görünümleridir.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#shape">İki parça ve tek bir gönye</a></li>
+    <li><a href="#parallel">Paralel çizgi yerleşimi</a></li>
+    <li><a href="#formula">Çizgi uzunluğu formülü</a></li>
+    <li><a href="#worked">Baştan sona işlenmiş bir 90° dirsek</a></li>
+    <li><a href="#marking">Sac üzerinde işaretleme</a></li>
+    <li><a href="#watch">Nelere dikkat etmeli</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="shape">İki parça ve tek bir gönye</h2>
+  <p>İki parçalı 90° bir dirsek, iki düz boru uzunluğundan yapılır. Her uzunluğun bir ucu yuvarlak ve açık kalır; öbür ucu, bitmiş dirseği ikiye bölen bir düzlemde kesilir. İki kesim yüzünü bir araya getirin; yön 90° değişir. Dağıtılacak dilim ve hesaplanacak ikinci bir birleşim yoktur: açınımın tamamı, o tek kesimin borunun etrafında dolaşırken aldığı şekle dayanır.</p>
+  <p>Kesim, dirseğin içini — boğazı — kestiği yerde en kısa, dışını — topuğu — kestiği yerde en uzundur. Bu uçlar arasında sürekli değişir. Dolayısıyla boru boyunca boğazda, yanda veya topukta çizilen bir çizgi, her konumda farklı bir uzunluğa sahiptir. Açınım şablonu, bu uzunlukların tamamını, doğru sırayla, çevrenin tamamı etrafında korumalıdır.</p>
+  <p>Bitmiş açınımın bir düz kenarı ve bir eğri kenarı olmasının nedeni budur. Düz kenar, borunun açık ucudur. Eğri kenar, gönyenin sanatsal bir yaklaşıklığı değildir; açılmış hâliyle gönyenin kendisidir. Eğri üzerindeki her nokta iki ölçümle sabitlenir: birleşimden itibaren çevre boyunca uzaklığı ve o konumdaki boru üreteç çizgisinin uzunluğu.</p>
+  <figure>
+    <img src="/blog/elbow-development-marking-and-formula/elbow-pieces.png?v=2" alt="Hesaplayıcının, işlenmiş dirsek için parçalar görünümü: parça 1, boru kolu 1, iki özdeş parça, her biri 942.5'a 750.0 mm — sac açınımı" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Hesaplayıcının bu iş için parçalar görünümü: Parça 1 — boru kolu 1 — ×2 özdeş, 942.5 × 750.0 mm. Dirsek, bu tek kesilmiş parçanın iki kopyasıdır; sac yerleşimi onları boşluksuz üst üste dizer.</figcaption>
+  </figure>
+
+  <h2 id="parallel">Paralel çizgi yerleşimi</h2>
+  <p>Boru açınımı, <strong>paralel çizgi yöntemini</strong> kullanır, çünkü yüzey silindiriktir. Bir boru boyunca uzanan çizgiler — üreteçleri — bitmiş parçada birbirine paraleldir ve yüzey açıldığında paralel kalırlar. Çevre düz bir yatay çizgi olur, üreteçler onu kesen dikey çizgilerden bir aile olur ve açınım, her üretece gerçek uzunluk konularak oluşturulur.</p>
+  <p>Tezgâh yerleşimi aynı sırayı izler:</p>
+  <ul>
+    <li>Boru çevresini eşit parçalara bölün. Daha çok bölme, gönye eğrisinde daha çok nokta ve içlerinden daha düzgün bir çizgi verir.</li>
+    <li>Her bölmede bir üreteç çizin, açık uç kenarına gönyeli.</li>
+    <li>Hesaplanan veya yansıtılan uzunluğu her üretece koyun.</li>
+    <li>Uçları tek bir düzgün eğriyle birleştirin. O eğri, gönye için kesim çizgisidir.</li>
+  </ul>
+  <p>Aşağıdaki işlenmiş örnek 24 bölme kullanır, dolayısıyla çevre 15°'lik artışlarla adımlanır. Hesaplayıcının tablosu her adımda bir uzunluk verir. Elle işaretlemede, her 30°'deki noktalar formülün şeklini açıkça göstermek için yeterlidir ve işlenmiş örnekte tablolanan değerler bunlardır.</p>
+
+  <h2 id="formula">Çizgi uzunluğu formülü</h2>
+  <p>Boru yarıçapını <strong>r</strong>, kol uzunluğu <strong>L</strong>, dirseğin içinden borunun etrafındaki açıyı <strong>θ</strong>olarak adlandırın. Kolları 90°'de buluşan iki parçalı bir dirsek için, gönye düzlemi her kola 45°'de — dirsek açısının yarısı — durur. Merkez düzlemden topuğa doğru kaymış bir üreteç, o düzlemle açık uçtan daha uzakta buluşur; boğaza doğru kaymış bir üreteç onunla daha erken buluşur.</p>
+  <div class="sum">
+    θ açısındaki uzunluk = L − r × tan(45°) × cos θ.<br>
+    tan 45° = 1 olduğundan, bu şöyle olur: <strong>Uzunluk = L − r cos θ</strong> 90°'lik iki parçalı bir dirsek için.
+  </div>
+  <p>Üç dönüm noktası değeri doğrudan ondan çıkar. Boğazda, θ = 0° ve cos θ = 1, dolayısıyla uzunluk L − r'dir. Yarım yolda, θ = 90° ve cos θ = 0, dolayısıyla uzunluk tam olarak L'dir. Topukta, θ = 180° ve cos θ = −1, dolayısıyla uzunluk L + r'dir. Eğri bu yüzden simetriktir: gönyenin boğaz tarafında aldığını, topuk tarafında ekler.</p>
+  <p>Başka bir iki parçalı dirsek açısı A için, aynı geometri L − r × tan(A ÷ 2) × cos θ verir. 90° durumu tanıdık olandır, çünkü tan 45° tam olarak 1'dir; bu yüzden boğazı ve topuğu, kol uzunluğundan tam olarak birer yarıçap farklıdır — birer çap değil, testerede önemli olan bir ayrım.</p>
+
+  <h2 id="worked">Baştan sona işlenmiş bir 90° dirsek</h2>
+  <p>İş, <strong>Ø 300</strong> boruda iki parçalı bir dirsektir, <strong>her iki kol 600 mm</strong>, <strong>0.8 mm</strong> kalınlığında, ölçüler <strong>orta yüzey</strong>, a <strong>alın alına birleşimde</strong> , pay olmadan, <strong>24 bölme</strong>ve birleşimler dirseğin iç tarafında birlikte yerleştirilmiş olarak. <a href="/tr/gonyeli-dirsekler/gonyeli-dirsek-90/">gönyeli dirsek hesaplayıcısına</a> tam olarak belirtildiği gibi girildiğinde, şu açınımı döndürür:</p>
+  <div class="sum">
+    Çevre = π × 300 = <strong>942.5 mm</strong> — her parçanın genişliği.<br>
+    En kısa çizgi = 600 − 150 × tan 45° = <strong>450.0 mm</strong> boğazda.<br>
+    Yandaki çizgi = <strong>600.0 mm</strong>.<br>
+    En uzun çizgi = 600 + 150 × tan 45° = <strong>750.0 mm</strong> topukta.<br>
+    Her parçanın kesilmiş parçası = <strong>942.5 × 750.0 mm</strong>; iki parçanın birlikte kapladığı alan <strong>942.5 × 1500.0 mm</strong>.
+  </div>
+  <p>Birleşimden itibaren her 30°'deki uzunluk:</p>
+  <table class="mult">
+    <tr><th>Birleşimden açı</th><th>Uzunluk</th></tr>
+    <tr><td>0° — boğaz</td><td>450.0</td></tr>
+    <tr><td>30°</td><td>470.1</td></tr>
+    <tr><td>60°</td><td>525.0</td></tr>
+    <tr><td>90° — side</td><td>600.0</td></tr>
+    <tr><td>120°</td><td>675.0</td></tr>
+    <tr><td>150°</td><td>729.9</td></tr>
+    <tr><td>180° — topuk</td><td>750.0</td></tr>
+  </table>
+  <p>Çevrenin ikinci yarısı ilkini yansıtır: 729.9, 675.0, 600.0 ve birleşimde 450.0'a geri. Hesaplayıcı 24 adımın tamamını verir, iki parçada 46 büküm çizgisi, gerçek bir kesim alanı <strong>1.1310 m²</strong>ve toplam bir kesim uzunluğu <strong>5,977.1 mm</strong>. Bunlar sonradan eklenmiş ayrı tahminler değildir; tamamı aynı açınım geometrisinden gelir.</p>
+  <p><a class="try" href="/tr/gonyeli-dirsekler/gonyeli-dirsek-90/">Gönyeli dirsek hesaplayıcısını açın</a></p>
+  <p>Burada iki kol eşit olduğundan, iki parça özdeştir. Eşit olmayan kollarla, gönye eğrisi çevre etrafında aynı yükseliş ve düşüşü korur ama her parça kendi kol uzunluğundan ölçülür. Hesaplayıcı iki parçayı tam olarak bu yüzden ayrı tutar.</p>
+  <figure>
+    <img src="/blog/elbow-development-marking-and-formula/elbow-pattern.png?v=2" alt="Hesaplayıcının, işlenmiş dirsek için açınım şablonu: iki özdeş parça üst üste, her biri 942.5'a 750.0 mm, 23 numaralı büküm çizgisiyle" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Hesaplayıcının bu iş için açınım şablonu: iki özdeş parça boşluksuz üst üste, her biri 942.5 × 750.0 mm — genişlik Ø 300'ün çevresidir — parça başına 23 numaralı büküm çizgisi, toplam 46. Eğri, birleşimde 450.0 mm'den topukta 750.0 mm'ye uzanır.</figcaption>
+  </figure>
+
+  <h2 id="marking">Sac üzerinde işaretleme</h2>
+  <p>Eğriyle değil, açık uçla başlayın. Parçanın açık ucu olacak düz kenarı çizin ve bölme konumlarını birleşimden itibaren onun boyunca işaretleyin. İşlenmiş işte tam genişlik 942.5 mm'dir ve 24 bölme yaklaşık 39.3 mm aralıklıdır. Her işarette, kenara gönyeli bir çizgi çizin ve o üretecin uzunluğunu koyun. Uçları düzgün bir eğriyle birleştirin, sonra iki birleşim kenarını çizin.</p>
+  <p>Hesaplayıcının kendi işaretleme talimatı aynı şeyi tezgâh sırasıyla söyler: düz alt kenar boyunca, tablodaki her konumu işaretleyin; orada, o çizginin uzunluğunu kenara gönyeli koyun; yan kenarları ve çizgi uçlarından tek bir düzgün eğri çizin. Bu işteki her iki parça da merkez çizgilerine göre simetriktir, dolayısıyla her iki yüz de işaretlenebilir, işaretli yüz içe kıvrılır.</p>
+  <p>Her iki parçayı da kesin, Ø 300'e kıvırın ve gönyeleri, bu iş için belirtildiği gibi, her iki boyuna birleşim de dirseğin içinde olacak şekilde bir araya getirin. Birleşim kapatılmadan önce merkez çizgileri arasındaki açıyı kontrol edin: açınım kusursuz olup dirsek yine de yanlış olabilir, eğer iki parça gönyesiz kıvrılır veya öyle sunulursa.</p>
+
+  <h2 id="watch">Nelere dikkat etmeli</h2>
+  <ul>
+    <li><strong>Yanlış kenardan işaretlemek.</strong> Tablodaki uzunluklar açık uçtan gönyeye uzanır. Onları eğri kenardan ya da rastgele bir kesilmiş parça kenarından koyun; her üreteç kayar. Düz açık uç, referanstır.</li>
+    <li><strong>Formülün yarıçapa ihtiyaç duyduğu yerde çapı kullanmak.</strong> Bu işte o hata boğazı ve topuğu 150'şer mm hareket ettirirdi — açınım 450.0 ile 750.0 yerine 300.0 ile 900.0 arasında uzanırdı. Kontrol basittir: borunun yanında, uzunluk kol uzunluğuna, 600.0'a, geri gelmelidir.</li>
+    <li><strong>Çok az bölme.</strong> Düz kirişlerle birleştirilmiş bir avuç nokta, iki yüzün ihtiyaç duyduğu düzgün kesişimi değil, çokgen bir gönye yapar. Yirmi dört bölme, bu ölçüde bir boruda düzgün bir eğri verir; daha büyük işler daha fazlasını hak eder.</li>
+    <li><strong>Birleşim konumunu kaybetmek.</strong> Burada her iki birleşim de dirseğin içinde tek bir çizgide belirtilmiştir. Bir parça, birleşimi başka yerde kıvrılırsa, açınım yine bir boru oluşturur ama birleşim, işin onu koymadığı yere iner.</li>
+    <li><strong>Ölçü esaslarını karıştırmak.</strong> Bu örnek, 0.8 mm kalınlıkta orta yüzeyde hesaplanmıştır. İç, dış ve orta ölçüler ince sacda yakındır ama açınım onda bire kontrol edilirken birbirinin yerine geçemezler.</li>
+  </ul>
+
+  <h2 id="faq">Sorular</h2>
+  <div class="faq">
+    <h3>Açınım şablonu neden borunun yuvarlaklığından daha geniştir?</h3>
+    <p>Borunun çevresinden daha geniş değildir — tam olarak açılmış çevredir. Ø 300 için bu, π × 300 = 942.5 mm'dir. Düz parçayı kıvırmak, iki 450.0 mm'lik birleşim kenarını bir araya getirir ve yuvarlak kesiti geri kazandırır.</p>
+    <h3>Kesimin kendisi düzken gönye neden bir eğridir?</h3>
+    <p>Kesim düzlemi düzdür ama silindirik bir yüzeyi keser. O silindiri açmak, düzlemin kesişimini bir eğriye dönüştürür. Bitmiş parçada kesim yeniden tek bir düzlemde durur; düz sacda üreteçleri farklı uzunluklara sahiptir, dolayısıyla kenarı eğridir.</p>
+    <h3>Aynı formül 90° dışında bir dirsek açısı için de çalışır mı?</h3>
+    <p>Evet, iki parçalı bir dirsek için: L − r × tan(A ÷ 2) × cos θ kullanın; burada A, kollar arasındaki açıdır. 90°'de tanjant terimi 1'dir. Çok parçalı ve dilimli dirsekler farklı bir yerleşimdir, çünkü dönüş birkaç gönye arasında paylaşılır.</p>
+    <h3>Birleşim nereye gitmeli?</h3>
+    <p>İşin belirttiği yere. İşlenmiş örnekte her iki birleşim de dirseğin içinde tek bir çizgidedir. Açınım, o birleşim konumuyla okunmalıdır, çünkü tablonun sıfır açısı boğazdaki birleşimdir.</p>
+  </div>
+
+  <p class="updated">18 Aralık 2026'da yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/gonyeli-dirsekler/gonyeli-dirsek-90/">Gönyeli dirsek hesaplayıcısı</a> · <a href="/tr/blog/gonyeli-dirsek-bastan-sona/">Bir gönyeli dirsek, baştan sona</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

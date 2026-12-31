@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Büküm payı — K faktörü, geri çekilme, büküm düşümü ve düz kesilmiş parça uzunluğu | JSM Metal Works</title>
+<meta name="description" content="Bir sac bükümü için düz kesilmiş parça uzunluğu nasıl hesaplanır: büküm payı ve nötr eksen, sade bir dille K faktörü, geri çekilme ve büküm düşümü, baştan sona işlenmiş bir büküm ve parçaların uzun ya da kısa çıkmasına yol açan hatalar.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/bukum-payi-ve-bukum-dusumu/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/valeur-de-pliage-et-perte-au-pli/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/biegezugabe-und-biegeverkuerzung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/bukum-payi-ve-bukum-dusumu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Büküm payı, hakkıyla işlenmiş — K faktörü, geri çekilme, büküm düşümü ve düz kesilmiş parça">
+<meta property="og:description" content="Kesilmiş parça neden asla iki kolun toplamı değildir: nötr eksen, K faktörü, geri çekilme ve büküm düşümü; baştan sona işlenmiş bir bükümle — 2 mm yumuşak çelikte 50 + 50 kollar.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/bukum-payi-ve-bukum-dusumu/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/96a972b1ff02.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Büküm payı, hakkıyla işlenmiş — K faktörü, geri çekilme, büküm düşümü ve düz kesilmiş parça",
+  "description": "Bir sac bükümü için düz kesilmiş parça uzunluğu nasıl hesaplanır: büküm payı ve nötr eksen, sade bir dille K faktörü, geri çekilme ve büküm düşümü, baştan sona işlenmiş bir büküm ve parçaların uzun ya da kısa çıkmasına yol açan hatalar.",
+  "image": "https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/bukum-payi-ve-bukum-dusumu/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Tezgahtan · 17 Aralık 2026 · 8 dk okuma</p>
+  <h1>Büküm payı, hakkıyla işlenmiş — K faktörü, geri çekilme, büküm düşümü ve düz kesilmiş parça</h1>
+  <p class="lede">Her bükülmüş parça düz bir kesilmiş parçayla başlar ve kesilmiş parça asla iki bitmiş kolun basit toplamı değildir. Bükümün kendisi uzunluk tüketir — bir kısmı kazanılır, bir kısmı kaybedilir — ve bunu üç sayı açıklar: büküm payı, geri çekilme ve büküm düşümü. Bu yazı bunları metalden dışarı doğru işler, K faktörüne mistisizm katmadan bir değer verir, bir bükümü baştan sona bitirir ve parçaların abkant presten uzun ya da kısa çıkmasına yol açan hatalarla sona erer.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/bend-allowance-and-bend-deduction/bend-diagram.png?v=2" alt="2 mm yumuşak çelikte 90 derecelik bir bükümün kesiti: kalıp noktasında buluşan 50 mm'lik iki dış kol, iç yarıçap R3, büküm boyunca kesikli nötr eksen ve tepe noktasından işaretlenmiş 5.0 mm'lik geri çekilme — sac açınımı" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Bu yazının işlediği büküm, kesit hâlinde. İki dış kol kalıp noktasına kadar ölçülür — köşe keskin olsaydı dış yüzlerinin buluşacağı tepe noktası. Bükümün içinde, kesikli nötr eksen ne uzayan ne sıkışan tek çizgidir ve büküm boyunca uzunluğu büküm payıdır.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#flat">Kesilmiş parça neden iki kolun toplamı değildir</a></li>
+    <li><a href="#three">Üç sayı: pay, geri çekilme, düşüm</a></li>
+    <li><a href="#k">K faktörü, sade bir dille</a></li>
+    <li><a href="#worked">Baştan sona işlenmiş bir büküm</a></li>
+    <li><a href="#tryit">Burada hesaplayın</a></li>
+    <li><a href="#metals">Aynı kollar, farklı metal</a></li>
+    <li><a href="#watch">Nelere dikkat etmeli</a></li>
+    <li><a href="#many">Tek büküm mü, çok mu</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="flat">Kesilmiş parça neden iki kolun toplamı değildir</h2>
+  <p>Sac büküldüğünde, bükümün dışı uzar ve içi sıkışır. İki yüzün arasında bir yerde, ikisini de yapmayan bir katman vardır — <strong>nötr eksen</strong>. Tam olarak kalınlığın ortasında değildir; biraz iç yüze doğru oturur ve tam olarak nerede oturduğu, K faktörünün tanımladığı şeydir. Ama önce pratik nokta gelir: bitmiş parçanın, o nötr katman boyunca ölçülen uzunluğu korunur. Düz kesilmiş parça, açılmış hâliyle aynı katmandır. Dolayısıyla bir kesilmiş parça uzunluğu her zaman nötr eksen boyunca hesaplanır — kollar boyunca düz, büküm boyunca yay üzerinden.</p>
+  <p>Saf toplamın başarısız olmasının nedeni budur. Bükülmüş bir braketin iki dış kolunu topladığınızda, bir dış yüzden yukarı, keskin hayali bir köşenin etrafından ve diğer yüzden aşağı giden bir yol ölçmüş olursunuz — nötr katmanın gerçekte kat ettiği yoldan daha uzun bir yol, çünkü bir bükümün dışı korunmaz, uzar. Fark tek bükümde küçüktür, altı bükümlü bir parçada belirleyicidir. Büküm payı çalışmasının tamamı, bu farka büküm büküm tam bir sayı koymaktır.</p>
+  <p>Bundan sonrasını tek bir kural yönetir ve bu, parçaların çizilme ve ölçülme biçimiyle uyuşur: <strong>kollar dış ölçülerdir, kalıp noktasına kadar ölçülür</strong> — iki dış yüzün, köşe bir yarıçap yerine keskin bir noktaya gelseydi buluşacağı tepe noktası. Bu sayfadaki hesaplayıcının kullandığı kural budur ve aşağıdaki işlenmiş örneğin hesaplandığı kural da budur. (Kollarınız bunun yerine teğet noktalarına kadar ölçülüyorsa, aynı iş düşümü çıkarmak yerine payı ekleyerek yapılır — iki yol işlenmiş örnekte uzlaştırılır ve bunları karıştırmak son bölümdeki klasik hatalardan biridir.)</p>
+
+  <h2 id="three">Üç sayı: pay, geri çekilme, düşüm</h2>
+  <p><strong>Büküm payı (BA).</strong> Nötr eksenin büküm boyunca uzunluğu — yay, açılmış hâliyle. Bükümün açısının radyan cinsinden, nötr eksenin yarıçapıyla çarpımıdır: BA = açı × (R + K × t); burada R iç yarıçap, t kalınlık ve K, K faktörüdür. 90°'de radyan cinsinden açı π/2'dir, dolayısıyla pay, nötr eksen çemberinin çevresinin dörtte biridir. Bu, bükümün düz kesilmiş parçaya kattığı uzunluktur.</p>
+  <p><strong>Geri çekilme — dış geri çekilme (OSSB) olarak da adlandırılır.</strong> Kalıp noktasından geriye, bükümün gerçekten başladığı yere olan mesafe — düz kolun bittiği ve eğrinin başladığı teğet noktası. (R + t) × tan(açı ÷ 2)'dir: iki dış yüzün ve aralarındaki yayın geometrisi. 90°'de 45°'nin tanjantı tam olarak 1'dir, dolayısıyla geri çekilme basitçe R + t'dir — konunun tamamındaki en düzgün toplam. Geri çekilme aynı zamanda bir tezgâh sayısıdır, sadece bir kesilmiş parça sayısı değil: büküm çizgisi, kolun ucundan bir geri çekilme geriye işaretlenir.</p>
+  <p><strong>Büküm düşümü (BD).</strong> Saf toplamın kesilmiş parçayı abarttığı miktar: BD = 2 × geri çekilme − büküm payı. İki geri çekilme, çünkü kalıp noktası ölçümü köşe bölgesini iki kez sayar, her koldan bir kez; pay, bükümün gerçekten kullandığıdır; fark, çıkan miktardır. <strong>Düz kesilmiş parça = kol A + kol B − büküm düşümü.</strong> O tek satır, dürüst bir K ile, hesabın tamamıdır — bu yazıdaki her şey, onu doğru sayılarla beslemek hakkındadır.</p>
+  <p>Açının ne yaptığına dikkat edin. Aşağıdaki işlenmiş bükümü 45°'ye açın; aynı kollar 96.1 değil 98.9 mm'lik bir kesilmiş parça gerektirir: pay 3.0'a, düşüm 1.1'e düşer, çünkü daha sığ bir büküm hem daha az metali eğriltir hem köşeyi daha az keser. Açı, yarıçap, kalınlık ve K — herhangi birini değiştirin, kesilmiş parça hareket eder. Farklı bir yarıçapla temasta hayatta kalan evrensel bir «büküm başına 4 mm çıkar» kuralı yoktur.</p>
+
+  <h2 id="k">K faktörü, sade bir dille</h2>
+  <p>K faktörü tek bir sayıdır: <strong>nötr eksenin, kalınlığın bir kesri olarak, bükümün iç yüzünden ölçülerek nerede oturduğu.</strong> K = 0 onu iç yüzün kendisine koyardı; K = 1 dış yüze; K = 0.5 tam yarıya. Gerçek bükümler onu yaklaşık 0.3 ile 0.5 arasına koyar. Yumuşak, tavlanmış malzeme iç kısmın daha çok sıkışmasına izin verir, dolayısıyla eksen iç yüze daha yakın oturur ve K düşüktür; sert malzeme direnir, eksen ortaya daha yakın kalır ve K daha yüksektir. Bütün fikir budur — bir konum, kesir olarak ifade edilmiş.</p>
+  <p>Bundan şu çıkar: K, <strong>bir tahmindir, bir malzeme sabiti değil</strong>. Yarıçapın kalınlığa oranıyla, sertlik durumuyla ve bükümün nasıl şekillendirildiğiyle hareket eder — havada büküm, dibe oturtma ve sıkma, ekseni aynı yerde bırakmaz. Hesaplayıcının taşıdığı değerler başlangıç noktalarıdır; tam çok bükümlü aracın açıldığı değerlerin aynısı:</p>
+  <table class="mult">
+    <tr><th>Malzeme</th><th>Başlangıç K</th></tr>
+    <tr><td>Yumuşak çelik</td><td>0.440</td></tr>
+    <tr><td>Paslanmaz 304</td><td>0.460</td></tr>
+    <tr><td>Alüminyum 5052-H32</td><td>0.415</td></tr>
+    <tr><td>Alüminyum 6061-T6</td><td>0.435</td></tr>
+    <tr><td>Alüminyum 6061-O</td><td>0.365</td></tr>
+  </table>
+  <p>Dağılıma bakın: listedeki en yumuşak sertlik durumu 0.365'te oturur, paslanmaz 0.460'ta — tek bir «alüminyum K»si yoktur, metal için tek bir K hiç yoktur. Seçim ne kadar önemlidir? 90°'lik bir bükümde 2 mm kalınlıkta, K'nin her 0.01'i payı yaklaşık 0.03 mm hareket ettirir. Bu, parçadaki her bükümle çarpılıp bir toleransla karşılaştırılana kadar hiç gibi görünür: aşağıdaki işlenmiş örnek için K'yi 0.30 alın — yumuşak sac için bazen verilen bir değer — ve kesilmiş parça 96.1 yerine 95.7 mm çıkar, tek bükümde dört onda bir kısa. Profesyonel cevap bir test kuponudur: gerçek malzemeden bir parçayı gerçek yarıçapta, gerçek preste bükün, kolları ve düzü ölçün ve K'yi onlardan geri çıkarın — K = [(BA ÷ radyan cinsinden açı) − R] ÷ t. Tam aracın, bu aritmetiği sizin için yapan ve birkaç kuponun ortalamasını alan bir kupon bölümü vardır.</p>
+
+  <h2 id="worked">Baştan sona işlenmiş bir büküm</h2>
+  <p>İş: basit bir braket kol çifti — <strong>dış kollar 50 mm ve 50 mm</strong>, içinde: <strong>2 mm yumuşak çelik</strong>, büküm açısı <strong>90°</strong> üzerinde, bir <strong>3 mm iç yarıçap</strong>, yumuşak çeliğin başlangıç K'si <strong>0.440</strong>. İşte tamamı, hesaplayıcının işlediği sırayla:</p>
+  <div class="sum">
+    Büküm payı = (π ÷ 2) × (R + K × t) = 1.5708 × (3 + 0.440 × 2) = 1.5708 × 3.88 = <strong>6.1 mm</strong>.<br>
+    Geri çekilme = (R + t) × tan(90° ÷ 2) = (3 + 2) × 1 = <strong>5.0 mm</strong>.<br>
+    Büküm düşümü = 2 × geri çekilme − pay = 2 × 5.0 − 6.1 = <strong>3.9 mm</strong>.<br>
+    Düz kesilmiş parça = 50 + 50 − 3.9 = <strong>96.1 mm</strong>.
+  </div>
+  <p>Şimdi bunu öbür yoldan, nötr eksen boyunca kontrol edin; çünkü kontrol edemediğiniz bir toplam, kesim yapmamanız gereken bir toplamdır. Teğet noktasına kadar ölçülen her kol 50 − 5.0 = 45.0 mm'dir; iki teğet kol artı pay: 45.0 + 45.0 + 6.1 = <strong>96.1 mm</strong>. İki yol — dış kollar eksi düşüm, teğet kollar artı pay — olması gerektiği gibi aynı kesilmiş parçaya varır; farklı uçlardan ölçülen aynı yoldur bunlar. Ve tezgâh sayıları da aynı işten çıkar: büküm çizgisini, keskin bir köşenin oturacağı yerden 5.0 mm geriye işaretleyin — kalıp noktasından bir geri çekilme — ve kesilmiş parçayı 96.1'de kesin.</p>
+  <p>Aynı sayıları aşağıdaki hesaplayıcıya girin — kollar 50 ve 50, kalınlık 2, yarıçap 3, 90°, yumuşak çelik — ve tam olarak bu rakamları, aynı ondalığa kadar döndürür. Bu işin kendisiyle açılır, dolayısıyla kontrol on saniye sürer.</p>
+
+  <h2 id="tryit">Burada hesaplayın</h2>
+  <p>Bu, bu sayfada canlı olan hesaplayıcının kendisidir — sitenin çok bükümlü aracının tek bükümlü sürümü, aynı motor ve aynı malzeme ön ayarlarıyla. Herhangi bir değeri değiştirin; kesilmiş parça, pay ve düşüm onu izler. Yukarıdaki işlenmiş örnekle açılır.</p>
+  <figure class="embed-fig">
+    <iframe src="https://jsm-metalworks.com/embed/bend-allowance/?units=mm&amp;theme=dark" width="100%" height="680" style="border:0;max-width:720px" loading="lazy" title="Bend allowance calculator by JSM Metal Works"></iframe>
+    <p><small>Sac hesaplayıcısı: <a href="https://jsm-metalworks.com" target="_blank" rel="noopener">JSM Metal Works</a></small></p>
+  </figure>
+  <p>Kendi imalat, HVAC veya maker sitenizi mi işletiyorsunuz? Aynı hesaplayıcı sayfalarınızda aynı şekilde oturabilir — <a href="/tr/gomulebilir-bukum-hesaplayici/">gömme sayfası</a> kod ve seçeneklere sahiptir. Ücretsizdir ve altındaki kredi satırı, bedelin tamamıdır.</p>
+
+  <h2 id="metals">Aynı kollar, farklı metal</h2>
+  <p>İşi sabit tutun — 50 + 50 kollar, 2 mm kalınlık, R3, 90° — ve yalnızca malzeme ön ayarını değiştirin. Geri çekilme asla hareket etmez (saf geometridir: yarıçap ve kalınlık), ama pay, düşüm ve kesilmiş parçanın tamamı K'yi izler:</p>
+  <table class="mult">
+    <tr><th>Malzeme</th><th>K</th><th>Pay</th><th>Düşüm</th><th>Düz kesilmiş parça</th></tr>
+    <tr><td>Yumuşak çelik</td><td>0.440</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Paslanmaz 304</td><td>0.460</td><td>6.2</td><td>3.8</td><td>96.2</td></tr>
+    <tr><td>Alüminyum 5052-H32</td><td>0.415</td><td>6.0</td><td>4.0</td><td>96.0</td></tr>
+    <tr><td>Alüminyum 6061-T6</td><td>0.435</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Alüminyum 6061-O</td><td>0.365</td><td>5.9</td><td>4.1</td><td>95.9</td></tr>
+  </table>
+  <p>En uzun kesilmiş parçayı en kısasından üç onda bir milimetre ayırır — aynı kollarda, aynı yarıçapta. Tek seferlik bir brakette kimse asla bilmez. Birleşen bir parçayla uyuşması gereken bir parçada, ya da hataların aynı yönde biriktiği bir tepsinin dördüncü bükümünde, bu, monte edilen bir parçayla yeniden kesilen bir parça arasındaki farktır. Metal, toplamın bir girdisidir, bir ayrıntı değil.</p>
+
+  <h2 id="watch">Nelere dikkat etmeli</h2>
+  <ul>
+    <li><strong>Kolları toplayıp onu kesmek.</strong> Var olan en yaygın kesilmiş parça hatası. İşlenmiş örneği 50 + 50 = 100 mm'de kesin; parça presten 3.9 mm uzun çıkar — büküm düşümünün tamamı hâlâ metalin içindedir. Düşüm her zaman çıkar; o, odur.</li>
+    <li><strong>Yanlış metalden — ya da yanlış sertlik durumundan — ödünç alınmış bir K.</strong> «Alüminyum» bir K değildir: yukarıdaki tablo 6061-O'yu 0.365'e ve 6061-T6'yı 0.435'e koyar ve genel bir 0.30, işlenmiş kesilmiş parçayı tek bükümde 0.4 mm kısa bırakır. Yanlış bir K'den kaynaklanan hatalar parçanın her bükümünde aynen tekrarlanır, dolayısıyla ortalaması alınmak yerine toplanırlar.</li>
+    <li><strong>Kolları yanlış noktaya kadar ölçmek.</strong> Düşüm yolu, kalıp noktasına kadar dış kollar gerektirir; pay yolu, teğet noktalarına kadar kollar gerektirir. Teğet kollarını düşüm yoluna besleyin; geri çekilmeler iki kez çıkar — parça büküm başına yaklaşık iki geri çekilme kısa gelir. İş başına tek bir kural seçin ve ona bağlı kalın.</li>
+    <li><strong>Tezgahta geri çekilmeyi unutmak.</strong> Kesilmiş parça doğru olup parça yine de yanlış olabilir: büküm çizgisi, kol uzunluğunda değil, kalıp noktasından bir geri çekilme geriye işaretlenir (örnekte 5.0 mm). Onu uçtan 50'de işaretleyin; büküm geç başlar, bir kol uzun ve öbürü kısa olur, tam doğru uzunlukta bir kesilmiş parça üzerinde.</li>
+    <li><strong>Farklı bir yarıçap veya yöntem için tablo K'si.</strong> K, yarıçap-kalınlık oranıyla ve şekillendirme yöntemiyle sürüklenir — cömert bir yarıçabı havada bükerken kanıtlanmış bir değer, sıkı, dibe oturtulmuş bir bükümde geçerli olmaz. İş önemli olduğunda, kendi presinizdeki kupon, bu da dahil her tabloyu geride bırakır.</li>
+  </ul>
+
+  <h2 id="many">Tek büküm mü, çok mu</h2>
+  <p>Tek büküm cevabı, yazılım kataloğunun düşündürdüğünden daha sık olarak cevabın tamamıdır. Bir braket, basit bir köşebent, tek bükümlü bir klips veya kapak: bir büküm, bir düşüm, kesilmiş parçayı kesin. Yukarıdaki hesaplayıcı yeterlidir ve işlenmiş örnek, yöntemin tamamıdır. Aynı zamanda kontrol için doğru araçtır — bir işi fiyatlandırmak, bir çizimin kesilmiş parça notunu akıl kontrolünden geçirmek, bir tablo değerini kendi yarıçapınızla doğrulamak.</p>
+  <p>Yetersiz kalmaya başladığı yer ikinci bükümdür. Bir kanal, bir tepsi, bir kutu: her büküm kendi düşümünü alır, bükümler paylaştıkları kollar üzerinden etkileşir, yönler dönüşümlü olur ve yarıçaplar ile K'ler bükümden büküme farklılık gösterebilir. Bu, tam aracın işidir — yirmi büküme kadar zincirler, büküm başına bir yarıçap ve K tutar, K'yi test kuponlarınızdan kalibre eder ve yazdırılabilir açınımı ve DXF'yi üretir. İkisi arasındaki yol tek dokunuştur: yukarıdaki hesaplayıcı bükümünüzü, sayıları ve her şeyiyle ona taşır.</p>
+  <p><a class="try" href="/tr/cok-bukumlu-sac/">Tam çok bükümlü hesaplayıcıyı açın</a></p>
+
+  <h2 id="faq">Sorular</h2>
+  <div class="faq">
+    <h3>Büküm payı, tek cümlede nedir?</h3>
+    <p>Nötr eksenin büküm boyunca uzunluğu — bükümün gerçekten tükettiği metal yayı, ne uzayan ne sıkışan tek katman boyunca ölçülür. Onu teğet kollarına ekleyin ya da dış kollardan düşüm yoluyla çalışın; ikisi de aynı kesilmiş parçayı tanımlar.</p>
+    <h3>Büküm payı ile büküm düşümü arasındaki fark nedir?</h3>
+    <p>Aynı bükümün iki görünümüdür. Pay, teğet noktalarına kadar ölçülen kollara eklenir; düşüm, kalıp noktasına kadar ölçülen kollardan çıkarılır. Düşüm = 2 × geri çekilme − pay, dolayısıyla iki yol her zaman uyuşur — işlenmiş örnekte, 45.0 + 45.0 + 6.1 ve 50 + 50 − 3.9'un ikisi de 96.1 mm verir.</p>
+    <h3>Hangi K faktörünü kullanmalıyım?</h3>
+    <p>Gerçek malzemeniz ve sertlik durumunuz için ön ayarla başlayın — yumuşak çelik için 0.440, paslanmaz 304 için 0.460, 5052-H32 için 0.415, 6061-T6 için 0.435, 6061-O için 0.365 — sonra, uyuşması gereken işlerde onu kalibre edin: gerçek malzemeden bir kuponu gerçek yarıçapta, kendi presinizde bükün, ölçün ve K'yi ölçümden geri çıkarın. Hiçbir tablo değeri, bizimki dahil, takımınızı bilmez.</p>
+    <h3>Parçam neden yanlış ölçüde çıktı?</h3>
+    <p>Neredeyse her zaman üçünden biridir: kesilmiş parça, düşüm çıkarılmadan kolların toplamında kesilmiştir; kollar teğet noktalarına kadar ölçülmüş ama kalıp noktası kolları olarak hesaplanmıştır (ya da tersi), dolayısıyla geri çekilmeler iki kez sayılmış ya da hiç sayılmamıştır; ya da K, işten farklı bir malzemeden, sertlik durumundan veya yarıçaptan gelmiştir. Yukarıdaki dikkat listesi bunları sırayla ele alır.</p>
+  </div>
+
+  <p class="updated">17 Aralık 2026'da yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/cok-bukumlu-sac/">Çok bükümlü sac hesaplayıcısı</a> · <a href="/tr/gomulebilir-bukum-hesaplayici/">Bu hesaplayıcıyı gömün</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

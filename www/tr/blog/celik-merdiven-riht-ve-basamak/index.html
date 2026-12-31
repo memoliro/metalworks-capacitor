@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Çelik merdiven rıhtı ve ilerlemesi — toplam yükseklik, eşit rıhtlar, basamaklar ve merdiven kolu | JSM Metal Works</title>
+<meta name="description" content="Bir çelik merdivenin, herhangi bir metal kesilmeden önce nasıl hesaplandığı: bitmiş döşemeden bitmiş döşemeye ölçülen toplam yükseklik, onu eşit rıhtlara bölmek, basamaklar ve toplam ilerleme, rahatlık için pratik kurallar, eğim çizgisinden merdiven kolu uzunluğu ve bir merdiven kolunu hurdaya çıkaran ölçüm hataları — 2,740 mm'lik bir merdiven baştan sona işlenmiş.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/celik-merdiven-riht-ve-basamak/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/hauteur-et-giron-escalier-en-acier/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/stahltreppe-steigung-und-auftritt/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/escalera-de-acero-contrahuella-y-huella/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/celik-merdiven-riht-ve-basamak/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Bir çelik merdiveni kesmeden önce hesaplamak — rıht, ilerleme ve merdiven kolu">
+<meta property="og:description" content="Toplam yükseklik, eşit rıhtlar, basamaklar ve ilerleme, rahatlık için pratik kurallar ve merdiven kolu uzunluğu — 2,740 mm'lik bir çelik merdiven baştan sona işlenmiş, rıht ve ilerleme hesaplayıcısı sayfada canlı.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/celik-merdiven-riht-ve-basamak/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/stair-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/a0ca7057e5ef.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bir çelik merdiveni kesmeden önce hesaplamak — rıht, ilerleme ve merdiven kolu",
+  "description": "Bir çelik merdivenin, herhangi bir metal kesilmeden önce nasıl hesaplandığı: bitmiş döşemeden bitmiş döşemeye ölçülen toplam yükseklik, onu eşit rıhtlara bölmek, basamaklar ve toplam ilerleme, rahatlık için pratik kurallar, eğim çizgisinden merdiven kolu uzunluğu ve bir merdiven kolunu hurdaya çıkaran ölçüm hataları — 2,740 mm'lik bir merdiven baştan sona işlenmiş.",
+  "image": "https://jsm-metalworks.com/blog/steel-stair-rise-and-run/stair-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/celik-merdiven-riht-ve-basamak/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Tezgahtan · 17 Aralık 2026 · 8 dk okuma</p>
+  <h1>Bir çelik merdiveni kesmeden önce hesaplamak — rıht, ilerleme ve merdiven kolu</h1>
+  <p class="lede">Bir çelik merdiven iki kez hesaplanır: bir kez sayılarda, bir kez metalde ve ilki yanlışsa ikincisi bir merdiven koluna mal olur. Merdivenler, kardeş sitemizin işidir — <a href="https://jsm-staircase.com/">JSM Staircase</a> onları bütün gün hesaplar — ama kesim, bunun gibi tezgâhlara iner: merdiven kolları, basamak plakaları, korkuluklar. Bu yazı sayıları bir imalatçının onlara ihtiyaç duyduğu şekilde işler, her şeyin asılı olduğu tek ölçümden sipariş edilecek çeliğin uzunluğuna kadar ve bir merdiven kolunu hurdaya çıkaran ölçüm hatalarıyla sona erer.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/steel-stair-rise-and-run/stair-diagram.png?v=2" alt="Bir çelik merdivenin yan profili: 2740 mm toplam yüksekliği tırmanan 182.7 mm'lik 15 rıht, 3710 mm toplam ilerleme yapan 265 mm'lik 14 basamak, basamakların altında merdiven kolu ve 34.6 derecede kesikli eğim çizgisi — sac açınımı" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Bu yazının işlediği merdiven, profilde. On beş eşit rıht 2,740 mm toplam yüksekliği tırmanır; on dört basamak 3,710 mm toplam ilerlemeyi yapar; burunlardan geçen kesikli eğim çizgisi, merdiven kolunu basamakların altında 34.6°'ye koyar.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#first">Her şeyin asılı olduğu tek ölçüm</a></li>
+    <li><a href="#divide">Yüksekliği bölmek: eşit rıhtlar, bir eksik basamak</a></li>
+    <li><a href="#comfort">Rahatlık kuralları, pratik kurallar olarak ifade edilmiş</a></li>
+    <li><a href="#worked">Baştan sona işlenmiş bir merdiven</a></li>
+    <li><a href="#tryit">Burada hesaplayın</a></li>
+    <li><a href="#stringer">Sayılardan merdiven koluna</a></li>
+    <li><a href="#watch">Nelere dikkat etmeli</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="first">Her şeyin asılı olduğu tek ölçüm</h2>
+  <p>Şu <strong>toplam yükseklik</strong> , merdivenin tırmanması gereken dikey mesafedir: alttaki bitmiş döşemenin yüzeyinden üstteki bitmiş döşemenin yüzeyine. İşteki her diğer sayı — rıht yüksekliği, basamak konumları, merdiven kolu — bu tek sayının bölünmüş, çarpılmış veya yansıtılmış hâlidir, dolayısıyla içindeki bir hata tek bir hata değildir: her basamakta tekrarlanan aynı hatadır.</p>
+  <p>Tanımdaki iki kelime ağır işi yapar: <strong>bitmiş döşeme</strong>, her iki uçta da. Alt döşeme, üzerinden ölçtüğünüz betonun üzerine 15 mm döşeme alacaksa ve üst döşeme, ölçtüğünüz seviyenin üzerinde zaten 10 mm ahşap taşıyorsa, merdivenin iki bitmiş yüzey arasındaki farkı tırmanması gerekir — iki yapısal yüzey arasındaki mesafeyi değil. Her iki uçta da yapıya ölçün; kaplamalar geldiğinde, ilk ve son rıhtlara tam olarak iner: her diğer basamağın kusursuz olduğu bir merdivende bir basamak sığ, bir basamak yüksek.</p>
+  <p>Onu merdivenin duracağı yerde ölçün ve birden çok kez. Döşemeler eğimlidir, plakalar gezinir ve duvarda alınmış bir toplam yükseklik, merdivenin gerçek konumundakinden önemli olacak kadar farklı olabilir — bir rıht yalnızca 180 mm kadardır ve 10 mm'lik hata, içine bölünürse her basamağın yirmide biridir, bölünmezse bütün bir görünür yumrudur. Uzun bir su terazisi, bir lazer ya da bir hortum terazisi ve bir mezura: yöntem, gerçek boşluğu, bitmiş yüzden bitmiş yüze, gerçek noktada ölçmekten daha az önemlidir.</p>
+
+  <h2 id="divide">Yüksekliği bölmek: eşit rıhtlar, bir eksik basamak</h2>
+  <p>Toplam yükseklikten sonraki her şey bölmedir. Bir rıht sayısı seçin ve <strong>rıht yüksekliği</strong> , o sayıya bölünmüş toplam yüksekliktir — her basamak için aynı, hiçbir basamak bir kalan almaz. Bu, merdivenlerin ilk yasasıdır ve istisna kabul etmez: <strong>bir koldaki her rıht aynı yüksekliktedir.</strong> Bacaklarınız bir merdiveni iki basamakta öğrenir ve üçüncüsünün uyacağına güvenir; farklı olan tek rıht — daha yüksek, daha alçak, fark etmez — insanların üzerinde takıldığı rıhttır ve bina yönetmelikleri tam olarak bu yüzden rıhtları sıkı bir tekdüzeliğe tutar.</p>
+  <p>Şu <strong>basamaklar</strong> — üzerinde durduğunuz yatay yüzeyler, gidişler olarak da adlandırılır — rıhtlardan bir eksik sayıdadır, çünkü üst döşemenin kendisi son basamaktır. On beş rıht, on dört basamak demektir ve son rıht on dördüncü basamaktan sahanlığa tırmanır. <strong>toplam ilerleme</strong> , basamakların toplamıdır: basamaklar × basamak derinliği, kolun ilk rıhtın yüzünden son rıhtın yüzüne kadar kapladığı yatay alan.</p>
+  <p>Dolayısıyla tasarım kararı rıht sayısıdır ve iki yöne çeker. Çok az rıht olursa her biri yüksektir — yönetmeliğinizin izin verdiği en yüksek rıhta aykırı düşebilecek dik, çaba gerektiren bir merdiven. Çok fazla olursa her rıht sığdır, basamak sayısı onunla birlikte tırmanır ve toplam ilerleme her iki katta da döşeme alanı yer. Sayı, ürettiği rıhta ve mal olduğu ilerlemeye göre seçilir ve sonraki bölüm ikisini de yargılamak hakkındadır.</p>
+
+  <h2 id="comfort">Rahatlık kuralları, pratik kurallar olarak ifade edilmiş</h2>
+  <p>Merdiven geometrisi, yüzyıllar boyunca bacaklar tarafından belirlenmiştir ve belirlenmiş bilgelik birkaç pratik kurala sıkışır. Burada tam olarak öyle ifade edilirler — <strong>pratik kurallar, yönetmelik değil</strong>. Bir merdivenin doğru hissedip hissetmeyeceğini söylerler; izin verilip verilmediği ayrı bir sorudur, bulunduğunuz yerdeki bina yönetmeliği tarafından cevaplanır.</p>
+  <p>En iyi bilineni, <strong>2R + G rule</strong>: iki kat rıht yüksekliği artı basamak derinliği yaklaşık şu kadar olmalıdır: <strong>630 mm</strong> (rahat bir bant kabaca 600–650'dir). Bir adımı izlediği için çalışır: daha kısa bir basamak daha alçak bir rıht ister, daha derin bir basamak daha yüksek birini taşıyabilir ve toplam, eğimdeki doğal bir adımın uzunluğuna yakın kalır. Etrafında, bir ana merdiven için alışılmış oranlar oturur: şurada bir rıht, <strong>150–200 mm</strong> aralığında, bir basamak <strong>250–300 mm veya daha fazla</strong>ve bir eğim — kolun açısı — yaklaşık <strong>30–37°</strong>civarında. O bandın altında merdivenler görkemli hissedilir ve yer yer; üstünde, iddialı el merdivenleri gibi hissetmeye başlarlar.</p>
+  <p>Yönetmelikler sonra aynı bölgenin etrafına kendi sert çizgilerini çeker — en yüksek rıht, en alçak basamak — ve bunlar ülkeler arasında ve bir ev ile bir kamu binası arasında farklılık gösterir. Aşağıdaki hesaplayıcı, sayıları seçtiğiniz yönetmeliğe karşı kontrol eder (ABD IRC'si, Kanada'nın evler için veya diğer binalar için NBC'si, Québec ve Birleşik Krallık kuralları listesinde) ve başarısız olan her adayı işaretler. Pratik kuralları tasarım aracı, yönetmelik kontrolünü kapı olarak ele alın: ilkiyle tasarlayın, ikincisi olmadan asla göndermeyin ve yerel denetçinin her durumda son sözü söylediğini unutmayın.</p>
+
+  <h2 id="worked">Baştan sona işlenmiş bir merdiven</h2>
+  <p>İş: iki bitmiş döşeme arasında düz bir çelik kol, <strong>2,740 mm</strong> aralıkla — dokuz feet'in bir saç teli altında, var olan en yaygın döşemeden döşemeye yüksekliklerden biri. İşte tamamı, işin hesaplandığı sırayla:</p>
+  <div class="sum">
+    Toplam yükseklik = <strong>2,740 mm</strong>, bitmiş döşemeden bitmiş döşemeye.<br>
+    Rıhtlar: 15 deneyin → rıht yüksekliği = 2,740 ÷ 15 = <strong>182.7 mm</strong> her biri (hesaplayıcı onu 183'e yuvarlar).<br>
+    Basamaklar: 15 − 1 = <strong>14 basamak</strong>, 265 mm'de → toplam ilerleme = 14 × 265 = <strong>3,710 mm</strong>.<br>
+    Açı = tanjantı 182.7 ÷ 265 olan açı = <strong>34.6°</strong>.<br>
+    Rahatlık kontrolü: 2 × 182.7 + 265 = <strong>630.3</strong> — pratik kuralın 630'unda.
+  </div>
+  <p>Ve işte dürüst kısım: 15 bir seçimdir, tek cevap değil. Aynı toplam yüksekliği hesaplayıcıdan geçirin; komşu sayıları, her biri yönetmeliğe karşı kontrol edilmiş olarak düzenler — bunlar, IRC altında bu yükseklik için tam olarak döndürdüğü rakamlarıdır:</p>
+  <table class="mult">
+    <tr><th>Rıhtlar</th><th>Rıht yüksekliği</th><th>Basamak</th><th>Toplam ilerleme</th><th>Açı</th><th>2R + G</th></tr>
+    <tr><td>14</td><td>196</td><td>255</td><td>3,315</td><td>37.5°</td><td>646</td></tr>
+    <tr><td>15</td><td>183</td><td>265</td><td>3,710</td><td>34.6°</td><td>630</td></tr>
+    <tr><td>16</td><td>171</td><td>290</td><td>4,350</td><td>30.6°</td><td>633</td></tr>
+    <tr><td>17</td><td>161</td><td>310</td><td>4,960</td><td>27.5°</td><td>632</td></tr>
+  </table>
+  <p>Tabloyu bir değiş tokuş olarak okuyun, çünkü odur. Dört sayının tamamı bu yükseklik için IRC'nin rıht ve basamak sınırlarını geçer — ama 14 rıht dik uçta durur, 196 mm rıhtı 7¾ inç tavanın bir saç teli altında, ve kısa ilerlemesini baldırlarınızla satın alır. On altı ve on yedi daha yumuşaktır ve 2R + G'lerini neredeyse aynı derecede iyi yerleştirir ama ilerlemede öderler: 3,710'a karşı 4,350 mm ve 4,960 mm merdiven boşluğu. Hesaplayıcı 15'i <em>önerilen</em> diye işaretler, çünkü 2R + G'si — 630 — pratik kural hedefine en yakın oturur. Odanın aynı fikirde olup olmadığı saha sorusudur: dünyanın en yumuşak merdiveni, ilerlemesi kapı aralığına inerse işe yaramaz.</p>
+  <p>İnsanları şaşırttığı için yapmaya değer bir kontrol daha: aynı soruyu inç cinsinden sorun. Aynı döşeme 9′ 0″'de <strong>16 rıht 6¾″, 15 basamak 11¼″, 14′ ¾″ ilerleme ve 31° açı</strong> ile geri gelir — binadaki aynı boşluk için farklı bir sayı. Hiçbir şey yanlış değildir: hesaplayıcı basamakları her sistemin çalıştığı artışlara yuvarlar — metrikte 5 mm adımlar, emperyalde çeyrek inçler — ve yuvarlama öneriyi hareket ettirir. İçinde çalıştığınız artışlar cevabın bir parçasıdır; bitmiş bir metrik tasarımı 25.4'e bölerek dönüştürüp sonuca göre kesmeden önce bilmeye değer.</p>
+
+  <h2 id="tryit">Burada hesaplayın</h2>
+  <p>Bu, kardeş sitenin rıht ve ilerleme hesaplayıcısıdır, bu sayfada canlı. Yukarıdaki işlenmiş örnekle açılır — 2,740 mm zaten kutudadır. Kendi döşemeden döşemeye yüksekliğinizi koyun, yönetmeliği seçin ve merdiven boşluğu darsa, ilerleme için sahip olduğunuz alanı. Bir rıht sayısı önerir ve o merdiveni, rıht ve basamakla, toplam ilerlemeyle, açıyla, merdiven kolu eğim çizgisiyle, 2R + G rahatlık kontrolüyle ve karşıladığı yönetmelik sınırlarıyla ölçekli çizer. Diğer sayılar açılır menüdedir, her biri yönetmeliği karşılayıp karşılamadığı ve alana sığıp sığmadığıyla işaretlenmiş. Çizimin altındaki düğme, seçilen merdiveni sitelerindeki tam hesaplayıcıda, yeni bir sekmede, sayılarınız zaten doldurulmuş olarak açar.</p>
+  <figure class="embed-fig">
+    <iframe id="stairCalc" src="https://jsm-staircase.com/embed/rise-run?u=mm&amp;theme=dark" title="Merdiven rıht ve ilerleme hesaplayıcısı" width="100%" height="760" style="max-width:720px;border:0" loading="lazy"></iframe>
+    <script>(function(){var f=document.getElementById("stairCalc");if(!f)return;var th=function(){var t=document.documentElement.dataset.theme==="light"?"light":"dark",s=f.getAttribute("src").replace(/theme=(light|dark)/,"theme="+t);if(s!==f.getAttribute("src"))f.setAttribute("src",s)};th();new MutationObserver(th).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});addEventListener("message",function(e){if(e.origin==="https://jsm-staircase.com"&&e.data&&e.data.type==="jsm-embed-height"&&e.source===f.contentWindow)f.style.height=e.data.h+"px"})})();</script>
+    <p><small>Merdiven hesaplayıcısı: <a href="https://jsm-staircase.com/stair-rise-and-run-calculator" target="_blank" rel="noopener">JSM Staircase</a></small></p>
+  </figure>
+  <p>Tam hesaplayıcılar oradan devam eder — düz, L biçimli, U biçimli, dengelenmiş ve spiral merdivenler, tezgâh için merdiven kolu ve basamak rakamlarıyla. Kendi merdiven veya inşaat sitenizi mi işletiyorsunuz? Aynı hesaplayıcı sayfalarınızda burada oturduğu gibi oturabilir — onların <a href="https://jsm-staircase.com/embed-stair-calculator">gömme sayfası</a> kodu vardır. Ücretsizdir ve altındaki kredi satırı, bedelin tamamıdır.</p>
+  <p><a class="try" href="https://jsm-staircase.com/stair-rise-and-run-calculator">JSM Staircase'te tam merdiven hesaplayıcılarını açın</a></p>
+
+  <h2 id="stringer">Sayılardan merdiven koluna</h2>
+  <p>Merdiven kolu — basamakları taşıyan eğimli eleman, çelikte bir düz lama, bir kanal veya katlanmış bir plaka — <strong>eğim çizgisinden</strong>düzenlenir: basamakların burunlarından, ön üst köşelerinden geçen, merdivenin açısında uzanan çizgi. Uzunluğu toplam ilerleme değildir ve fark insanları yakalar, çünkü eğim her zaman üst görünüşten daha uzundur. Eğim çizgisinin bir adımı, bir rıht ve bir basamağın köşegenidir: √(182.7² + 265²) = <strong>321.9 mm</strong>. Ondan on dört basamak: 14 × 321.9 = <strong>4,506 mm</strong> eğim çizgisi — 3,710 toplam ilerlemeye karşı. Merdiven kolu stoğunu ilerlemeden sipariş edin veya kesin; uç kesimleri düşünülmeden önce bile bir metrenin büyük kısmı kadar kısa olursunuz; eğim çizgisi, artı üst ve alt bağlantıların aldığı, çalışılacak uzunluktur.</p>
+  <p>İşaretleme aynı çizgiden çıkar. Eğim çizgisini on dört eşit parçasına bölün ve her basamak konumunu bölmelerden koyun — her basamak braketi, takozu veya katı o zaman tek bir bölünmüş çizgiden oturur ve her konum bağımsızdır. Alternatif, zincirleme — bir basamağı bir öncekinden ölçmek, lama boyunca on dört kez — her küçük işaretleme hatasını sonrakine yığar, dolayısıyla son basamak on dört hatanın tamamını taşır. Ahşap bir merdivende bu bir gıcırtıdır; kaynaklı çelik bir merdivende, kurulumda keşfedilen, düz oturmayan bir basamaktır.</p>
+  <p>Son olarak, <strong>basamak kalınlığı</strong> — sessiz olanı. Rıhtlar bitmiş basamak yüzeylerine kadar ölçülür, dolayısıyla merdiven kolunun üzerinde oturan her şeyin — katlanmış bir basamak tavası, bir ızgara paneli, çelik takozlar üzerinde ahşap bir basamak — hesaplamaya ait bir kalınlığı vardır. En çok üstte önemlidir: son rıht, üst basamağın bitmiş yüzeyinden bitmiş sahanlığa ölçülür ve basamak birikimi hiç hesaba katılmadıysa, o rıht tek başına basamağın kalınlığı kadar yanlış çıkar — mezuranın içine inşa ettiği tuhaf rıht. Basamak tavalarının kendileri, bu arada, tezgâh işidir: katlanmış plaka, başka herhangi bir parça gibi aynı büküm toplamlarıyla hesaplanır — <a href="/tr/blog/bukum-payi-ve-bukum-dusumu/">büküm payı yazısı</a> o tarafı baştan sona işler.</p>
+
+  <h2 id="watch">Nelere dikkat etmeli</h2>
+  <ul>
+    <li><strong>Bitmemiş döşemeye ölçmek.</strong> Var olan en yaygın merdiven hatası, her iki uçta da. Toplam yükseklik betona veya alt döşemeye alınmış, kaplamalar sonra eklenmiş — ve bütün kaplama kalınlığı, kusursuz bir merdivende ilk veya son, tek bir rıhta iner. Bitmiş yüzden bitmiş yüze, ya da bölmeden önce kaplamaları mezuraya ekleyin.</li>
+    <li><strong>Tuhaf rıht.</strong> Toplam yüksekliği tembelce bölmek — bir rıhtı yuvarlamak, kalanı son basamakta «kaybetmek» — ilk yasayı bozar. Çelikte çift hasar yapar: o rıhttan kaynaklanan her basamak tespiti hatayı miras alır ve takılma tehlikesi aynı anda inşa edilir.</li>
+    <li><strong>Basamak kalınlığını unutmak.</strong> Rıht, bitmiş basamak yüzeyine kadar ölçülür. Merdiven kolunu ve takozlarını, basamağın kalınlığı yokmuş gibi hesaplayın; üst rıht — sahanlığa çıkarken herkesin fark ettiği — tam olarak o kalınlık kadar yanlış çıkar.</li>
+    <li><strong>İlerleme odaya karşı kontrol edilmeden önce kesmek.</strong> İşlenmiş merdiven, sahanlıkları artı 3,710 mm ilerlemeye ihtiyaç duyar; daha yumuşak sayılar 4,960'a kadar ihtiyaç duyar. Güzelce hesaplanmış ve kimse onu merdiven boşluğu açıklığına karşı kontrol etmeden önce kesilmiş bir merdiven bir heykeldir. Önce ilerleme, gerçek açıklığa karşı, sonra çelik.</li>
+    <li><strong>Basamak konumlarını zincirlemek.</strong> Her basamağı bir öncekinden ölçmek, her işaretleme hatasını son basamağa yığar. Bütün eğim çizgisini eşit parçalara bölün ve bölmelerden işaretleyin — her konum o zaman yalnızca kendi hatasını taşır, yani neredeyse hiç.</li>
+    <li><strong>Döşemenin düz olduğunu varsaymak.</strong> Eğimli bir döşemenin yüksek tarafında ölçülmüş bir toplam yükseklik, alçak taraftakinden farklı bir sayıdır ve merdiven ikisinin de üzerinde durur. Merdivenin indiği yerde ölçün, merdiven kolları ayrıysa ikisinde de, ve alt bağlantının döşemenin yaptığını emmesine izin verin.</li>
+  </ul>
+
+  <h2 id="faq">Sorular</h2>
+  <div class="faq">
+    <h3>Her rıht neden aynı yükseklikte olmalı?</h3>
+    <p>Çünkü insanlar merdivenleri bakarak değil, ritimle çıkar: bacaklarınız basamak yüksekliğini iki basamakta öğrenir ve kolun geri kalanında ona güvenir. Farklı olan tek rıht, takılmanın olduğu yerdir; yönetmeliklerin rıht değişimini bu kadar sıkı sınırlamasının nedeni budur. İmalatta ikinci bir neden vardır — eşit rıhtlar, her basamak konumunun tekrarlandığı anlamına gelir, dolayısıyla merdiven kolu basamak basamak hesaplanmak yerine eşit bölünebilir.</p>
+    <h3>Neden rıhtlardan bir eksik basamak vardır?</h3>
+    <p>Çünkü üst döşeme son basamaktır. Son rıht, üst basamaktan sahanlığa tırmanır, dolayısıyla on beş rıhtlı bir kolun yalnızca on dört kendi basamak yüzeyine ihtiyacı vardır. Bunu unutmak, bir basamak fazla satın almanın — veya ilerlemeyi bir basamak uzun düzenlemenin — kolay bir yoludur.</p>
+    <h3>Bir merdiven hangi açıda olmalı?</h3>
+    <p>Pratik bir kural olarak, bir ana merdiven için yaklaşık 30–37° — işlenmiş örnek 34.6°'de, bandın tam ortasında oturur. Daha yumuşak, görkemli ve dış merdivenlere aittir; daha dik, ikincil merdivenlere, gemi merdivenlerine ve çatı katı erişimine. Bina yönetmeliğiniz, binanıza gerçekten uygulanan sınırları koyar; hesaplayıcı açıyı tek başına kontrol etmez; seçtiğiniz yönetmeliğe karşı, açının geldiği rıhtı ve basamağı kontrol eder.</p>
+    <h3>Hesaplayıcı bina yönetmeliklerini kontrol eder mi?</h3>
+    <p>Her aday sayının rıhtını ve basamağını, seçtiğiniz yönetmeliğin sınırlarına karşı kontrol eder — ABD IRC'si, Kanada'nın evler için veya diğer binalar için NBC'si, Québec ve Birleşik Krallık kuralları — ve başarısız olanları işaretler; bu, sayıların gerçek bir kontrolüdür. Bir onay değildir: yönetmeliklerde iki ölçüden fazlası vardır ve gerçek herhangi bir merdivende son söz yerel otoritenindir.</p>
+  </div>
+
+  <p class="updated">17 Aralık 2026'da yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="https://jsm-staircase.com/stair-rise-and-run-calculator">JSM Staircase'te tam merdiven hesaplayıcıları</a> · <a href="/tr/blog/bukum-payi-ve-bukum-dusumu/">Büküm payı, hakkıyla işlenmiş</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

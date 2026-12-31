@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Imbriquer des rectangles sur une tôle acier : guide de découpe | JSM Metal Works</title>
+<meta name="description" content="Comment placer des plaques rectangulaires sur des tôles avec le moins de chutes : largeur de coupe, marge de bord, rotation des pièces et chutes, avec des platines et goussets calculés en entier.">
+<link rel="canonical" href="https://jsm-metalworks.com/fr/imbrication-toles/guide/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Imbriquer des pièces rectangulaires sur une tôle acier">
+<meta property="og:description" content="Comment placer des plaques rectangulaires sur des tôles avec le moins de chutes : largeur de coupe, marge de bord, rotation des pièces et chutes, avec des platines et goussets calculés en entier.">
+<meta property="og:url" content="https://jsm-metalworks.com/fr/imbrication-toles/guide/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Imbriquer des pièces rectangulaires sur une tôle acier",
+  "description": "Comment placer des plaques rectangulaires sur des tôles avec le moins de chutes : largeur de coupe, marge de bord, rotation des pièces et chutes, avec des platines et goussets calculés en entier.",
+  "inLanguage": "fr",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/fr/imbrication-toles/guide/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Et les pièces qui ne sont pas rectangulaires ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Utilisez l’imbrication de formes. Elle place les contours réels, courbes et trous compris, si bien qu’un disque peut se loger dans le trou d’une bride."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Puis-je mélanger matières et épaisseurs ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Oui. Donnez une matière à chaque pièce et à chaque tôle, comme « acier 10 mm » ou « inox 3 mm ». Les pièces ne vont que sur les tôles de leur matière."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Puis-je envoyer le plan à la table de découpe ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Télécharger le DXF donne chaque tôle avec les pièces sur leur propre calque. Vérifiez-le dans votre logiciel de FAO et ajoutez-y les amorces."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Accueil",
+    "item": "https://jsm-metalworks.com/fr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Imbrication de tôles",
+    "item": "https://jsm-metalworks.com/fr/imbrication-toles/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Guide",
+    "item": "https://jsm-metalworks.com/fr/imbrication-toles/guide/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Fil d&#x27;Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/imbrication-toles/">Imbrication de tôles</a> › Guide</nav>
+  <h1>Imbriquer des pièces rectangulaires sur une tôle acier</h1>
+  <p class="lede">Platines, goussets, pattes et plaques de fermeture sortent tous de la même tôle. Un outil d’imbrication les range pour que vous achetiez le moins de tôles possible, et indique quelle chute vaut la peine d’être gardée.</p>
+<h2 id="gap">L’écart et la marge d’abord</h2>
+<p>Deux chiffres décident combien de pièces rentrent avant tout placement. L’<strong>écart entre pièces</strong> est la largeur de coupe plus le pont que vous laissez : environ 2 à 3 mm au plasma, 0,2 à 0,5 mm au laser, davantage à l’oxycoupage ou si les pièces ne doivent pas se déformer. La <strong>marge de bord</strong> est la bande perdue le long de chaque bord de tôle, pour les rives de laminage ou les pinces. L’outil garde les pièces à exactement un écart l’une de l’autre et exactement à la marge.</p>
+<h2 id="worked">Un lot de pattes calculé en entier</h2>
+<p>Le travail, tout en tôle de 10 mm, découpé au plasma dans des tôles de 2500 × 1250 mm avec un écart de 5 mm et une marge de 10 mm :</p>
+<div class="sum">12 platines 300 × 300, 10 goussets 400 × 250, 2 plaques de tête 800 × 500.<br>
+Avec des tôles neuves seulement : <strong>2 tôles</strong>. La première porte 22 pièces ; la seconde porte les 2 dernières platines, et la page marque une chute de <strong>2185 × 1250</strong> à garder.<br>
+Ajoutez une chute de 800 × 600 du rack comme stock : <strong>1 tôle neuve</strong>. Trois goussets vont sur la chute, et tout le reste tient sur une tôle.</div>
+<p>Cette deuxième tôle est l’histoire habituelle : quelques pièces de trop pour une tôle. Avant d’en acheter une autre, regardez le rack. Les chutes enregistrées sont remplies en premier, et un petit morceau peut économiser une tôle entière.</p>
+<p><a class="try" href="/fr/imbrication-toles/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IlBsYXRpbmUiLCJtYXRlcmlhbCI6IiIsInciOjMwMCwiaCI6MzAwLCJxdHkiOjEyfSx7ImxhYmVsIjoiR291c3NldCIsIm1hdGVyaWFsIjoiIiwidyI6NDAwLCJoIjoyNTAsInF0eSI6MTB9LHsibGFiZWwiOiJQbGFxdWUgZGUgdMOqdGUiLCJtYXRlcmlhbCI6IiIsInciOjgwMCwiaCI6NTAwLCJxdHkiOjJ9XX0">Ouvrir ce travail dans l’outil tôles</a> <a class="try" href="/fr/imbrication-toles/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfSx7Im1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo2MDAsInF0eSI6MSwib2ZmY3V0Ijp0cnVlfV0sInBhcnRzIjpbeyJsYWJlbCI6IlBsYXRpbmUiLCJtYXRlcmlhbCI6IiIsInciOjMwMCwiaCI6MzAwLCJxdHkiOjEyfSx7ImxhYmVsIjoiR291c3NldCIsIm1hdGVyaWFsIjoiIiwidyI6NDAwLCJoIjoyNTAsInF0eSI6MTB9LHsibGFiZWwiOiJQbGFxdWUgZGUgdMOqdGUiLCJtYXRlcmlhbCI6IiIsInciOjgwMCwiaCI6NTAwLCJxdHkiOjJ9XX0">Le même travail avec la chute</a></p>
+<h2 id="turn">Rotation des pièces et sens du grain</h2>
+<p>Avec Tourner librement, le réglage par défaut, les pièces peuvent tourner d’un quart de tour pour mieux s’imbriquer. L’inox brossé, la tôle larmée ou les pièces qui doivent suivre le sens de laminage gardent leur sens : choisissez Garder le sens, et chaque pièce reste comme vous l’avez saisie.</p>
+<h2 id="offcuts">Garder les chutes</h2>
+<p>Réglez <strong>Garder les chutes à partir de</strong> sur le plus petit morceau qui vaut la peine d’être stocké. La bande restante de chaque tôle est listée avec ses cotes quand son petit côté atteint cette valeur. Enregistrez ces chutes sur cet appareil et elles apparaissent comme stock la fois suivante, dans cet outil et dans l’imbrication de formes.</p>
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Et les pièces qui ne sont pas rectangulaires ?</h3>
+  <p>Utilisez l’imbrication de formes. Elle place les contours réels, courbes et trous compris, si bien qu’un disque peut se loger dans le trou d’une bride.</p>
+  <h3>Puis-je mélanger matières et épaisseurs ?</h3>
+  <p>Oui. Donnez une matière à chaque pièce et à chaque tôle, comme « acier 10 mm » ou « inox 3 mm ». Les pièces ne vont que sur les tôles de leur matière.</p>
+  <h3>Puis-je envoyer le plan à la table de découpe ?</h3>
+  <p>Télécharger le DXF donne chaque tôle avec les pièces sur leur propre calque. Vérifiez-le dans votre logiciel de FAO et ajoutez-y les amorces.</p>
+  </section>
+  <p><a class="try" href="/fr/imbrication-toles/">Ouvrir l’outil tôles</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/9826104eaea8.js"></script>
+<script src="/app/s/40c8faa15954.js"></script>
+</body>
+</html>

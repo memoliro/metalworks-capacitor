@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Çubuk ve boru kesim listesi optimizasyonu: daha az çubuk, daha az fire | JSM Metal Works</title>
+<meta name="description" content="Ücretsiz çubuk ve boru yerleştirme aracı kesim listesini satın alma listesine ve kesim planına nasıl çevirir: testere payı, uç kesimi, saklanan artıklar, canlı araçtan iki iş, karışık 6 m ve 7.5 m çubuklar, ayrı profiller ve dışa aktarımlar.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/cubuk-ve-boru-kesim-listesi-optimizasyonu/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/optimiser-liste-de-coupe-barres-et-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/stangen-und-rohre-zuschnittliste-optimieren/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/optimizador-lista-de-corte-barras-y-tubos/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/cubuk-ve-boru-kesim-listesi-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Çubuk ve boru kesim listesi optimizasyonu: çubuk yerleştirme her kesimi nasıl planlar">
+<meta property="og:description" content="Ücretsiz çubuk ve boru yerleştirme aracı kesim listesini satın alma listesine ve kesim planına nasıl çevirir: testere payı, uç kesimi, saklanan artıklar, canlı araçtan iki iş, karışık 6 m ve 7.5 m çubuklar, ayrı profiller ve dışa aktarımlar.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/cubuk-ve-boru-kesim-listesi-optimizasyonu/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Çubuk ve boru kesim listesi optimizasyonu: çubuk yerleştirme her kesimi nasıl planlar",
+  "description": "Ücretsiz çubuk ve boru yerleştirme aracı kesim listesini satın alma listesine ve kesim planına nasıl çevirir: testere payı, uç kesimi, saklanan artıklar, canlı araçtan iki iş, karışık 6 m ve 7.5 m çubuklar, ayrı profiller ve dışa aktarımlar.",
+  "image": "https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "tr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/cubuk-ve-boru-kesim-listesi-optimizasyonu/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Nasıl çalışır · 25 Aralık 2026 · 6 dk okuma</p>
+  <h1>Çubuk ve boru kesim listesi optimizasyonu: çubuk yerleştirme her kesimi nasıl planlar</h1>
+  <p class="lede">Bir kesim listesi neyin kesileceğini söyler. Kaç çubuk alınacağını ya da hangi boyların aynı çubuğu paylaşacağını söylemez. <a href="/tr/profil-kesim-optimizasyonu/">Çubuk ve boru yerleştirme aracı</a> bunu çubuklar, borular ve profiller için cihazınızda, hiçbir şey yüklemeden hesaplar. Aşağıdaki iki iş de canlı araçta çalıştırıldı ve her sayı onun yazdırdığı sayıdır.</p>
+
+  <figure>
+    <img src="/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg" alt="jsm-metalworks.com üzerinde 40x40x3 kutu profilde bir kapı çerçevesi işiyle çubuk ve boru yerleştirme aracı: testere payı 3 mm, 6000 mm stok, 4 yeni çubuklu kesim planı, 24 m stok, %1.3 fire; her çubuğa 1450 mm dikmeler, 980 mm kuşaklar ve 620 mm çaprazlar dizilmiş" width="1000" height="488" fetchpriority="high">
+    <figcaption>Yerleştirme aracının kendi rehberindeki kapı çerçevesi: 6 m çubuklardan 40x40x3 kutu profilde 8 dikme, 6 kuşak ve 10 çapraz. Dört çubuk, %1.3 fire ve sayfa bunun mümkün olan en az çubuk sayısı olduğunu söylüyor.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#why">Kesim sırası neden önemlidir</a></li>
+    <li><a href="#inputs">Neler yazarsınız</a></li>
+    <li><a href="#gate">Canlı araçta bir kapı çerçevesi</a></li>
+    <li><a href="#mixed">İki profil, iki çubuk boyu, uç kesimi</a></li>
+    <li><a href="#read">Planı okumak</a></li>
+    <li><a href="#out">Artıklar, dışa aktarımlar ve aktarmalar</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="why">Kesim sırası neden önemlidir</h2>
+  <p>Çoğu atölye bir listeyi yazıldığı sırayla keser: önce bütün dikmeler, sonra bütün kuşaklar, sonra çaprazlar. Her çubuk bir sonraki artık sığmayana kadar tek bir boyu alır ve uç hurda yığınına gider. Alacağınız çubuk sayısını toplam uzunluk değil, boyların her çubukta ne kadar iyi <em>karıştığı</em> belirler.</p>
+  <p>Yerleştirme aracı her değişiklikte iki yöntem çalıştırır. Biri her yeni çubuğu kalan parçaların izin verdiği kadar doldurur; öbürü önce en uzun parçaları yerleştirir. Daha az stok kullanan planı gösterir; ikisi aynı miktarı kullanıyorsa fireyi daha az sayıda, daha uzun artıklarda bırakanı.</p>
+
+  <h2 id="inputs">Neler yazarsınız</h2>
+  <p>Solda üç bölüm, sağda kesim planı.</p>
+  <ul>
+    <li><strong>Ayarlar:</strong> birim (mm ya da inç), her kesimde testere ağzının götürdüğü genişlik olan <strong>Testere payı</strong>, gönyeli ya da temiz bir uç için her çubuktan ilk önce kesilen <strong>Uç kesimi</strong> ve rafa geri konmaya değer en kısa uç olan <strong>Şu boydan itibaren artığı sakla</strong>.</li>
+    <li><strong>Stok çubuklar:</strong> profil, uzunluk ve kaç adet. Hızlı düğmeler 6 m, 6.1 m ya da 12 m çubuk ekler. Sınır olmaması için Kaç adet alanını boş bırakın; rafta bir boydan yalnızca birkaç tane varsa ayarlayın.</li>
+    <li><strong>Kesilecek parçalar:</strong> ad, profil, uzunluk ve adet. <strong>Liste yapıştır</strong> her satıra bir parça alır (ad, uzunluk, adet, profil) ve bir tablodan kopyalanan satırlar da çalışır.</li>
+  </ul>
+  <p><strong>Profil</strong> alanı kesitleri ayrı tutar. Bir parça yalnızca kendi profilindeki bir çubuğa, örneğin C150 ya da 50x50x3 kutu profile, ya da profili boş bırakılmış bir çubuğa gider. Her parça kendi uzunluğu artı bir testere payı yer kaplar; çubuğun son parçası tam çubuk ucunda bitiyorsa pay eklenmez. Bir çubuğun kullanılabilir uzunluğu, uzunluğu eksi uç kesimidir.</p>
+  <p>İnç biriminde uzunluklar 148 1/2, 12' 4-1/2", 20' ya da 3.5 m olarak yazılabilir ve plan seçtiğiniz birimi izler.</p>
+
+  <h2 id="gate">Canlı araçta bir kapı çerçevesi</h2>
+  <p><a href="/tr/profil-kesim-optimizasyonu/rehber/">Yerleştirme rehberindeki</a> iş: <strong>6 m</strong> boylarda alınan, <strong>3 mm</strong> testere payıyla, uç kesimi olmadan kesilen ve 500 mm'den itibaren artıkları saklanan <strong>40x40x3 kutu profil</strong> kapı çerçeveleri.</p>
+  <ul>
+    <li>1450 mm'de 8 dikme</li>
+    <li>980 mm'de 6 kuşak</li>
+    <li>620 mm'de 10 çapraz</li>
+  </ul>
+  <p>Parçaların toplamı 23.68 m'dir, yani hiçbir plan dörtten az 6 m çubuk kullanamaz. Her seferinde tek bir boy keserseniz beş çubuk gerekir: iki çubuk dikme, bir kuşak, iki çapraz. Yerleştirme aracının cevabı, yazdırdığı gibi:</p>
+  <div class="sum">Alınacak 4 yeni çubuk, 24 m stok, testere payı dahil %1.3 fire, saklanacak 0 artık. "4 × 6 m. Parçalar 23.68 m, testere kesimleri 72 mm. Bu, mümkün olan en az çubuk sayısı."</div>
+  <ul>
+    <li><strong>2 × 6 m çubuk:</strong> 3 dikme, bir kuşak ve bir çapraz, fire 35 mm.</li>
+    <li><strong>1 × 6 m çubuk:</strong> bir kuşak ve 8 çapraz, fire 33 mm.</li>
+    <li><strong>1 × 6 m çubuk:</strong> 2 dikme ve 3 kuşak, fire 145 mm.</li>
+  </ul>
+  <p>İlk çubuğu elle kontrol edebilirsiniz: 3 × 1450 + 980 + 620, 5950 mm parça eder; 3 mm'den beş kesim 15 mm'dir ve 6000 eksi 5965 gösterilen 35 mm'yi bırakır. 248 mm fire artı 72 mm testere kesimi, 24 000 mm içinde %1.3'tür. Her uç 500 mm'lik saklama boyunun altındadır, bu yüzden raf için hiçbir şey listelenmez; "mümkün olan en az çubuk sayısı" satırı da sınırsız tek bir çubuk boyu sayfanın bunu kanıtlamasına izin verdiği için görünür.</p>
+
+  <h2 id="mixed">İki profil, iki çubuk boyu, uç kesimi</h2>
+  <figure>
+    <img src="/blog/bar-and-tube-cut-list-nesting/assets/two-sections-plan.jpg" alt="Karışık bir iş için çubuk yerleştirme kesim planı: 5 yeni çubuk, 33 m stok, %14.2 fire, saklanacak 3 artık; 4200 mm limon ve 1788 mm artıklı ikişer 6 m'lik iki C150 çubuk ve iki 7500 mm ile bir 6 m çubuktan kesilen 50x50x3 kutu profil" width="763" height="778" loading="lazy" decoding="async">
+    <figcaption>İki profilde merdiven türü bir iş. C150 limonlar ile kutu profil dikmeler, kuşaklar ve çaprazlar ayrı ayrı, her biri kendi stoğunda planlanır; taralı uçlar artıklardır.</figcaption>
+  </figure>
+  <p>Canlı sayfada çalıştırılmış daha zor bir iş: <strong>2 mm</strong> testere payı, <strong>10 mm</strong> uç kesimi, <strong>400 mm</strong>'den itibaren saklanan artıklar. Stok 6 m'de C150 U profil ve hem 6 m hem 7.5 m'de 50x50x3 kutu profil. Parçalar: C150'de 4200 mm'lik 2 limon; kutu profilde 1100 mm'lik 7 dikme, 2350 mm'lik 3 kuşak ve 860 mm'lik 6 çapraz.</p>
+  <p>Plan: <strong>5 yeni çubuk, 33 m stok, %14.2 fire, saklanacak 3 artık</strong>, profil profil serilmiş.</p>
+  <ul>
+    <li><strong>C150:</strong> 2 × 6 m, parçalar 8.4 m, testere kesimleri 4 mm, mümkün olan en az çubuk sayısı. Her çubuk bir limon ve <strong>saklanacak 1788 mm'lik bir artık</strong> verir: 6000 eksi 10 mm uç kesimi, 4200 mm'lik limon ve 2 mm'lik bir kesim.</li>
+    <li><strong>50x50x3 kutu profil:</strong> 2 × 7500 mm + 1 × 6 m, parçalar 19.91 m, testere kesimleri 32 mm. 7.5 m'lik çubuklardan biri 6 dikme ve bir çapraz alır (fire 16 mm), öbürü 2 kuşak ve 3 çapraz (fire 200 mm); 6 m'lik çubuk ise bir kuşak, bir dikme ve 2 çapraz alır ve <strong>saklanacak 812 mm'lik bir artık</strong> bırakır.</li>
+  </ul>
+  <p>İki boy sunulduğunda her yeni çubuk, kalan parçaların en iyi doldurduğu boyu alır. Burada bu, ikisinden de üçer tane yerine iki uzun ve bir kısa çubuktan oluşan bir karışımdır.</p>
+  <p>%14.2 yüksek görünür, ama fire değeri parça olmayan her şeyi, uç kesimleri ve saklanan artıklar dahil, sayar. Çoğu, 1788 + 1788 + 812 mm, bir sonraki iş için stok olarak rafa geri döner.</p>
+
+  <h2 id="read">Planı okumak</h2>
+  <p>Üstte dört kutucuk durur: alınacak yeni çubuk, toplam stok uzunluğu, testere payı dahil fire ve saklanacak artık. Altlarında her profilin kendi başlığı ve özet satırı vardır. Aynı çubuklar gruplanır, tek bir çizimle "2 × 6 m çubuk"; yani o deseni iki kez kesersiniz. Her çubuk ölçekli çizilir; parçaları soldan sırayla, uç kesimi başta ince bir dilim olarak ve uç taralı, <em>saklanacak artık</em>, <em>fire</em> ya da <em>artık yok</em> etiketiyle.</p>
+  <p>Sayfa ayrıca bir parça kullanılabilir tüm stok çubuklardan uzunsa (daha uzun bir çubuk ya da ek gerekir), bir profil için stok listelenmemişse ya da sınırlı bir Kaç adet tükenirse açık sözlerle uyarır.</p>
+
+  <h2 id="out">Artıklar, dışa aktarımlar ve aktarmalar</h2>
+  <p>Bir planda saklanacak artıklar olduğunda Dışa aktar'ın yanında bir <strong>Bu artıkları sakla</strong> düğmesi belirir. Saklanan artıklar bu cihazda kalır; bir dahaki sefere <strong>Önce stok olarak kullan</strong>'ı seçin, herhangi bir yeni çubuktan önce onlar kesilir. <strong>Parçalarımı ve ayarlarımı bu cihazda hatırla</strong>, işaretlemedikçe kapalıdır.</p>
+  <p><strong>Dışa aktar</strong> menüsü <strong>Kesim listesini kopyala</strong> (çubuk çubuk düz metin bir liste), <strong>Bu işin bağlantısını kopyala</strong>, <strong>Yazdır</strong>, <strong>PDF indir</strong> ve <strong>CSV indir</strong>'i barındırır. Her çubuğu bir şerit olarak çizen PDF, <a href="/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/">yerleştirme araçlarından PDF ve G-kodu dışa aktarma</a> yazısında anlatılıyor; çubuklar G-kodu almaz, çünkü testerede boyuna kesilirler.</p>
+  <p>Parçalar başka bir sayfadan da gelebilir. Yerleştirme aracına giden bir bağlantı işi adreste taşır ve sayfa ayarların üstünde "Parçalar bir bağlantıdan yüklendi." der. JSM Staircase'te hesaplayıcıların Export menüsünde <strong>Send to bar nester</strong> vardır; merdivenin kesim listesini her profil adıyla buraya getirir; sayfa sonra parçaların nereden geldiğini not eder ve planı okumadan önce stok çubuklarını ve testere payını kontrol etmenizi ister. Metal Works araçlarından açınımlar bunun yerine <a href="/tr/serbest-sekil-yerlestirme/">gerçek şekil yerleştirme aracına</a> gönderilir, dikdörtgen plakalar ise <a href="/tr/sac-kesim-optimizasyonu/">sac ve levha yerleştirme aracında</a> yerleştirilir.</p>
+  <p><a class="try" href="/tr/profil-kesim-optimizasyonu/">Çubuk ve boru yerleştirme aracını aç</a></p>
+
+  <h2 id="faq">Sorular</h2>
+  <div class="faq">
+    <h3>Plan mümkün olan en iyisi mi?</h3>
+    <p>Sağlam, pratik bir cevaptır, bir kanıt değil. Tek bir çubuk boyu ve sınır olmadığında sayfa, planın toplam uzunluğun izin verdiği en az çubuğu zaten kullandığını size söyler; yukarıdaki kapı çerçevesinde ve C150'de olduğu gibi.</p>
+    <h3>Hangi testere payını yazmalıyım?</h3>
+    <p>Yerleştirme aracının rehberi şerit testere için 1.5 ile 2 mm, kesme diski için 2 ile 3 mm ve soğuk testere için yaklaşık 3 mm verir. 3 mm'den on kesim 30 mm eder; bir parçanın sığıp sığmadığına karar vermeye yeter.</p>
+    <h3>6 m ve 12 m çubukları karıştırabilir miyim?</h3>
+    <p>Evet. İkisini de Stok çubuklar altına ekleyin; her yeni çubuk, kalan parçaların en iyi doldurduğu boyu alır. Bir boydan yalnızca birkaç taneniz varsa Kaç adet'i ayarlayın.</p>
+  </div>
+
+
+  <p class="updated">25 Aralık 2026'da yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/profil-kesim-optimizasyonu/rehber/">Çubuk yerleştirme rehberi</a> · <a href="/tr/sac-kesim-optimizasyonu/">Sac ve levha yerleştirme</a> · <a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirme</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

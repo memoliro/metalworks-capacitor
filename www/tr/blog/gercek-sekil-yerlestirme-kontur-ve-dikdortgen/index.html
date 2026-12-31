@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Gerçek şekil yerleştirme (nesting): gerçek dış hat neden dikdörtgeni geçer | JSM Metal Works</title>
+<meta name="description" content="Gerçek şekil yerleştirme (nesting) parçaları onları çevreleyen dikdörtgene göre değil gerçek dış hatlarına göre nasıl yerleştirir: iki yerine tek levhada dört U parça, oyuklarında disk taşıyan hilaller, boşluğun anlamı ve üç döndürme modu; ücretsiz aracın gerçek planlarıyla.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/freiform-schachtelung-kontur-statt-rechteck/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/anidado-formas-reales-contorno-o-rectangulo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Gerçek şekil yerleştirme (nesting): gerçek dış hat neden dikdörtgeni geçer">
+<meta property="og:description" content="Gerçek şekil yerleştirme parçaları onları çevreleyen dikdörtgene göre değil gerçek dış hatlarına göre nasıl yerleştirir: iki yerine tek levhada dört U parça, oyuklarında disk taşıyan hilaller, boşluğun anlamı ve üç döndürme modu; ücretsiz aracın gerçek planlarıyla.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Gerçek şekil yerleştirme: gerçek dış hat neden dikdörtgeni geçer",
+  "description": "Gerçek şekil yerleştirme parçaları onları çevreleyen dikdörtgene göre değil gerçek dış hatlarına göre nasıl yerleştirir: iki yerine tek levhada dört U parça, oyuklarında disk taşıyan hilaller, boşluğun anlamı ve üç döndürme modu; ücretsiz aracın gerçek planlarıyla.",
+  "image": "https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "tr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Nasıl çalışır · 23 Aralık 2026 · 5 dk okuma</p>
+  <h1>Gerçek şekil yerleştirme (nesting): gerçek dış hat neden dikdörtgeni geçer</h1>
+  <p class="lede">Çoğu nesting aracı her parçayı bir dikdörtgene kapatır ve dikdörtgenleri dizer. Düz plakalar için bu iş görür; eğri, kertikli ya da içi boş her şey için israftır. Gerçek şekil yerleştirme her parçayı gerçek dış hattına göre koyar. Aşağıdaki her görsel, ücretsiz <a href="/tr/serbest-sekil-yerlestirme/">gerçek şekil yerleştirme</a> aracının testleri sırasında çıkardığı gerçek bir plandır; girilen ölçüler de yanında.</p>
+
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/u-channels.png?v=2" alt="600 × 400 mm&#x27;lik dört U parça, 0 boşlukla tek bir 1400 × 520 mm levhaya ikişer ikişer iç içe yerleştirilmiş — sac nesting, parça yerleştirme" width="648" height="334" fetchpriority="high">
+    <figcaption>1400 × 520 mm'lik bir levhada 600 × 400 mm'lik dört U parça. Dikdörtgen olarak bu levhaya yalnızca ikisi sığar. Gerçek dış hatlarıyla her çift birbirine geçer ve dördü de sığar; geriye 40 mm'lik bir şerit kalır.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#box">Dikdörtgenlerin sorunu</a></li>
+    <li><a href="#u">U parçalar: yarı yarıya levha</a></li>
+    <li><a href="#crescent">Hilaller: aynı levha, çok daha iyi artık</a></li>
+    <li><a href="#gap">Boşluk ne demek</a></li>
+    <li><a href="#turning">Parça döndürme: üç mod</a></li>
+    <li><a href="#try">Kendi parçalarınızla deneyin</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="box">Dikdörtgenlerin sorunu</h2>
+  <p>Dikdörtgen yerleştirici parçanızı hiç görmez. Parçayı içine alan en küçük dikdörtgeni görür ve o dikdörtgenleri dizer. Düz bir plakada ikisi aynı şeydir. Bir dirsek dilimi, bir koni açınımı, bir U parça ya da bir halkada ise dikdörtgenin çoğu havadır: her dikdörtgenin köşeleri, planın kullanamadığı iyi metaldir.</p>
+  <p>Gerçek şekil yerleştirme doğrudan dış hatla çalışır. Bir eğri bir sonrakine yaslanabilir, bir kertik komşu parçanın köşesini alabilir, bir delik de daha küçük bir parça içine girsin diye açık kalır. Bu sitedeki araç her konumu gerçek dış hatlar üzerinde kontrol eder, sonra her parçayı levha boyunca kenar payına ya da başka bir parçaya, yazdığınız boşlukta değene kadar iter.</p>
+
+  <h2 id="u">U parçalar: yarı yarıya levha</h2>
+  <p>Üstteki görseldeki iş: <strong>tam ölçüsü 600 × 400 mm olan 4 U parça, 1400 × 520 mm levhada, boşluk 0, her açı, ters çevirmeye izin var.</strong></p>
+  <div class="sum">Dikdörtgen olarak: 600 × 400'lük bir dikdörtgen 1400 mm'lik boya iki kez sığar, ama 520 mm'lik ene yalnızca bir kez. Bu da <strong>levha başına 2 parça, yani iş için 2 levha</strong> demek.<br>
+  Gerçek dış hatla: bir U düz, sonraki ters çevrilip içine kaydırılmış; böylece her birinin bir kolu ötekinin ağzında. Bu çiftlerden ikisi yan yana: <strong>4 parçanın hepsi 1 levhada</strong>, levhanın %54.5'i dolu, üstte 1400 × 40 mm'lik bir şerit kalıyor.</div>
+  <p>Bunda akıllıca bir şey yok. U parçaları elle işaretleyen bir sac ustası (halk arasında tenekeci) da aynısını yapardı. Dikdörtgen yerleştirici yapamaz, çünkü U'nun içinin boş olduğunu hiç bilmez.</p>
+
+  <h2 id="crescent">Hilaller: aynı levha, çok daha iyi artık</h2>
+  <p>Gerçek şekil her zaman levha sayısını düşürmez. Bazen kazanç, geriye kalandadır. İş: <strong>tam ölçüsü 474.5 × 600 mm olan 2 hilal ve 200 mm'lik 2 disk, 1200 × 700 mm levhada, boşluk 10 mm.</strong></p>
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/crescents.png?v=2" alt="Uçları çaprazlanmış, karşılıklı iki hilal, aralarında 200 mm'lik iki disk ve 1200 × 700 mm levhanın sağında 474.2 × 700 mm artık — sac nesting, parça yerleştirme" width="648" height="470" loading="lazy" decoding="async">
+    <figcaption>İki hilal uçları çaprazlanmış hâlde karşı karşıya, iki disk de oyuklarının arasındaki boşlukta. Her şey levhanın ilk 726 mm'sinde bitiyor.</figcaption>
+  </figure>
+  <p>Dikdörtgen olarak da bu parçalar tek levhaya sığar: yan yana iki hilal dikdörtgeni ve yanlarında üst üste diskler, 1200 mm'lik boyun 474.5 + 10 + 474.5 + 10 + 200 = 1169 mm'sini kaplar. Geriye 30 mm civarında bir şerit kalır, o da hurdadır. Gerçek şekilleriyle yaklaşık 726 mm kaplarlar ve plan bir sonraki iş için <strong>474.2 × 700 mm'lik bir artık</strong> ayırır. Aynı levha alınmış, ama bir şerit yerine saklamaya değer bir metal parçası kalmış.</p>
+
+  <h2 id="gap">Boşluk ne demek</h2>
+  <p>Boşluk, kesim genişliği artı parçalar arasında bırakmak istediğiniz metal köprüdür. Plazma masasında birkaç milimetre olabilir; aynı kesim çizgisini paylaşan parçalarda 0 olabilir. Her planda iki kural geçerlidir:</p>
+  <ul>
+    <li><strong>Hiçbir iki parça boşluktan daha yakın durmaz.</strong> Boşluk dikdörtgenler arasında değil, gerçek dış hatlar üzerinde, eğriden eğriye ölçülür.</li>
+    <li><strong>Buluşabilecek parçalar tam boşlukta buluşana kadar birbirine itilir.</strong> Boşluk 0 ise birbirine değerler. Yukarıdaki U parçalar kenarlarını arada hiçbir şey olmadan paylaşıyor.</li>
+  </ul>
+  <p>Kenar payı ayrı bir şeydir: kıskaçlar ya da düzgün olmayan hadde kenarı için levhanın her kenarı boyunca kaybedilen şerit. "Şu ölçüden itibaren artığı sakla" saklamaya değer en küçük artığı belirler; böylece plan size her şeridi önermez.</p>
+
+  <h2 id="turning">Parça döndürme: üç mod</h2>
+  <p>Bir parçanın nasıl dönebileceği planı değiştirir, bu yüzden araç sorar:</p>
+  <ul>
+    <li><strong>Çeyrek dönüş:</strong> 0°, 90°, 180° ve 270°. Plakalar, lama ve boşluksuz dizilen her şey için olağan seçim.</li>
+    <li><strong>Her açı:</strong> başka açılar da; böylece eğri ve düzensiz parçalar, yukarıdaki hilaller gibi birbirine yaslanabilir.</li>
+    <li><strong>Hadde yönünü koru:</strong> yalnızca 0° ve 180°; her parçanın aynı yöne bakması gereken fırçalı, desenli ya da hadde yönlü sac için.</li>
+  </ul>
+  <p>Ayrı bir kutu, iki yüzü aynı olan sac için bir parçayı ters çevirmeye izin verir.</p>
+  <p>Seçimin neden önemli olduğunu gösteren bir test: <strong>3000 × 1500 mm levhalarda 2600 × 120 mm'lik 6 merdiven limonu, boşluk 5 mm.</strong></p>
+  <div class="pair">
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-quarter-turns.png?v=2" alt="Çeyrek dönüş: 3000 × 1500 mm levhada üst üste dizilmiş 2600 × 120 mm'lik altı şerit, üstte 3000 × 750 mm artık — sac nesting, parça yerleştirme" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Çeyrek dönüş: altısı da 1 levhada düz dizilmiş, üstlerinde 3000 × 750 mm'lik artık saklanıyor.</figcaption>
+    </figure>
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-any-angle.png?v=2" alt="Testler sırasında Her açı: her levhada eğik konmuş üç şerit, toplam iki levha — sac nesting, parça yerleştirme" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Testlerin yapıldığı sırada Her açı: şeritler eğik konmuş, levha başına üç tane, yani 2 levha. 23 Aralık güncellemesinden beri Her açı da 1 levhalık planı veriyor.</figcaption>
+    </figure>
+  </div>
+  <p>Çeyrek dönüşte cevap kesindir: 120 mm'lik altı şerit artı 5 mm'lik beş boşluk 745 mm eder, levhanın geri kalanı olan 3000 × 750 mm de artık olarak saklanır. Bu testler yapılırken Her açı eğik bir yerleşim aradı ve iki levhada kaldı. Bu sonuç, 23 Aralık 2026'dan beri yayında olan bir güncellemeye yol açtı: Her açı artık düz yerleşimi de deniyor ve aynı altı limon <strong>aynı 3000 × 750 mm artıkla 1 levhaya</strong> çıkıyor. Sağdaki plan, testin neyi yakaladığını göstermek için duruyor.</p>
+
+  <h2 id="try">Kendi parçalarınızla deneyin</h2>
+  <p><a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirme</a> ücretsizdir, hesap istemez ve cihazınızda çalışır; yani hiçbir şey yüklenmez. Parçalar üç yoldan gelir: herhangi bir Metalworks açınım aracından Dışa aktar, ardından Sac nesting’e gönder ile; kendi DXF dosyanızdan; ya da ölçüyle yazılan dikdörtgen, disk ve halkalar olarak. <a href="/tr/serbest-sekil-yerlestirme/rehber/">Rehber</a> bir flanş işini baştan sona hesaplıyor.</p>
+  <p>Parçalarınızın hepsi dikdörtgense <a href="/tr/sac-kesim-optimizasyonu/">sac ve levha nesting</a> daha basittir. Boya kesilen çubuk, boru ve lamalar için <a href="/tr/profil-kesim-optimizasyonu/">çubuk ve boru nesting</a> aracını kullanın.</p>
+  <p><a class="try" href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirmeyi aç</a></p>
+  <p>Bu testlerden daha fazlası: <a href="/tr/blog/deliklerin-icine-parca-yerlestirme/">deliklerin içine parça yerleştirme</a>, <a href="/tr/blog/buyuk-plaka-kucuk-parcalar-ve-dxf/">220 küçük parçalı büyük bir plaka ve DXF dış hatları</a>, ve <a href="/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/">aracın nasıl test edildiği</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Sorular</h2>
+  <h3>Gerçek şekil yerleştirme her zaman levha kazandırır mı?</h3>
+  <p>Hayır. Parçalar dikdörtgense dikdörtgen yerleştiriciyle aynı cevabı verir. En çok eğri, kertikli ve içi boş parçalarda kazandırır. Bazen, hilallerde olduğu gibi, levha sayısı aynı kalır ve kazanç daha büyük bir artıktır.</p>
+  <h3>Plan mümkün olan en iyi plan mı?</h3>
+  <p>Güçlü, pratik bir cevaptır; en iyisinin matematiksel bir kanıtı değildir. Sayfa birkaç saniye boyunca başka parça sıralamaları dener ve en az levha aldıran planı gösterir.</p>
+  <h3>Planı kesim makineme gönderebilir miyim?</h3>
+  <p>DXF indir, her levhayı kesim dış hatları, büküm çizgileri ve artıkla, her biri kendi katmanında verir. Kesmeden önce CAM yazılımınızda kontrol edin ve giriş yollarını orada ekleyin.</p>
+  </section>
+
+  <p class="updated">23 Aralık 2026'te yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirme</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

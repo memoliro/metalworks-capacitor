@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Kareden yuvarlağa açınım — üçgenleme yöntemi, baştan sona işlenmiş | JSM Metal Works</title>
+<meta name="description" content="Kareden yuvarlağa bir geçiş parçasının üçgenlemeyle nasıl açıldığı: üst görünüşten ve yükseklikten gerçek uzunluklar, eleman ve köşegen tablosu ve baştan sona işlenmiş bir parça — 600 × 400 tabandan Ø 300 üste, 350 yükseklik.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/kareden-yuvarlaga-acinim/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-du-carre-rond/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abwicklung-eckig-auf-rund/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-cuadrado-a-redondo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kareden-yuvarlaga-acinim/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Kareden Yuvarlağa Açınım — Üçgenleme Yöntemi">
+<meta property="og:description" content="Bir geçiş parçasının üçgenleme açınımı: düz üçgenler, eğik koni köşeleri, üst görünüş ve yükseklikten gerçek uzunluklar ve baştan sona işlenmiş bir 600 × 400'den Ø 300'e parça.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/kareden-yuvarlaga-acinim/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kareden Yuvarlağa Açınım — Üçgenleme Yöntemi",
+  "description": "Kareden yuvarlağa bir geçiş parçasının üçgenlemeyle nasıl açıldığı: üst görünüşten ve yükseklikten gerçek uzunluklar, eleman ve köşegen tablosu ve baştan sona işlenmiş bir parça — 600 × 400 tabandan Ø 300 üste, 350 yükseklik.",
+  "image": "https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/kareden-yuvarlaga-acinim/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Tezgahtan · 18 Aralık 2026 · 6 dk okuma</p>
+  <h1>Kareden Yuvarlağa Açınım — Üçgenleme Yöntemi</h1>
+  <p class="lede">Kareden yuvarlağa bir geçiş, aynı şekilde açılmayan iki şekli birleştirir: bir uçta bir dikdörtgen, öbürde bir çember ve aralarında düz üçgenlerden ve eğri köşe parçalarından yapılmış bir yüzey. Üçgenleme, onu dürüstçe ele alan yöntemdir — yüzeyi üçgenlere bölün, her kenarı gerçek uzunluğunda bulun ve düz açınımı bir seferde bir üçgen adımlayın.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/square-to-round-development/transition-diagram.png?v=2" alt="Hesaplayıcının, işlenmiş kareden yuvarlağa iş çizimi: 300 çaplı üst, 350 mm yükseklik ve 400 mm yüzle ön görünüş ve 600'ya 400 taban, 300 çaplı üst ve 30 mm köşe yarıçapıyla üst görünüş — sac açınımı" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>İşlenmiş iş, hesaplayıcının kendisinin çizdiği hâliyle — önden ve üstten. Dört kenar düz üçgenlerdir; her köşe, tepe noktası taban köşesinde oturan bir eğik koninin parçasıdır. Bu yazıdaki her şekil, hesaplayıcının bu iş için kendi çizimi, parçaları veya açınım şablonudur.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#surface">Yüzey neden yapılmıştır</a></li>
+    <li><a href="#triangulation">Üçgenleme neden çalışır</a></li>
+    <li><a href="#true">Gerçek uzunluk: tek toplam</a></li>
+    <li><a href="#worked">Baştan sona işlenmiş bir kareden yuvarlağa</a></li>
+    <li><a href="#marking">İşaretleme</a></li>
+    <li><a href="#watch">Nelere dikkat etmeli</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="surface">Yüzey neden yapılmıştır</h2>
+  <p>Merkezli bir dikdörtgenden yuvarlağa yandan bakın; basit bir koniklik olarak okunur. Daha yakından bakın; yüzey etrafta dolaştıkça karakter değiştirir. Her düz kenarın ortası boyunca, geçiş düz bir üçgen panel olarak şekillendirilebilir. Her köşede, yüzey dikdörtgen bir köşeden yuvarlak bir yaya dönmek zorundadır; o köşe bölgesi bir eğik koninin parçasıdır. Tam bir geçiş bu yüzden, dört eğri köşe parçasıyla dönüşümlü düz üçgenlerden bir halkadır.</p>
+  <p>Bu karışım, daha basit açınım yöntemlerinin ikisinin de parçanın tamamına uymamasının nedenidir. Paralel çizgiler, bir boru gibi üreteçleri paralel kalan yüzeylere aittir. Radyal çizgiler, tek tepe noktalı bir koniye aittir. Bir geçişin, iki farklı dış hat arasında uzanan çok sayıda eğik çizgisi vardır ve çoğunun ne paraleldir ne de tek bir noktadan yayılır. Her eğik çizgiyi kendi şartlarında alabilen bir yönteme ihtiyaç duyar.</p>
+  <figure>
+    <img src="/blog/square-to-round-development/transition-pieces.png?v=2" alt="Hesaplayıcının, işlenmiş iş için sekiz parçalı yerleşimde parçalar görünümü: 353.6 mm boyunda iki düz üçgen parça, 380.8 mm boyunda iki düz üçgen ve dört köşe dilim parçası — sac açınımı" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Aynı iş, hesaplayıcının sekiz parçalı yerleşiminde. A ve B, düz yan üçgenlerdir — A birleşimi taşır ve yüksekliği birleşim eğiminin kendisidir, 353.6 mm; kısa kenarlarda duran B, 380.8 mm boyundadır. C ve D köşe parçalarıdır: eğik konilerin parçaları, üçgenler değil.</figcaption>
+  </figure>
+
+  <h2 id="triangulation">Üçgenleme neden çalışır</h2>
+  <p><strong>Üçgenleme</strong> yüzeyi dar üçgenlerden bir yelpazeye böler. Her üçgen üç noktayla sabitlenir: biri bir dış hatta iki, öbürü diğerinde, ya da tersi. Üç kenar uzunluğu da gerçek ölçüsünde bilinirse, üçgen bozulmadan düz çizilebilir. Bu üçgenlerin yeteri kadarını kenar kenara birleştirin; düz açınım yüzeyi yeniden üretir — eğri köşe parçaları boyunca yaklaşık olarak ve bölmeler inceldikçe daha yakından.</p>
+  <p>Hesaplayıcının tablosu, işi yapan iki uzunluğu adlandırır. Bir <strong>eleman</strong> , taban dış hattındaki bir noktadan üst çemberdeki karşılık gelen noktaya gerçek uzunlukta bir çizgidir. Bir <strong>köşegen</strong> , o üst noktayı sonraki taban noktasına birleştirir, üçgeni kapatır. Elemanı, sonra köşegeni, sonra elemanı adımlayın; yelpaze kendini kurar: her yeni üçgen bir öncekiyle bir kenarı paylaşır, dolayısıyla açınım yarım yolda farklı bir şekle sürüklenemez.</p>
+  <p>Köşe parçaları, yaklaşıklığın yaşadığı yerdir. Dar bir üçgen düzdür; gerçek köşe yüzeyi hafifçe eğridir. Yeterli bölmeyle fark, zorlamadan şekillendirilebilecek kadar küçülür ve üst kenar, buluşması gereken çemberde kapanır. O ödünleşim — daha düzgün bir eğri için daha çok çizgi — her açınım yönteminin yaptığı ödünleşimin aynısıdır; üçgenleme onu sadece görünür kılar, bir seferde bir üçgen.</p>
+
+  <h2 id="true">Gerçek uzunluk: tek toplam</h2>
+  <p>Bir geçişteki neredeyse her eğik çizgi, üst görünüşte kısalmış görünür. Üst görünüş onun yatay gidişini doğru gösterir ama çizgi aynı zamanda parçanın yüksekliğini tırmanır ve o tırmanış üst görünüşte yoktur. Gerçek uzunluk, bu ikisinin hipotenüsüdür:</p>
+  <div class="sum">
+    Gerçek uzunluk = √(üst görünüş uzunluğu² + yükseklik²).
+  </div>
+  <p>İşlenmiş işin birleşimi en temiz kontrolü verir. 600 mm'lik bir kenarın ortası boyunca, taban kenarı merkezden 200 mm ve Ø 300 üst merkezden 150 mm uzaklıktadır, dolayısıyla üst görünüş ayrımı 50 mm'dir. Parça 350 mm yüksekliktedir. Birleşimin gerçek eğik uzunluğu bu yüzden √(50² + 350²) = √125,000 = <strong>353.6 mm</strong> — hesaplayıcının döndürdüğü rakamın tam olarak aynısı. Tablodaki her eleman ve köşegen, kendi üst görünüş uzunluğuna uygulanmış aynı toplamdır.</p>
+  <p>Bu, atlanamayacak veya tahmin edilemeyecek adımdır. Üst görünüş uzunluğu 200 mm olan bir çizgi, 350 mm yükseklikteki bir geçişte 200 mm'lik bir çizgi değildir; 403.1 mm'lik bir çizgidir. Açınımı üst görünüş uzunluklarıyla işaretleyin; bitmiş parça, suçlanacak tek bir birleşim olmadan, her yönde aynı anda kısa çıkar.</p>
+
+  <h2 id="worked">Baştan sona işlenmiş bir kareden yuvarlağa</h2>
+  <p>İş: merkezli bir geçiş, <strong>600 × 400 mm</strong> dikdörtgen tabandan <strong>30 mm köşe yarıçapı</strong> , bir <strong>Ø 300 mm</strong> yuvarlak üste, <strong>350 mm</strong> yüksekliğinde, <strong>0.8 mm</strong> sayfası, <strong>orta yüzey</strong>ile, <strong>bindirme olmadan</strong>. Şurada ayarlanmış: <a href="/tr/gecisler/dikdortgenden-yuvarlaga/">dikdörtgenden yuvarlağa hesaplayıcısına</a> tam olarak belirtildiği gibi girildiğinde, şu açınım şablonunu döndürür: <strong>1,371.3 × 613.9 mm</strong>, gerçek açınım alanı <strong>0.5390 m²</strong>, <strong>28 büküm çizgisi</strong>ve kesim uzunluğu <strong>3,597.3 mm</strong>.</p>
+  <p>Tablosunun eleman ve köşegen tablosunun ilk satırları şöyle okunur:</p>
+  <table class="mult">
+    <tr><th>Çizgi</th><th>Eleman L</th><th>Köşegen D</th></tr>
+    <tr><td>1</td><td>444.9</td><td>449.5</td></tr>
+    <tr><td>2</td><td>427.2</td><td>430.9</td></tr>
+    <tr><td>3</td><td>413.5</td><td>415.9</td></tr>
+    <tr><td>4</td><td>405.0</td><td>406.0</td></tr>
+    <tr><td>5</td><td>402.7</td><td>402.1</td></tr>
+    <tr><td>6</td><td>406.9</td><td>404.7</td></tr>
+    <tr><td>7</td><td>417.0</td><td>417.0</td></tr>
+    <tr><td>14</td><td>444.9</td><td>444.9</td></tr>
+    <tr><td>28</td><td>444.9</td><td>—</td></tr>
+  </table>
+  <p>Şekli o sayılarda okuyun. Elemanlar, yelpaze bir köşe bölgesini geçerken kısalır, bir kenarın ortasına yakın en küçük değerine ulaşır ve sonraki köşeye doğru yeniden uzar. 7. çizgide eleman ve köşegen eşittir — yelpaze simetrik bir noktadan geçiyordur — ve 14. çizgide eleman başlangıç değerine, 444.9'a, geri döner. Son eleman açınımı birleşimde kapatır, bu yüzden onu izleyen bir köşegen taşımaz.</p>
+  <p>Tabloyla birlikte iki kontrol gider. Hesaplayıcı üst çember kirişini <strong>39.3 mm</strong>olarak ve birleşim eğimini <strong>353.6 mm konumunda 16.0826°</strong>olarak verir. Her şeyden önce, üst noktalardan geçen eğri, parça şekillendirildiğinde üst çevreyi ölçmelidir: π × 300 = <strong>942.5 mm</strong>. Açılmış üst kenar o uzunlukta kapanmazsa, açınımın geri kalanı nasıl görünürse görünsün, bir eleman veya bir köşegen yanlış okunmuştur.</p>
+  <figure>
+    <img src="/blog/square-to-round-development/transition-pattern.png?v=2" alt="Hesaplayıcının, işlenmiş kareden yuvarlağa iş için açınım şablonu: 1,371.3'e 613.9 mm, 28 numaralı büküm çizgisi ve her köşede bir üçgenleme çizgileri yelpazesiyle" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Hesaplayıcının bu iş için açınım şablonu: 28 numaralı büküm çizgisiyle 1,371.3 × 613.9 mm. Her köşedeki yelpaze, açılan bir köşe konisidir; yelpazeler arasındaki geniş düz bölgeler yan üçgenlerdir.</figcaption>
+  </figure>
+  <p><a class="try" href="/tr/gecisler/dikdortgenden-yuvarlaga/">Dikdörtgenden yuvarlağa hesaplayıcısını açın</a></p>
+
+  <h2 id="marking">İşaretleme</h2>
+  <p>Üçgenleme bir pergel yöntemidir. Birleşimden başlayın — bu açınımda, ortadaki düz üçgenin yükseklik çizgisi. Pergeli ilk elemana ayarlayın ve ilk üst noktayı çizin. Onu ilk köşegene yeniden ayarlayın ve sonraki taban noktasını sabitlemek için o noktadan çizin. Sonra sonraki eleman, sonra sonraki köşegen, tabloyu satır satır okuyarak. Her çizim, zaten işaretlenmiş işe karşı bir üçgeni kapatır, dolayısıyla hatalar son çizgiye sessizce birikmek yerine hemen ortaya çıkar.</p>
+  <p>Tabanın düz hatları boyunca, düz üçgenlerin uçları arasında büküm çizgisi yoktur — her iki yandaki büküm çizgileri onların kenarlarıdır — dolayısıyla yelpaze özdeş adımlardan bir sıra değildir. Bir ritim yerine tablonun sırasını izleyin. Yelpaze tamamlandığında, üst noktaları tek bir düzgün eğriyle birleştirin ve kesmeden önce uzunluğunu 942.5 mm'ye karşı kontrol edin. Hesaplayıcının işaretleme notları da aynı talebi koyar: üst eğrinin uzunluğu π × D'ye karşı kontrol edilmelidir.</p>
+  <p>Düz üçgenleri büküm çizgilerinde şekillendirin ve köşe bölgelerinin eğrilerini kademeli olarak almasına izin verin. Tabandaki köşe yarıçapı — bu işte 30 mm — girdinin bir parçasıdır, preste doğaçlanacak bir detay değil: köşe parçalarının nerede başladığını ve elemanlarının nasıl uzandığını sabitler.</p>
+
+  <h2 id="watch">Nelere dikkat etmeli</h2>
+  <ul>
+    <li><strong>Üst görünüş uzunluklarıyla işaretlemek.</strong> Klasik üçgenleme hatası. Her eğik kenar, parçanın tam yüksekliğini tırmanır; √(üst görünüş² + H²) uygulanana kadar, sayı çizginin kendisi değil, gölgesidir.</li>
+    <li><strong>Yanlış köşegeni adımlamak.</strong> Her üçgenin iki köşegeni vardır; yalnızca biri yelpazenin gidiş yönüne aittir. Öbürüne geçin; açınım, tezgahta yapmasından çok önce, üst görünüşte kendi üzerine katlanır.</li>
+    <li><strong>Yuvarlak uçta çok az bölme.</strong> Üst kenar, kirişlerden kurulmuş bir eğridir. Çok az nokta olursa şekillendirilmiş üst çokgenleşir — zorlamadan bir Ø 300 flanşa veya boruya oturmaz ve çevre kontrolü bunu size zaten söylemiş olurdu.</li>
+    <li><strong>Köşe yarıçapını unutmak.</strong> Keskin köşe varsayımı her köşe elemanını hareket ettirir. Bu işte taban köşeleri 30 mm yarıçaplıdır ve köşe parçaları, bir kırışıklığı olan düz üçgenler değil, eğik koni çeyrekleridir.</li>
+    <li><strong>Üst merkezli değilken merkezli varsaymak.</strong> Bu işlenmiş örnek merkezlidir, dolayısıyla tablosu simetrik olarak tekrarlanır. Yuvarlak üstü kaydırın; her eleman değişir; tablonun hiçbir yarısı öbüründen ödünç alınamaz.</li>
+  </ul>
+
+  <h2 id="faq">Sorular</h2>
+  <div class="faq">
+    <h3>Bir geçiş neden paralel çizgilerle veya radyal çizgilerle açılmaz?</h3>
+    <p>Çünkü yüzeyi ne bir silindir ne de tek bir konidir. Düz yan paneller, eğik koni köşeleri ve aralarındaki çizgilerin her biri farklı davranır. Üçgenleme, bütün yüzey hakkında hiçbir varsayım yapmaz — yalnızca her üçgenin üç gerçek uzunluğuna ihtiyaç duyar — dolayısıyla karışımı ele alır.</p>
+    <h3>Bir eleman ile bir köşegen arasındaki fark nedir?</h3>
+    <p>Bir eleman, iki dış hattaki karşılık gelen noktaları birleştirir — taban noktasından üst noktaya. Bir köşegen, bir üst noktayı sonraki taban noktasına birleştirir. Taban noktaları arasındaki dış hat parçasıyla birlikte, yelpazenin bir üçgenini oluştururlar.</p>
+    <h3>Kareden yuvarlağa ters yönde çalışır mı — altta yuvarlak, üstte kare?</h3>
+    <p>Evet. Aynı üçgenleme, öbür uçtan okunan aynı yüzeyi tanımlar. İki dış hattı ve yüksekliği girin; açınım, hangi yönde kurulursa kurulsun geçişin şablonudur.</p>
+    <h3>Üçgenlenmiş bir köşe ne kadar doğrudur?</h3>
+    <p>Bölmeleri kadar doğru. Her düz üçgen tamdır; köşenin eğrisi, onu geçen üçgenlerle yaklaşıklaştırılır ve bölmeler çoğaldıkça yaklaşıklık sıkılaşır. Üst kenardaki çevre kontrolü, pratik hükümdür.</p>
+  </div>
+
+  <p class="updated">18 Aralık 2026'da yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/gecisler/dikdortgenden-yuvarlaga/">Dikdörtgenden yuvarlağa hesaplayıcısı</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

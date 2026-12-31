@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Nesting (yerleştirme) için PDF ve G-kodu: atölye föyü ve kesim dosyası | JSM Metal Works</title>
+<meta name="description" content="Bir yerleştirme planını yazdırılabilir PDF (özet, kesim listesi, her levha için ölçekli bir plan) ve kesim makinesi için G-kodu (G21 veya G20, G90, her levha için bir dosya, önce delikler) olarak indirme, ve sürüm 1&#x27;in bilerek dışarıda bıraktıkları.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/export-pdf-et-g-code-de-l-imbrication/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/exportar-pdf-y-codigo-g-del-anidado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="PDF ve G-kodu dışa aktarma: föy atölyeye, dosya makineye">
+<meta property="og:description" content="Bir yerleştirme planını yazdırılabilir PDF (özet, kesim listesi, her levha için ölçekli bir plan) ve kesim makinesi için G-kodu (G21 veya G20, G90, her levha için bir dosya, önce delikler) olarak indirme, ve sürüm 1&#x27;in bilerek dışarıda bıraktıkları.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/c31cdb4cf3ec.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PDF ve G-kodu dışa aktarma: föy atölyeye, dosya makineye",
+  "description": "Bir yerleştirme planını yazdırılabilir PDF (özet, kesim listesi, her levha için ölçekli bir plan) ve kesim makinesi için G-kodu (G21 veya G20, G90, her levha için bir dosya, önce delikler) olarak indirme, ve sürüm 1'in bilerek dışarıda bıraktıkları.",
+  "image": "https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "tr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Adım adım · 23 Aralık 2026 · 7 dk okuma</p>
+  <h1>PDF ve G-kodu dışa aktarma: föy atölyeye, dosya makineye</h1>
+  <p class="lede">Sitedeki üç nesting aracı artık size iki dosya daha veriyor. PDF atölye föyüdür: bir özet sayfası, kesim listesi ve her levha için ölçekli bir çizim, yazdırılmaya hazır. G-kodu ise sac ve gerçek şekil yerleştirme için, her levha planına bir dosya olan sade bir kesim programıdır. İkisi de ekrandaki plandan cihazınızda oluşturulur ve hiçbir şey yüklenmez.</p>
+
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png?v=2" alt="Gerçek şekil yerleştirmenin PDF plan sayfası: her deliğinde bir disk olan altı flanş ve 2000 x 1000 mm levhada sekiz serbest disk, sağda 558.1 x 1000 mm artık, A4 üzerinde 1:8 ölçek ve 250 mm ölçek çubuğu — sac nesting, parça yerleştirme" width="960" height="596" fetchpriority="high">
+    <figcaption>Gerçek şekil yerleştirme rehberindeki flanş işinin PDF'inden 2. sayfa: A4 üzerinde 1:8 ölçekte çizilmiş levha, ekrandaki gibi parça numaraları, saklanacak artık ve ölçmek için 250 mm'lik ölçek çubuğu. Bu yazıdaki görseller İngilizce sayfadan alındı; Türkçe sayfada PDF Türkçe çıkar.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#what">İki dosya, iki okuyucu</a></li>
+    <li><a href="#steps">Adım adım</a></li>
+    <li><a href="#pdf">PDF'in içinde ne var</a></li>
+    <li><a href="#gcode">G-kodunun içinde ne var</a></li>
+    <li><a href="#leftout">Sürüm 1'in bilerek dışarıda bıraktıkları</a></li>
+    <li><a href="#tested">Dışa aktarmalar nasıl kontrol edildi</a></li>
+    <li><a href="#try">Kendi işinizle deneyin</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="what">İki dosya, iki okuyucu</h2>
+  <p>Bir yerleştirme planı iki kez okunur: önce levhaları alan ve parçaları ayıran kişi, sonra onları kesen makine tarafından. İki dışa aktarma bu iki okuyucu için yapıldı.</p>
+  <ul>
+    <li><strong>PDF insanlar içindir.</strong> Yazdırıp testerenin ya da kesim masasının yanına astığınız föydür: kaç levha ya da profil alınacak, ne kadarı fire, hangi parça hangi levhaya gidiyor ve her planın bir çizimi. Üç araçta da var: <a href="/tr/profil-kesim-optimizasyonu/">çubuk ve boru</a>, <a href="/tr/sac-kesim-optimizasyonu/">sac ve levha</a> ve <a href="/tr/serbest-sekil-yerlestirme/">gerçek şekil</a>.</li>
+    <li><strong>G-kodu makine içindir.</strong> Bir levha planındaki tüm parça konturlarını izleyen, .nc dosyası olarak kaydedilen sade bir RS274 programıdır. Sac ve gerçek şekil yerleştirmede, her levha planı için bir dosya olarak bulunur. Çubuk yerleştirmede G-kodu yoktur, çünkü profiller boya kesilir.</li>
+  </ul>
+  <p>İki dosya da sayfada gördüğünüz plandan gelir. Hiçbir şey başka bir yoldan yeniden hesaplanmaz; bu yüzden PDF ve G-kodu ekranın söylediğini söyler.</p>
+
+  <h2 id="steps">Adım adım</h2>
+  <ol>
+    <li><strong>İşi hazırlayın.</strong> Üç araçtan birinde stokunuzu ve parçalarınızı girin, bir Metalworks açınım aracından parça gönderin ya da bir DXF açın.</li>
+    <li><strong>Planı okuyun.</strong> Alınacak levhaları ya da profilleri, fireyi, artıkları ve her planı kontrol edin. Sayfa birkaç saniye daha başka planlar dener; durulmasını bekleyin. Dosyalar her zaman dışa aktardığınız andaki ekran planını içerir.</li>
+    <li><strong>PDF'i indirin.</strong> Planın altındaki Dışa aktar menüsünü açın ve PDF indir'i seçin. Dosya hemen hazır olur.</li>
+    <li><strong>G-kodunu indirin</strong> (sac ve gerçek şekil). Aynı Dışa aktar menüsünden G-kodu indir'i seçin. Planın altında, bir ilerleme hızı alanı ve her levha planı için bir düğme bulunan küçük bir kutu açılır. İlerleme hızınızı yazın, sonra istediğiniz levhanın düğmesine basın. Birden çok levhada kullanılan bir planın tek dosyası vardır ve düğmesi kaç kez kesileceğini söyler, örneğin Levha 2, 3× kesilecek.</li>
+  </ol>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/export-menu.png?v=2" alt="Gerçek şekil planının altındaki dışa aktarma menüsü, İngilizce sayfada, kesim listesini ve bağlantıyı kopyalama, yazdırma, PDF, DXF, G-kodu ve CSV seçenekleriyle açık; yanında G-kodu kutusu: ilerleme hızı (mm/dk) 1000 ve bir düğme, Sheet 1 (Türkçe sayfada Levha 1) — sac nesting, parça yerleştirme" width="922" height="398" loading="lazy" decoding="async">
+    <figcaption>Canlı gerçek şekil yerleştirmede, burada İngilizce sayfada: planın altındaki dışa aktarma menüsü ve açtığı G-kodu kutusu; ilerleme hızı alanı, her levha planına bir düğme ve dosyanın neyi içerip neyi içermediğine dair bir hatırlatma.</figcaption>
+  </figure>
+  <p>İlerleme hızı milimetre işlerde 1000 mm/dk, inç işlerde 40 in/dk ile başlar. İşin birimini değiştirirseniz ilerleme hızı da birlikte çevrilir. Sıfır ya da altındaki bir hız reddedilir; yani hiçbir dosya hızsız çıkmaz.</p>
+
+  <h2 id="pdf">PDF'in içinde ne var</h2>
+  <p>İlk sayfa özettir. Aracın adını, tarihi ve sayfa adresini, kullandığınız boşluğu ve kenar payını, ve ekrandaki dört rakamın aynısını taşır: alınacak levha, levha alanı, boşluklar dahil fire ve saklanacak artık. Altında doluluk satırı ve kesim listesi gelir.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-summary.png?v=2" alt="PDF özet sayfası: alınacak 1 yeni levha, 2.00 m² levha, boşluklar dahil %53.9 fire, saklanacak 1 artık, levhanın %46.1'ini kaplayan parçalar ve kesim listesinde bir satır: 1× 2000 x 1000 mm levha, 6 flanş ve 14 disk, saklanacak 558.1 x 1000 mm artık — sac nesting, parça yerleştirme" width="960" height="297" loading="lazy" decoding="async">
+    <figcaption>Flanş işi için 1. sayfa: 2000 × 1000 mm'lik 1 levha, boşluklar sayılarak %53.9 fire, parçalar %46.1'ini kaplıyor ve kesim listesinde saklanacak 558.1 × 1000 mm artıkla tek bir satır.</figcaption>
+  </figure>
+  <p>Kesim listesinde her levha planı için bir satır vardır: numarası, kaç levhanın onu kullandığı, levha ölçüsü ve ne kadarının dolu olduğu, numaralarıyla parçalar ve saklamaya değer artık. Ardından her plan, bu yazının en üstündeki gibi kendi sayfasını alır:</p>
+  <ul>
+    <li><strong>Çizim, tam planlandığı gibi.</strong> Parçalar ekranda nerede duruyorsa orada, delikleri açık, aynı numara ve renklerle; kenar payı kesik çizgiyle, artık gri ve ölçülü.</li>
+    <li><strong>Gerçek bir ölçek.</strong> Çizim 1:8 gibi yuvarlak bir ölçekte basılır, ölçek yazılıdır ve yanında bir ölçek çubuğu vardır: kâğıt üzerinde bir mesafeyi cetvelle ölçebilirsiniz. Milimetre işler yatay A4'e, inç işler yatay Letter'a basılır.</li>
+    <li><strong>Parça numaraları ve büküm çizgileri.</strong> Her parça, parça listesindeki numarasını taşır. Bir açınımla gelen büküm çizgileri kesikli çizilir.</li>
+  </ul>
+  <p>PDF, kullandığınız sayfanın dilinde yazılır; Türkçe araç Türkçe bir föy verir. Her sayfa sade bir hatırlatmayla biter: kesmeden önce tüm ölçüleri kontrol edin.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-bars.png?v=2" alt="40x40x3 kare profil için PDF profil planları sayfası: üç adet 1450 mm dikme, bir 980 mm kuşak ve bir 620 mm çapraz taşıyan 6 m'lik 2 profil, 35 mm fire; bir kuşak ve sekiz çapraz taşıyan 1 profil, 33 mm fire; iki dikme ve üç kuşak taşıyan 1 profil, 145 mm fire — sac nesting, parça yerleştirme" width="960" height="316" loading="lazy" decoding="async">
+    <figcaption>Çubuk yerleştirmenin PDF'i her profili parça parça bir şerit olarak, sonunda firesiyle çizer: burada çubuk rehberindeki örnek, 40x40x3 kare profilden 6 m'lik dört boy.</figcaption>
+  </figure>
+  <p>Çubuk ve borularda plan sayfalarının adı profil planlarıdır ve birkaç profil aynı sayfayı paylaşır. Her profil, parçalarını boy boyunca sırayla, o şekilde kesilen profil sayısını ve kalan fireyi gösterir.</p>
+
+  <h2 id="gcode">G-kodunun içinde ne var</h2>
+  <p>Her .nc dosyası bir levha planıdır. Sac nesting rehberindeki örnek işin ilk dosyasının başı ve sonu şöyle:</p>
+<pre><code>%
+(Plate and sheet nesting - JSM Metalworks)
+(jsm-metalworks.com/nesting/plates/ - 2026-12-23)
+(Layout 1 of 2: sheet 2500 x 1250 mm)
+(This layout is used on 1 sheet: run this program once per sheet)
+(Units mm, absolute. X0 Y0 = bottom-left corner of the sheet, Y up, as in the DXF)
+(Outlines only: no kerf compensation, no lead-ins. Holes are cut before their part's outline)
+(Feed F1000 mm/min. 22 parts on this sheet)
+G21
+G90
+M5
+(Part 1 of 22: Cap plate 800 x 500 turned)
+(Part 1 outline)
+G0 X10 Y440
+M3
+G1 X510 Y440 F1000
+G1 X510 Y1240
+G1 X10 Y1240
+G1 X10 Y440
+M5
+(Part 2 of 22: Cap plate 800 x 500 turned)
+...
+G0 X0 Y0
+M30
+%</code></pre>
+  <p>Her bölümün yaptığı:</p>
+  <ul>
+    <li><strong>Başlık</strong>, parantez içindeki yorumlardan oluşur: iş, tarih, bunun hangi plan olduğu ve kaç levhada kullanıldığı, sıfırın nerede olduğu, dosyanın neyi dışarıda bıraktığı, ilerleme hızı ve parça sayısı. Yorumlar her dilde İngilizcedir ve yalnızca sade harflerle yazılır.</li>
+    <li><strong>Birimler ve konumlar.</strong> Milimetre iş için <code>G21</code>, inç iş için <code>G20</code>; bir dosyada asla ikisi birden olmaz. <code>G90</code> mutlak konumları ayarlar. X0 Y0 levhanın sol alt köşesidir, Y yukarı doğru; aynı plandan alınan DXF'tekiyle tamamen aynı, yani iki dosya üst üste oturur. Koordinatlar milimetrede 3, inçte 4 ondalık taşır.</li>
+    <li><strong>Her seferinde bir kontur.</strong> Her kontur için: başlangıç noktasına hızlı hareket <code>G0</code>, kesiciyi açmak için <code>M3</code>, başlangıca dönene kadar tüm tur boyunca <code>G1</code> hareketleri, sonra kapatmak için <code>M5</code>. Yazdığınız ilerleme hızı ilk kesme hareketinde verilir. Eğriler çok sayıda kısa düz hareket olarak kesilir.</li>
+    <li><strong>Önce delikler.</strong> Bir parçanın delikleri dış konturundan önce kesilir; böylece içi kesilirken parça hâlâ levhaya bağlı kalır. Başka bir parçanın deliğinin içinde duran bir parça, o parçadan önce kesilir.</li>
+    <li><strong>Son.</strong> Köşeye dönmek için <code>G0 X0 Y0</code>, programı bitirmek için <code>M30</code>.</li>
+  </ul>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/gcode-plot.png?v=2" alt="Flanş işinin G-kodu 2000 x 1000 mm levha üzerine geri çizilmiş: 20 parça ve 6 delik için altın renkli kesim yolları, kesikli hızlı hareketler ve 1'den 26'ya numaralı başlangıç noktaları — sac nesting, parça yerleştirme" width="960" height="509" loading="lazy" decoding="async">
+    <figcaption>Flanş işinin G-kodu, dosyanın kendisinden geri çizildi: 20 parça için 26 kontur, kestiği yerde altın, hareket ettiği yerde kesikli. 1'den 6'ya kadar olan konturlar flanş deliklerinin içindeki disklerdir; sonra her flanşta delik dış konturdan önce gelir.</figcaption>
+  </figure>
+  <p>Flanş işinde bu sıra önemlidir. Altı disk, altı flanşın deliklerinin içinde durur. Bir flanşın deliği önce kesilseydi, içindeki disk çevresindeki saçı kaybeder ve kesilmeden önce düşebilir ya da devrilebilirdi. Bu yüzden önce diskler, sonra her flanşın deliği, sonra her flanşın dış konturu gelir.</p>
+
+  <h2 id="leftout">Sürüm 1'in bilerek dışarıda bıraktıkları</h2>
+  <p>Bu ilk sürüm konturları tam planlandığı gibi keser, fazlasını yapmaz. Üç şey bilerek dışarıda bırakıldı ve dosyanın başlığı da bunu söyler:</p>
+  <ul>
+    <li><strong>Kesim payı telafisi yok.</strong> Kesim konturun tam üstünden geçer. Bu yüzden parça her kenarda kesim genişliğinin yarısı kadar küçük, delik de aynı kadar büyük çıkar. Bu önemliyse kaydırmayı kontrol ünitenizde ayarlayın ya da DXF'i CAM yazılımınıza alın.</li>
+    <li><strong>Giriş ve çıkış hareketi yok.</strong> Her kontur kendi üstünde başlar ve biter. Birçok atölye parçanın dışında delip sonra konturla birleşmeyi tercih eder; bunu kontrol ünitesinde ya da CAM yazılımında eklersiniz.</li>
+    <li><strong>Makineye özel kod yok.</strong> Torç yüksekliği, delme bekleme süresi, Z hareketleri ya da kontrol ünitesi lehçesi yok. <code>M3</code> ve <code>M5</code> yaygın açma ve kapama kodlarıdır, ama her makine aynı şeyi beklemez.</li>
+  </ul>
+  <p>Dosyayı temiz bir başlangıç noktası olarak görün: önce boşta ya da bir artık üzerinde çalıştırın ve tam bir levha kesmeden önce kendi makinenizde kontrol edin.</p>
+
+  <h2 id="tested">Dışa aktarmalar nasıl kontrol edildi</h2>
+  <p>Bu yazıdan önce, canlı sitedeki dışa aktarmalar bir geri okuma testinden geçti: dosyalar indirildi, açıldı ve geldikleri planlarla karşılaştırılarak ölçüldü.</p>
+  <ul>
+    <li>PDF'e basılan her sayı ekrandaki planla birebir eşleşti.</li>
+    <li>PDF'teki plan çizimleri, dosyadan yeniden çizildiğinde ekran planına 0.07 mm içinde oturdu.</li>
+    <li>G-kodu takım yolları, yeniden çizildiğinde sayfadaki parça konumlarına 0.07 mm içinde oturdu.</li>
+    <li>Delikler her seferinde parçalarının dış konturundan önce kesildi.</li>
+    <li>Birimler hiç karışmadı: milimetre işler milimetre dosyalar, inç işler inç dosyalar verdi.</li>
+  </ul>
+  <p>Bu yazıdaki görseller de o dosyalardır: PDF sayfaları ve G-kodu çizimi, aracın kendisinin dışa aktardığı aynı flanş planından gelir.</p>
+
+  <h2 id="try">Kendi işinizle deneyin</h2>
+  <p>Üç nesting aracı da ücretsizdir, hesap istemez ve cihazınızda çalışır. Her birinin tek tıkla açılıp hemen dışa aktarılabilen, baştan sona hesaplanmış bir örnekle rehberi vardır: <a href="/tr/profil-kesim-optimizasyonu/rehber/">çubuk</a>, <a href="/tr/sac-kesim-optimizasyonu/rehber/">sac</a> ve <a href="/tr/serbest-sekil-yerlestirme/rehber/">gerçek şekil</a>.</p>
+  <p><a class="try" href="/tr/sac-kesim-optimizasyonu/">Sac ve levha yerleştirmeyi aç</a></p>
+  <p>Yerleştirme üzerine daha fazlası: <a href="/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/">gerçek kontur neden dikdörtgeni yener</a>, <a href="/tr/blog/deliklerin-icine-parca-yerlestirme/">deliklerin içine parça yerleştirme</a>, <a href="/tr/blog/buyuk-plaka-kucuk-parcalar-ve-dxf/">220 küçük parçalı büyük bir plaka ve DXF dış hatları</a>, ve <a href="/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/">gerçek şekil yerleştirme nasıl test edildi</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Sorular</h2>
+  <h3>Dışa aktarırken bir şey yükleniyor mu?</h3>
+  <p>Hayır. PDF ve G-kodu, planın kendisi gibi, sayfadaki plandan cihazınızda oluşturulur.</p>
+  <h3>G-kodunu doğrudan makineme gönderebilir miyim?</h3>
+  <p>Kesim payı telafisi ve giriş hareketi olmayan sade bir programdır; bu yüzden önce kontrol edin: boşta ya da bir artık üzerinde çalıştırın, parça ölçüsü önemliyse kesim kaydırmasını kontrol ünitesinde ayarlayın. Tamamlanmış bir CAM işi için DXF'i CAM yazılımınıza alın.</p>
+  <h3>Çubuk yerleştirmede neden G-kodu yok?</h3>
+  <p>Çubuk ve borular testerede boya kesilir; yani plan kesim listesinin kendisidir. Çubuk yerleştirmenin PDF'i her profili parçalarıyla sırayla ve sonunda firesiyle çizer.</p>
+  <h3>PDF ile Yazdır arasındaki fark ne?</h3>
+  <p>Yazdır, sayfayı tarayıcıda göründüğü gibi yazıcıya gönderir. PDF ise özet sayfası, kesim listesi ve her levha için ölçekli bir çizim içeren gerçek bir atölye föyüdür; saklayabilir, gönderebilir ya da sonra yazdırabilirsiniz.</p>
+  </section>
+
+  <p class="updated">23 Aralık 2026'te yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/sac-kesim-optimizasyonu/">Sac ve levha nesting</a> · <a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirme</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

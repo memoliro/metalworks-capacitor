@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Koni açınım formülü — radyal çizgi yöntemi, baştan sona işlenmiş | JSM Metal Works</title>
+<meta name="description" content="Kesik koninin radyal çizgi açınımı: tepe noktasını, eğik yüksekliği, iki sektör yarıçapını ve sektör açısını bulun, yay kontrolleriyle — Ø 500'den Ø 250'ye bir redüksiyon, 400 yükseklik, baştan sona işlenmiş.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/koni-acinim-formulu/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/formule-de-developpement-du-cone/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/kegel-abwicklung-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/formula-del-desarrollo-de-cono/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/koni-acinim-formulu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Koni Açınım Formülü — Radyal Çizgi Yöntemi">
+<meta property="og:description" content="Kesik koninin radyal çizgi açınımı: tepe noktası, eğik yükseklik, sektör yarıçapları ve açısı ve yay kontrolleri — Ø 500'den Ø 250'ye, 400 yükseklik, baştan sona işlenmiş.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/koni-acinim-formulu/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Koni Açınım Formülü — Radyal Çizgi Yöntemi",
+  "description": "Kesik koninin radyal çizgi açınımı: tepe noktasını, eğik yüksekliği, iki sektör yarıçapını ve sektör açısını bulun, yay kontrolleriyle — Ø 500'den Ø 250'ye bir redüksiyon, 400 yükseklik, baştan sona işlenmiş.",
+  "image": "https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/koni-acinim-formulu/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Tezgahtan · 18 Aralık 2026 · 6 dk okuma</p>
+  <h1>Koni Açınım Formülü — Radyal Çizgi Yöntemi</h1>
+  <p class="lede">Her koni, tam ya da kesik, bir çember parçasına açılır. Radyal çizgi yönteminin bütün vaadi budur: koninin geldiği tepe noktasını bulun, ondan iki yay çizin; aralarındaki sektör, uzamadan ve zorlanmadan kesik koniye kıvrılır. Bu yazı formülü adım adım işler ve bir redüksiyonu baştan sona bitirir.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/cone-development-formula/cone-diagram.png?v=2" alt="Hesaplayıcının, işlenmiş kesik koni çizimi: 500 çaptan 250 çapa ön görünüş, 400 mm yükseklik ve her iki çemberle üst görünüş — sac açınımı" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>İşlenmiş iş, hesaplayıcının kendisinin çizdiği hâliyle — önden ve üstten: Ø 500'den Ø 250'ye, 400 mm yükseklik. Aşağıdaki açınım şablonu, aynı iş için hesaplayıcının kendi sektörüdür.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#frustum">Kesik koni, tam bir koninin parçasıdır</a></li>
+    <li><a href="#formula">Formül, adım adım</a></li>
+    <li><a href="#worked">Baştan sona işlenmiş bir koni</a></li>
+    <li><a href="#marking">İşaretleme</a></li>
+    <li><a href="#watch">Nelere dikkat etmeli</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="frustum">Kesik koni, tam bir koninin parçasıdır</h2>
+  <p>Kesik koni — frustum — tam bir koninin tepesinin tabanına paralel kesilmesiyle geriye kalandır. Sac işi onunla sürekli karşılaşır: redüksiyonlar, huniler, konik manşonlar; yuvarlak ve düz kenarlı kalırken çap değiştiren her parça. Kesim noktayı kaldırır ama geometriyi kaldırmaz. Eğik kenarları uzatın; hâlâ büyük ucun üzerinde belirli bir yükseklikte, asıl tepe noktasında buluşurlar.</p>
+  <p>O tepe noktası, açınımın anahtarıdır. Koninin kenarından aşağı her çizgi ondan geçer; koni yerleşimine bu yüzden <strong>radyal çizgi yöntemi</strong>: açınım şablonunda, bütün o kenar çizgileri tepe noktasından yayılır. Eğim boyunca sabit bir uzaklıktaki bir nokta, açıldığında tepe noktasından sabit bir uzaklıkta kalır; dolayısıyla koninin her dairesel kenarı, açınımda merkezi tepe noktası olan dairesel bir yay olur.</p>
+  <p>Tam bir koni bu yüzden sade bir sektör olarak açılır — bir diskin dilimi. Bir kesik koni, aynı sektörün tepesinden daha küçük, benzer bir sektör çıkarılmış hâli olarak açılır: iki yay ve iki düz radyal kenarla sınırlanmış bir halka sektörü. Formüldeki her şey, o tek şekli boyutlandırmak için vardır.</p>
+
+  <h2 id="formula">Formül, adım adım</h2>
+  <p>Büyük çapı <strong>D1</strong>, küçük çapı <strong>D2</strong>ve dikey yüksekliği <strong>H</strong>alın. Dört adım, açınımın tamamını üretir.</p>
+  <p><strong>1. Eğik yükseklik.</strong> Kenar, yükseklik H boyunca D1'den D2'ye düşer, dolayısıyla radyal içe kayması (D1 − D2) ÷ 2'dir. Eğik yükseklik — kenarın gerçek uzunluğu — hipotenüstür: s = √(H² + ((D1 − D2) ÷ 2)²). Açınımda beliren uzunluk, dikey yükseklik değil, budur.</p>
+  <p><strong>2. Tepe yüksekliği.</strong> Benzer üçgenlerle, tepe noktası büyük ucun üzerinde H × D1 ÷ (D1 − D2) yükseklikte durur. Aynı oran, eğim boyunca ölçülen her uzunluğu ölçekler.</p>
+  <p><strong>3. İki yarıçap.</strong> Açınımın dış yarıçapı, tepe noktasından büyük uca olan eğik mesafedir: R = s × D1 ÷ (D1 − D2). İç yarıçap, tepe noktasından küçük uca olan eğik mesafedir: r = s × D2 ÷ (D1 − D2). Kontrol olarak, R − r eğik yüksekliğe s eşit olmalıdır — kesik koninin kenarı, tam koninin kenarının iki yay arasındaki parçasıdır.</p>
+  <p><strong>4. Sektör açısı.</strong> Açınımın dış yayı, R yarıçaplı bir çemberin etrafına sarılmış büyük çevredir, π × D1. Sektör açısı bu yüzden 360° × D1 ÷ (2 × R)'dir — ya da kelimelerle, çevrenin yarıçapa bölünüp dereceye çevrilmesi. İşteki başka hiçbir açı sektör açısı değildir; özellikle koninin tepe açısı değildir ve ikisini karıştırmak, var olan en yaygın koni yerleşim hatasıdır.</p>
+
+  <h2 id="worked">Baştan sona işlenmiş bir koni</h2>
+  <p>İş: bir kesik koni, <strong>Ø 500</strong> büyük uçta, <strong>Ø 250</strong> küçük uçta, <strong>400 mm</strong> yüksekliğinde, <strong>0.8 mm</strong> sac ile, ölçüler <strong>orta yüzey</strong>üzerinde. Formülle işlenmiş:</p>
+  <div class="sum">
+    Eğik yükseklik = √(400² + ((500 − 250) ÷ 2)²) = √(160,000 + 15,625) = <strong>419.1 mm</strong>.<br>
+    Tepe yüksekliği = 400 × 500 ÷ (500 − 250) = <strong>800.0 mm</strong>.<br>
+    Dış yarıçap R = 419.1 × 500 ÷ 250 = <strong>838.2 mm</strong>.<br>
+    İç yarıçap r = 419.1 × 250 ÷ 250 = <strong>419.1 mm</strong> — ve 838.2 − 419.1 = 419.1, eğik yükseklik, olması gerektiği gibi.<br>
+    Sektör açısı = 360 × 500 ÷ (2 × 838.2) = <strong>107.4°</strong>.
+  </div>
+  <p>Aynı işi <a href="/tr/koniler-ve-reduksiyonlar/kesik-koni/">koni hesaplayıcısına</a> girin; tam olarak bu rakamları döndürür, herhangi bir metal kesilmeden önce sektörü kanıtlayan kontrollerle birlikte: dış yay <strong>1,570.8 mm = π × 500</strong>, iç yay <strong>785.4 mm = π × 250</strong>, tepe noktasındaki yarı açı 17.4° ve net yanal alan <strong>0.4937 m²</strong>. Yay kontrolleri, açınımın kendi hükmüdür — yayları iki çevre olan bir sektör, kendisi için yapıldığı iki çaptan başka hiçbir şeye kıvrılamaz.</p>
+  <p>Sektörün etrafında noktalar işaretlemek için, hesaplayıcının ordinat tablosu yayları ve açıyı birlikte adım adım ilerletir:</p>
+  <table class="mult">
+    <tr><th>Konum</th><th>Dış yay</th><th>İç yay</th><th>Açı</th></tr>
+    <tr><td>0%</td><td>0.0</td><td>0.0</td><td>0.0°</td></tr>
+    <tr><td>25%</td><td>392.7</td><td>196.3</td><td>26.8°</td></tr>
+    <tr><td>50%</td><td>785.4</td><td>392.7</td><td>53.7°</td></tr>
+    <tr><td>75%</td><td>1,178.1</td><td>589.0</td><td>80.5°</td></tr>
+    <tr><td>100%</td><td>1,570.8</td><td>785.4</td><td>107.4°</td></tr>
+  </table>
+  <p>Net rakamlar kesilmiş parçaya dönüşmeden önce tek bir ayrım önemlidir. Bu iş için hesaplayıcı çalışması, standart <strong>5 mm bindirmesini</strong> dört kenarda da taşıyordu ve bindirme, net sektör çizgilerinin dışında kalır: bindirme dahil edildiğinde, kesilmiş parçanın sınırlayıcı ölçüsü <strong>1,358.9 × 599.0 mm</strong>, alanı <strong>0.5097 m²</strong>ve kesim uzunluğu <strong>3,234.3 mm</strong>. Geometriyi kontrol ederken net sektörü söyleyin; sac sipariş ederken veya keserken bindirmeli kesilmiş parçayı söyleyin.</p>
+  <figure>
+    <img src="/blog/cone-development-formula/cone-pattern.png?v=2" alt="Hesaplayıcının, işlenmiş koni için açınım şablonu: net sektörün etrafında kesikli çizilmiş 5 mm bindirmeyle 1,358.9'a 599.0 mm bir sektör kesilmiş parçası" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Hesaplayıcının bu iş için açınım şablonu, bindirme dahil: kesilmiş parça 1,358.9 × 599.0 mm ölçülerindedir, 5 mm bindirme kesikli pay olarak çizilmiştir. Bindirmenin içinde, yukarıda işlenmiş net sektör oturur — R 838.2 mm, r 419.1 mm, 107.4° — yayları iki çevre olan, 1,570.8 ve 785.4 mm.</figcaption>
+  </figure>
+  <p><a class="try" href="/tr/koniler-ve-reduksiyonlar/kesik-koni/">Koni hesaplayıcısını açın</a></p>
+
+  <h2 id="marking">İşaretleme</h2>
+  <p>Tepe noktasını işaretleyin ve bir çubuk pergeli dış yarıçapa, 838.2 mm'ye ayarlayın. Dış yayı çizin. Tepe noktasını hareket ettirmeden, çubuk pergeli iç yarıçapa, 419.1 mm'ye yeniden ayarlayın ve iç yayı çizin. İki radyal kenarı sektör açısında, 107.4°, çizin; kesik koninin net gövdesi sacın üzerindedir.</p>
+  <p>Açıyı ayarlamak zorsa, bunun yerine yaydan çalışın: dış yay boyunca bir mezura yürütün ve 1,570.8 mm ölçtüğünde sektörü kapatın. Hesaplayıcının işaretleme notları her iki yolu ve her iki kontrolü verir — kesmeden önce, iç yay 785.4 mm ve radyal kenarlar 419.1 mm, eğik yükseklik, ölçmelidir. Tepe noktasındaki veya bir yarıçaptaki bir hata, parça kıvrıldıktan sonra değil, hâlâ kalemdeyken o ölçümlerde ortaya çıkar.</p>
+  <p>Büyük işlerde tepe noktası sacın tamamen dışına düşebilir. Geometri aldırmaz: çubuk pergeli uzatın, sacın kenarının dışında gerçek tepe konumuna iğnelenmiş bir çıta üzerinden çalışın ya da sektörü ordinat tablosundan yerleştirin. Yapılamayacak şey, tepe noktasını kolaylık için taşımaktır — açınımdaki her yay ve radyal çizgi o tek noktadan ölçülür.</p>
+
+  <h2 id="watch">Nelere dikkat etmeli</h2>
+  <ul>
+    <li><strong>Dikey yüksekliği eğik yükseklik olarak kullanmak.</strong> Bu işte bu, 419.1 yerine 400'dür — her yarıçap orantılı olarak küçülür ve kıvrılmış parça her iki uçta da küçük çıkar. Koninin kenarı hipotenüstür, her zaman.</li>
+    <li><strong>Sektör açısını koni açısıyla karıştırmak.</strong> Burada koninin yarı açısı 17.4°; sektör açısı 107.4°'dir. 17.4°'lik sektör yerleştirin; bir redüksiyon değil, bir sivri uca kıvrılan dar bir dilim yapmış olursunuz.</li>
+    <li><strong>Kesik koniyi sade bir sektör gibi ele almak.</strong> İç yayı unutun; kesilmiş parça, koninin eksik tepesini içerir — her tarafta 419.1 mm fazladan yarıçap. Kesik koninin açınımı, ortası çıkarılmış bir sektördür.</li>
+    <li><strong>Bindirmeyi iki kez saymak — ya da hiç saymamak.</strong> Net sektör, bitmiş yüzeydir. Bindirme, çizgilerinin dışında, bir kez, birleşimin ona ihtiyaç duyduğu yere eklenir. İşlenmiş işin 5 mm bindirmesi, 0.4937 m² net alan ile 0.5097 m² kesilmiş parça arasındaki farktır.</li>
+    <li><strong>İç, dış ve orta çapları karıştırmak.</strong> Formül her şeyi iki çaptan ölçekler, dolayısıyla bir esas hatası da ölçeklenir. Bu örnek baştan sona orta yüzeydedir; iş için tek bir esas seçin ve ona bağlı kalın.</li>
+  </ul>
+
+  <h2 id="faq">Sorular</h2>
+  <div class="faq">
+    <h3>Kesilmesi olmayan tam bir konide ne değişir?</h3>
+    <p>Küçük çap sıfır olur, iç yarıçap sıfır olur ve açınım sade bir sektör olur: yarıçap tam eğik yüksekliğe eşit, açı 360° × D ÷ (2 × eğik yükseklik). İç yay tepe noktasına büzülmüş aynı formüldür.</p>
+    <h3>Konsantrik redüksiyon aynı şekilde mi açılır?</h3>
+    <p>Evet — konsantrik redüksiyon bir kesik konidir: tek bir merkez çizgisi üzerinde iki yuvarlak uç, düz bir koniklikle birleşir. Radyal çizgi yöntemi onun açınımıdır ve aynı hesaplayıcı ailesi onu kapsar. Uçları kaçık olan eksantrik redüksiyon, farklı bir yüzey ve farklı bir yerleşimdir.</p>
+    <h3>Dış yay neden çevreye tam olarak eşit olmalı?</h3>
+    <p>Çünkü kıvırma, kenarı ne uzatır ne sıkıştırır. Bitmiş koninin büyük ucu Ø 500'lik bir çemberdir; kenarı π × 500 = 1,570.8 mm ölçer. Ona dönüşecek düz yayın da aynısını ölçmesi gerekir, yoksa kıvrılmış parça Ø 500'de kapanamaz.</p>
+    <h3>Bir koni, tepe noktası yöntemi çalışmayı bırakmadan önce ne kadar büyük olabilir?</h3>
+    <p>Geometrinin ölçü sınırı yoktur; tezgâhın vardır. Tepe noktası sacın veya çubuk pergelin erişiminin ötesine düştüğünde, sektörü çizmek yerine hesaplanmış ordinatlardan yerleştirin ve yay kontrollerini koruyun — çizgilerin nasıl çizildiğine bağlı değildirler.</p>
+  </div>
+
+  <p class="updated">18 Aralık 2026'da yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/koniler-ve-reduksiyonlar/kesik-koni/">Koni hesaplayıcısı</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

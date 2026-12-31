@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Boru kaydırma matematiği — gerçek kaydırma, gidiş, ilerleme ve kesim uzunluğu, baştan sona işlenmiş | JSM Metal Works</title>
+<meta name="description" content="Bir boru kaydırması nasıl hesaplanır: kaydırma ve yuvarlanmadan gerçek kaydırma, 45°, 60°, 30° ve 22.5° dirsekler için gidiş ve ilerleme, baştan sona işlenmiş bir yuvarlanan kaydırma ve merkezden merkeze gidişin kesim uzunluğuna nasıl dönüştüğü.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/boru-ofset-hesabi/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/calculs-de-deport-de-tube/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/rohrversatz-berechnen/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/calculo-del-desvio-de-tubo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/boru-ofset-hesabi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Boru kaydırmaları, hakkıyla işlenmiş — gerçek kaydırma, gidiş, ilerleme ve kesim uzunluğu">
+<meta property="og:description" content="Her kaydırmanın dayandığı üç uzunluk, standart dirsekler için çarpanlar ve baştan sona işlenmiş bir yuvarlanan kaydırma — 450 yana, 200 yukarı, 45° dirseklerle.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/boru-ofset-hesabi/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Boru kaydırmaları, hakkıyla işlenmiş — gerçek kaydırma, gidiş, ilerleme ve kesim uzunluğu",
+  "description": "Bir boru kaydırması nasıl hesaplanır: kaydırma ve yuvarlanmadan gerçek kaydırma, standart dirsek açıları için gidiş ve ilerleme, baştan sona işlenmiş bir yuvarlanan kaydırma ve merkezden merkeze gidişin kesim uzunluğuna nasıl dönüştüğü.",
+  "image": "https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/boru-ofset-hesabi/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Tezgahtan · 17 Aralık 2026 · 6 dk okuma</p>
+  <h1>Boru kaydırmaları, hakkıyla işlenmiş — gerçek kaydırma, gidiş, ilerleme ve kesim uzunluğu</h1>
+  <p class="lede">Er ya da geç her hat, etrafından dolaşması gereken bir şeyle — bir kiriş, bir duvar, başka bir boru — karşılaşır ve öbür tarafta paralel geri gelmek zorundadır. O adım bir kaydırmadır ve üç uzunluğa dayanır ya da düşer. Bu yazı onları tanımlardan yukarı işler, bir yuvarlanan kaydırmayı baştan sona bitirir ve tezgâh işinin bittiği yerde biter: kesim uzunluğu.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/pipe-offset-travel-and-run/offset-diagram.png?v=2" alt="Düz bir boru kaydırması: 45 derecede çapraz bir gidiş parçasıyla birleşmiş iki paralel hat; ilerleme ve kaydırma kesikli çizgiler olarak işaretlenmiş — sac açınımı" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Bütün geometri tek resimde. İki paralel hat, iki dirsek merkezi (noktalar) arasındaki çapraz gidiş parçası, asıl yön boyunca ilerleme ve merkez çizgileri arasındaki kaydırma. Aşağıdaki her şey bu dört çizgi ve tek bir açıdır.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#what">Bir kaydırma nedir</a></li>
+    <li><a href="#lengths">İşin dayandığı üç uzunluk</a></li>
+    <li><a href="#multipliers">Standart dirsekler ve çarpanları</a></li>
+    <li><a href="#worked">Bir yuvarlanan kaydırma, baştan sona işlenmiş</a></li>
+    <li><a href="#cut">Gidişten kesim uzunluğuna</a></li>
+    <li><a href="#clad">Yalıtım ve kaplama altında kaydırmalar</a></li>
+    <li><a href="#watch">Nelere dikkat etmeli</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="what">Bir kaydırma nedir</h2>
+  <p>Bir kaydırma, bir boru hattını yana — veya yana ve yukarı aynı anda — taşır, iki hattı paralel tutar. İşi iki dirsek ve bir düz parça yapar: ilk dirsek hattı bir çapraza döndürür, çapraz parça boşluğu geçer ve ikinci dirsek onu, tam olarak ihtiyaç duyduğunuz miktarda kaymış olarak, asıl yönüne geri döndürür.</p>
+  <p>İşi üç girdiyle tanımlarsınız. <strong>kaydırma</strong> iki hat arasındaki yana kaymadır. <strong>yuvarlanma</strong> , yukarı veya aşağı kaymadır — bütün adımın tek bir düzlemde gerçekleştiği düz bir kaydırmada sıfırdır. Ve <strong>dirsek açısı</strong> , iki bağlantı parçasının açısıdır; çaprazın ne kadar keskin geçeceğini belirler. Düz bir kaydırma basit durumdur; kaymanın hem yana hem yukarı/aşağı bir parçası olur olmaz, kaydırma bir <strong>yuvarlanan kaydırma</strong>olur ve fazladan bir matematik adımı belirir — aşağıdaki işlenmiş örneğin konusu.</p>
+  <p>Bundan sonrasını tek bir kural yönetir ve sayılardan önce belirtmeye değer: <strong>bir kaydırmadaki her uzunluk merkez çizgileri üzerinde ölçülür</strong> — ilk dirseğin merkezinden ikinci dirseğin merkezine, bir hattın merkez çizgisinden öbür hattın merkez çizgisine. Duvardan duvara değil, yüzden yüze değil. Merkezden merkeze, yerleşimin sabit geometrisidir; elinizdeki bağlantı parçaları bir kez, sonda, gidiş bir kesim uzunluğuna dönüştüğünde ele alınır.</p>
+
+  <h2 id="lengths">İşin dayandığı üç uzunluk</h2>
+  <p><strong>Gerçek kaydırma.</strong> İki hat merkez çizgisi arasındaki doğru çizgi mesafesi. Düz bir kaydırmada, istediğiniz kaydırmanın kendisidir. Yuvarlanan bir kaydırmada yana kayma ve yuvarlanma, bir dik açılı üçgenin iki kenarıdır ve gerçek kaydırma onun hipotenüsüdür: (kaydırma² + yuvarlanma²)'nin karekökü. Bu, çaprazın gerçekten geçmek zorunda olduğu uzunluktur, dolayısıyla toplamların geri kalanının üzerine kurulduğu şey — asla tek başına yana rakam değil — budur.</p>
+  <p><strong>Gidiş.</strong> Çapraz parçanın uzunluğu, iki dirsek arasında merkezden merkeze ölçülür. Gerçek kaydırma ve gidiş, köşesinde dirsek açısıyla bir dik açılı üçgen oluşturur ve gidiş, gerçek kaydırmanın o açının sinüsüne bölümüdür. Üç uzunluğun her zaman en uzunudur.</p>
+  <p><strong>İlerleme — diğer adıyla avans.</strong> Boru çaprazı yaparken asıl yönü boyunca ne kadar ilerlediği: gerçek kaydırmanın dirsek açısının tanjantına bölümü. İlerleme, kaydırmanın sahip olduğunuz alana sığıp sığmadığına karar veren uzunluktur — adımın, hat yeni çizgisine dönmeden önce tükettiği doğru çizgi alan miktarıdır.</p>
+  <p>Yuvarlanan bir kaydırma bir sayı daha döndürür: <strong>kaydırma yönü</strong>, gerçek kaydırma çaprazının düze göre açısı — tanjantı yuvarlanmanın kaydırmaya bölümü olan açı. Bağlantı parçasının, çapraz gerçek kaymanın gittiği yere bakacak şekilde düz düzlemden ne kadar yuvarlanması gerektiğini söyler. Düz bir kaydırmada 0°'dir ve yuvarlanan bir kaydırmayı tahmin işinden bir ayara dönüştüren sayıdır.</p>
+  <p>Tanımların tamamı bunlardır. Geri kalan her şey — tablo, örnek, kesim uzunluğu — onlar üzerinde aritmetiktir. Aynı zamanda boru kaydırma matematiğinin, aynı kelimelerle geri verdiği sayıların tam olarak kendisidir: gerçek kaydırma, gidiş (merkez–merkez), ilerleme / avans ve kaydırma yönü.</p>
+
+  <h2 id="multipliers">Standart dirsekler ve çarpanları</h2>
+  <p>Gidiş ve ilerlemenin ikisi de gerçek kaydırmayla doğru orantılı ölçeklendiğinden, her standart dirsek açısının bilmeye değer iki çarpanı vardır: gerçek kaydırmayı ilkine çarpın, gidişi elde edin; ikincisine çarpın, ilerlemeyi elde edin.</p>
+  <table class="mult">
+    <tr><th>Dirsek açısı</th><th>Gidiş = gerçek kaydırma ×</th><th>İlerleme = gerçek kaydırma ×</th></tr>
+    <tr><td>60°</td><td>1.1547</td><td>0.5774</td></tr>
+    <tr><td>45°</td><td>1.4142</td><td>1.0000</td></tr>
+    <tr><td>30°</td><td>2.0000</td><td>1.7321</td></tr>
+    <tr><td>22.5°</td><td>2.6131</td><td>2.4142</td></tr>
+  </table>
+  <p>Başka herhangi bir açı da aynı şekilde çalışır — gidiş için sinüsüne, ilerleme için tanjantına bölün.</p>
+  <p>Tabloyu bir ödünleşim olarak okuyun, çünkü odur. Dik bir açı kaymayı hızla geçer ve hat boyunca az yer yer — 60°'de ilerleme, gerçek kaydırmanın ancak yarısının biraz üzerindedir — ama çapraz keskin bir şekilde yön değiştirir. Sığ bir açı yumuşaktır ve şaşırtıcı bir hızla yer yer: 22.5°'de gidiş, gerçek kaydırmanın iki buçuk katından fazladır ve ilerleme neredeyse bir o kadar daha. 45°, olduğu yerde bir nedenle durur: ilerleme gerçek kaydırmaya tam olarak eşittir ve gidiş, gerçek kaydırma çarpı √2'dir — kitaptaki, kafanızda kontrol etmesi en kolay kaydırma.</p>
+
+  <h2 id="worked">Bir yuvarlanan kaydırma, baştan sona işlenmiş</h2>
+  <p>İş: bir hat, yolundakini temizlemek için <strong>450 mm yana</strong> ve <strong>200 mm up</strong> adım atmak zorunda ve raftaki bağlantı parçaları <strong>45° dirsekler</strong>. Her iki kayma da aynı anda, dolayısıyla bu bir yuvarlanan kaydırma. İşte tamamı, matematiğin işlediği sırayla:</p>
+  <div class="sum">
+    Gerçek kaydırma = √(450² + 200²) = √(202,500 + 40,000) = √242,500 = <strong>492.4 mm</strong>.<br>
+    Gidiş = gerçek kaydırma ÷ sin 45° = 492.4 ÷ 0.7071 = <strong>696.4 mm</strong> (492.4 × 1.4142, tablonun çarpanı).<br>
+    İlerleme = gerçek kaydırma ÷ tan 45° = 492.4 ÷ 1 = <strong>492.4 mm</strong>.<br>
+    Kaydırma yönü = tanjantı 200 ÷ 450 olan açı = <strong>düzden 24.0°</strong>.
+  </div>
+  <p>Bunları işe karşı geri okuyun. Çapraz parça, merkezden merkeze 696.4 mm kapsar; geçerken, hat asıl yönü boyunca 492.4 mm ilerler — adımın ihtiyaç duyduğu alan budur, hiçbir şey kesilmeden önce ölçülmüş; ve dirsek çifti düzden 24.0° yuvarlanır, böylece çapraz yana olan yerine gerçek kayma boyunca bakar. Aynı sayıları elle işleyin — kaydırma 450, yuvarlanma 200, 45° dirsekler — ve tam olarak bu dört rakama, aynı ondalığa kadar varırsınız.</p>
+  <p>Şimdi tek bir şeyi değiştirin. Aynı kaymalar ama 22.5° dirsekler, çünkü çapraz yumuşak kalmak zorunda: gerçek kaydırma hareket etmez — kaymanın bir özelliğidir, bağlantı parçalarının değil — ama gidiş <strong>1,286.8 mm</strong> ve ilerleme <strong>1,188.9 mm</strong>kadar uzanır. 60° dirseklerde aynı iş öbür yoldan geri gelir: gidiş <strong>568.6 mm</strong>, ilerleme <strong>284.3 mm</strong>. Tek iş, çok farklı üç alan miktarı — açının bir varsayılan değil, bir karar olmasının nedeni budur.</p>
+  
+
+  <h2 id="cut">Gidişten kesim uzunluğuna</h2>
+  <p>Gidiş, merkezden merkeze bir uzunluktur ve hiçbir testere bir merkezi kesmez. İki dirseğin arasına giren parça, dirseklerin kendilerinin aldığı yer kadar gidişten kısadır ve kaynak yaptığınız boşluklar kadar uzundur. Kuralın tamamı, kelimesi kelimesine, tek bir satırdır: <strong>gidiş parçasının kesim uzunluğunu elde etmek için, iki dirseğin merkez-yüz mesafelerini gidişten çıkarın ve kaynak boşluklarınızı ekleyin.</strong></p>
+  <p>İşlenmiş örnek için bu şöyle okunur: kesim uzunluğu = 696.4 − merkez-yüz − merkez-yüz + boşluk + boşluk; merkez-yüz mesafeleri elinizdeki gerçek dirseklerden okunur. İşin bu şekilde hesaplanmasının nedeni — önce merkezden merkeze, sonra bağlantı parçaları — merkez-yüz mesafelerinin dirsek markaları, ölçüleri ve basınç sınıfları arasında farklılık göstermesi, merkezden merkeze gidişin ise yerleşimin sabit geometrisi olmasıdır. Geometriyi, değişemeyecek sayılarla bir kez hesaplayın; sonra gerçekten tuttuğunuz bağlantı parçalarını çıkarın. Aynı yerleşim her marka dirseğe hizmet eder, çünkü yalnızca son adım hangi marka olduğunu bilir.</p>
+
+  <h2 id="clad">Yalıtım ve kaplama altında kaydırmalar</h2>
+  <p>Aynı merkezden merkeze gidiş matematiği, hat yalıtımlı ve kaplanmış olduğunda kullandığınız şeydir. Kaydırma önce boru merkez çizgisinde, tam olarak yukarıdaki gibi düzenlenir ve kaplama dirsekleri sonra yalıtımın üzerindeki ceket çapında kesilir. Boru bir ceket kazandı diye kayma, açı ve üç uzunluk değişmez — merkez çizgisi merkez çizgisidir ve kaydırma, kaplama ölçüleri ondan alınmadan önce onun üzerinde hesaplanır.</p>
+
+  <h2 id="watch">Nelere dikkat etmeli</h2>
+  <ul>
+    <li><strong>Gidişi kesim uzunluğu olarak kesmek.</strong> Var olan en yaygın kaydırma hatası. Gidiş merkezden merkezedir; olduğu gibi kesin, parça her iki merkez-yüz mesafesi kadar — boşluklarınız eksi — uzun çıkar ve ikinci hat çizgisini aşarak iner.</li>
+    <li><strong>Yuvarlanan bir kaydırmayı düz bir kaydırma olarak işlemek.</strong> İşlenmiş örneği tek başına yana kayması üzerinden hesaplayın — gerçek 492.4 yerine 450 — ve gidiş 636.4 mm çıkar: 60 mm kısa, ilerleme de kısa olmasının yanında alçak iner. Bir yuvarlanma varsa, gerçek kaydırma her seferinde önce gelir.</li>
+    <li><strong>Kaymayı boru duvarından ölçmek.</strong> Kaydırma merkez çizgisinden merkez çizgisinedir. Borunun dışından adımlanmış bir kayma, herhangi bir bağlantı parçasına ulaşılmadan önce borunun kendi çapı kadar kısadır ve dirseklerdeki hiçbir ayarlama onu geri kazanamaz.</li>
+    <li><strong>Onun için yer olmadan sığ bir açı.</strong> 22.5°'lik bir kaydırma, ilerlemede gerçek kaymasının neredeyse iki buçuk katını tüketir. İlerlemeyi alana karşı, dirsekler seçilmeden önce kontrol edin, parça kesildikten sonra değil.</li>
+    <li><strong>Bağlantı parçasını gözle yuvarlamak.</strong> Kaydırma yönü bir yargı değil, bir sayıdır — işlenmiş örnekte düzden 24.0°. Yuvarlanmayı sayıya ayarlayın; çapraz kayma boyunca bakar; tahmin edin, hat içinde ölçtüğünüz düzlemi terk eder.</li>
+  </ul>
+
+  <h2 id="faq">Sorular</h2>
+  <div class="faq">
+    <h3>Gidiş ile ilerleme arasındaki fark nedir?</h3>
+    <p>Gidiş, çaprazın kendisidir, iki dirsek arasında merkezden merkeze ölçülür; ilerleme, borunun o çaprazı yaparken asıl yönü boyunca ne kadar ilerlediğidir. Gidiş, ikisinin her zaman daha uzunudur — 45°'de gidiş, gerçek kaydırma çarpı √2 iken ilerleme gerçek kaydırmaya eşittir.</p>
+    <h3>Bir kaydırmayı «yuvarlanan» yapan nedir?</h3>
+    <p>Düz bir kaydırma, hattı yalnızca tek bir düzlemde kaydırır. Kaymanın hem yana hem yukarı/aşağı bir bileşeni olur olmaz, kaydırma yuvarlanır: gerçek kaydırma, iki kaymanın çaprazıdır ve kaydırma yönü, o çaprazın düze göre açısını söyler, böylece bağlantı parçası uyacak şekilde yuvarlanabilir.</p>
+    <h3>Neden merkezden merkeze?</h3>
+    <p>Çünkü merkez-yüz mesafeleri dirsek markaları, ölçüleri ve basınç sınıfları arasında farklılık gösterir. Merkezden merkeze gidiş, yerleşimin sabit geometrisidir; elinizdeki gerçek dirseklerin merkez-yüz mesafelerini çıkarmak, o bağlantı parçaları için kesim uzunluğunu verir, markaları ne olursa olsun.</p>
+    <h3>Hangi açılarda çalışır?</h3>
+    <p>Standart dirsekler — 45°, 22.5°, 30° ve 60° — ve ihtiyaç duyduğunuz başka herhangi bir açı, 0°'nin hemen üzerinden 90°'ye kadar. Aynı üç uzunluk her açı için geri gelir.</p>
+    
+  </div>
+
+  <p class="updated">17 Aralık 2026'da yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

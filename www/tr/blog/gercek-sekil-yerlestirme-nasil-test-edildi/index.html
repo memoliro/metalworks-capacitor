@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Gerçek şekil yerleştirme (nesting) nasıl test edildi: 1276 yerleşim, sıfır çakışma | JSM Metal Works</title>
+<meta name="description" content="Ücretsiz gerçek şekil yerleştirme yayına girmeden önce neler kontrol edildi: sıfır çakışma, sıfır boşluk ihlali ve levha dışında sıfır parçayla 1276 denetlenmiş yerleşim, test durumları ve her birinin neyi sınadığı, ve testler sayesinde iyileşen iki plan.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/wie-die-freiform-schachtelung-getestet-wurde/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/como-se-probo-el-anidado-de-formas-reales/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Gerçek şekil yerleştirme (nesting) nasıl test edildi: 1276 yerleşim, sıfır çakışma">
+<meta property="og:description" content="Ücretsiz gerçek şekil yerleştirme yayına girmeden önce neler kontrol edildi: sıfır çakışma, sıfır boşluk ihlali ve levha dışında sıfır parçayla 1276 denetlenmiş yerleşim, test durumları ve her birinin neyi sınadığı, ve testler sayesinde iyileşen iki plan.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Gerçek şekil yerleştirme nasıl test edildi: 1276 yerleşim, sıfır çakışma",
+  "description": "Ücretsiz gerçek şekil yerleştirme yayına girmeden önce neler kontrol edildi: sıfır çakışma, sıfır boşluk ihlali ve levha dışında sıfır parçayla 1276 denetlenmiş yerleşim, test durumları ve her birinin neyi sınadığı, ve testler sayesinde iyileşen iki plan.",
+  "image": "https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "tr",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Testlerden · 23 Aralık 2026 · 3 dk okuma</p>
+  <h1>Gerçek şekil yerleştirme (nesting) nasıl test edildi: 1276 yerleşim, sıfır çakışma</h1>
+  <p class="lede">Bir yerleştirme planı, her parçayı elle yeniden kontrol etmeden kesilebiliyorsa işe yarar. Bu yüzden ücretsiz <a href="/tr/serbest-sekil-yerlestirme/">gerçek şekil yerleştirme</a> yayına girmeden önce, planları üreten koddan ayrı yürütülen zorlama testlerinden geçti ve her yerleşim tek tek denetlendi. Neyin kontrol edildiği, ne çıktığı ve testlerin neyi değiştirdiği burada.</p>
+
+  <figure>
+    <img src="/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png?v=2" alt="Karışık test işinin 1. levhası: eğik iki uzun limon, halkalar, dişliler, dilimler, T parçalar, artılar, yamuklar ve çok sayıda küçük disk, 3000 × 1500 mm levhada — sac nesting, parça yerleştirme" width="640" height="423" fetchpriority="high">
+    <figcaption>Karışık test işinin 1. levhası: 19 parça türünden 16'sı birlikte, 3000 × 1500 mm'lik tek levhada, %71 kullanılmış. Bir dişli (5) büyük bir halkanın (2) içinde, göbek deliğinde de küçük bir disk (19).</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#checks">Her parçada neler kontrol edildi</a></li>
+    <li><a href="#results">Sonuçlar</a></li>
+    <li><a href="#cases">Test durumları</a></li>
+    <li><a href="#short">Testlerin değiştirdikleri</a></li>
+    <li><a href="#exact">Burada "kesin" ne demek</a></li>
+    <li><a href="#tools">Üç nesting aracı</a></li>
+    <li><a href="#faq">Sorular</a></li>
+  </ol></nav>
+
+  <h2 id="checks">Her parçada neler kontrol edildi</h2>
+  <p>Her test işi araçtan geçirildi ve dönen plan yerleşim yerleşim denetlendi. Her levhadaki her parça için üç şey kontrol edildi:</p>
+  <ul>
+    <li><strong>Çakışma yok.</strong> Hiçbir parça, dış hattının hiçbir yerinde başka bir parçanın üstüne binemez.</li>
+    <li><strong>Boşluk ihlali yok.</strong> Gerçek dış hatlar üzerinde ölçüldüğünde hiçbir iki parça yazılan boşluktan daha yakın olamaz.</li>
+    <li><strong>Levhanın üstünde.</strong> Her parça tamamen levhanın üstünde, kenar payının içinde olmalı.</li>
+  </ul>
+  <p>Test işleri bilerek zor seçildi: yalnızca birbirine geçince sığan parçalar, yalnızca deliklerin içinde sığan parçalar, aynı işte devasa ve minicik parçalar, yüzlerce noktalı dış hatlar ve birbirinden farklı şekillerden kalabalıklar.</p>
+
+  <h2 id="results">Sonuçlar</h2>
+  <div class="sum">Bütün zorlama test serilerinde: <strong>1276 yerleşim denetlendi</strong>.<br>
+  <strong>0 çakışma. 0 boşluk ihlali. Levha dışında 0 parça.</strong><br>
+  Buluşabilecek parçalar tam ayarlanan boşluğa kadar birbirine itildi, delikler gerçek yerleştirme alanı olarak kullanıldı ve serbest DXF dış hatları nokta nokta geçti.</div>
+
+  <h2 id="cases">Test durumları</h2>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>Test</th><th>Neyi sınadı</th><th>Ne çıktı</th></tr></thead>
+    <tbody>
+      <tr><td>U parçalar</td><td>Yalnızca birbirine geçince sığan parçalar</td><td>2 yerine 1 levhada 4 parça (<a href="/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/#u">planı gör</a>)</td></tr>
+      <tr><td>Hilaller ve diskler</td><td>Boşlukta, eğri içinde eğri</td><td>Diskler oyuklarda, tam boşlukta; 474.2 mm'lik artık saklandı (<a href="/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/#crescent">gör</a>)</td></tr>
+      <tr><td>Halka içinde halka</td><td>Yerleştirme alanı olarak delikler</td><td>650 mm'lik halka 900 mm'liğin deliğinde, boşlukta (<a href="/tr/blog/deliklerin-icine-parca-yerlestirme/#ring">gör</a>)</td></tr>
+      <tr><td>Boyut karışımı</td><td>Devasa bir parça ve 220 küçük parça</td><td>Hepsi 1 levhada, %91.3 dolu (<a href="/tr/blog/buyuk-plaka-kucuk-parcalar-ve-dxf/#scale">gör</a>)</td></tr>
+      <tr><td>DXF dişli</td><td>240 noktalı serbest bir dış hat</td><td>Altı adet yerleştirildi, her nokta korundu (<a href="/tr/blog/buyuk-plaka-kucuk-parcalar-ve-dxf/#dxf">gör</a>)</td></tr>
+      <tr><td>Limonlar</td><td>Uzun, düz parçalar ve döndürme modları</td><td>1 levha, kesin dizilim; 23 Aralık güncellemesinden beri Her açıda da (<a href="/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/#turning">gör</a>)</td></tr>
+      <tr><td>Karışık kalabalık</td><td>Aynı anda 19 parça türü, sonra iki katı</td><td>İlk levhalarda %71 ve %73 kullanım, deliklerde üç kat iç içe parçalar (<a href="/tr/blog/deliklerin-icine-parca-yerlestirme/#deep">gör</a>)</td></tr>
+      <tr><td>Tanıtım işi</td><td>10 × 4 ft levhalarda dilimler, flanşlar, diskler ve plakalar</td><td>Diskler dilim oyuklarında ve flanş deliklerinde bedavaya gidiyor (<a href="/tr/blog/deliklerin-icine-parca-yerlestirme/#job">gör</a>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="short">Testlerin değiştirdikleri</h2>
+  <p>Güvenli, en iyi demek değildir; testler ikisine de baktı. Her plan güvenle kesilebilirdi, ama iki tür iş gerekenden fazla levhada çıktı:</p>
+  <ul>
+    <li><strong>Her açı modunda uzun şeritler.</strong> 2600 × 120 mm'lik altı merdiven limonu Çeyrek dönüşte 1 levhaya, Her açıda ise 2 levhaya sığdı; çünkü şeritler eğik kondu (<a href="/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/#turning">iki plan da burada</a>).</li>
+    <li><strong>Çift olması gereken yamuklar.</strong> Biri ters çevrilip ötekinin yanına çiftler hâlinde oturan yamuklar her zaman eşleştirilmedi.</li>
+  </ul>
+  <p>İkisi de 23 Aralık 2026'dan beri yayında olan bir motor güncellemesine yol açtı. Altı limon artık Her açıda da 1 levhaya sığıyor; bu, çevrim içi araçta kontrol edildi.</p>
+
+  <h2 id="exact">Burada "kesin" ne demek</h2>
+  <p>Burada kesin, yazdığınız boşluğun aldığınız boşluk olması demektir: asla daha az değil, gerçek dış hatlar üzerinde ölçülmüş; buluşabilecek parçalar da o boşlukta buluşur. Boşluk 0 iken, bir levhayı boşluksuz dolduran parçalar onu firesiz doldurur.</p>
+  <p>Planın mümkün olan en iyisi olduğunun kanıtlandığı anlamına gelmez. Yerleştirmenin hızlı ve kusursuz bir cevabı yoktur. Sayfa birkaç saniye boyunca birçok parça sıralaması dener ve en az levha aldıran planı gösterir. Her araçta olduğu gibi, kesmeden önce ölçüleri çiziminizle karşılaştırın ve DXF'i CAM yazılımınızda kontrol edin.</p>
+
+  <h2 id="tools">Üç nesting aracı</h2>
+  <p>Üçü de ücretsizdir, hesap istemez ve cihazınızda çalışır:</p>
+  <ul>
+    <li><strong><a href="/tr/profil-kesim-optimizasyonu/">Çubuk ve boru nesting</a></strong>: boya kesilen çubuk, boru ve lamalar için (<a href="/tr/profil-kesim-optimizasyonu/rehber/">rehber</a>).</li>
+    <li><strong><a href="/tr/sac-kesim-optimizasyonu/">Sac ve levha nesting</a></strong>: levhalarda dikdörtgenler için (<a href="/tr/sac-kesim-optimizasyonu/rehber/">rehber</a>).</li>
+    <li><strong><a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirme</a></strong>: gerçek dış hatlar, delikler ve DXF parçaları için (<a href="/tr/serbest-sekil-yerlestirme/rehber/">rehber</a>).</li>
+  </ul>
+  <p><a class="try" href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirmeyi aç</a></p>
+
+  <section class="faq">
+  <h2 id="faq">Sorular</h2>
+  <h3>Görseller bu yazı için mi hazırlandı?</h3>
+  <p>Hayır. Bu blogda gösterilen her plan, testler sırasında çevrim içi aracın verdiği gerçek bir sonuçtur; ölçüler metinde yazıyor.</p>
+  <h3>Aynı testleri ben de yapabilir miyim?</h3>
+  <p>Evet. Bu yazılardan herhangi birindeki ölçüleri <a href="/tr/serbest-sekil-yerlestirme/">gerçek şekil yerleştirme</a> aracına yazın ya da kendi planınızı saklamak ve paylaşmak için Bu işin bağlantısını kopyala'yı kullanın.</p>
+  <h3>Yanlış görünen bir plan bulursam?</h3>
+  <p>Bu işin bağlantısını kopyala'yı kullanıp bağlantıyı <a href="/tr/iletisim/">iletişim sayfasından</a> gönderin. Bağlantı işin tamamını taşır; böylece tam sizin gördüğünüz gibi açılıp kontrol edilebilir.</p>
+  </section>
+
+  <p class="updated">23 Aralık 2026'te yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirme</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

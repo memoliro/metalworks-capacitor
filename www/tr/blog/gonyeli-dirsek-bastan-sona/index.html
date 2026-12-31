@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Yarıçap ve açıdan bir gönyeli dirsek — açınım, tezgâh sayfası ve elle kontrol edilmiş bir 3D dosya | JSM Metal Works</title>
+<meta name="description" content="Baştan sona yürünmüş sıradan bir atölye işi: iki parçalı gönyeli bir dirsek (Ø250, R 900, 50°), ölçülerden açınım şablonuna, tezgâh sayfasına, DXF'ye ve bir STEP modele — ve herhangi bir metal kesilmeden önce dışa aktarılan dosyayı kanıtlayan el hesabı.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/blog/gonyeli-dirsek-bastan-sona/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/coude-a-onglets-de-bout-en-bout/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/gehrungsbogen-von-anfang-bis-ende/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/codo-a-inglete-de-principio-a-fin/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gonyeli-dirsek-bastan-sona/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Bir gönyeli dirsek, baştan sona — ve dosyaya güvenmeden önce onu nasıl kontrol ederim">
+<meta property="og:description" content="Ölçüler girilir, açınım okunur, çizim kontrol edilir, sayfa yazdırılır, dosyalar çıkar — sonra dışa aktarılan 3D modeli kanıtlamak için bir ölçüm ve bir el toplamı. Ø250, R 900, 50° bir dirsek, baştan sona işlenmiş.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/blog/gonyeli-dirsek-bastan-sona/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png">
+<meta property="article:published_time" content="2026-12-16">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/858b8b326052.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bir gönyeli dirsek, baştan sona — ve dosyaya güvenmeden önce onu nasıl kontrol ederim",
+  "description": "Baştan sona yürünmüş sıradan bir atölye işi: iki parçalı gönyeli bir dirsek (Ø250, R 900, 50°), ölçülerden açınım şablonuna, tezgâh sayfasına, DXF'ye ve bir STEP modele — ve herhangi bir metal kesilmeden önce dışa aktarılan dosyayı kanıtlayan el hesabı.",
+  "image": "https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/blog/gonyeli-dirsek-bastan-sona/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/blog/">Blog</a></nav>
+  <p class="post-meta">Tezgahtan · 16 Aralık 2026 · 6 dk okuma</p>
+  <h1>Bir gönyeli dirsek, baştan sona — ve dosyaya güvenmeden önce onu nasıl kontrol ederim</h1>
+  <p class="lede">Bir sac atölyesinde çoğu hafta, kapıdan geri gelen aynı birkaç şekildir. Bu da onlardan biri — iki parçalı gönyeli bir dirsek — bir kâğıt parçasındaki ölçülerden bir açınım şablonuna, bir tezgâh sayfasına ve bir 3D dosyaya götürülmüş, hiçbirine güvenmeden önce yaptığım kontrolle.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png?v=2" alt="Bu yazıdaki dirseğin dışa aktarılan 3D modeli, indirilen gerçek STEP dosyasından oluşturulmuş — sac açınımı" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Yolun sonu: bitmiş dirsek bir katı dosya olarak, aşağıdaki işin gerçek dışa aktarımından oluşturulmuş — gönye, et ve birleşim çizgisinin tamamı içinde. Oraya nasıl geldiği ve onu nasıl kanıtladığım, bu yazının geri kalanıdır.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Bu yazıda"><b>Bu yazıda</b><ol>
+    <li><a href="#shapes">Her hafta geri gelen şekiller</a></li>
+    <li><a href="#job">İş: ölçüleri ayarlayın</a></li>
+    <li><a href="#pattern">Açınım şablonunu okumak</a></li>
+    <li><a href="#drawing">Bitmiş parça çizimi</a></li>
+    <li><a href="#sheet">Tezgâha giden sayfa</a></li>
+    <li><a href="#files">Dosyalar çıkar: DXF, sonra 3D model</a></li>
+    <li><a href="#check">Kontrol: bir ölçüm, bir toplam</a></li>
+    <li><a href="#watch">Nelere dikkat etmeli</a></li>
+  </ol></nav>
+
+  <h2 id="shapes">Her hafta geri gelen şekiller</h2>
+  <p>Geçimini sac yerleştirerek sağlayan herkese, hafta hafta gerçekten ne yaptığını sorun; liste kısadır. Beş şekil işin çoğunu kapsar:</p>
+  <ul>
+    <li><strong>Kareden yuvarlağa geçiş</strong> — dikdörtgen bir kanalı veya huniyi yuvarlak bir boruya birleştirir. Köşelere dikkat edin: üçgenlemeyle açılırlar ve özensiz bir köşe çizgisi, düzeltemeyeceğiniz bir burulma olarak geri gelir.</li>
+    <li><strong>Gönyeli dirsek</strong> — bir hattı bir açıdan döndürür, gönyede kesilmiş düz parçalardan yapılır. Birleşim konumuna ve ölçülerinizin iç, dış veya orta olmasına dikkat edin — kesilmiş parça kalınlık kadar hareket eder.</li>
+    <li><strong>Koni / konsantrik redüksiyon</strong> — yuvarlak bir kanalı, merkezli kalarak ölçüde aşağı veya yukarı taşır. Tepe noktasına dikkat edin: açınımdaki her uzunluk o tek noktaya asılıdır, dolayısıyla oradaki küçük bir hata parçanın tamamında büyür.</li>
+    <li><strong>Boru branşmanı — te veya Y parçası</strong> — bir borunun başka bir boruya birleşmesi. Branşmanın ana boruyla buluştuğu semer eğrisine dikkat edin; o çizgi, sıkı oturup oturmayacağına veya boşluk kalıp kalmayacağına karar verir.</li>
+    <li><strong>Kaydırma</strong> — bir hattı yana taşır ve paralel geri getirir. Merkez çizgisi matematiğine dikkat edin: tam olarak birbirini götürmesi gereken iki dirsek, yoksa hat çizgiden kayar.</li>
+  </ul>
+  <p>Yürüyeceğim, dirsektir, çünkü onun yolu bütün yoldur — açınım, çizim, sayfa, kesim dosyası ve sonunda bir katı model.</p>
+
+  <h2 id="job">İş: ölçüleri ayarlayın</h2>
+  <p>İş, yarıçap ve açıdan düzenlenen iki parçalı gönyeli bir dirsektir: <strong>Ø250 mm boru, 900 mm merkez çizgisi yarıçapı, 50° dirsek, 0.8 mm alüminyum, ölçüler ortada alınmış, birleşimler tek bir çizgide — ikisi de dirseğin içinde</strong>. İki parça, aralarında tek bir gönye, paysız alın alına birleşim.</p>
+  <p>Yerleşim için kullandığım araç, <a href="/tr/gonyeli-dirsekler/gonyeli-dirsek-yaricapa-gore/">bu ücretsiz çevrimiçi açınım şablonu hesaplayıcısıdır</a> — ama bu yazının konusu araç değildir. Adımlardır ve açınımı ne yerleştirirse yerleştirsin, bir kalem ve bir çubuk pergel dahil, aynı adımlardır.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/tool-job.png?v=2" alt="İş ayarlanmış dirsek aracı: Ø250 boru, 900 dirsek yarıçapı, 50 derece dirsek açısı, birleşimler dirseğin içinde aynı tarafta — sac açınımı" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>İşin ekranda durduğu hâli: çap 250, yarıçap 900, açı 50, Sac modu ve kesim tipi «birleşimler aynı tarafta, dirseğin içinde» olarak ayarlanmış. Aşağıdaki her şey — açınım, sayfa ve her iki dosya — bu tek seçim kümesini okur.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/step-strip.png?v=2" alt="İşin altı adımı sırayla: işi ayarlayın, açınımı okuyun, çizimi kontrol edin, sayfayı yazdırın, dosyaları dışa aktarın, katıyı kontrol edin" width="1188" height="660" loading="lazy" decoding="async">
+    <figcaption>Altı resimde yol, tamamı bu tek işten. Yazının geri kalanı onları sırayla yürür.</figcaption>
+  </figure>
+
+  <h2 id="pattern">Açınım şablonunu okumak</h2>
+  <p>Yarıçap ve açıdan iki parçalı bir dirsek size <strong>iki özdeş kesilmiş parça</strong> verir — aynı parçadan iki tane kesin. Her kesilmiş parça <strong>785.4 mm genişliğinde</strong>, bu da gizem değildir: borunun orta çaptaki çevresidir, π × 250. Uzun kenarı — topuk, dirseğin dışı — <strong>478.0 mm</strong>; kısa kenarı, boğaz, <strong>361.4 mm</strong>; ve her kol, açık ucundan gönyedeki buluşma noktasına kadar <strong>419.7 mm</strong> ölçer. Bu üç sayıyı tutun; sonuncusu, sondaki kontrolün anahtarıdır.</p>
+  <p>Her kesilmiş parçadan aşağı <strong>23 numaralı büküm çizgisi</strong>uzanır. Çevre istasyonlara bölünür, gönye eğrisi her istasyondaki uzunluk üzerinden çizilir ve çizgiler, kesilmiş parçayı yuvarlak hâle kıvırırken veya preslerken metali işlediğiniz yerdir — bir seferde birkaç milimetre, istasyon istasyon, böylece eğri kıvrılmak yerine düzgün yükselir. Sayılar istasyonları sırada tutar ve iki parça bir araya geldiğinde, kesilmiş parçanın hangi ucunun hangisi olduğunu söyler.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/flat-pattern-full.png?v=2" alt="İş için açınım şablonu: iki özdeş kesilmiş parça, her biri 785.40 mm genişliğinde ve topukta 477.97 mm, numaralı büküm çizgileriyle" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>Her iki kesilmiş parça, tam ekran. Dalgalı üst kenar, açılmış gönyedir: topukta en uzun, boğazda en kısa ve numaralı çizgiler, onun üzerinden çizildiği istasyonlardır.</figcaption>
+  </figure>
+
+  <h2 id="drawing">Bitmiş parça çizimi</h2>
+  <p>Hiçbir şey kesilmeden önce, çizim bir dakikayı hak eder. Ön görünüş, önemli olan geometriyi taşır: <strong>50°</strong> dirseğin ilk kolun ekseninden ölçülen açısıdır, dolayısıyla iki merkez çizgisi arasındaki açı <strong>130°</strong> — dirseğin iki sabit hat arasına inmesi gerektiğinde ihtiyaç duyduğunuz sayı. <strong>R 900</strong> , her iki kolun da etrafında döndüğü merkez noktasına uzanır ve üst görünüş, sonraki parçanın buluşması gereken yuvarlak ağzı gösterir. Toplamda, bitmiş parça <strong>526.8 × 785.2 × 250.0 mm</strong> durur — sığması gereken alanın ölçüsü, hâlâ ucuzken şimdi kontrol edilir.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/drawing.png?v=2" alt="Bitmiş parça çizimi: 50 derece açı, R 900 yarıçap ve D 250 işaretli ön görünüş ve altında üst görünüş — sac açınımı" width="858" height="1728" loading="lazy" decoding="async">
+    <figcaption>Önden ve üstten. Ön görünüşün içindeki kesikli eğri, dirseğin içidir — açınımın kısa kenarının geldiği boğaz çizgisi.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/elbow-3d-view.png?v=2" alt="Aynı dirsek, aracın 3D görünümünde; birleşim çizgisi iç koldan aşağı uzanır — sac açınımı" width="858" height="1676" loading="lazy" decoding="async">
+    <figcaption>Aynı parça elde döndürülmüş, aracın kendi 3D görünümünde. Koldan aşağı ince çizgi, birleşimdir — dirseğin içinde, bu işin onu koyduğu yerde.</figcaption>
+  </figure>
+
+  <h2 id="sheet">Tezgâha giden sayfa</h2>
+  <p>Büyük sayfa, işin tamamını tek bir A3 sayfasına koyar: her iki kesilmiş parça, çizim, sonuçlar ve bir başlık bloğu. Parçalar <strong>1:8</strong> ve görünümler, şurada: <strong>1:12.5</strong>çizilir ve her iki ölçek de sayfaya yazdırılır, dolayısıyla kimse yanlışlıkla kâğıttan ölçek almaz. Bunun yerine tam ölçüde bir kesilmiş parçaya ihtiyaç duyduğumda, aynı iş sayfalar boyunca 1:1 döşenmiş olarak yazdırılır.</p>
+  <p>Sayfanın altında, baskıda <strong>100 mm ölçmesi gereken</strong> bir siyah çubuk vardır. Sayfadaki başka bir şeye güvenmeden önce onu ölçün — yazıcılar sessizce yeniden ölçekler ve %2 küçük bir sayfa, var olmayan bir uyum problemini kovalamanıza yol açar.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/wide-sheet.png?v=2" alt="İş için büyük sayfa (A3): her iki kesilmiş parça, bitmiş parça çizimi, sonuçlar ve başlık bloğu tek sayfada, altında 100 mm baskı kontrol çubuğuyla — sac açınımı" width="1304" height="903" loading="lazy" decoding="async">
+    <figcaption>Bu iş için tezgâh sayfası. Üzerindeki her şey — 419.7 mm kol, merkez çizgileri arasında 130°, 1.424 kg alüminyum — açınım ve dosyalarla aynı ölçü kümesinden gelir.</figcaption>
+  </figure>
+
+  <h2 id="files">Dosyalar çıkar: DXF, sonra 3D model</h2>
+  <p>İki dosya işten çıkar. <strong>DXF</strong> açınımı kesim masasına götürür — dış hat ve büküm çizgileri, tam ölçüde. <strong>3D model</strong> , bitmiş parçanın bir STEP dosyasıdır: katı, 0.8 etiyle, gönyesiyle ve birleşimi açınımın onu koyduğu yerde oturarak — işten, ekranda tam olarak durduğu gibi, kesim tipi dahil, oluşturulur.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/export-menu.png?v=2" alt="Dışa Aktar menüsü: Yazdır, SVG, DXF, STEP, 3D model ve Büyük sayfa (A3) — sac açınımı" width="436" height="826" loading="lazy" decoding="async">
+    <figcaption>Tek menü, tek iş. DXF, kesim için açınım şablonudur; «3D model», bitmiş parçanın katı hâlidir.</figcaption>
+  </figure>
+
+  <h2 id="check">Kontrol: bir ölçüm, bir toplam</h2>
+  <p>Yolun atlamayacağım kısmı burası. Dışa aktarılan bir dosya doğru görünüp yine de sessizce yanlış olabilir — yanlış yüzeyde oluşturulmuş, bir kalınlık sapmış — ve bunu montajda öğrenirsiniz, öğrenilecek en pahalı yer. Dolayısıyla STEP gerçek bir işe yaklaşmadan önce, onu CAD programımda açar ve dosyanın sahteleştiremeyeceği bir şeyi ölçerim: <strong>bir kolun dış kabuğu</strong>.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/cad-measure.png?v=2" alt="Dışa aktarılan katı, bir kolun dış kabuğu ölçülmüş: 330,668.22 milimetrekare — sac açınımı" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Dışa aktarılan dosya, açılmış ve ölçülmüş: mavi kolun dış kabuğu 330,668.22 mm² okunur. (İndirilen gerçek dosyadan oluşturulmuş, ölçülen yüz seçilmiş olarak — aynı yüz, aynı sayı.)</figcaption>
+  </figure>
+
+  <p>CAD programı <strong>330,668.22 mm²</strong>der. Şimdi toplam, elle, sayfanın arkasında yapacağınız gibi:</p>
+  <div class="sum">
+    Gönyeli bir kol bir silindir parçasıdır, dolayısıyla dış kabuğu, dış çevre çarpı kolun merkez uzunluğudur.<br>
+    Dış çap: 250 orta + 0.8 et = <strong>250.8 mm</strong>.<br>
+    Merkez uzunluğu: kol, açık ucundan merkez çizgisi boyunca buluşma noktasına uzanır — yarıçap × tan(dirseğin yarısı) = 900 × tan 25° = <strong>419.68 mm</strong> (sayfadaki 419.7).<br>
+    Kabuk = π × 250.8 × 419.68 = <strong>330,668 mm²</strong>.
+  </div>
+  <p>Dosya toplamla, birimine kadar uyuşur. Bu küçük bir şey değildir: katının doğru yüzeyde, doğru yarıçapta, gönye doğru yerde oluşturulduğu anlamına gelir.</p>
+  <p>Sayıların açıkladığı bir şey daha. Açınımın bir parça için kendi alanı 329,613 mm²'dir — yaklaşık <strong>%0.3 daha az</strong> kadar CAD yüzünden daha azdır. Bu, ikisinde de bir hata değildir. Açınım, <em>orta</em> yüzeyde, Ø250, açılır; ölçtüğüm yüz <em>dış</em> kabuktur, Ø250.8 — ve 250.8 ÷ 250 = 1.0032, tam olarak %0.3. Fark, ettir; tam olması gereken yerde belirir, başka hiçbir yerde değil. Dışa aktarım yanlış yüzeyde oluşturulsaydı, iki rakam o kadar farklı olurdu ve herhangi bir metal kesilmeden önce bilirdim.</p>
+  <p><strong>Kontrol etmediğiniz bir dışa aktarıma güvenmeyin.</strong> Tek gereken bir ölçüm ve bir toplamdır.</p>
+
+  <h2 id="watch">Nelere dikkat etmeli</h2>
+  <ul>
+    <li><strong>Birleşim yerleşimi bir detay değil, bir seçimdir.</strong> Çizgi hâlinde — her iki birleşim de dirseğin içinde — veya dönüşümlü, biri içerde biri dışarda. Açınım ve her iki dosya da ekrandaki seçimi izler. Dışa aktardıktan sonra fikrinizi değiştirirseniz, yeniden dışa aktarırsınız.</li>
+    <li><strong>Orta, iç veya dış.</strong> Aynı dirsek, orta yerine iç ölçülerle yerleştirilmiş, uzunluklarında bir kalınlık farklı çıkar. Başlamadan önce atölyenizin hangisiyle çalıştığını bilin ve onu açınımdan dosyaya aynı tutun.</li>
+    <li><strong>Kontrol çubuğu, her baskıda.</strong> 100 mm, cetvelle ölçülmüş, kâğıttan tek bir ölçü alınmadan önce.</li>
+  </ul>
+  <p>Yolun tamamı budur: ölçüler girilir, açınım okunur, çizim kontrol edilir, sayfa yazdırılır, dosyalar çıkar — ve dosyanın kendisi, ona güvenilmeden önce kontrol edilir. Listedeki diğer şekiller aynı yolu yürür. Sadece girdiler değişir.</p>
+
+  <p class="updated">16 Aralık 2026'da yayımlandı · <a href="/tr/blog/">Blogdan daha fazlası</a> · <a href="/tr/gonyeli-dirsekler/">Dirsekler ailesi</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

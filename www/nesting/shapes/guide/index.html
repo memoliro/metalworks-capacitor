@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>How to nest flat patterns on a sheet: true-shape nesting guide | JSM Metal Works</title>
+<meta name="description" content="How to nest elbow gores, cones, flanges and cladding panels by their real outlines on a sheet: holes used for small parts, gap and margin, turning, and DXF in and out, with a flange job worked in full.">
+<link rel="canonical" href="https://jsm-metalworks.com/nesting/shapes/guide/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/shapes/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-formes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/freiform-schachtelung/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/anidado-formas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/shapes/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="How to nest flat patterns by their real shape">
+<meta property="og:description" content="How to nest elbow gores, cones, flanges and cladding panels by their real outlines on a sheet: holes used for small parts, gap and margin, turning, and DXF in and out, with a flange job worked in full.">
+<meta property="og:url" content="https://jsm-metalworks.com/nesting/shapes/guide/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to nest flat patterns by their real shape",
+  "description": "How to nest elbow gores, cones, flanges and cladding panels by their real outlines on a sheet: holes used for small parts, gap and margin, turning, and DXF in and out, with a flange job worked in full.",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/nesting/shapes/guide/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Do the press lines come along?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Bend and press lines travel with each piece, show dashed on the layout and go to their own PRESS layer in the DXF."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I cut straight from the DXF?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Download DXF gives each sheet with the cut outlines, press lines and offcut on their own layers. Check it in your CAM software and add lead-ins there before cutting."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is anything uploaded?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. The nesting runs on your device; parts and offcuts are only saved on your device if you tick Remember."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://jsm-metalworks.com/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "True-shape nesting",
+    "item": "https://jsm-metalworks.com/nesting/shapes/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Guide",
+    "item": "https://jsm-metalworks.com/nesting/shapes/guide/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/nesting/shapes/">True-shape nesting</a> › Guide</nav>
+  <h1>How to nest flat patterns by their real shape</h1>
+  <p class="lede">Elbow gores, cone blanks, flanges and cladding panels waste sheet when each one is boxed as a rectangle. True-shape nesting places them by their real outlines, so curves fit into curves and small parts drop into holes.</p>
+<h2 id="why">Why rectangles waste sheet on curved parts</h2>
+<p>A gore of a mitred elbow, a cone blank or a ring flange fills only part of the rectangle around it. Box them and nest the boxes, and the corners of every box are cut out of good metal for nothing. Nest the real outlines, and a gore's curved edge can tuck against the next one, and the hole of a flange becomes room for another part.</p>
+<h2 id="worked">A flange job worked in full</h2>
+<p>The job: 6 ring flanges, 400 mm across with a 240 mm hole, and 14 blank discs of 200 mm, from 2000 × 1000 mm sheets with a 5 mm gap and a 10 mm margin.</p>
+<div class="sum">Boxed as rectangles (400 × 400 for a flange, 200 × 200 for a disc) on the plate nester: <strong>2 sheets</strong>, the second holding only the last 2 discs.<br>
+By their real shape: all 20 parts on <strong>1 sheet</strong>. <strong>6 discs sit inside the flange holes</strong>, with at least the 5 mm gap all round, and a strip more than half a metre wide is left at the end of the sheet as an offcut.</div>
+<p>The discs fit because the hole is 240 mm and a disc is 200 mm: 20 mm of clearance on each side, more than the gap. The page checks every gap on the real outlines, so nothing comes closer than the gap you type.</p>
+<p><a class="try" href="/nesting/shapes/#nest=eyJraW5kIjoic2hhcGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6InF1YXJ0ZXIiLCJmbGlwIjpmYWxzZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjAwMCwiaCI6MTAwMCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IkZsYW5nZSIsIm1hdGVyaWFsIjoiIiwicXR5Ijo2LCJvIjoidXY0LGZmaywtMTcsMTBjLC0zaywxMDcsLTV4LHp2LC04OSx6ZSwtYWsseXQsLWN0LHkxLC1mMCx4NCwtaDUsdzIsLWo4LHV2LC1sNix0aywtbjIsczQsLW92LHFqLC1xaixvdiwtczQsbjIsLXRrLGw2LC11dixqOCwtdzIsaDUsLXg0LGYwLC15MSxjdCwteXQsYWssLXplLDg5LC16diw1eCwtMTA3LDNrLC0xMGMsMTcsLTEwYywtMTcsLTEwNiwtM2ssLXp3LC01eCwtemUsLTg5LC15dCwtYWssLXkxLC1jdCwteDQsLWYwLC13MiwtaDUsLXV2LC1qOCwtdGssLWw2LC1zNCwtbjIsLXFqLC1vdiwtb3YsLXFqLC1uMiwtczQsLWw2LC10aywtajcsLXV2LC1oNSwtdzIsLWYxLC14NCwtY3QsLXkxLC1haiwteXQsLThhLC16ZSwtNXgsLXp2LC0zaywtMTA3LC0xNywtMTBjLDE3LC0xMGMsM2ssLTEwNiw1eCwtencsOGEsLXplLGFqLC15dCxjdCwteTEsZjEsLXg0LGg1LC13MixqNywtdXYsbDYsLXRrLG4yLC1zNCxvdiwtcWoscWosLW92LHM0LC1uMix0aywtbDYsdXYsLWo3LHcyLC1oNSx4NCwtZjEseTEsLWN0LHl0LC1haix6ZSwtOGEsencsLTV4LDEwNiwtM2ssMTBjLC0xNywxMGMsMTcsMTA3LDNrLHp2LDV4LHplLDhhLHl0LGFqLHkxLGN0LHg0LGYxLHcyLGg1LHV2LGo3LHRrLGw2LHM0LG4yLHFqLG92LG92LHFqLG4yLHM0LGw2LHRrLGo4LHV2LGg1LHcyLGYwLHg0LGN0LHkxLGFrLHl0LDg5LHplLDV4LHp3LDNrLDEwNiIsImgiOlsib25tLGVtaSwtM3MsLXN1LC02Yiwtc2UsLThyLC1ycSwtYjQsLXF2LC1kZywtcHQsLWZtLC1vaiwtaHAsLW4yLC1qbywtbGcsLWxmLC1qbiwtbjMsLWhxLC1vaiwtZm0sLXB0LC1kZywtcXYsLWI0LC1ycSwtOHIsLXNlLC02Yiwtc3UsLTNzLC10MiwtMWEsLXQyLDFhLC1zdSwzcywtc2UsNmIsLXJxLDhyLC1xdixiNCwtcHQsZGcsLW9qLGZtLC1uMixocSwtbGcsam4sLWpuLGxnLC1ocSxuMiwtZm0sb2osLWRnLHB0LC1iNCxxdiwtOHIscnEsLTZiLHNlLC0zcyxzdSwtMWEsdDIsMWEsdDIsM3Msc3UsNmIsc2UsOHIscnEsYjQscXYsZGcscHQsZm0sb2osaHEsbjMsam4sbGYsbGcsam8sbjIsaHAsb2osZm0scHQsZGcscXYsYjQscnEsOHIsc2UsNmIsc3UsM3MsdDIsMWEsdDIsLTFhLHN1LC0zcyxzZSwtNmIscnEsLThyLHF2LC1iNCxwdCwtZGcsb2osLWZtLG4zLC1ocCxsZiwtam8sam8sLWxmLGhwLC1uMyxmbSwtb2osZGcsLXB0LGI0LC1xdiw4ciwtcnEsNmIsLXNlLDNzLC1zdSwxYSwtdDIiXX0seyJsYWJlbCI6IkRpc2MiLCJtYXRlcmlhbCI6IiIsInF0eSI6MTQsIm8iOiJmZmssN3BzLC0xYyxyOCwtNDAscXosLTZuLHFnLC05NixwbywtYm8sb24sLWUwLG5lLC1nOSxsdywtaWIsazcsLWs3LGliLC1sdyxnOSwtbmUsZTAsLW9uLGJvLC1wbyw5NiwtcWcsNm4sLXF6LDQwLC1yOCwxYywtcjgsLTFjLC1xeiwtNDAsLXFnLC02biwtcG8sLTk2LC1vbiwtYm8sLW5lLC1lMCwtbHcsLWc5LC1rNywtaWIsLWliLC1rNywtZzksLWx3LC1lMCwtbmUsLWJvLC1vbiwtOTYsLXBvLC02biwtcWcsLTQwLC1xeiwtMWMsLXI4LDFjLC1yOCw0MCwtcXosNm4sLXFnLDk2LC1wbyxibywtb24sZTAsLW5lLGc5LC1sdyxpYiwtazcsazcsLWliLGx3LC1nOSxuZSwtZTAsb24sLWJvLHBvLC05NixxZywtNm4scXosLTQwLHI4LC0xYyxyOCwxYyxxeiw0MCxxZyw2bixwbyw5NixvbixibyxuZSxlMCxsdyxnOSxrNyxpYixpYixrNyxnOSxsdyxlMCxuZSxibyxvbiw5Nixwbyw2bixxZyw0MCxxeiJ9XX0">Open this job in the true-shape nester</a></p>
+<h2 id="parts">Where the parts come from</h2>
+<ul>
+<li><strong>From a Metalworks tool:</strong> on any flat pattern tool (elbows, cones, transitions, branches, hoppers and the rest), choose Export, then Send to sheet nester. The pieces arrive with their press lines.</li>
+<li><strong>From your own drawings:</strong> open a DXF. Closed outlines become parts; holes stay holes.</li>
+<li><strong>By size:</strong> add rectangles, discs and rings straight on the page.</li>
+</ul>
+<h2 id="settings">Settings that change the plan</h2>
+<p><strong>Turning parts:</strong> Quarter turns suit most work; Any angle fits awkward shapes tighter; Keep the grain allows only 0° and 180°, for brushed or patterned sheet. <strong>Gap</strong> is the cut width plus any web you leave, and <strong>edge margin</strong> is the strip lost along every sheet edge, as on the plate nester.</p>
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Do the press lines come along?</h3>
+  <p>Yes. Bend and press lines travel with each piece, show dashed on the layout and go to their own PRESS layer in the DXF.</p>
+  <h3>Can I cut straight from the DXF?</h3>
+  <p>Download DXF gives each sheet with the cut outlines, press lines and offcut on their own layers. Check it in your CAM software and add lead-ins there before cutting.</p>
+  <h3>Is anything uploaded?</h3>
+  <p>No. The nesting runs on your device; parts and offcuts are only saved on your device if you tick Remember.</p>
+  </section>
+  <p><a class="try" href="/nesting/shapes/">Open the true-shape nester</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

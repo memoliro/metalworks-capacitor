@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Bar and tube nesting calculator, 100% free: cut list optimizer | JSM Metalworks</title>
+<meta name="description" content="Bar and tube nesting, free online, no account: fit your cut lengths into 6 m, 12 m or 20 ft stock bars with the least waste. Saw kerf, end trim, mixed bar lengths, sections and reusable offcuts. Nothing is uploaded.">
+<link rel="canonical" href="https://jsm-metalworks.com/nesting/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest">
+<nav class="nest-tabs" aria-label="Nesting tools"><a href="/nesting/" aria-current="page">Bars and tubes</a><a href="/nesting/plates/">Plates and sheets</a><a href="/nesting/shapes/">True shapes</a></nav>
+<h1>Bar and tube nesting</h1>
+<p class="lede">Fit the lengths you need into stock bars with the least waste. It works out how many bars to buy and where to cut each one. It is free online, no account, and nothing is uploaded.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Your bars and parts">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Settings</h2>
+    <div class="set-grid">
+      <div><label>Units</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="kerf">Saw cut (<span class="u">mm</span>)</label><input id="kerf" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="trim">End trim (<span class="u">mm</span>)</label><input id="trim" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Keep offcuts from (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint">Saw cut is the blade width lost at each cut. End trim is cut off each bar first, for a square or clean end.</p>
+  </div>
+  <div class="blk">
+    <h2>Stock bars <span class="h-note">the lengths you can buy</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-sec">Section</th><th class="c-len">Length</th><th class="c-qty">How many</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Add a bar length</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Leave How many empty for no limit. With two lengths, the plan picks the mix that uses the least steel.</p>
+  </div>
+  <div class="blk">
+    <h2>Parts to cut</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Name</th><th class="c-sec">Section</th><th class="c-len">Length</th><th class="c-qty">Qty</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Add a part</button><button class="btn sm" type="button" id="pasteBtn">Paste a list</button><button class="btn sm" type="button" id="clearParts">Clear parts</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">One part per line: name, length, quantity, section. Rows copied from a spreadsheet work too.</label>
+      <textarea id="pasteText" placeholder="Post, 1050, 6, 50x50x3&#10;Rail, 2440, 2, 50x50x3&#10;1250 x 4"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Add these parts</button></div>
+    </div>
+    <p class="hint">Section keeps different profiles apart, such as a C150 channel and a 50&times;50 tube. A part goes only on a bar of its own section, or on a bar with no section.</p>
+  </div>
+  <div class="blk">
+    <h2>On this device</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Remember my parts and settings on this device</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">Off unless you tick it. Saved parts and offcuts stay in this browser only and never leave it.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Cutting plan">
+  <h2>Cutting plan</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>How the nesting works</h2>
+  <p>Each part takes its length plus one saw cut, except the last piece on a bar when it ends exactly at the bar end. The usable length of a bar is its length minus the end trim. Two methods run on every change: one fills each new bar as fully as the remaining parts allow, the other places the longest parts first. The plan that uses less stock is shown, and when both use the same amount, the one that leaves the waste in fewer, longer offcuts wins.</p>
+  <p>Identical bars are grouped, so a plan reads as &ldquo;5 &times; bar 6 m&rdquo; with one drawing. Offcuts at or above your keep length are listed for reuse; shorter ones are scrap.</p>
+  <h3>Can I use offcuts from an earlier job?</h3>
+  <p>Yes. After a plan, choose Save these offcuts. Next time, choose Use them as stock first, and the saved pieces are cut before any new bar. Saving is your choice and stays on this device.</p>
+  <h3>Can I mix 6 m and 12 m bars?</h3>
+  <p>Yes. Add both lengths under Stock bars. Each new bar takes the length that the remaining parts fill best. Set How many when you only have a few of one length on the rack.</p>
+  <h3>Does it work in feet and inches?</h3>
+  <p>Switch Units to in. Lengths can be typed as 148 1/2, 12' 4-1/2&quot;, 20' or 3.5 m.</p>
+  <h3>Is this exact?</h3>
+  <p>The plan is a strong practical answer, not a proof of the best possible one. When there is a single bar length with no limit, the page tells you if the plan already uses the fewest bars possible. Check lengths against your drawing before cutting.</p>
+<p class="guide-link"><a href="/nesting/guide/">Guide: How to cut steel bars and tubes with the least waste</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+<script src="/nesting/nester-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/nester.js"></script>
+</body>
+</html>

@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Rechner für Blechabwicklungen — kostenlos online, Abwicklungen für Rohr, Kegel, Bogen &amp; Kanal | JSM Metalworks</title>
+<meta name="description" content="Kostenloser Online-Rechner für Blechabwicklungen mit gezeigter Mathematik: Entfalten Sie Kegel, T-Stücke, segmentierte Gehrungsbögen, Übergänge eckig auf rund und Kanäle in wahrer Größe 1:1, mit DXF-, SVG- und PDF-Export — die Abwicklungen der Blechanordnung, wie sie bei Ummantelungs- und Verkleidungsarbeiten verwendet werden. Ohne Konto, ohne Wasserzeichen.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blech-abwicklung-rechner/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/sheet-metal-flat-pattern-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/calculateur-patrons-tolerie/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blech-abwicklung-rechner/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/calculadora-de-desarrollo-de-chapa/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-acinim-hesaplayici/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/sheet-metal-flat-pattern-calculator/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/57e96b2f5800.css">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the text wordmark
+   (this page's header carries no "M" mark). Desktop bar height kept at 66px by trimming
+   the bar's vertical padding by what the logo adds. Delete this block to revert. */
+header.top{padding:15px 0}
+header.top .logo{display:inline-flex;align-items:center;font-size:0;line-height:0}
+header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home/home.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<script>(function(){try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}})()</script>
+</head>
+<body class="blue guide">
+<section class="roll" id="roll" aria-label="Eine Abwicklung rollt sich zum fertigen Teil auf">
+ <canvas id="rollCanvas" role="img" aria-label="Ein Messingblech, nach seiner Abwicklung auf einem dunklen Anreißtisch zugeschnitten, rollt sich auf und setzt sich auf ein Rohr. Ziehen, um es von allen Seiten zu sehen."></canvas>
+ <img class="roll-still" src="/assets/home/still.webp" alt="Ein Rohrabzweig aus Messing, aus seiner Abwicklung gerollt und auf ein Stahlrohr gesetzt" hidden>
+ <span class="roll-dim" id="rollW" aria-hidden="true"></span><span class="roll-dim" id="rollH" aria-hidden="true"></span>
+ <div class="wrap roll-copy">
+  <h1>Der Blechabwicklung-Rechner, erklärt</h1>
+  <p class="sub">Form wählen, Maße aus Ihrer Zeichnung eingeben, und Sie erhalten die Abwicklung in wahrer Größe 1:1, mit nummerierten Biegelinien, fertig zum Drucken oder Schneiden. Rollen Sie hier eine auf und lesen Sie dann, wie jede Art berechnet wird.</p>
+ </div>
+ <div class="roll-desk"><div class="wrap">
+  <fieldset class="roll-jobs" id="rollJobs"><legend>Ausprobieren</legend>
+   <label><input type="radio" name="rj" value="tee" data-href="/de/rohr-auf-rohr/" data-open="Abzweig-Werkzeug öffnen"><span>Rohrabzweig</span></label>
+   <label><input type="radio" name="rj" value="reducer" checked data-href="/de/kegel-und-reduzierungen/konzentrische-reduzierung/" data-open="Reduzier-Werkzeug öffnen"><span>Reduzierung</span></label>
+   <label><input type="radio" name="rj" value="elbow" data-href="/de/gehrungsbogen/gehrungsbogen-winkel-frei/" data-open="Bogen-Werkzeug öffnen"><span>Bogen</span></label>
+  </fieldset>
+  <div class="roll-dials" id="rollDials"></div>
+  <div class="roll-bend"><label for="rollBar">Flaches Blech</label><input type="range" id="rollBar" min="0" max="1000" value="0" aria-label="Das flache Blech zum fertigen Teil rollen"><span>Fertiges Teil</span></div>
+  <p class="roll-out">Größe der Abwicklung <b id="rollBlank"></b> <a id="rollOpen" href="/de/kegel-und-reduzierungen/konzentrische-reduzierung/">Reduzier-Werkzeug öffnen</a></p>
+ </div></div>
+</section>
+
+<div class="wrap">
+<section id="cone-lab">
+  <h2><span class="no">Labor 01 — Radiallinien</span>Abwicklung für Kegel &amp; Reduzierung</h2>
+  <p class="sub">A concentric reducer ist a truncated cone, und unrolled it ist a slice von a ring. Drag das Maße und
+  watch das sector redraw — this ist das exact geometry das ganzes Rechner develops.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Großer Durchmesser D <output id="oD">400 mm</output></label>
+        <input type="range" id="inD" min="120" max="1000" step="5" value="400"></div>
+      <div class="ctrl"><label>Kleiner Durchmesser d <output id="od">250 mm</output></label>
+        <input type="range" id="ind" min="40" max="950" step="5" value="250"></div>
+      <div class="ctrl"><label>Höhe H <output id="oH">300 mm</output></label>
+        <input type="range" id="inH" min="60" max="800" step="5" value="300"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Mantelhöhe s</div><div class="v" id="rS">–</div></div>
+        <div class="ro"><div class="k">Außenradius R</div><div class="v" id="rR">–</div></div>
+        <div class="ro"><div class="k">Innenradius r</div><div class="v" id="rr">–</div></div>
+        <div class="ro"><div class="k">Sektorwinkel θ</div><div class="v" id="rT">–</div></div>
+      </div>
+      <p class="note" id="arcCheck" style="margin-top:14px"></p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="coneSvg">Abwicklung</button><button type="button" class="on" data-vb="coneFold">Gefaltet<span class="lg"> — das fertige Teil</span></button></div><svg id="coneSvg" viewBox="0 0 340 300" role="img" aria-label="Sektor der Kegelabwicklung" style="display:none"></svg><canvas id="coneFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="formula">s = √(H² + ((D − d) / 2)²) &nbsp;·&nbsp; R = s × D / (D − d) &nbsp;·&nbsp; r = R − s &nbsp;·&nbsp; θ = 180° × D / R</div>
+  <p class="sub" style="margin-bottom:0">Check it das shop way: das äußerer Bogen must equal π × D. If a layout fails that
+  check, something ist wrong before any plate ist cut. A shallow cone puts das sector centre far off das sheet —
+  das ganzes Rechner splits das Abwicklung in as many Teile as your sheet needs.</p>
+  <div class="tryrow">
+    <a class="try" href="/de/kegel-und-reduzierungen/konischer-regenkasten/">Konischer Regenkopf →</a>
+    <a class="try" href="/de/kegel-auf-kegel/">Kegel auf Kegel →</a>
+    <a class="try" href="/de/kegel-auf-rohr/">Kegel auf Rohr →</a>
+  </div>
+</section>
+
+<section id="elbow-lab">
+  <h2><span class="no">Labor 02 — Parallellinien</span>Abwicklung Gehrungsbogen (Segmentbogen)</h2>
+  <p class="sub">A Segmentbogen ist built von gerade Rohr cut bei angles — das answer for ducting, flues und
+  big-bore Rohr where a pressed elbow isn't an option. Segmente are counted as Teile, mit das two Ende Teile as Hälften.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Bogenwinkel A <output id="oA">90°</output></label>
+        <input type="range" id="inA" min="30" max="120" step="5" value="90"></div>
+      <div class="ctrl"><label>Teile n <output id="oN">5</output></label>
+        <input type="range" id="inN" min="3" max="8" step="1" value="5"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Drehungen des Vollsegments</div><div class="v" id="rFull">–</div></div>
+        <div class="ro"><div class="k">Drehungen des Endsegments</div><div class="v" id="rEnd">–</div></div>
+        <div class="ro"><div class="k">Jede Verbindung geschnitten auf</div><div class="v" id="rCut">–</div></div>
+        <div class="ro"><div class="k">Geschweißte Verbindungen</div><div class="v" id="rJ">–</div></div>
+      </div>
+      <p class="note" style="margin-top:14px">Each segment's Abwicklung ist a wave entlang das stretched-nach außen circumference —
+      one wrong ordinate um hand leaves a gap bei das Stoß you'll fill with weld. Der Rechner draws it von das exact curve.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="elbowFlat">Abwicklung</button><button type="button" class="on" data-vb="elbowSvg">Gefaltet<span class="lg"> — das fertige Teil</span></button></div><canvas id="elbowSvg" width="640" height="300"></canvas><svg id="elbowFlat" viewBox="0 0 340 300" role="img" aria-label="Ein Bogensegment, abgewickelt" style="display:none"></svg></div>
+  </div>
+  <div class="formula">Vollsegment = A / (n − 1) &nbsp;·&nbsp; Endsegment = die Hälfte davon &nbsp;·&nbsp; Verbindungsschnitt = A / (2(n − 1)) aus dem rechten Winkel</div>
+  <div class="tryrow">
+    <a class="try" href="/de/gehrungsbogen/gehrungsbogen-90/">Zweiteiliger Gehrungsbogen — 90° →</a>
+    <a class="try" href="/de/gehrungsbogen/gehrungsbogen-winkel-frei/">Zweiteiliger Gehrungsbogen — beliebiger Winkel →</a>
+    <a class="try" href="/de/gehrungsbogen/gehrungsbogen-nach-radius/">Bogen aus dem Radius →</a>
+  </div>
+</section>
+
+<section id="tee-lab">
+  <h2><span class="no">Labor 03 — Der Sattel</span>Abwicklung für Rohr-T-Stück &amp; Abzweig</h2>
+  <p class="sub">A Abzweig ist developed um parallel lines: das Abzweig Rohr unwraps round its circumference, und each line
+  runs bis where it first meets das main — that draws das saddle curve. Der main gets das matching hole, unwrapped das same way.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Durchmesser des Abzweigs <output id="oDb">200 mm</output></label>
+        <input type="range" id="inDb" min="60" max="600" step="10" value="200"></div>
+      <div class="ctrl"><label>Hauptdurchmesser <output id="oDt">350 mm</output></label>
+        <input type="range" id="inDt" min="100" max="900" step="10" value="350"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Abwicklungsbreite — immer</div><div class="v" id="rW">–</div></div>
+        <div class="ro"><div class="k">Biegelinien</div><div class="v">23 <em>+ Naht</em></div></div>
+      </div>
+      <p class="note" style="margin-top:14px">Die width never changes: eine Abzweig always unwraps bis π × its diameter.
+      Der saddle's depth ist what das Maße decide — deeper as das Abzweig approaches das main's size. Der ganzes Rechner
+      draws das true curve for both Teile, Abzweig und holed main.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="teeSvg">Abwicklung</button><button type="button" class="on" data-vb="teeFold">Gefaltet<span class="lg"> — das fertige Teil</span></button></div><svg id="teeSvg" viewBox="0 0 340 300" role="img" aria-label="Abwicklung des Abzweigs mit Sattelkurve" style="display:none"></svg><canvas id="teeFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="tryrow">
+    <a class="try" href="/de/rohr-auf-rohr/">Rohr-T-Stück, 90° — Abzweigwicklung →</a>
+    <a class="try" href="/de/rohr-auf-rohr/">Rohr-T-Stück, 90° — Hauptrohr mit Abzweigöffnung →</a>
+    <a class="try" href="/de/rohr-auf-rohr/schraeger-rohrsattel/">Rohrabzweig, abgewinkelt →</a>
+    <a class="try" href="/de/rohr-auf-bogen/">Rohr in einen Bogen →</a>
+  </div>
+</section>
+
+<section id="helix-lab">
+  <h2><span class="no">Labor 04 — Die Wendel</span>Konischer Spiralflügel</h2>
+  <p class="sub">A tapered flight ist a ribbon wound round a cone — das heart von screw conveyors und augers on a
+  conical core. Every turn ist one annular Zuschnitt: eine ring mit einem gap, seine size shrinking as das cone narrows.
+  Drag das folded Ansicht bis turn it.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Steigung P <output id="oHP">180 mm</output></label>
+        <input type="range" id="inHP" min="90" max="300" step="5" value="180"></div>
+      <div class="ctrl"><label>Flügelbreite W <output id="oHW">110 mm</output></label>
+        <input type="range" id="inHW" min="40" max="160" step="5" value="110"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Unterer Flügel, Außen-Ø</div><div class="v" id="rHOut">–</div></div>
+        <div class="ro"><div class="k">Umdrehungen in 900 mm</div><div class="v" id="rHTop">–</div></div>
+      </div>
+      <p class="note" style="margin-top:14px">A 900 mm length ist drawn — tighter pitch winds more turns in it. Der Rechner takes any pitch, rise und
+      number von turns, und works nach außen every turn's Zuschnitt — das tapered case has an empirical thickness correction
+      das tool states openly in its notes.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="helixSvg">Abwicklung</button><button type="button" class="on" data-vb="helixFold">Gefaltet<span class="lg"> — das fertige Teil</span></button></div><svg id="helixSvg" viewBox="0 0 340 300" role="img" aria-label="Abwicklungen für Spiralflügel, ein Satz Ringe" style="display:none"></svg><canvas id="helixFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="tryrow">
+    <a class="try" href="/de/wendeln-und-schnecken/konischer-schneckenfluegel/">Konische Wendel →</a>
+    <a class="try" href="/de/wendeln-und-schnecken/wendelrampe-trianguliert/">Wendelrampe →</a>
+    <a class="try" href="/de/wendeln-und-schnecken/schneckenfluegel-sektor/">Schneckenflügel →</a>
+  </div>
+</section>
+
+<section id="mean">
+  <h2><span class="no">Der 9-mm-Fehler</span>Innen, außen oder Mitte?</h2>
+  <p class="sub">When plate ist rolled, das inside face ist squeezed und das Außenfläche stretched. Roughly das middle von
+  das thickness keeps its length, so a Abwicklung should be developed on das <b>Mittelfläche</b> line. Develop a shell von its outside
+  diameter as if it were das Mittelfläche, und das circumference comes nach außen π × t too long:</p>
+  <div class="lab mean">
+    <div>
+      <div class="ctrl"><label>Blechdicke t <output id="oT">3 mm</output></label>
+        <input type="range" id="inT" min="0.5" max="12" step="0.5" value="3"></div>
+      <p class="note">Auf 3 mm Blech sind das 9.4 mm, die kein Ziehen sauber schließen wird. Auf 10 mm Blech sind es 31.4 mm.</p>
+      <p class="note">Every Rechner here asks which surface your Maße are on — inside, Mittelfläche oder outside — und converts
+      for das thickness you enter, so you type das Maße exactly as das drawing gives them.</p>
+    </div>
+    <div class="stage" style="flex-direction:column;gap:8px">
+      <div class="bignum" id="errNum">9.4 mm</div>
+      <div style="font-family:var(--mono);color:var(--dim);font-size:15px">zu lang — π × t, jedes Mal</div>
+    </div>
+  </div>
+</section>
+
+<section id="methods">
+  <h2><span class="no">Kennen Sie Ihre Methode</span>Die drei Wege, wie eine Abwicklung entwickelt wird</h2>
+  <p class="sub">Every layout comes down bis one von three methods — worth knowing even when a Rechner does das work.
+  They're how you check a Abwicklung that looks wrong.</p>
+  <div class="methods">
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2"><line x1="6" y1="4" x2="6" y2="36"/><line x1="18" y1="4" x2="18" y2="36"/><line x1="30" y1="4" x2="30" y2="36"/><line x1="42" y1="4" x2="42" y2="36"/></g><path d="M2 20 Q 14 8, 26 20 T 50 20" fill="none" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Parallellinien</h3>
+      <p>Cylinders und anything cut von them: Rohr ends, mitred elbows, tees between two pipes. Der surface lines run
+      parallel, so das Abwicklung ist a stretch-nach außen des circumference with das cut drawn across it.</p>
+    </div>
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2"><line x1="26" y1="38" x2="6" y2="6"/><line x1="26" y1="38" x2="18" y2="4"/><line x1="26" y1="38" x2="30" y2="4"/><line x1="26" y1="38" x2="46" y2="6"/></g><path d="M8 12 A 30 30 0 0 1 44 12" fill="none" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Radiallinien</h3>
+      <p>Cones und pyramids. Every surface line runs bis das apex, so das Abwicklung ist a sector von a circle, seine radii und
+      angle set um das slant geometry.</p>
+    </div>
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2" fill="none"><path d="M6 34 L20 8 L34 34 Z"/><path d="M20 8 L46 20 L34 34"/></g><path d="M6 34 L46 20" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Triangulation</h3>
+      <p>Everything that ist neither — transitions above all. Der surface ist broken in thin triangles, jede schräg found
+      bei its true length, und das triangles are laid nach außen one after another von das seam.</p>
+    </div>
+  </div>
+</section>
+
+<section id="globe-sec">
+  <h2><span class="no">Eine App, jede Zeichnung</span>Gebaut für die Werkstätten der Welt</h2>
+<p class="sub" style="margin-bottom:22px">A drawing in Montreal, a press brake in Manchester, a duct shop in Melbourne —
+      das geometry doesn't change, but das way Maße are written does. JSM Metalworks speaks das drawing's language:
+      millimetres oder inches, nominal DN Rohr Maße, und Maße taken on das inside, das outside oder das Mittelfläche line,
+      converted for das plate thickness you enter. No install, no licence tied bis one machine — it runs in das Browser,
+      on das PC in das office und das phone bei das press.</p>
+  <div class="globe-sec">
+    <div><canvas id="globe" width="760" height="760" aria-label="Rotierender Globus — ziehen zum Drehen"></canvas></div>
+    <div>
+      <div class="gstats">
+        <div class="ro"><div class="k">Einheiten</div><div class="v">mm <em>&amp;</em> inch</div></div>
+        <div class="ro"><div class="k">Rohrgrößen</div><div class="v">DN <em>&amp;</em> NPS</div></div>
+        <div class="ro"><div class="k">Maßreferenz</div><div class="v">Innen · Außen · <em>Mittel</em></div></div>
+        <div class="ro"><div class="k">Funktioniert</div><div class="v">Beliebig <em>Browser</em></div></div>
+      </div>
+      <p class="note" style="margin-top:16px">Er dreht sich von selbst — ziehen Sie ihn, um ihn selbst zu drehen. Wenn jede Region vorbeikommt, kommen ihre Zeichnungsnormen mit:</p>
+      <div class="regioncard">
+        <div class="rk">Zeigt jetzt auf</div>
+        <div class="rn" id="regionName">Nordamerika</div>
+        <p id="regionText"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculators">
+  <h2><span class="no">Die komplette Werkbank</span>Mehr Formen, und wie jede entwickelt wird</h2>
+  <p class="sub">Über die drei Labore hinaus sind dies die Anordnungen, die in Blech- und Kanalwerkstätten am häufigsten vorkommen — 93 Rechner insgesamt, jeder kostenlos.</p>
+  <table class="shapes">
+    <tr><th>Form</th><th>Typische Verwendung</th><th>Handmethode</th><th></th></tr>
+    <tr><td><b>Rohrabzweig, T-Stück</b></td><td>Abzweiganschlüsse, Sammelrohre</td><td>Parallellinien, Durchdringung</td><td><a href="/de/rohr-auf-rohr/">Öffnen →</a></td></tr>
+    <tr><td><b>Rohr zu cone</b></td><td>Stutzen auf Trichtern, Zykloneinlässe</td><td>Parallellinien auf einem Kegel</td><td><a href="/de/rohr-auf-kegel/">Öffnen →</a></td></tr>
+    <tr><td><b>Rohr zu schräger Kegel</b></td><td>Exzentrische Reduzierungen, versetzte Trichter</td><td>Parallellinien, versetzte Spitze</td><td><a href="/de/rohr-auf-schraegkegel/">Öffnen →</a></td></tr>
+    <tr><td><b>Kegel auf Kegel / Kegel auf Rohr</b></td><td>Konische Abzweige, Reduzierungen in Hauptrohre</td><td>Radiallinien + Parallellinien</td><td><a href="/de/kegel-auf-kegel/">Öffnen →</a></td></tr>
+    <tr><td><b>Rohr in einen Bogen</b></td><td>Abzweige und Abläufe an der Rückseite eines Bogens</td><td>Parallellinien auf einem Torus</td><td><a href="/de/rohr-auf-bogen/">Öffnen →</a></td></tr>
+    <tr><td><b>Rechteckiger Kanal auf Rohr / Kegel</b></td><td>Kanalabgänge, Ventilatorübergänge</td><td>Parallellinien + Triangulation</td><td><a href="/de/rechteck-auf-rohr/">Öffnen →</a></td></tr>
+    <tr><td><b>Hosenstücke & Y-Stücke</b></td><td>Kanäle und Rohre teilen oder verbinden</td><td>Triangulation</td><td><a href="/de/hosenstuecke/hosenstueck-drei-gleiche-rohre/">Öffnen →</a></td></tr>
+    <tr><td><b>Gehrung elbows</b></td><td>Kanal- und Rauchrohrbögen mit großem Radius</td><td>Parallellinien, pro Segment</td><td><a href="/de/gehrungsbogen/gehrungsbogen-90/">Öffnen →</a></td></tr>
+    <tr><td><b>Schneckenflügel &amp; Spiralen</b></td><td>Schneckenförderer, Schnecken, Rampen</td><td>Wendellängen, flacher Sektor</td><td><a href="/de/wendeln-und-schnecken/konischer-schneckenfluegel/">Öffnen →</a></td></tr>
+    <tr><td><b>Abkantprofile</b></td><td>U-Profile, Hutprofile, Wannen, gefaltete Teile</td><td>Biegeplan</td><td><a href="/de/gekantete-profile/u-profil/">Öffnen →</a></td></tr>
+    <tr><td><b>Gewölbte Böden</b></td><td>Behälter- und Tankböden</td><td>Radiallinien, Blütenanordnung</td><td><a href="/de/gewoelbte-boeden/kloepperboden/">Öffnen →</a></td></tr>
+    <tr><td><b>Konischer Regenkasten</b></td><td>Dachentwässerung, Trichteroberseiten</td><td>Radiallinien</td><td><a href="/de/kegel-und-reduzierungen/konischer-regenkasten/">Öffnen →</a></td></tr>
+  </table>
+</section>
+
+<section id="checklist">
+  <h2><span class="no">Werkstattdisziplin</span>Bevor Sie das echte Blech schneiden</h2>
+  <div class="checks" style="margin-top:22px">
+    <li><b>Prüfen Sie die Maßreferenz.</b> Innen, außen oder Mitte, passend zur Zeichnung und zur Blechdicke.</li>
+    <li><b>Legen Sie fest, wo die Naht sitzt.</b> Sie beeinflusst die Passung, das Aussehen und wie die Abwicklung auf dem Blech verschachtelt.</li>
+    <li><b>Reißen Sie die Biegelinien an.</b> Nummerierte Biegelinien sagen dem Pressenbediener, wo zu formen ist, und in welcher Reihenfolge.</li>
+    <li><b>Überlassen Sie die Schnittfuge der Schneidsoftware.</b> Die Abwicklung ist die wahre Form des Teils; die Schnittfuge gehört auf die Maschinenseite.</li>
+    <li><b>Testen Sie alles Neue zuerst an dünnem Blech.</b> Schneiden Sie es, formen Sie es, prüfen Sie die Passung — dann erst das echte Blech.</li>
+    <li><b>Machen Sie die Bogenprüfung.</b> Bei jeder Kegelanordnung muss der Außenbogen auf π × D zurückkommen, bevor Sie schneiden.</li>
+  </div>
+</section>
+
+<section id="faq">
+  <h2><span class="no">Fragen</span>Häufig gefragt</h2>
+  <div style="margin-top:20px">
+    <details><summary>Wie berechnet man eine Kegelabwicklung?</summary>
+      <p>Find das slant height s = √(H² + ((D − d) / 2)²), then das Außenhaut Radius R = s × D / (D − d), das inner Radius
+      r = R − s und das sector angle θ = 180° × D / R. Für ein Ø400 bis Ø250 mm reducer, 300 mm hoch, that gives
+      R = 824.6 mm, r = 515.4 mm und θ = 87.31°. Der cone lab above does it live — oder open das ganzes Rechner.</p></details>
+    <details><summary>Soll ich Innen-, Außen- oder Mittelmaße verwenden?</summary>
+      <p>Develop rolled Teile on das Mittelfläche line — das middle des plate thickness — because that's das length that
+      doesn't change when das plate ist formed. Enter das Maße as your drawing gives them, set das reference bis match,
+      und das Rechner converts them for your thickness.</p></details>
+    <details><summary>Was ist ein Segmentbogen?</summary>
+      <p>A Segmentbogen: eine large-Radius elbow built von gerade Rohr cut bei angles. Für ein 90° Biegung in 5 Teile,
+      jede des 4 joints ist cut bei 11.25° von quadratisch — in general, A / (2(n − 1)) for a Biegung angle A in n Teile.</p></details>
+    <details><summary>Wie breit ist die Abwicklung eines Rohrabzweigs?</summary>
+      <p>Always π × das Abzweig diameter — a Ø200 Abzweig unwraps bis 628.3 mm breit, whatever it joins. Der saddle
+      curve's depth ist what das Abzweig und main Maße decide, und that's what das Rechner draws.</p></details>
+    <details><summary>Gibt es einen kostenlosen Rechner für Blechabwicklungen?</summary>
+      <p>Yes — this one. Every Rechner bei JSM Metalworks ist free, mit no account, no watermark und nothing held
+      back for a paid tier: all 217 shapes, das drawings und das printouts.</p></details>
+    <details><summary>Wie genau sind die Abwicklungen?</summary>
+      <p>Patterns are developed von das exact curve, nicht von a handful von divisions. Every family here ist checked
+      against captured reference patterns — most agree bis das last 0.01 mm, das rest within 0.2 mm.</p></details>
+    <details><summary>Können diese Abwicklungen für die Ummantelung verwendet werden?</summary>
+      <p>Ja — dieselben Abwicklungen sind die Standardmuster für Metallummantelung und Dämmungsverkleidung: Ummantelungsbleche für Rohre, Bogen- und T-Stück-Ummantelung, Kegelummantelung und Abdeckungen über gedämmten Abzweigen. Viele Rechner haben auch einen Ummantelungsmodus, der jedes Maß um das Doppelte der Dämmdicke vergrößert.</p></details>
+  </div>
+</section>
+
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script>
+/* Hero: four developable shapes, each folded -> unrolled -> flat pattern -> folded. Isometric at every step:
+   cones: the sector (angle 2*pi*sin a0) is wrapped on a cone of growing half-angle b (wrapped angle = psi / sin b; sin b -> 1 is flat);
+   pipes: the strip (width = circumference C) is wrapped on a cylinder of growing radius (curvature -> 0 is flat); the cut edges ride along. */
+(function(){
+  var cv=document.getElementById("heroFold"); if(!cv||!cv.getContext) return;
+  var cx=cv.getContext("2d"), cap=document.getElementById("heroCap"), W=cv.width, H=cv.height, N=96, PI=Math.PI;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+  function cone(name,S0,R1){
+    var T=2*PI*S0;
+    return { name:name, rzf:-PI/2, el:function(p){return (20+70*p)*PI/180;}, zoff:function(p){return 0.45*(1-p);},
+      pt:function(p,u,w){ var sb=S0+(1-S0)*p, cb=Math.sqrt(Math.max(0,1-sb*sb)), s=R1+(1-R1)*w, a=(u*T-T/2)/sb; return [s*sb*Math.cos(a), s*sb*Math.sin(a), -s*cb]; } };
+  }
+  function pipe(name,r,y0f,y1f){
+    var C=2*PI*r;
+    return { name:name, rzf:0, el:function(p){return (24*(1-p))*PI/180;}, zoff:function(p){return 0;},
+      pt:function(p,u,w){ var k=(2*PI/C)*(1-p), xx=(u-0.5)*C, a=k*xx, X,Y;
+        if(k<1e-4){X=xx;Y=k*xx*xx/2;} else {X=Math.sin(a)/k; Y=(1-Math.cos(a))/k;}
+        var th=(u-0.5)*2*PI, lo=y0f(th), hi=y1f(th); return [X, Y-(1-p)*r, lo+(hi-lo)*w-0.45]; } };
+  }
+  var Rm=0.62, tn=Math.tan(28*PI/180), SH=[
+    cone("Cone reducer",0.2425,0.625),
+    pipe("Tee branch saddle",0.30,function(th){return -(Rm-Math.sqrt(Rm*Rm-0.30*0.30*Math.sin(th)*Math.sin(th)))*2.2;},function(){return 0.9;}),
+    cone("Rain hood",0.50,0.28),
+    pipe("Mitred elbow piece",0.27,function(th){return 0.27*tn*Math.cos(th);},function(th){return 0.9-0.27*tn*Math.cos(th);})
+  ];
+  function spinOf(sh,p,t){ return (1-p)*t*0.5 + sh.rzf*p; }
+  function view(sh,p,spin,q){ var c=Math.cos(spin),s=Math.sin(spin),x=q[0]*c-q[1]*s,y=q[0]*s+q[1]*c,z=q[2]+sh.zoff(p),ce=Math.cos(sh.el(p)),se=Math.sin(sh.el(p));
+    return [x, y*se+z*ce, -y*ce+z*se]; }
+  SH.forEach(function(sh){ /* fit the framing at both ends (spin 0) */
+    sh.fit=[0,1].map(function(p){ var i,j,mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+      for(i=0;i<=N;i+=2) for(j=0;j<=2;j++){ var v=view(sh,p,sh.rzf*p,sh.pt(p,i/N,j/2)); mnx=Math.min(mnx,v[0]);mxx=Math.max(mxx,v[0]);mny=Math.min(mny,v[1]);mxy=Math.max(mxy,v[1]); }
+      var bw=mxx-mnx,bh=mxy-mny; return {cx:(mnx+mxx)/2, cy:(mny+mxy)/2, sc:Math.min(W*0.70/bw, H*0.56/bh)}; });
+  });
+  function prog(t){ if(t<1.6) return 0; if(t<3.8) return ease((t-1.6)/2.2); if(t<6.6) return 1; if(t<8.8) return 1-ease((t-6.6)/2.2); return 0; }
+  var LOOP=9, lastLabel="";
+  function draw(sh,p,t,alpha){
+    cx.clearRect(0,0,W,H); cx.globalAlpha=alpha;
+    var f0=sh.fit[0],f1=sh.fit[1], fx=f0.cx+(f1.cx-f0.cx)*p, fy=f0.cy+(f1.cy-f0.cy)*p, sc=f0.sc+(f1.sc-f0.sc)*p, spin=spinOf(sh,p,t), quads=[], i, k;
+    function proj(q){ var v=view(sh,p,spin,q); return [W/2+(v[0]-fx)*sc, H*0.47-(v[1]-fy)*sc, v[2]]; }
+    var ce=Math.cos(sh.el(p)), se=Math.sin(sh.el(p));
+    for(i=0;i<N;i++){
+      var c=[sh.pt(p,i/N,0),sh.pt(p,i/N,1),sh.pt(p,(i+1)/N,1),sh.pt(p,(i+1)/N,0)], d=0;
+      var v=c.map(function(q){return view(sh,p,spin,q);}), u1=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]], v1=[v[3][0]-v[0][0],v[3][1]-v[0][1],v[3][2]-v[0][2]];
+      var n=[u1[1]*v1[2]-u1[2]*v1[1],u1[2]*v1[0]-u1[0]*v1[2],u1[0]*v1[1]-u1[1]*v1[0]], nl=Math.hypot(n[0],n[1],n[2])||1;
+      var P=c.map(proj); for(k=0;k<4;k++) d+=P[k][2];
+      quads.push({P:P,d:d/4,l:0.50+0.38*Math.abs(n[2]/nl)+0.12*(n[0]/nl)});
+    }
+    quads.sort(function(a,b){return a.d-b.d;});
+    quads.forEach(function(q){
+      var l=q.l, r=Math.round(80*l+(150-80*l)*p*0.55), g=Math.round(98*l+(115-98*l)*p*0.5), b=Math.round(122*l+(100-122*l)*p*0.7);
+      cx.beginPath(); cx.moveTo(q.P[0][0],q.P[0][1]); for(var k=1;k<4;k++) cx.lineTo(q.P[k][0],q.P[k][1]); cx.closePath();
+      cx.fillStyle="rgb("+r+","+g+","+b+")"; cx.fill();
+      cx.strokeStyle="rgba("+Math.round(32+172*p)+","+Math.round(40+134*p)+","+Math.round(52+58*p)+",.55)"; cx.lineWidth=1.1; cx.stroke();
+    });
+    cx.strokeStyle="rgba(217,164,65,"+(0.35+0.65*p)+")"; cx.lineWidth=2.2; cx.lineJoin="round"; cx.beginPath();
+    var o=[],m; for(m=0;m<=N;m++) o.push(proj(sh.pt(p,m/N,1))); for(m=N;m>=0;m--) o.push(proj(sh.pt(p,m/N,0)));
+    cx.moveTo(o[0][0],o[0][1]); for(m=1;m<o.length;m++) cx.lineTo(o[m][0],o[m][1]); cx.closePath(); cx.stroke();
+    cx.globalAlpha=1;
+    if(cap){ var st=p>0.6?"Abwicklung":(p<0.1?"Gefaltet":"Unrolling"), txt=sh.name+" · "+st; if(txt!==lastLabel){ cap.textContent=txt; lastLabel=txt; } cap.className="cap"+(p>0.6?" on":""); }
+  }
+  if(reduce){ draw(SH[0],1,0,1); return; }
+  var t0=performance.now(), vis=true, raf=0;
+  function frame(now){ raf=0; if(!vis) return; var T=Math.max(0,(now-t0)/1000), k=Math.floor(T/LOOP), t=T-k*LOOP, sh=SH[k%SH.length];
+    draw(sh,prog(t),T,Math.max(0,Math.min(1,t/0.35,(LOOP-t)/0.35))); raf=requestAnimationFrame(frame); }
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; if(vis&&!raf) raf=requestAnimationFrame(frame); }).observe(cv);
+  raf=requestAnimationFrame(frame);
+})();
+</script>
+
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Wie berechnet man eine Kegelabwicklung?","acceptedAnswer":{"@type":"Answer","text":"Finden Sie die Mantelhöhe s = √(H² + ((D − d) / 2)²), dann den Außenradius R = s × D / (D − d), den Innenradius r = R − s und den Sektorwinkel θ = 180° × D / R. Für eine Reduzierung von Ø400 auf Ø250 mm, 300 mm hoch, ergibt das R = 824.6 mm, r = 515.4 mm und θ = 87.31°."}},
+{"@type":"Question","name":"Soll ich Innen-, Außen- oder Mittelmaße verwenden?","acceptedAnswer":{"@type":"Answer","text":"Entwickeln Sie gerollte Teile auf der Mittellinie — der Mitte der Blechdicke —, weil das die Länge ist, die sich nicht ändert, wenn das Blech geformt wird. Geben Sie die Maße so ein, wie die Zeichnung sie angibt, und stellen Sie die Referenz passend ein."}},
+{"@type":"Question","name":"Was ist ein Segmentbogen?","acceptedAnswer":{"@type":"Answer","text":"Ein Segmentbogen, gebaut aus geradem Rohr, das in Winkeln geschnitten wird. Bei einem 90°-Bogen in 5 Stücken wird jede der 4 Verbindungen auf 11.25° aus dem rechten Winkel geschnitten — allgemein A / (2(n − 1)) für einen Bogenwinkel A in n Stücken."}},
+{"@type":"Question","name":"Wie breit ist die Abwicklung eines Rohrabzweigs?","acceptedAnswer":{"@type":"Answer","text":"Immer π × der Abzweigdurchmesser — ein Ø200-Abzweig wickelt sich 628.3 mm breit ab. Die Tiefe der Sattelkurve bestimmen die Maße von Abzweig und Hauptrohr."}},
+{"@type":"Question","name":"Gibt es einen kostenlosen Rechner für Blechabwicklungen?","acceptedAnswer":{"@type":"Answer","text":"Ja — jeder Rechner bei JSM Metalworks ist kostenlos, ohne Konto, ohne Wasserzeichen und ohne dass etwas zurückgehalten wird: alle 217 Formen, die Zeichnungen und die Ausdrucke."}},
+{"@type":"Question","name":"Wie genau sind die Abwicklungen?","acceptedAnswer":{"@type":"Answer","text":"Abwicklungen werden aus der exakten Kurve entwickelt. Jede Familie wird gegen erfasste Referenzabwicklungen geprüft — die meisten stimmen bis auf die letzten 0.01 mm überein, der Rest innerhalb von 0.2 mm."}},
+{"@type":"Question","name":"Können diese Abwicklungen für die Ummantelung verwendet werden?","acceptedAnswer":{"@type":"Answer","text":"Ja — dieselben Abwicklungen sind die Standardmuster für Metallummantelung und Dämmungsverkleidung: Ummantelungsbleche für Rohre, Bogen- und T-Stück-Ummantelung, Kegelummantelung und Abdeckungen über gedämmten Abzweigen. Viele Rechner haben auch einen Ummantelungsmodus, der jedes Maß um das Doppelte der Dämmdicke vergrößert."}}
+]}
+</script>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- Lab 01: cone sector ---------- */
+function polar(cx, cy, r, deg){ var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function arcPath(cx, cy, rO, rI, th){
+  var p1 = polar(cx, cy, rO, -th/2), p2 = polar(cx, cy, rO, th/2),
+      p3 = polar(cx, cy, rI, th/2),  p4 = polar(cx, cy, rI, -th/2);
+  var laf = th > 180 ? 1 : 0;
+  return "M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) +
+         " A" + rO + " " + rO + " 0 " + laf + " 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1) +
+         " L" + p3[0].toFixed(1) + " " + p3[1].toFixed(1) +
+         " A" + rI + " " + rI + " 0 " + laf + " 0 " + p4[0].toFixed(1) + " " + p4[1].toFixed(1) + " Z";
+}
+function coneDraw(){
+  var D = +$("inD").value, d = +$("ind").value, H = +$("inH").value;
+  if (d >= D - 20){ d = D - 20; $("ind").value = d; }
+  $("oD").textContent = D + " mm"; $("od").textContent = d + " mm"; $("oH").textContent = H + " mm";
+  var s = Math.sqrt(H*H + Math.pow((D - d)/2, 2));
+  var R = s * D / (D - d), r = R - s, th = 180 * D / R;
+  $("rS").textContent = s.toFixed(1); $("rR").textContent = R.toFixed(1);
+  $("rr").textContent = r.toFixed(1); $("rT").textContent = th.toFixed(2) + "°";
+  var arc = Math.PI * D;
+  $("arcCheck").innerHTML = "Arc check: R × θ in radians = <b style='color:var(--gold-hi)'>" +
+    arc.toFixed(1) + " mm</b> = π × " + D + " — the layout closes.";
+  var cx = 170, cy = 292, scale = 252 / R, rO = R * scale, rI = r * scale;
+  var mid = polar(cx, cy, (rO + rI) / 2, 0), e1 = polar(cx, cy, rO + 16, -th/2), e2 = polar(cx, cy, rO + 16, th/2);
+  coneFoldDraw(D, d, H);
+  $("coneSvg").innerHTML =
+    '<path d="' + arcPath(cx, cy, rO, rI, th) + '" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2"/>' +
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + e1[0] + '" y2="' + e1[1] + '" stroke="#7fb3d5" stroke-width="1" stroke-dasharray="4 4"/>' +
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + e2[0] + '" y2="' + e2[1] + '" stroke="#7fb3d5" stroke-width="1" stroke-dasharray="4 4"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#a19d95"/>' +
+    '<text x="' + mid[0] + '" y="' + (mid[1] - 4) + '" fill="#ece9e3" font-family="ui-monospace,Menlo,monospace" font-size="14" text-anchor="middle">R ' + R.toFixed(0) + '</text>' +
+    '<text x="' + cx + '" y="18" fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">θ ' + th.toFixed(1) + '° · one piece</text>';
+}
+["inD","ind","inH"].forEach(function(id){ $(id).addEventListener("input", coneDraw); });
+coneDraw();
+
+/* ---------- Lab 02: segmented elbow ---------- */
+function elbowDraw(){
+  var A = +$("inA").value, n = +$("inN").value;
+  $("oA").textContent = A + "°"; $("oN").textContent = n;
+  var full = A / (n - 1), cut = A / (2 * (n - 1));
+  $("rFull").textContent = full.toFixed(2) + "°";
+  $("rEnd").textContent = (full/2).toFixed(2) + "°";
+  $("rCut").innerHTML = "<em>" + cut.toFixed(2) + "°</em>";
+  $("rJ").textContent = (n - 1);
+  elbowFlatDraw(A, n);
+  if (window.V3D) V3D.setElbow(A, n);
+}
+["inA","inN"].forEach(function(id){ $(id).addEventListener("input", elbowDraw); });
+elbowDraw();
+
+/* ---------- Lab 03: tee saddle ---------- */
+function teeDraw(){
+  var Db = +$("inDb").value, Dt = +$("inDt").value;
+  if (Dt < Db + 40){ Dt = Db + 40; $("inDt").value = Dt; }
+  $("oDb").textContent = Db + " mm"; $("oDt").textContent = Dt + " mm";
+  $("rW").innerHTML = (Math.PI * Db).toFixed(1) + " <em>mm</em>";
+  var W = 280, x0 = 30, y0 = 84, depth = 26 + 120 * (Db / Dt), Hh = 186, d = "M" + x0 + " " + y0;
+  for (var i = 0; i <= 24; i++){
+    var x = x0 + W * i / 24;
+    var y = y0 + depth * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / 24));
+    d += " L" + x.toFixed(1) + " " + y.toFixed(1);
+  }
+  d += " L" + (x0 + W) + " " + (y0 + Hh) + " L" + x0 + " " + (y0 + Hh) + " Z";
+  var lines = "";
+  for (var j = 1; j < 24; j++){
+    var lx = x0 + W * j / 24;
+    lines += '<line x1="' + lx + '" y1="' + (y0 + 4) + '" x2="' + lx + '" y2="' + (y0 + Hh) + '" stroke="#5468c4" stroke-width="1"/>';
+  }
+  teeFoldDraw(Db, Dt);
+  $("teeSvg").innerHTML = lines +
+    '<path d="' + d + '" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2"/>' +
+    '<text x="170" y="46" fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">width π × ' + Db + ' = ' + (Math.PI*Db).toFixed(1) + ' mm · 24 divisions</text>' +
+    '<text x="170" y="' + (y0 + Hh + 22) + '" fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">saddle depth grows as the branch nears the main</text>';
+}
+["inDb","inDt"].forEach(function(id){ $(id).addEventListener("input", teeDraw); });
+teeDraw();
+
+/* ---------- The 9 mm mistake ---------- */
+$("inT").addEventListener("input", function(){
+  var t = +$("inT").value;
+  $("oT").textContent = t + " mm";
+  $("errNum").textContent = (Math.PI * t).toFixed(1) + " mm";
+});
+$("inT").dispatchEvent(new Event("input"));
+
+/* ---------- View toggles: flat pattern / folded ---------- */
+document.querySelectorAll(".viewbtns").forEach(function(group){
+  var btns = group.querySelectorAll("button");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      btns.forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      var stage = group.parentElement;
+      stage.querySelectorAll("svg, canvas").forEach(function(s){ s.style.display = "none"; });
+      $(b.getAttribute("data-vb")).style.display = "";
+    });
+  });
+});
+
+/* ---------- Folded views ---------- */
+function coneFoldDraw(D, d, H){ if (window.V3D) V3D.setCone(D, d, H); }
+function elbowFlatDraw(A, n){
+  var cut = A / (2 * (n - 1)), D = 84, W = Math.PI * D, x0 = (340 - W) / 2, hh = 118, y0 = 92;
+  var amp = (D / 2) * Math.tan(cut * Math.PI / 180), top = "", bot = "", i, x, ph;
+  for (i = 0; i <= 48; i++){
+    ph = 2 * Math.PI * i / 48; x = x0 + W * i / 48;
+    top += (i ? " L" : "M") + x.toFixed(1) + " " + (y0 + amp - amp * Math.cos(ph)).toFixed(1);
+  }
+  for (i = 48; i >= 0; i--){
+    ph = 2 * Math.PI * i / 48; x = x0 + W * i / 48;
+    bot += " L" + x.toFixed(1) + " " + (y0 + hh + amp * Math.cos(ph) - amp + 0).toFixed(1);
+  }
+  var lines = "";
+  for (var j = 1; j < 12; j++){ var lx = x0 + W * j / 12; lines += '<line x1="' + lx.toFixed(1) + '" y1="' + (y0 - 4) + '" x2="' + lx.toFixed(1) + '" y2="' + (y0 + hh + 2 * amp) + '" stroke="#5468c4" stroke-dasharray="3 4"/>'; }
+  var tx = 'fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle"';
+  $("elbowFlat").innerHTML = lines +
+    '<path d="' + top + bot + ' Z" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<text x="170" y="36" ' + tx + '>one full segment, unwrapped</text>' +
+    '<text x="170" y="' + (y0 + hh + 2 * amp + 36) + '" ' + tx + '>every joint cut at ' + cut.toFixed(2) + '° from square</text>' +
+    '<text x="' + x0 + '" y="' + (y0 + hh + 2 * amp + 16) + '" fill="#a19d95" font-family="ui-monospace,Menlo,monospace" font-size="12">heel</text>' +
+    '<text x="' + (x0 + W / 2) + '" y="' + (y0 + hh + 2 * amp + 16) + '" fill="#a19d95" font-family="ui-monospace,Menlo,monospace" font-size="12" text-anchor="middle">throat</text>' +
+    '<text x="' + (x0 + W) + '" y="' + (y0 + hh + 2 * amp + 16) + '" fill="#a19d95" font-family="ui-monospace,Menlo,monospace" font-size="12" text-anchor="end">heel</text>';
+}
+function teeFoldDraw(Db, Dt){ if (window.V3D) V3D.setTee(Db, Dt); }
+
+/* ---------- Folded views in real 3D — drag to turn ---------- */
+var V3D = (function(){
+  var STEEL = [214,164,72], STEEL2 = [176,128,46], GOLD = [240,187,82], GOLD2 = [205,150,56],
+      DARK = [52,34,10], SILVER = [198,203,210], CORE = [70,48,18], CORE2 = [98,68,26];
+  function shade(c, k){ return "rgb(" + Math.min(255, Math.round(c[0]*k)) + "," + Math.min(255, Math.round(c[1]*k)) + "," + Math.min(255, Math.round(c[2]*k)) + ")"; }
+  function lathe(prof, seg, col){
+    var faces = [];
+    for (var i = 0; i < prof.length - 1; i++) for (var j = 0; j < seg; j++){
+      var a1 = j/seg*2*Math.PI, a2 = (j+1)/seg*2*Math.PI;
+      function P(r, y, a){ return [r*Math.sin(a), y, r*Math.cos(a)]; }
+      faces.push({ p: [P(prof[i][0], prof[i][1], a1), P(prof[i][0], prof[i][1], a2), P(prof[i+1][0], prof[i+1][1], a2), P(prof[i+1][0], prof[i+1][1], a1)], c: col });
+    }
+    return faces;
+  }
+  function discY(cx, y, cz, r, col){ var pts = []; for (var j = 0; j < 28; j++){ var a = j/28*2*Math.PI; pts.push([cx + r*Math.sin(a), y, cz + r*Math.cos(a)]); } return { p: pts, c: col }; }
+  function discX(x, cy, cz, r, col){ var pts = []; for (var j = 0; j < 28; j++){ var a = j/28*2*Math.PI; pts.push([x, cy + r*Math.sin(a), cz + r*Math.cos(a)]); } return { p: pts, c: col }; }
+  function xform(faces, fn){ return faces.map(function(f){ return { p: f.p.map(fn), c: f.c }; }); }
+  function rotZ(a){ var c = Math.cos(a), s = Math.sin(a); return function(p){ return [p[0]*c - p[1]*s, p[0]*s + p[1]*c, p[2]]; }; }
+  function move(dx, dy, dz){ return function(p){ return [p[0]+dx, p[1]+dy, p[2]+dz]; }; }
+  function torus(R, r, arcDeg, segA, segT, colFn){
+    var faces = [], arc = arcDeg * Math.PI/180;
+    function P(b, g){
+      var cx = R - R*Math.cos(b), cy = R*Math.sin(b), nx = -Math.cos(b), ny = Math.sin(b);
+      return [cx + r*Math.cos(g)*nx, cy + r*Math.cos(g)*ny, r*Math.sin(g)];
+    }
+    for (var i = 0; i < segA; i++) for (var j = 0; j < segT; j++){
+      var b1 = arc*i/segA, b2 = arc*(i+1)/segA, g1 = j/segT*2*Math.PI, g2 = (j+1)/segT*2*Math.PI;
+      faces.push({ p: [P(b1,g1), P(b1,g2), P(b2,g2), P(b2,g1)], c: colFn(i) });
+    }
+    return faces;
+  }
+  function recentre(faces){
+    var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+    faces.forEach(function(f){ f.p.forEach(function(p){ mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
+    var dx = -(mnx + mxx)/2, dy = -(mny + mxy)/2;
+    return { faces: xform(faces, move(dx, dy, 0)), w: mxx - mnx, h: mxy - mny };
+  }
+  var views = [];
+  function reg(id){
+    var cv = document.getElementById(id);
+    var v = { cv: cv, ctx: cv.getContext("2d"), faces: [], lines: [], rot: 0.7, tilt: 0.42, drag: false, lastX: 0, lastY: 0, scale: 0.3, cyOff: 0 };
+    cv.addEventListener("pointerdown", function(e){ v.drag = true; v.lastX = e.clientX; if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", function(e){ if (!v.drag) return; v.rot -= (e.clientX - v.lastX) * 0.01; v.lastX = e.clientX; });
+    ["pointerup","pointercancel"].forEach(function(t){ cv.addEventListener(t, function(){ v.drag = false; }); });
+    views.push(v); return v;
+  }
+  function render(v){
+    var W = v.cv.width, H = v.cv.height, ctx = v.ctx;
+    var cr = Math.cos(v.rot), sr = Math.sin(v.rot), tilt = v.tilt, ct = Math.cos(tilt), st = Math.sin(tilt);
+    function M(p){ var x = p[0]*cr - p[2]*sr, z = p[0]*sr + p[2]*cr, y = p[1]; return [x, y*ct - z*st, y*st + z*ct]; }
+    ctx.clearRect(0, 0, W, H);
+    var arr = v.faces.map(function(f){
+      var pts = f.p.map(M), z = 0;
+      pts.forEach(function(p){ z += p[2]; });
+      return { pts: pts, z: z/pts.length, c: f.c };
+    }).sort(function(a, b){ return a.z - b.z; });
+    arr.forEach(function(f){
+      var p = f.pts;
+      var ux = p[1][0]-p[0][0], uy = p[1][1]-p[0][1], uz = p[1][2]-p[0][2];
+      var vx = p[2][0]-p[0][0], vy = p[2][1]-p[0][1], vz = p[2][2]-p[0][2];
+      var nx = uy*vz-uz*vy, ny = uz*vx-ux*vz, nz = ux*vy-uy*vx, nl = Math.hypot(nx, ny, nz) || 1;
+      var dl = Math.max(0, (nx*0.35 + ny*0.8 + nz*0.45)/nl);
+      var k = 0.38 + 0.62 * Math.max(dl, Math.abs(nz/nl) * 0.55);
+      ctx.beginPath();
+      p.forEach(function(q, i){ var sx = W/2 + q[0]*v.scale, sy = H/2 + v.cyOff - q[1]*v.scale; i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+      ctx.closePath(); ctx.fillStyle = shade(f.c, k); ctx.fill();
+      ctx.strokeStyle = "rgba(8,9,11,.4)"; ctx.lineWidth = 0.7; ctx.stroke();
+    });
+    v.lines.forEach(function(L){
+      ctx.strokeStyle = L.col; ctx.lineWidth = L.w || 2.5;
+      var P = L.pts.map(M);
+      if (L.vis){
+        /* per-segment visibility against the model-space view direction V:
+           segments the model itself hides are not stroked */
+        var V = [sr*ct, st, cr*ct];
+        for (var i = 0; i < L.pts.length - 1; i++){
+          var a = L.pts[i], b = L.pts[i + 1];
+          if (!L.vis([(a[0] + b[0])/2, (a[1] + b[1])/2, (a[2] + b[2])/2], V)) continue;
+          ctx.beginPath();
+          ctx.moveTo(W/2 + P[i][0]*v.scale, H/2 + v.cyOff - P[i][1]*v.scale);
+          ctx.lineTo(W/2 + P[i + 1][0]*v.scale, H/2 + v.cyOff - P[i + 1][1]*v.scale);
+          ctx.stroke();
+        }
+      } else {
+        ctx.beginPath();
+        P.forEach(function(q, i){ var sx = W/2 + q[0]*v.scale, sy = H/2 + v.cyOff - q[1]*v.scale; i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+        ctx.stroke();
+      }
+    });
+  }
+  function loop(){
+    views.forEach(function(v){
+      if (!v.cv.offsetParent) return;
+      var r = v.cv.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > innerHeight + 80) return;
+      if (!v.drag) v.rot += 0.008;
+      render(v);
+    });
+    requestAnimationFrame(loop);
+  }
+  var coneV = reg("coneFold"), elbowV = reg("elbowSvg"), teeV = reg("teeFold"),
+      helixV = reg("helixFold");
+  function setCone(D, d, H){
+    coneV.faces = lathe([[D/2, -H/2],[d/2, H/2]], 44, STEEL)
+      .concat([discY(0, H/2 + 1, 0, d/2 + 5, GOLD), discY(0, H/2 + 2, 0, d/2, DARK)]);
+    coneV.scale = Math.min(600/D, 132/(H/2 + D*0.16)); coneV.cyOff = 8; coneV.lines = [];
+  }
+  function setElbow(A, n){
+    var full = A/(n - 1), bounds = [0, full/2];
+    for (var i = 1; i < n - 1; i++) bounds.push(full/2 + full*i);
+    bounds.push(A);
+    var segA = n * 7;
+    var faces = torus(300, 105, A, segA, 22, function(i){
+      var mid = (i + 0.5)/segA * A, s = 0;
+      while (s < bounds.length - 2 && mid > bounds[s + 1]) s++;
+      return (s === 0 || s === n - 1) ? GOLD : (s % 2 ? STEEL : STEEL2);
+    });
+    var rc = recentre(faces);
+    elbowV.faces = rc.faces; elbowV.scale = Math.min(560/rc.w, 250/rc.h); elbowV.cyOff = 0; elbowV.lines = [];
+  }
+  function setTee(Db, Dt){
+    var R = Dt/2, r = Db/2;
+    var main = xform(lathe([[R, -Dt*0.95],[R, Dt*0.95]], 40, STEEL), rotZ(Math.PI/2));
+    var branch = lathe([[r, R - Db*0.3],[r, R + Db*0.95]], 36, STEEL);
+    var faces = main.concat(branch).concat([
+      discX(-Dt*0.95, 0, 0, R, DARK), discX(Dt*0.95, 0, 0, R, STEEL2),
+      discY(0, R + Db*0.95 + 1, 0, r + 4, GOLD), discY(0, R + Db*0.95 + 2, 0, r, DARK)]);
+    /* centre the model on the origin, as the elbow and helix views do, and
+       carry the saddle curve through the same shift */
+    var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+    faces.forEach(function(f){ f.p.forEach(function(p){ mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
+    var dx = -(mnx + mxx)/2, dy = -(mny + mxy)/2;
+    teeV.faces = xform(faces, move(dx, dy, 0));
+    /* the saddle is the true intersection of the branch wall (x^2 + z^2 = r^2)
+       with the main wall (y^2 + z^2 = R^2) — the curve the flat pattern unwraps.
+       Only its camera-facing arc is drawn: the far half lies behind the branch,
+       and stroking it over the model made the loop float on the branch face. */
+    var pts = [];
+    for (var j = 0; j <= 48; j++){
+      var ph = j/48 * 2*Math.PI, zb = r*Math.cos(ph), xb = r*Math.sin(ph);
+      pts.push([xb + dx, Math.sqrt(Math.max(1, R*R - zb*zb)) + dy, zb]);
+    }
+    teeV.lines = [{ pts: pts, col: "#ffd27a", w: 3, vis: function(m, V){
+      var bx = m[0] - dx, my = m[1] - dy;
+      return (bx*V[0] + m[2]*V[2]) > -0.12*r && (my*V[1] + m[2]*V[2]) > -0.12*R;
+    } }];
+    /* scale so the whole tee fits the canvas at every turn angle: sweep the
+       projected extents over a full rotation at this view's tilt */
+    var ct2 = Math.cos(teeV.tilt), st2 = Math.sin(teeV.tilt), hx = 0, hy = 0;
+    for (var a = 0; a < 6.2832; a += 0.05){
+      var cr2 = Math.cos(a), sr2 = Math.sin(a);
+      teeV.faces.forEach(function(f){ f.p.forEach(function(p){
+        var x = p[0]*cr2 - p[2]*sr2, z = p[0]*sr2 + p[2]*cr2, y = p[1]*ct2 - z*st2;
+        if (Math.abs(x) > hx) hx = Math.abs(x);
+        if (Math.abs(y) > hy) hy = Math.abs(y);
+      }); });
+    }
+    teeV.scale = Math.min(302/hx, 136/hy); teeV.cyOff = 0;
+  }
+  function setHelix(D1, D2, W, P){
+    var LEN = 900, turns = LEN / P, H = LEN, rows = Math.max(24, Math.round(turns * 6)), faces = [], N = Math.round(turns * 72);
+    for (var q = 0; q < rows; q++){
+      var f1 = q/rows, f2 = (q + 1)/rows;
+      faces = faces.concat(lathe([[D1/2 + (D2/2 - D1/2)*f1, H*f1],[D1/2 + (D2/2 - D1/2)*f2, H*f2]], 60, CORE2));
+    }
+    function HP(r, th, h){ return [r*Math.sin(th), h, r*Math.cos(th)]; }
+    for (var i = 0; i < N; i++){
+      var t1 = i/N, t2 = (i + 1)/N, th1 = t1 * turns * 2*Math.PI, th2 = t2 * turns * 2*Math.PI;
+      var rc1 = (D1/2) + ((D2/2) - (D1/2)) * t1, rc2 = (D1/2) + ((D2/2) - (D1/2)) * t2;
+      faces.push({ p: [HP(rc1, th1, t1*H), HP(rc1 + W, th1, t1*H), HP(rc2 + W, th2, t2*H), HP(rc2, th2, t2*H)],
+        c: Math.floor(t1 * turns) % 2 ? GOLD : GOLD2 });
+    }
+    var rc = recentre(faces);
+    helixV.faces = rc.faces; helixV.tilt = 0.5; helixV.scale = Math.min(560/rc.w, 205/rc.h); helixV.cyOff = 2; helixV.lines = [];
+  }
+  requestAnimationFrame(loop);
+  return { setCone: setCone, setElbow: setElbow, setTee: setTee, setHelix: setHelix };
+})();
+window.V3D = V3D;
+
+/* ---------- Lab 04: tapered helix ---------- */
+function helixDraw(){
+  var D1 = 900, D2 = 500, P = +$("inHP").value, W = +$("inHW").value;
+  $("oHP").textContent = P + " mm"; $("oHW").textContent = W + " mm";
+  $("rHOut").innerHTML = (D1 + 2*W) + " <em>mm</em>"; $("rHTop").innerHTML = (900/P).toFixed(1) + " <em>turns</em>";
+  var cx = 170, cy = 152, sc = 128/((D1 + 2*W)/2), out = "", N = Math.max(1, Math.round(900/P));
+  for (var k = 0; k < N; k++){
+    var t = N > 1 ? k/(N - 1) : 0, Dc = D1 + (D2 - D1) * t, rm = ((Dc + W)/2) * sc;
+    var a0 = -Math.PI/2 + 0.35 + k * 0.5, a1 = a0 + 2*Math.PI - 0.7;
+    out += '<path d="M' + (cx + rm*Math.cos(a0)).toFixed(1) + ' ' + (cy + rm*Math.sin(a0)).toFixed(1) +
+      ' A' + rm.toFixed(1) + ' ' + rm.toFixed(1) + ' 0 1 1 ' + (cx + rm*Math.cos(a1)).toFixed(1) + ' ' + (cy + rm*Math.sin(a1)).toFixed(1) +
+      '" fill="none" stroke="' + (k % 2 ? "#d99a2b" : "#d9a441") + '" stroke-width="' + (W*sc).toFixed(1) + '" opacity="0.9"/>';
+  }
+  out += '<text x="170" y="22" fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">one ring per turn</text>';
+  out += '<text x="170" y="292" fill="#ffd27a" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">bottom flight Ø ' + (D1 + 2*W) + '</text>';
+  $("helixSvg").innerHTML = out;
+  if (window.V3D) V3D.setHelix(D1, D2, W, P);
+}
+["inHP","inHW"].forEach(function(id){ $(id).addEventListener("input", helixDraw); });
+
+
+coneDraw(); elbowDraw(); teeDraw(); helixDraw();
+
+
+/* ---------- Globe: the radio dot-globe, land dots, auto-turning, region standards ---------- */
+var LAND_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////+AAAAAAAAAAAAAAAAAAD/P//8AAwAAAAAAAAAAAAAAYJ8H//8AAAAAAAP4AAAAAAAD5K8Af/4AAAACAH/+AIAAAAADfm/gP/4AAAAEH/////gAA////v54H/gAAPgB////////4f////4+H8AAA/x/////////AP////IcDwAAD3//////////A/v//8BgBgAAHn////////x4AEA//8BwAAAADj///////wAAAAAf//B+AAACBH///////AGAAAAH//5/gAAPH////////gEAAAAH////AAAB/////////wAAAAAB///8QAAB/////////wAAAAAB///8AAAB//X//////gAAAAAD///wAAAB6eDn/////AAAAAAD///gAAAHgObn////8AAAAAAB///AAAAPAJ/3////IAAAAAAB//+AAAAC8AP/////EQAAAAAAf/8AAAAH8AP/////gAAAAAAAP/4AAAAP/u//////gAAAAAAAH8AAAAAP////////gAAAAAAAD4AAAAA///3x////AAAAAAAAB4AAAAA///3+H//+AAAAAAAAA4AAAAB///7/D+fwAAAAAAAAA9gQAAB///5+B8PAAAAAAAAAAPgAAAB///94B4PggAAAAAAAAA4AAAB////gAwHwAAAAAAAAAAIwAAA////QAwBgAAAAAAAAAAB/AAAf///wAAAAIAAAAAAAAAB/gAAP///wAAAAAAAAAAAAAAB/8AAAD//gAACCAAAAAAAAAAD/+AAAD//AAACOAAAAAAAAAAD//AAAD/+AAADOAAAAAAAAAAD//wAAD/8AAABAA4AAAAAAAAD//8AAB/8AAAAAAeAAAAAAAAB//8AAB/8AAAAAAIAAAAAAAAB//4AAA/8AAAAAAAAAAAAAAAA//4AAB/8QAAAADAAAAAAAAAA//wAAB/8wAAAAPkAAAAAAAAAP/wAAB/wwAAAAf+AAAAAAAAAP/wAAA/wgAAAB//AAAAAAAAAP/AAAA/wgAAAD//AAAAAAAAAP+AAAA/gAAAAD//gAAAAAAAAf8AAAAfgAAAAD//gAAAAAAAAf4AAAAfAAAAAD//gAAAAAAAAf4AAAAMAAAAADg/gAAAAAAAAfgAAAAAAAAAAAAPAAAAAAAAAfAAAAAAAAAAAAAAACAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAIAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAEAAPufwAAAAAAAAAHAAAAAAD/+f////4AAAAAAAA/AAAf///////////gAAAHA///AAH////////////gAB//////wAf////////////A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
+var GW = 144, GH = 72, landBits = [];
+(function(){
+  var bin = atob(LAND_B64), bytes = [];
+  for (var i = 0; i < bin.length; i++) bytes.push(bin.charCodeAt(i));
+  for (var j = 0; j < GW * GH; j++) landBits.push((bytes[j >> 3] >> (7 - (j & 7))) & 1);
+})();
+function seeded(){ var s = 1234567; return function(){ s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; }
+var rnd = seeded(), gpts = [];
+for (var gy = 0; gy < GH - 9; gy++){
+  for (var gx = 0; gx < GW; gx++){
+    if (!landBits[gy * GW + gx]) continue;
+    for (var k = 0; k < 2; k++){
+      var lon = ((gx + rnd()) / GW) * 360 - 180, lat = 90 - ((gy + rnd()) / GH) * 180;
+      var la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+      gpts.push([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
+    }
+  }
+}
+var REGIONS = [
+  { to: -168, name: "Asia–Pacific", text: "Drawings here usually arrive in <b>millimetres</b> with <b>DN</b> sizes — <b>JIS</b> practice in Japan, <b>AS/NZS</b> in Australia and New Zealand. The app takes the sizes as drawn and develops on the mean line." },
+  { to: -52, name: "Nordamerika", text: "Drawings here usually arrive in <b>inches</b> with <b>NPS</b> pipe sizes — <b>ASME B36.10</b> pipe and <b>SMACNA</b> ductwork practice. Switch the app to inches and type the sizes as drawn." },
+  { to: -30, name: "South America", text: "A mixed bench: <b>millimetres</b> are common, and both <b>NPS</b> and <b>DN</b> sizes turn up — <b>ABNT</b> practice in Brazil. Either way, the app converts for your plate thickness." },
+  { to: 45, name: "Europe & Africa", text: "Drawings here usually arrive in <b>millimetres</b> with <b>DN</b> sizes — <b>EN 10255</b> tube and <b>EN 1506 / EN 12237</b> ductwork. Sizes on the inside, outside or mean — the app converts." },
+  { to: 100, name: "Middle East & Asia", text: "Drawings here usually arrive in <b>millimetres</b> with <b>DN</b> sizes — <b>ISO / EN</b> practice across the Gulf, <b>GB</b> standards in China. Same geometry, same mean-line development." },
+  { to: 181, name: "Asia–Pacific", text: "Drawings here usually arrive in <b>millimetres</b> with <b>DN</b> sizes — <b>JIS</b> practice in Japan, <b>AS/NZS</b> in Australia and New Zealand. The app takes the sizes as drawn and develops on the mean line." }
+];
+var cv = $("globe"), ctx = cv.getContext("2d");
+var rot = 0.9, tilt = 0.42, vel = 0.0016, dragging = false, lastX = 0, lastT = 0, W2 = 380, curRegion = "";
+function regionFor(lon){
+  for (var i = 0; i < REGIONS.length; i++) if (lon <= REGIONS[i].to) return REGIONS[i];
+  return REGIONS[REGIONS.length - 1];
+}
+function drawGlobe(){
+  ctx.clearRect(0, 0, 760, 760);
+  var R = 330;
+  var grad = ctx.createRadialGradient(W2 - 90, W2 - 90, 60, W2, W2, R);
+  grad.addColorStop(0, "#2b485c"); grad.addColorStop(1, "#12181d");
+  ctx.beginPath(); ctx.arc(W2, W2, R, 0, 6.2832); ctx.fillStyle = grad; ctx.fill();
+  ctx.strokeStyle = "rgba(127,150,171,.4)"; ctx.lineWidth = 1.5; ctx.stroke();
+  var cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+  for (var i = 0; i < gpts.length; i++){
+    var p = gpts[i];
+    var x = p[0] * cr - p[2] * sr, z = p[0] * sr + p[2] * cr, y = p[1];
+    var y2 = y * ct - z * st, z2 = y * st + z * ct;
+    if (z2 < -0.05) continue;
+    var a = 0.22 + 0.78 * ((z2 + 0.05) / 1.05);
+    ctx.fillStyle = (i % 101 === 0) ? "rgba(255,226,155," + (a * 0.98) + ")" : "rgba(216,182,106," + (a * 0.92) + ")";
+    var s = 1.2 + 1.7 * a;
+    ctx.fillRect(W2 + x * R - s/2, W2 - y2 * R - s/2, s, s);
+  }
+  var lonC = rot * 180 / Math.PI;
+  while (lonC > 180) lonC -= 360; while (lonC < -180) lonC += 360;
+  var reg = regionFor(lonC);
+  if (reg.name !== curRegion){
+    curRegion = reg.name;
+    $("regionName").textContent = reg.name;
+    $("regionText").innerHTML = reg.text;
+  }
+}
+function tick(t){
+  if (!dragging){ rot += vel; if (t - lastT > 4000) vel += (0.0016 - vel) * 0.02; }
+  drawGlobe();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function posX(e){ return (e.touches ? e.touches[0].clientX : e.clientX); }
+cv.addEventListener("pointerdown", function(e){ dragging = true; lastX = posX(e); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", function(e){
+  if (!dragging) return;
+  var dx = posX(e) - lastX; lastX = posX(e);
+  rot -= dx * 0.008; vel = -dx * 0.0004; lastT = performance.now();
+});
+["pointerup","pointercancel"].forEach(function(ev){ cv.addEventListener(ev, function(){ dragging = false; lastT = performance.now(); }); });
+})();
+</script>
+<script src="/app/s/8daf03d89777.js"></script>
+<script src="/assets/home/roll.js" defer></script>
+</body>
+</html>

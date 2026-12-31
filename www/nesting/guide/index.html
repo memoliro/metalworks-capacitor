@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Cut list optimizer for steel bars and tubes: how to cut with less waste | JSM Metal Works</title>
+<meta name="description" content="How to plan cutting lengths from 6 m steel bars, tubes and profiles with the least waste: saw cut, end trim and offcuts, with a gate frame worked in full and a free cut list optimizer.">
+<link rel="canonical" href="https://jsm-metalworks.com/nesting/guide/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="How to cut steel bars and tubes with the least waste">
+<meta property="og:description" content="How to plan cutting lengths from 6 m steel bars, tubes and profiles with the least waste: saw cut, end trim and offcuts, with a gate frame worked in full and a free cut list optimizer.">
+<meta property="og:url" content="https://jsm-metalworks.com/nesting/guide/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to cut steel bars and tubes with the least waste",
+  "description": "How to plan cutting lengths from 6 m steel bars, tubes and profiles with the least waste: saw cut, end trim and offcuts, with a gate frame worked in full and a free cut list optimizer.",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/nesting/guide/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Is the plan the best possible?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "The page tries two methods and keeps the plan that buys the least length. When the plan uses the fewest bars the total length allows, as in the gate frame above, the page says so."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I work in feet and inches?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Switch the units to inches and type lengths like 12' 6 1/2\". The cut list and the printed plan follow the unit you choose."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can a staircase send its cut list here?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. On JSM Staircase, the Export menu of every calculator has Send to bar nester, which brings the stair's cut list here with each section named."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://jsm-metalworks.com/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bar and tube nesting",
+    "item": "https://jsm-metalworks.com/nesting/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Guide",
+    "item": "https://jsm-metalworks.com/nesting/guide/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/nesting/">Bar and tube nesting</a> › Guide</nav>
+  <h1>How to cut steel bars and tubes with the least waste</h1>
+  <p class="lede">A cut list optimizer decides which lengths go on which bar, so you buy fewer bars and leave fewer short ends. Here is how it works, with a real job worked in full.</p>
+<h2 id="why">Why the cutting order matters</h2>
+<p>Most shops cut a list the way it is written: all the posts, then all the rails, then the braces. Each bar is filled with one length until the next one no longer fits, and the end goes on the scrap pile. The bars you buy are set by how well the lengths <strong>mix</strong> on each bar, not by the total length.</p>
+<h2 id="worked">A gate frame worked in full</h2>
+<p>The job: a run of gate frames in 40×40×3 SHS, bought in 6 m lengths, cut on a saw with a 3 mm blade.</p>
+<div class="sum">8 posts at 1450 mm, 6 rails at 980 mm, 10 braces at 620 mm.<br>
+Total length of the parts: <strong>23 680 mm</strong>, so no plan can use fewer than 4 bars (4 × 6000 = 24 000).<br>
+Cut one length at a time: 4 posts per bar (2 bars), 6 rails per bar (1 bar), 9 braces per bar (2 bars) = <strong>5 bars</strong>.<br>
+Mixed by the optimizer: <strong>4 bars</strong>, with 72 mm lost to the saw and 248 mm of short ends in all.</div>
+<p>The optimizer puts 3 posts, a rail and a brace on each of two bars, a rail and 8 braces on the third, and 2 posts with 3 rails on the fourth. One bar saved on a small job, and every end left is shorter than 150 mm, so nothing is worth keeping.</p>
+<p><a class="try" href="/nesting/#nest=eyJ1bml0IjoibW0iLCJrZXJmIjozLCJ0cmltIjowLCJrZWVwTWluIjo1MDAsInN0b2NrIjpbeyJzZWN0aW9uIjoiNDB4NDB4MyBTSFMiLCJsZW4iOjYwMDAsInF0eSI6bnVsbH1dLCJwYXJ0cyI6W3sibGFiZWwiOiJQb3N0Iiwic2VjdGlvbiI6IjQweDQweDMgU0hTIiwibGVuIjoxNDUwLCJxdHkiOjh9LHsibGFiZWwiOiJSYWlsIiwic2VjdGlvbiI6IjQweDQweDMgU0hTIiwibGVuIjo5ODAsInF0eSI6Nn0seyJsYWJlbCI6IkJyYWNlIiwic2VjdGlvbiI6IjQweDQweDMgU0hTIiwibGVuIjo2MjAsInF0eSI6MTB9XX0">Open this job in the bar nester</a></p>
+<h2 id="settings">The three settings that change the answer</h2>
+<ul>
+<li><strong>Saw cut:</strong> the blade width lost at every cut. A band saw takes 1.5 to 2 mm, a cut-off disc 2 to 3 mm, a cold saw about 3 mm. Ten cuts at 3 mm is 30 mm, which can be the difference between a piece fitting or not.</li>
+<li><strong>End trim:</strong> what you cut off a bar end first, to square it or to lose a damaged end. It comes off every bar before any piece.</li>
+<li><strong>Keep offcuts from:</strong> the shortest end worth putting back on the rack. Longer ends are listed as offcuts to keep; next time, enter them as stock and they are used first.</li>
+</ul>
+<h2 id="mixed">Several profiles and bar lengths</h2>
+<p>Give each part and each stock bar a section name, such as "40x40x3 SHS" or "C150". A part only goes on bars of its own section. If you can buy two lengths, say 6 m and 7.5 m, list both: each new bar takes the length that leaves the least waste.</p>
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Is the plan the best possible?</h3>
+  <p>The page tries two methods and keeps the plan that buys the least length. When the plan uses the fewest bars the total length allows, as in the gate frame above, the page says so.</p>
+  <h3>Can I work in feet and inches?</h3>
+  <p>Yes. Switch the units to inches and type lengths like 12' 6 1/2". The cut list and the printed plan follow the unit you choose.</p>
+  <h3>Can a staircase send its cut list here?</h3>
+  <p>Yes. On JSM Staircase, the Export menu of every calculator has Send to bar nester, which brings the stair's cut list here with each section named.</p>
+  </section>
+  <p><a class="try" href="/nesting/">Open the bar nester</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

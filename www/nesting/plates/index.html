@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Plate and sheet nesting calculator, 100% free: fit parts on sheets | JSM Metalworks</title>
+<meta name="description" content="100% free plate and sheet nesting: fit rectangular parts onto 3000 × 1500, 2500 × 1250 or 4' × 8' sheets with the least waste. Cut gap, edge margin, grain, mixed sheet sizes, materials, reusable offcuts and DXF. Works offline, nothing uploaded.">
+<link rel="canonical" href="https://jsm-metalworks.com/nesting/plates/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest nest-plates">
+<nav class="nest-tabs" aria-label="Nesting tools"><a href="/nesting/">Bars and tubes</a><a href="/nesting/plates/" aria-current="page">Plates and sheets</a><a href="/nesting/shapes/">True shapes</a></nav>
+<h1>Plate and sheet nesting</h1>
+<p class="lede">Fit the parts you need onto standard sheets with the least waste. It works out how many sheets to buy and draws where each part goes. Free, on your device, and nothing is uploaded.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Your sheets and parts">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Settings</h2>
+    <div class="set-grid">
+      <div><label>Units</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="gap">Gap between parts (<span class="u">mm</span>)</label><input id="gap" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="margin">Edge margin (<span class="u">mm</span>)</label><input id="margin" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Keep offcuts from (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="turn-row"><label>Turning parts</label><div class="seg" id="turnSeg"><button type="button" data-turn="1" aria-pressed="true">Turn freely</button><button type="button" data-turn="0" aria-pressed="false">Keep the grain</button></div></div>
+    <p class="hint">Gap is the cut width plus any web you leave between parts. Edge margin is the strip lost along every sheet edge. An offcut is kept when its shorter side reaches the keep size. Keep the grain stops parts being turned 90°, for brushed or patterned sheet.</p>
+  </div>
+  <div class="blk">
+    <h2>Stock sheets <span class="h-note">the sizes you can buy</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-mat">Material</th><th class="c-dim">Length</th><th class="c-dim">Width</th><th class="c-qty">How many</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Add a sheet size</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Leave How many empty for no limit. With two sizes, each new sheet takes the size that the parts left fill best.</p>
+  </div>
+  <div class="blk">
+    <h2>Parts to cut</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Name</th><th class="c-mat">Material</th><th class="c-dim">Length</th><th class="c-dim">Width</th><th class="c-qty">Qty</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Add a part</button><button class="btn sm" type="button" id="pasteBtn">Paste a list</button><button class="btn sm" type="button" id="clearParts">Clear parts</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">One part per line: name, length x width, quantity, material. Rows copied from a spreadsheet work too.</label>
+      <textarea id="pasteText" placeholder="Gusset, 250 x 150, 16, 10 mm steel&#10;Base plate, 400, 400, 4&#10;300 x 120 x 10"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Add these parts</button></div>
+    </div>
+    <p class="hint">Material keeps different plates apart, such as 10 mm steel and 3 mm stainless. A part goes only on a sheet of its own material, or on a sheet with no material. A shaped part nests by the rectangle around it.</p>
+  </div>
+  <div class="blk">
+    <h2>On this device</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Remember my parts and settings on this device</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">Off unless you tick it. Saved parts and offcuts stay in this browser only and never leave it.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Sheet layout">
+  <h2>Sheet layout</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>How the nesting works</h2>
+  <p>Each part is placed as a rectangle with the gap added on two sides, so neighbouring parts sit exactly one gap apart and the outer parts sit exactly at the edge margin. For every new sheet, each sheet size is tried with several placing rules and part orders, and the fullest sheet is kept. When one size takes all the parts that are left, the smallest such sheet wins. The plan is also worked out with one sheet size at a time, and the plan that buys the least sheet area is shown.</p>
+  <p>Identical sheets are grouped, so a plan reads as &ldquo;3 &times; sheet 3000 &times; 1500 mm&rdquo; with one drawing. On each sheet, the biggest free rectangle is shown as the offcut. It is listed for reuse when its shorter side reaches your keep size.</p>
+  <h3>Can it nest shaped parts?</h3>
+  <p>Each part here nests by the rectangle around it, which suits plates, gussets, brackets and blanks. For round and shaped parts, curves and holes included, use <a href="/nesting/shapes/">true-shape nesting</a>.</p>
+  <h3>Can I use offcuts from an earlier job?</h3>
+  <p>Yes. After a plan, choose Save these offcuts. Next time, choose Use them as stock first, and the saved pieces are filled before any new sheet. Saving is your choice and stays on this device.</p>
+  <h3>Can I send the layout to my cutting machine?</h3>
+  <p>Download DXF gives each sheet layout once, side by side, with the sheet, the parts and the offcut on their own layers, in mm or inches. Check it in your CAM software before cutting, and add lead-ins there.</p>
+  <h3>Does it work in feet and inches?</h3>
+  <p>Switch Units to in. Sizes can be typed as 23 3/4, 4', 96 or 1.2 m, and the sheet presets change to 4' &times; 8', 4' &times; 10' and 5' &times; 10'.</p>
+  <h3>Is this exact?</h3>
+  <p>The layout is a strong practical answer, not a proof of the best possible one. With a single sheet size and no limit, the page tells you when the plan already uses the fewest sheets that the part area allows. Check the sizes on your drawing before cutting.</p>
+
+<p class="guide-link"><a href="/nesting/plates/guide/">Guide: How to nest rectangular parts on a steel sheet</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+<script src="/nesting/plates-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/plate-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/plates.js"></script>
+</body>
+</html>

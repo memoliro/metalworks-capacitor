@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>How to nest rectangles on a steel sheet: plate cutting guide | JSM Metal Works</title>
+<meta name="description" content="How to lay rectangular plates out on stock sheets with the least waste: cut width, edge margin, turning parts and using offcuts, with a base plate and gusset job worked in full.">
+<link rel="canonical" href="https://jsm-metalworks.com/nesting/plates/guide/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="How to nest rectangular parts on a steel sheet">
+<meta property="og:description" content="How to lay rectangular plates out on stock sheets with the least waste: cut width, edge margin, turning parts and using offcuts, with a base plate and gusset job worked in full.">
+<meta property="og:url" content="https://jsm-metalworks.com/nesting/plates/guide/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to nest rectangular parts on a steel sheet",
+  "description": "How to lay rectangular plates out on stock sheets with the least waste: cut width, edge margin, turning parts and using offcuts, with a base plate and gusset job worked in full.",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/nesting/plates/guide/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "What about parts that are not rectangles?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use the true-shape nester. It nests real outlines, curves and holes, so a disc can sit inside a flange's hole."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I mix materials and thicknesses?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Give each part and each sheet a material, such as \"10 mm steel\" or \"3 mm stainless\". Parts only go on sheets of their own material."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I send the layout to the cutting table?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Download DXF gives each sheet with the parts on their own layer. Check it in your CAM software and add lead-ins there."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://jsm-metalworks.com/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Plate and sheet nesting",
+    "item": "https://jsm-metalworks.com/nesting/plates/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Guide",
+    "item": "https://jsm-metalworks.com/nesting/plates/guide/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/nesting/plates/">Plate and sheet nesting</a> › Guide</nav>
+  <h1>How to nest rectangular parts on a steel sheet</h1>
+  <p class="lede">Base plates, gussets, brackets and cover plates all come out of the same stock sheet. A sheet nester packs them so you buy as few sheets as possible, and tells you which offcut is worth keeping.</p>
+<h2 id="gap">Gap and margin come first</h2>
+<p>Two numbers decide how many parts fit before any packing starts. The <strong>gap between parts</strong> is the cut width plus any web you leave: about 2 to 3 mm for plasma, 0.2 to 0.5 mm for a laser, more for oxy-fuel or if the parts must not warp. The <strong>edge margin</strong> is the strip you lose along every sheet edge, for mill edges or clamps. The nester keeps parts exactly one gap apart and exactly at the margin.</p>
+<h2 id="worked">A bracket job worked in full</h2>
+<p>The job, all in 10 mm plate, cut by plasma from 2500 × 1250 mm sheets with a 5 mm gap and a 10 mm margin:</p>
+<div class="sum">12 base plates 300 × 300, 10 gussets 400 × 250, 2 cap plates 800 × 500.<br>
+On new sheets only: <strong>2 sheets</strong>. The first holds 22 parts; the second holds the last 2 base plates, and the page marks a <strong>2185 × 1250</strong> offcut to keep.<br>
+Add one 800 × 600 offcut from the rack as stock: <strong>1 new sheet</strong>. Three gussets go on the offcut, and everything else fits on one sheet.</div>
+<p>That second sheet is the usual story: a few parts too many for one sheet. Before buying another, look at the rack. Saved offcuts are filled first, and one small piece can save a whole sheet.</p>
+<p><a class="try" href="/nesting/plates/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IkJhc2UgcGxhdGUiLCJtYXRlcmlhbCI6IiIsInciOjMwMCwiaCI6MzAwLCJxdHkiOjEyfSx7ImxhYmVsIjoiR3Vzc2V0IiwibWF0ZXJpYWwiOiIiLCJ3Ijo0MDAsImgiOjI1MCwicXR5IjoxMH0seyJsYWJlbCI6IkNhcCBwbGF0ZSIsIm1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo1MDAsInF0eSI6Mn1dfQ">Open this job in the plate nester</a> <a class="try" href="/nesting/plates/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfSx7Im1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo2MDAsInF0eSI6MSwib2ZmY3V0Ijp0cnVlfV0sInBhcnRzIjpbeyJsYWJlbCI6IkJhc2UgcGxhdGUiLCJtYXRlcmlhbCI6IiIsInciOjMwMCwiaCI6MzAwLCJxdHkiOjEyfSx7ImxhYmVsIjoiR3Vzc2V0IiwibWF0ZXJpYWwiOiIiLCJ3Ijo0MDAsImgiOjI1MCwicXR5IjoxMH0seyJsYWJlbCI6IkNhcCBwbGF0ZSIsIm1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo1MDAsInF0eSI6Mn1dfQ">The same job with the offcut</a></p>
+<h2 id="turn">Turning parts and the grain</h2>
+<p>With Turn freely, the default, parts may turn a quarter turn to fit better. Brushed stainless, chequer plate or parts that must follow the rolling direction should keep the grain: choose Keep the grain, and every part stays the way you typed it.</p>
+<h2 id="offcuts">Keeping offcuts</h2>
+<p>Set <strong>Keep offcuts from</strong> to the smallest piece worth storing. The leftover strip of each sheet is listed with its size when its shorter side reaches it. Save those offcuts on this device and they show up as stock next time, on this nester and the true-shape nester.</p>
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>What about parts that are not rectangles?</h3>
+  <p>Use the true-shape nester. It nests real outlines, curves and holes, so a disc can sit inside a flange's hole.</p>
+  <h3>Can I mix materials and thicknesses?</h3>
+  <p>Yes. Give each part and each sheet a material, such as "10 mm steel" or "3 mm stainless". Parts only go on sheets of their own material.</p>
+  <h3>Can I send the layout to the cutting table?</h3>
+  <p>Download DXF gives each sheet with the parts on their own layer. Check it in your CAM software and add lead-ins there.</p>
+  </section>
+  <p><a class="try" href="/nesting/plates/">Open the plate nester</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

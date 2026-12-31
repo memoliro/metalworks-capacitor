@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>
+/* Theme choice (Dark / Light) — applied before first paint so a saved
+   choice never flashes the other theme. Default: Dark. Stored values
+   migrate once, idempotently: "black" and "system" both become "dark"
+   ; "light", "dark" and "auto" (follows the device, chosen in Settings) stay.
+   Key "pt-theme-v1" is the landing's own: since round 35 the app uses
+   its own key ("pt-theme-app-v1"), so the two themes are independent. */
+try{
+ var __ptTheme=window.localStorage.getItem("pt-theme-v1");
+ if(__ptTheme==="black"||__ptTheme==="system"){__ptTheme="dark";try{window.localStorage.setItem("pt-theme-v1","dark");}catch(e2){}}
+ if(__ptTheme==="auto")__ptTheme=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+ if(__ptTheme!=="light"&&__ptTheme!=="dark")__ptTheme="dark";
+ document.documentElement.setAttribute("data-theme",__ptTheme);
+ var __ptMeta=document.querySelector('meta[name="color-scheme"]');
+ if(__ptMeta)__ptMeta.setAttribute("content",__ptTheme);
+}catch(e){}
+</script>
+<title>Abwicklungsrechner für Rohrabzweige &amp; T-Stücke — 100 % kostenlos | JSM Metalworks</title>
+<meta name="description" content="Kostenloser Online-Abwicklungsrechner für Rohrabzweige und T-Stücke — Abzweige aus Rohr, Kegel, schiefem Kegel und Rechteck für die Rohrmontage, senkrecht, waagerecht und abgewinkelt, in wahrer Größe 1:1 entwickelt, mit DXF-, SVG- und PDF-Export. Auch zum Ummanteln von Abzweigen und T-Stücken. Läuft offline.">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/app/s/481e5e0ac9bb.css">
+<link rel="canonical" href="https://jsm-metalworks.com/de/abzweige-und-t-stuecke/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/branches-and-tees/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/piquages-et-tes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/abzweige-und-t-stuecke/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/derivaciones-y-tes/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/bransmanlar-ve-teler/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/branches-and-tees/" />
+<link rel="stylesheet" href="/app/s/c6cf2ed4a5a8.css">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body class="blue cat">
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="/de/"><svg viewBox="112 87 1084 998" aria-hidden="true"><mask id="jsmcut" maskUnits="userSpaceOnUse" x="100" y="80" width="1110" height="1020"><rect x="100" y="80" width="1110" height="1020" fill="#fff"/><path d="M134 101L305 405M1174 101L1000 415M651 657L552 849" stroke="#000" stroke-width="17" fill="none"/></mask><path fill="#ccae6e" mask="url(#jsmcut)" d="M122 128Q122 108 134 101L305 405V1070Q305 1075 300 1075H127Q122 1075 122 1070ZM134 101Q139 97 150 97H346Q353 97 357 103L651 657L566 835L552 855Q547 854 543 847L305 405ZM958 103Q962 97 969 97H1158Q1168 97 1174 101L1000 415L762 851Q759 856 752 856H562Q551 856 552 848ZM1174 101Q1186 108 1186 128V1070Q1186 1075 1181 1075H1005Q1000 1075 1000 1070V415Z"/></svg><span class="brand-text"><span class="brand-name">JSM METALWORKS</span><span class="brand-tag">Werkzeuge für die Metallbearbeitung</span></span></a>
+  <nav id="mainNav" aria-label="Hauptteil">
+   <div class="drop">
+    <button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Werkzeuge</button>
+    <div class="menu" id="toolsMenu" hidden>
+     <a data-link="branches" href="/de/#all-shapes">Abzweige & T-Stücke</a>
+    </div>
+   </div>
+   <a href="/de/#how">So funktioniert es</a>
+   <a href="/de/kontakt/">Contact</a>
+  </nav>
+  <button type="button" id="themeBtn" class="theme-btn" aria-label="Design wechseln" title="Design wechseln"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+ </div>
+</header>
+
+<!-- ROUND 30: floating hamburger, bottom-right (same corner as the app's
+     settings gear). Shown ≤1000px only; header shows brand + theme icon there.
+     ROUND 34: the theme toggle lives in the header now, not in this menu. -->
+<button type="button" id="navFab" class="fab" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="mobileMenu" class="mobile-menu" aria-label="Menu" hidden>
+ <a data-link="branches" href="/de/#all-shapes">Abzweige & T-Stücke</a>
+ <a href="/de/#how">So funktioniert es</a>
+</nav>
+
+<main id="top">
+<section class="hsec cat-hero"><div class="wrap">
+ <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> <span>/</span> <a href="/de/#all-shapes">Alle Formen</a> <span>/</span> Abzweige & T-Stücke</nav>
+ <h1 id="headline">Abzweige & T-Stücke</h1>
+ <p class="sub">T-Stücke und Abzweiganschlüsse von Rohr zu Rohr, Kegel, schiefem Kegel und Rechteck, mit einer Abzweigabwicklung und einer Hauptrohrabwicklung für jeden Auftrag. Läuft offline.</p>
+ <p class="cat-meta"><b>56</b> Formen live &middot; <b>10</b> Familien &middot; wahre Größe 1:1 &middot; SVG, DXF, PDF und STEP</p>
+</div></section>
+<section class="hsec" style="border-top:0;padding-top:6px"><div class="wrap">
+ <div class="com-grid">
+   <a class="com-card" href="/de/rohr-auf-rohr/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-branch-tee.webp?v=3" alt="Rohr-T-Stück, 90° — Abzweig-Abwicklung — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohr-T-Stück, 90° — Abzweig-Abwicklung</span>
+    <span class="cat-words">Wickelschablone für das Abzweigrohr — Sattelschnitt, von der Mittellinie des Hauptrohrs bis zur Endfläche des Abzweigs.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-pipe/?variant=pipe-tee-header">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-tee-header.webp?v=3" alt="Rohr-T-Stück, 90° — Hauptrohr mit Abzweigloch — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohr-T-Stück, 90° — Hauptrohr mit Abzweigloch</span>
+    <span class="cat-words">Abwicklung Hauptrohr — ein Rechteck, π·D breit und so lang wie das Hauptrohr, mit der Öffnung für den Abzweig darin, auf der von Ihnen eingestellten Höhe geschnitten.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-pipe/?variant=pipe-to-pipe-two-branches">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-pipe-two-branches.webp?v=3" alt="Zwillings-Rohrabzweige, 90° — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Zwillings-Rohrabzweige, 90°</span>
+    <span class="cat-words">Zwei Abzweig-Wickelstücke bei 90° zum Hauptrohr, A auseinander um es herum — nur Abzweigstücke, kein Hauptrohrstück.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-pipe/?variant=pipe-to-pipe-two-branches-angled">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-pipe-two-branches-angled.webp?v=3" alt="Zwillings-Rohrabzweige, abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Zwillings-Rohrabzweige, abgewinkelt</span>
+    <span class="cat-words">Zwei abgewinkelte Abzweig-Wickelstücke, B zum Hauptrohr und A auseinander um es herum — nur Abzweigstücke, kein Hauptrohrstück.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-pipe/?variant=pipe-to-pipe-two-branches-along">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-pipe-two-branches-along.webp?v=3" alt="Zwillings-Rohrabzweige, gegenüberliegend entlang des Hauptrohrs — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Zwillings-Rohrabzweige, gegenüberliegend entlang des Hauptrohrs</span>
+    <span class="cat-words">Zwei Abzweig-Wickelstücke, die sich entlang des Hauptrohrs in entgegengesetzte Richtungen neigen (B1 / B2) und sich auf der Mittellinie des Hauptrohrs treffen — nur Abzweigstücke, kein Hauptrohrstück und kein einzustellender Abstand.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-pipe/?variant=pipe-to-pipe-four-branches">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-pipe-four-branches.webp?v=3" alt="Vierwege-Rohrabzweigkreuz — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Vierwege-Rohrabzweigkreuz</span>
+    <span class="cat-words">Vier Abzweig-Wickelstücke — zwei Paare, die entlang des Hauptrohrs geneigt sind (B1 / B2), die Paare A auseinander um es herum.</span>
+   </a>
+   <a class="com-card" href="https://jsm-metalworks.com/de/rohr-auf-rohr/schraeger-rohrsattel/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/saddle.webp?v=3" alt="Rohrsattel, abgewinkelt — Abzweigteil — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohrsattel, abgewinkelt — Abzweigteil</span>
+    <span class="cat-words">Die abgewinkelte Sattelwicklung, in der App.</span>
+   </a>
+   <a class="com-card" href="/de/rohr-auf-kegel/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-cone-horizontal-branch.webp?v=3" alt="Rohrabzweig auf einem Kegel — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohrabzweig auf einem Kegel — waagerecht</span>
+    <span class="cat-words">Wickelschablone für ein Rohr, das waagerecht von einem Kegel abzweigt — der Sattel wird gegen eine Fläche geschnitten, deren Radius sich mit der Höhe ändert.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-cone/?variant=pipe-to-cone-horizontal-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-cone-horizontal-trunk.webp?v=3" alt="Hauptkegel, Rohröffnung — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptkegel, Rohröffnung — waagerecht</span>
+    <span class="cat-words">Der Kegel, als ein Sektor entwickelt, mit der Abzweigöffnung, aus der wahren 3D-Kurve in der Abwicklung markiert.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-cone/?variant=pipe-to-cone-vertical-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-cone-vertical-branch.webp?v=3" alt="Rohrabzweig auf einem Kegel — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohrabzweig auf einem Kegel — aufrecht</span>
+    <span class="cat-words">Wickelschablone für ein Rohr, das aufrecht auf einem Kegel steht — X und Z setzen seine Position im Grundriss, Ht die Höhe seines geraden Endes.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-cone/?variant=pipe-to-cone-vertical-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-cone-vertical-trunk.webp?v=3" alt="Hauptkegel, Rohröffnung — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptkegel, Rohröffnung — aufrecht</span>
+    <span class="cat-words">Der Kegel, als ein Sektor entwickelt, mit der aufrechten Abzweigöffnung, aus der wahren 3D-Kurve in der Abwicklung markiert.</span>
+   </a>
+   <a class="com-card" href="/de/rohr-auf-schraegkegel/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-oblique-cone-horizontal-branch.webp?v=3" alt="Rohrabzweig auf einem Schrägkegel — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohrabzweig auf einem Schrägkegel — waagerecht</span>
+    <span class="cat-words">Abzweigrohr flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo es auf den schiefen Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-oblique-cone/?variant=pipe-to-oblique-cone-horizontal-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-oblique-cone-horizontal-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, Rohröffnung — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, Rohröffnung — waagerecht</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der Öffnung des Abzweigs, aus der wahren 3D-Kurve markiert.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-oblique-cone/?variant=pipe-to-oblique-cone-vertical-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-oblique-cone-vertical-branch.webp?v=3" alt="Rohrabzweig auf einem Schrägkegel — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohrabzweig auf einem Schrägkegel — aufrecht</span>
+    <span class="cat-words">Abzweigrohr flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo es auf den schiefen Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-oblique-cone/?variant=pipe-to-oblique-cone-vertical-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-oblique-cone-vertical-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, Rohröffnung — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, Rohröffnung — aufrecht</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der Öffnung des Abzweigs, aus der wahren 3D-Kurve markiert.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-oblique-cone/?variant=pipe-to-oblique-cone-angle-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-oblique-cone-angle-branch.webp?v=3" alt="Rohrabzweig auf einem Schrägkegel — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohrabzweig auf einem Schrägkegel — abgewinkelt</span>
+    <span class="cat-words">Abzweigrohr flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo es auf den schiefen Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-oblique-cone/?variant=pipe-to-oblique-cone-angle-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-oblique-cone-angle-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, Rohröffnung — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, Rohröffnung — abgewinkelt</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der Öffnung des Abzweigs, aus der wahren 3D-Kurve markiert.</span>
+   </a>
+   <a class="com-card" href="/de/kegel-auf-kegel/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-cone-horizontal-branch.webp?v=3" alt="Abzweigkegel auf einem Kegel — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Abzweigkegel auf einem Kegel — waagerecht</span>
+    <span class="cat-words">Abzweigkegel als Sektor entwickelt — der Endbogen innen, die Linie, wo er auf den Hauptkegel trifft, außen.</span>
+   </a>
+   <a class="com-card" href="/cone-to-cone/?variant=cone-to-cone-horizontal-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-cone-horizontal-trunk.webp?v=3" alt="Hauptkegel, Öffnung für Abzweigkegel — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptkegel, Öffnung für Abzweigkegel — waagerecht</span>
+    <span class="cat-words">Der Hauptkegel, als ein Sektor entwickelt, mit der Öffnung des Abzweigkegels, aus der wahren 3D-Kurve in der Abwicklung markiert.</span>
+   </a>
+   <a class="com-card" href="/cone-to-cone/?variant=cone-to-cone-vertical-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-cone-vertical-branch.webp?v=3" alt="Abzweigkegel auf einem Kegel — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Abzweigkegel auf einem Kegel — aufrecht</span>
+    <span class="cat-words">Abzweigkegel als Sektor entwickelt — der Endbogen innen, die Linie, wo er auf den Hauptkegel trifft, außen.</span>
+   </a>
+   <a class="com-card" href="/cone-to-cone/?variant=cone-to-cone-vertical-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-cone-vertical-trunk.webp?v=3" alt="Hauptkegel, Öffnung für Abzweigkegel — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptkegel, Öffnung für Abzweigkegel — aufrecht</span>
+    <span class="cat-words">Der Hauptkegel, als ein Sektor entwickelt, mit der Öffnung des Abzweigkegels, aus der wahren 3D-Kurve in der Abwicklung markiert.</span>
+   </a>
+   <a class="com-card" href="/cone-to-cone/?variant=cone-to-cone-angle-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-cone-angle-branch.webp?v=3" alt="Abzweigkegel auf einem Kegel — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Abzweigkegel auf einem Kegel — abgewinkelt</span>
+    <span class="cat-words">Abzweigkegel als Sektor entwickelt — der Endbogen innen, die Linie, wo er auf den Hauptkegel trifft, außen.</span>
+   </a>
+   <a class="com-card" href="/cone-to-cone/?variant=cone-to-cone-angle-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-cone-angle-trunk.webp?v=3" alt="Hauptkegel, Öffnung für Abzweigkegel — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptkegel, Öffnung für Abzweigkegel — abgewinkelt</span>
+    <span class="cat-words">Der Hauptkegel, als ein Sektor entwickelt, mit der Öffnung des Abzweigkegels, aus der wahren 3D-Kurve in der Abwicklung markiert.</span>
+   </a>
+   <a class="com-card" href="/de/kegel-auf-schraegkegel/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-oblique-cone-horizontal-branch.webp?v=3" alt="Abzweigkegel auf einem Schrägkegel — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Abzweigkegel auf einem Schrägkegel — waagerecht</span>
+    <span class="cat-words">Abzweigkegel als Sektor entwickelt — der Endbogen innen, die Linie, wo er auf den schiefen Kegel trifft, außen.</span>
+   </a>
+   <a class="com-card" href="/cone-to-oblique-cone/?variant=cone-to-oblique-cone-horizontal-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-oblique-cone-horizontal-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, Öffnung für Abzweigkegel — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, Öffnung für Abzweigkegel — waagerecht</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der Öffnung des Abzweigkegels, aus der wahren 3D-Kurve markiert.</span>
+   </a>
+   <a class="com-card" href="/cone-to-oblique-cone/?variant=cone-to-oblique-cone-vertical-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-oblique-cone-vertical-branch.webp?v=3" alt="Abzweigkegel auf einem Schrägkegel — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Abzweigkegel auf einem Schrägkegel — aufrecht</span>
+    <span class="cat-words">Abzweigkegel als Sektor entwickelt — der Endbogen innen, die Linie, wo er auf den schiefen Kegel trifft, außen.</span>
+   </a>
+   <a class="com-card" href="/cone-to-oblique-cone/?variant=cone-to-oblique-cone-vertical-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-oblique-cone-vertical-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, Öffnung für Abzweigkegel — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, Öffnung für Abzweigkegel — aufrecht</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der Öffnung des Abzweigkegels, aus der wahren 3D-Kurve markiert.</span>
+   </a>
+   <a class="com-card" href="/cone-to-oblique-cone/?variant=cone-to-oblique-cone-angle-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-oblique-cone-angle-branch.webp?v=3" alt="Abzweigkegel auf einem Schrägkegel — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Abzweigkegel auf einem Schrägkegel — abgewinkelt</span>
+    <span class="cat-words">Abzweigkegel als Sektor entwickelt — der Endbogen innen, die Linie, wo er auf den schiefen Kegel trifft, außen.</span>
+   </a>
+   <a class="com-card" href="/cone-to-oblique-cone/?variant=cone-to-oblique-cone-angle-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-oblique-cone-angle-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, Öffnung für Abzweigkegel — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, Öffnung für Abzweigkegel — abgewinkelt</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der Öffnung des Abzweigkegels, aus der wahren 3D-Kurve markiert.</span>
+   </a>
+   <a class="com-card" href="/de/kegel-auf-rohr/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-pipe-90-branch.webp?v=3" alt="Kegelabzweig auf einem Rohr — 90° — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Kegelabzweig auf einem Rohr — 90°</span>
+    <span class="cat-words">Abzweigkegel als Sektor entwickelt — der Bogen des kleinen Endes innen, die Linie, wo er auf das Rohr trifft, außen.</span>
+   </a>
+   <a class="com-card" href="/cone-to-pipe/?variant=cone-to-pipe-90-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-pipe-90-trunk.webp?v=3" alt="Hauptrohr, Kegelöffnung — 90° — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptrohr, Kegelöffnung — 90°</span>
+    <span class="cat-words">Das Hauptrohr, flach abgerollt, mit der Öffnung des Abzweigkegels, aus der wahren 3D-Kurve markiert.</span>
+   </a>
+   <a class="com-card" href="/cone-to-pipe/?variant=cone-to-pipe-angle-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-pipe-angle-branch.webp?v=3" alt="Kegelabzweig auf einem Rohr — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Kegelabzweig auf einem Rohr — abgewinkelt</span>
+    <span class="cat-words">Abzweigkegel als Sektor entwickelt — der Bogen des kleinen Endes innen, die Linie, wo er auf das Rohr trifft, außen.</span>
+   </a>
+   <a class="com-card" href="/cone-to-pipe/?variant=cone-to-pipe-angle-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-to-pipe-angle-trunk.webp?v=3" alt="Hauptrohr, Kegelöffnung — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptrohr, Kegelöffnung — abgewinkelt</span>
+    <span class="cat-words">Das Hauptrohr, flach abgerollt, mit der Öffnung des Abzweigkegels, aus der wahren 3D-Kurve markiert.</span>
+   </a>
+   <a class="com-card" href="/de/rechteck-auf-rohr/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-pipe-90-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Rohr — 90° — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Rohr — 90°</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf das Rohr trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-pipe/?variant=rectangle-to-pipe-90-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-pipe-90-trunk.webp?v=3" alt="Hauptrohr, rechteckige Öffnung — 90° — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptrohr, rechteckige Öffnung — 90°</span>
+    <span class="cat-words">Das Rohr, flach abgerollt, mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-pipe/?variant=rectangle-to-pipe-angle-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-pipe-angle-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Rohr — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Rohr — abgewinkelt</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf das Rohr trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-pipe/?variant=rectangle-to-pipe-angle-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-pipe-angle-trunk.webp?v=3" alt="Hauptrohr, rechteckige Öffnung — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptrohr, rechteckige Öffnung — abgewinkelt</span>
+    <span class="cat-words">Das Rohr, flach abgerollt, mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-pipe/?variant=rectangle-to-pipe-tangent-90-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-pipe-tangent-90-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Rohr — tangential, 90° — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Rohr — tangential, 90°</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf das Rohr trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-pipe/?variant=rectangle-to-pipe-tangent-90-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-pipe-tangent-90-trunk.webp?v=3" alt="Hauptrohr, rechteckige Öffnung — tangential, 90° — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptrohr, rechteckige Öffnung — tangential, 90°</span>
+    <span class="cat-words">Das Rohr, flach abgerollt, mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-pipe/?variant=rectangle-to-pipe-tangent-angle-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-pipe-tangent-angle-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Rohr — tangential, abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Rohr — tangential, abgewinkelt</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf das Rohr trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-pipe/?variant=rectangle-to-pipe-tangent-angle-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-pipe-tangent-angle-trunk.webp?v=3" alt="Hauptrohr, rechteckige Öffnung — tangential, abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptrohr, rechteckige Öffnung — tangential, abgewinkelt</span>
+    <span class="cat-words">Das Rohr, flach abgerollt, mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/de/rechteck-auf-kegel/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-cone-horizontal-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Kegel — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Kegel — waagerecht</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf den Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-cone/?variant=rectangle-to-cone-horizontal-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-cone-horizontal-trunk.webp?v=3" alt="Hauptkegel, rechteckige Öffnung — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptkegel, rechteckige Öffnung — waagerecht</span>
+    <span class="cat-words">Der Kegel, flach entwickelt, mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-cone/?variant=rectangle-to-cone-vertical-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-cone-vertical-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Kegel — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Kegel — aufrecht</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf den Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-cone/?variant=rectangle-to-cone-vertical-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-cone-vertical-trunk.webp?v=3" alt="Hauptkegel, rechteckige Öffnung — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptkegel, rechteckige Öffnung — aufrecht</span>
+    <span class="cat-words">Der Kegel, flach entwickelt, mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-cone/?variant=rectangle-to-cone-angle-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-cone-angle-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Kegel — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Kegel — abgewinkelt</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf den Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-cone/?variant=rectangle-to-cone-angle-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-cone-angle-trunk.webp?v=3" alt="Hauptkegel, rechteckige Öffnung — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Hauptkegel, rechteckige Öffnung — abgewinkelt</span>
+    <span class="cat-words">Der Kegel, flach entwickelt, mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/de/rechteck-auf-schraegkegel/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-oblique-cone-horizontal-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Schrägkegel — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Schrägkegel — waagerecht</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf den schiefen Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-oblique-cone/?variant=rectangle-to-oblique-cone-horizontal-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-oblique-cone-horizontal-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, rechteckige Öffnung — waagerecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, rechteckige Öffnung — waagerecht</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-oblique-cone/?variant=rectangle-to-oblique-cone-vertical-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-oblique-cone-vertical-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Schrägkegel — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Schrägkegel — aufrecht</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf den schiefen Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-oblique-cone/?variant=rectangle-to-oblique-cone-vertical-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-oblique-cone-vertical-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, rechteckige Öffnung — aufrecht — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, rechteckige Öffnung — aufrecht</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-oblique-cone/?variant=rectangle-to-oblique-cone-angle-branch">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-oblique-cone-angle-branch.webp?v=3" alt="Rechteckiger Abzweig auf einem Schrägkegel — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rechteckiger Abzweig auf einem Schrägkegel — abgewinkelt</span>
+    <span class="cat-words">Der Kanal, flach abgewickelt — die gerade Kante ist sein freies Ende, die Kurve ist die Linie, wo er auf den schiefen Kegel trifft.</span>
+   </a>
+   <a class="com-card" href="/rectangle-to-oblique-cone/?variant=rectangle-to-oblique-cone-angle-trunk">
+    <img width="480" height="348" class="cat-render" src="/assets/part/rectangle-to-oblique-cone-angle-trunk.webp?v=3" alt="Schrägkegel-Hauptteil, rechteckige Öffnung — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Schrägkegel-Hauptteil, rechteckige Öffnung — abgewinkelt</span>
+    <span class="cat-words">Der schiefe Kegel, flach entwickelt — die wahre Entwicklung, kein Sektor — mit der darin ausgeschnittenen Kanalöffnung.</span>
+   </a>
+   <a class="com-card" href="/de/rohr-auf-bogen/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-bend-concentric.webp?v=3" alt="Rohr in einen Bogen — auf dem Bogen zentriert — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohr in einen Bogen — auf dem Bogen zentriert</span>
+    <span class="cat-words">Das Rohr, flach abgewickelt — die gerade Kante ist sein gerades Ende, die Kurve ist die Linie, wo es auf den Bogen trifft.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-bend/?variant=pipe-to-bend-offset">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-bend-offset.webp?v=3" alt="Rohr in einen Bogen — versetzt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohr in einen Bogen — versetzt</span>
+    <span class="cat-words">Das Rohr flach gewickelt, mit dem um E angehobenen und um Z zur Seite bewegten Rohr — die Kurve ist die Linie, wo es den Bogen trifft.</span>
+   </a>
+   <a class="com-card" href="/pipe-to-bend/?variant=pipe-to-bend-angled">
+    <img width="480" height="348" class="cat-render" src="/assets/part/pipe-to-bend-angled.webp?v=3" alt="Rohr in einen Bogen — abgewinkelt — Abwicklung berechnen, 3D-Ansicht" width="640" height="640" loading="lazy">
+    <span class="cat-name">Rohr in einen Bogen — abgewinkelt</span>
+    <span class="cat-words">Das Rohr flach gewickelt für ein Rohr, das den Bogen im Winkel A kreuzt — die Kurve ist die Linie, wo es den Bogen trifft.</span>
+   </a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <div class="seo-close" style="max-width:860px;color:var(--dim);line-height:1.55">
+  <h2 style="font-size:18px;color:var(--text)">Über Abwicklungen für Abzweige und T-Stücke</h2>
+  <p>Eine Abzweig-Abwicklung ist die Form, auf die das Abzweigrohr geschnitten wird, damit es auf dem Hauptrohr sitzt; die Abwicklung des Hauptrohrs ist die Öffnung, die es hinterlässt. Jede Familie hier liefert beides, in wahrer Größe aus der exakten Durchdringung der beiden Flächen gezeichnet, mit der von Ihnen gewählten Maßbasis, Verbindung und Überlappung. Aus denselben Abwicklungen wird auch ein Ummantelungsblech über einem T-Stück geschnitten.</p>
+  <h3 style="font-size:15px;color:var(--text)">Häufige Fragen</h3>
+  <p><b>Bekomme ich den Abzweig und das Hauptrohr?</b> Ja. Jeder Auftrag öffnet sich als Abzweigstück und Hauptstück, damit Sie den Abzweig und die Öffnung schneiden können, in die er passt.</p>
+   <p><b>Kann ich Abzweigwinkel und Versatz einstellen?</b> Abgewinkelte, senkrechte und waagerechte Abzweige sind separate Formen, jede mit ihren eigenen Versätzen, damit Sie den Auftrag so eingeben, wie er am Rohr sitzt.</p>
+   <p><b>Kann ich damit ein T-Stück ummanteln?</b> Ja. Schalten Sie das Werkzeug auf Ummantelung und geben Sie die Maße des blanken Teils und die Dämmdicke ein: Die Abwicklung ist der Mantel, der darüber kommt.</p>
+ </div>
+</div></section>
+</main>
+
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+
+<script>
+/* Old tool links keep working: #tool=<slug> lands on the shape's own page
+   (the /app/ monolith was retired when the pour completed). */
+var JSM_PUBLIC_PATHS = { "cylinder": "zylinder/gerader-zylinder", "cylinder-top-angle": "zylinder/gerader-zylinder", "cylinder-top-angle-side": "zylinder/gerader-zylinder", "cylinder-angled-top": "zylinder/gerader-zylinder", "cylinder-cut-both-ends": "zylinder/gerader-zylinder", "cylinder-ridge-top": "zylinder/gerader-zylinder", "cylinder-ridge-top-offset": "zylinder/gerader-zylinder", "cylinder-round-top": "zylinder/gerader-zylinder", "oblique-cylinder": "zylinder/schraeger-zylinder", "oblique-cylinder-angle": "zylinder/schraeger-zylinder", "oval-cylinder": "zylinder/ovaler-zylinder", "oval-cylinder-top-cut": "zylinder/ovaler-zylinder", "oval-cylinder-top-cut-along": "zylinder/ovaler-zylinder", "oval-cylinder-top-base-cut": "zylinder/ovaler-zylinder", "oval-cylinder-top-base-cut-along": "zylinder/ovaler-zylinder", "oval-cylinder-top-base-cut-turned": "zylinder/ovaler-zylinder", "pipe-cut-by-plane": "zylinder/rohr-von-ebene-geschnitten", "pipe-cut-by-plane-angle": "zylinder/rohr-von-ebene-geschnitten", "plate-cut-by-pipe": "zylinder/rohr-von-ebene-geschnitten", "plate-cut-by-pipe-angle": "zylinder/rohr-von-ebene-geschnitten", "two-pipes-cut-by-plate": "zylinder/rohr-von-ebene-geschnitten", "two-pipes-cut-by-plate-angle": "zylinder/rohr-von-ebene-geschnitten", "segmented-bend-90": "segmentbogen/segmentbogen-rund", "segmented-bend-angle": "segmentbogen/segmentbogen-rund", "segmented-bend-extended": "segmentbogen/segmentbogen-rund", "segmented-bend-oval-90": "segmentbogen/segmentbogen-oval", "segmented-bend-oval-angle": "segmentbogen/segmentbogen-oval", "segmented-bend-oval-extended": "segmentbogen/segmentbogen-oval", "segmented-bend-tapered-90": "segmentbogen/segmentbogen-konisch", "segmented-bend-tapered-angle": "segmentbogen/segmentbogen-konisch", "segmented-bend-oval-opposite-90": "segmentbogen/segmentbogen-oval-seitlich", "segmented-bend-oval-opposite-angle": "segmentbogen/segmentbogen-oval-seitlich", "segmented-bend-oval-opposite-extended": "segmentbogen/segmentbogen-oval-seitlich", "pyramid": "trichter-und-rutschen/pyramidentrichter", "pyramid-frustum": "trichter-und-rutschen/pyramidentrichter", "pyramid-frustum-apex-height": "trichter-und-rutschen/pyramidentrichter", "pyramid-top-cut": "trichter-und-rutschen/pyramidentrichter", "rectangular-tube": "trichter-und-rutschen/rechteckiger-kasten", "rectangular-tube-top-cut": "trichter-und-rutschen/rechteckiger-kasten", "rectangular-tube-top-base-cut": "trichter-und-rutschen/rechteckiger-kasten", "rectangular-duct-straight": "luftkanaele/gerader-kanal", "rectangular-duct-reducer": "luftkanaele/kanalreduzierung", "rectangular-duct-reducer-straight-side": "luftkanaele/kanalreduzierung", "rectangular-duct-reducer-offset": "luftkanaele/kanalreduzierung", "rectangular-duct-elbow": "luftkanaele/kanalbogen", "rectangular-duct-bend": "luftkanaele/kanalbogen", "rectangular-duct-elbow-square-heel": "luftkanaele/kanalbogen", "rectangular-duct-bend-reducing": "luftkanaele/kanalbogen", "rectangular-duct-offset": "luftkanaele/kanalversatz", "rectangular-duct-offset-radius": "luftkanaele/kanalversatz", "rectangular-duct-branch": "luftkanaele/kanalabzweig", "rectangular-duct-branch-radius": "luftkanaele/kanalabzweig", "rectangular-duct-branch-angle": "luftkanaele/kanalabzweig", "rectangular-duct-branch-angle-radius": "luftkanaele/kanalabzweig", "rectangular-duct-y": "luftkanaele/kanal-y-stueck", "rectangular-duct-y-180": "luftkanaele/kanal-y-stueck", "rectangular-duct-y-asymmetric": "luftkanaele/kanal-y-stueck", "rectangular-duct-splitter": "luftkanaele/kanalverteiler", "rectangular-duct-takeoff": "luftkanaele/kanalabgang", "plenum-box-side-spigot": "luftkanaele/plenumkasten", "plenum-box-top-spigot": "luftkanaele/plenumkasten", "prism": "trichter-und-rutschen/prismenrutsche", "prism-top-cut": "trichter-und-rutschen/prismenrutsche", "prism-top-base-cut": "trichter-und-rutschen/prismenrutsche", "pipe-to-pipe-two-branches": "rohr-auf-rohr/pipe-to-pipe-two-branches", "pipe-to-pipe-two-branches-angled": "rohr-auf-rohr/pipe-to-pipe-two-branches-angled", "pipe-to-pipe-two-branches-along": "rohr-auf-rohr/pipe-to-pipe-two-branches-along", "pipe-to-pipe-four-branches": "rohr-auf-rohr/pipe-to-pipe-four-branches", "pipe-to-cone-horizontal-branch":"rohr-auf-kegel/pipe-to-cone-horizontal-branch", "pipe-to-cone-horizontal-trunk":"rohr-auf-kegel/pipe-to-cone-horizontal-trunk", "pipe-to-cone-vertical-branch":"rohr-auf-kegel/pipe-to-cone-vertical-branch", "pipe-to-cone-vertical-trunk":"rohr-auf-kegel/pipe-to-cone-vertical-trunk", "breeches-4-pipes":"hosenstuecke/hosenstueck-vier-gleiche-rohre", "breeches-5-pipes":"hosenstuecke/hosenstueck-fuenf-gleiche-rohre", "pipe-to-pipe-double-y":"hosenstuecke/hosenstueck-drei-gleiche-rohre", "pipe-to-pipe-reducing-y":"hosenstuecke/reduzier-hosenstueck-schraege-oberteile", "pipe-to-pipe-reducing-double-y":"hosenstuecke/reduzier-hosenstueck-symmetrische-abzweige", "reducing-breech-parallel-top":"hosenstuecke/reduzier-hosenstueck-parallele-oberteile", "reducing-breech-3-equal":"hosenstuecke/reduzier-hosenstueck-gleiche-abzweige", "reducing-breech-3-unequal":"hosenstuecke/reduzier-hosenstueck-ungleiche-abzweige", "concentric-reducer":"kegel-und-reduzierungen/konzentrische-reduzierung", "eccentric-reducer":"kegel-und-reduzierungen/exzentrische-reduzierung", "cone-cut-top":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "cone-cut-top-base":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "cone-cut-two-planes":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "cone-cut-base-two-planes":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "cone-cut-base":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "oblique-cone-upright":"kegel-und-reduzierungen/schraegkegel", "oblique-cone-offset":"kegel-und-reduzierungen/schraegkegel", "oblique-cone-offset-xy":"kegel-und-reduzierungen/schraegkegel", "oblique-cone-levels":"kegel-und-reduzierungen/schraegkegel", "cone":"kegel-und-reduzierungen/kegelstumpf", "cone-full":"kegel-und-reduzierungen/kegelstumpf", "cone-apex-height":"kegel-und-reduzierungen/kegelstumpf", "cone-angle":"kegel-und-reduzierungen/kegelstumpf", "cone-levels":"kegel-und-reduzierungen/kegelstumpf", "rectangle-to-rectangle-centred":"uebergaenge/uebergang-rechteck-rechteck", "rectangle-to-rectangle-offset":"uebergaenge/uebergang-rechteck-rechteck", "rectangle-to-rectangle-angled-top":"uebergaenge/uebergang-rechteck-rechteck", "rectangle-to-rectangle-angled-top-base":"uebergaenge/uebergang-rechteck-rechteck", "rectangle-to-round-centred":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-square-base":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-offset":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-angled-top":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-angled-base":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-one-angled-side":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-two-angled-sides":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-in-levels":"uebergaenge/uebergang-eckig-auf-rund", "saddle":"rohr-auf-rohr/schraeger-rohrsattel", "pipe-branch-tee":"rohr-auf-rohr/pipe-to-pipe-90-branch", "pipe-tee-header":"rohr-auf-rohr/pipe-to-pipe-90-trunk",  "pipe-sizes":"rohrgroessen", "multi-bend":"blech-mit-mehreren-biegungen", "vessel-end-cap-hemispherical":"gewoelbte-boeden/halbkugel-boden", "vessel-end-cap-elliptical":"gewoelbte-boeden/elliptischer-boden", "vessel-end-cap-torispherical":"gewoelbte-boeden/kloepperboden", "press-profile-l":"gekantete-profile/winkelprofil", "press-profile-u":"gekantete-profile/u-profil", "press-profile-z":"gekantete-profile/z-profil", "press-profile-step":"gekantete-profile/stufenprofil", "press-profile-hat":"gekantete-profile/hutprofil", "press-profile-c":"gekantete-profile/c-profil", "rain-head-conical":"kegel-und-reduzierungen/konischer-regenkasten", "post-cap":"regenkaesten-und-kappen/pfostenkappe", "tapered-rain-head":"regenkaesten-und-kappen/konischer-regenkasten", "hopper-head":"regenkaesten-und-kappen/trichterkopf", "round-rain-head":"regenkaesten-und-kappen/runder-regenkasten", "roof-flashing":"regenkaesten-und-kappen/dachverwahrung", "helix-tapered":"wendeln-und-schnecken/konischer-schneckenfluegel", "cone-to-cone-horizontal-branch":"kegel-auf-kegel/cone-to-cone-horizontal-branch", "cone-to-cone-horizontal-trunk":"kegel-auf-kegel/cone-to-cone-horizontal-trunk", "cone-to-cone-vertical-branch":"kegel-auf-kegel/cone-to-cone-vertical-branch", "cone-to-cone-vertical-trunk":"kegel-auf-kegel/cone-to-cone-vertical-trunk", "cone-to-cone-angle-branch":"kegel-auf-kegel/cone-to-cone-angle-branch", "cone-to-cone-angle-trunk":"kegel-auf-kegel/cone-to-cone-angle-trunk", "cone-to-pipe-90-branch":"kegel-auf-rohr/cone-to-pipe-90-branch", "cone-to-pipe-90-trunk":"kegel-auf-rohr/cone-to-pipe-90-trunk", "cone-to-pipe-angle-branch":"kegel-auf-rohr/cone-to-pipe-angle-branch", "cone-to-pipe-angle-trunk":"kegel-auf-rohr/cone-to-pipe-angle-trunk","pipe-to-oblique-cone-horizontal-branch":"rohr-auf-schraegkegel/pipe-to-oblique-cone-horizontal-branch","pipe-to-oblique-cone-horizontal-trunk":"rohr-auf-schraegkegel/pipe-to-oblique-cone-horizontal-trunk","pipe-to-oblique-cone-vertical-branch":"rohr-auf-schraegkegel/pipe-to-oblique-cone-vertical-branch","pipe-to-oblique-cone-vertical-trunk":"rohr-auf-schraegkegel/pipe-to-oblique-cone-vertical-trunk","pipe-to-oblique-cone-angle-branch":"rohr-auf-schraegkegel/pipe-to-oblique-cone-angle-branch","pipe-to-oblique-cone-angle-trunk":"rohr-auf-schraegkegel/pipe-to-oblique-cone-angle-trunk","cone-to-oblique-cone-horizontal-branch":"kegel-auf-schraegkegel/cone-to-oblique-cone-horizontal-branch","cone-to-oblique-cone-horizontal-trunk":"kegel-auf-schraegkegel/cone-to-oblique-cone-horizontal-trunk","cone-to-oblique-cone-vertical-branch":"kegel-auf-schraegkegel/cone-to-oblique-cone-vertical-branch","cone-to-oblique-cone-vertical-trunk":"kegel-auf-schraegkegel/cone-to-oblique-cone-vertical-trunk","cone-to-oblique-cone-angle-branch":"kegel-auf-schraegkegel/cone-to-oblique-cone-angle-branch","cone-to-oblique-cone-angle-trunk":"kegel-auf-schraegkegel/cone-to-oblique-cone-angle-trunk","rectangle-to-pipe-90-branch":"rechteck-auf-rohr/rectangle-to-pipe-90-branch","rectangle-to-pipe-90-trunk":"rechteck-auf-rohr/rectangle-to-pipe-90-trunk","rectangle-to-pipe-angle-branch":"rechteck-auf-rohr/rectangle-to-pipe-angle-branch","rectangle-to-pipe-angle-trunk":"rechteck-auf-rohr/rectangle-to-pipe-angle-trunk","rectangle-to-pipe-tangent-90-branch":"rechteck-auf-rohr/rectangle-to-pipe-tangent-90-branch","rectangle-to-pipe-tangent-90-trunk":"rechteck-auf-rohr/rectangle-to-pipe-tangent-90-trunk","rectangle-to-pipe-tangent-angle-branch":"rechteck-auf-rohr/rectangle-to-pipe-tangent-angle-branch","rectangle-to-pipe-tangent-angle-trunk":"rechteck-auf-rohr/rectangle-to-pipe-tangent-angle-trunk","rectangle-to-cone-horizontal-branch":"rechteck-auf-kegel/rectangle-to-cone-horizontal-branch","rectangle-to-cone-horizontal-trunk":"rechteck-auf-kegel/rectangle-to-cone-horizontal-trunk","rectangle-to-cone-vertical-branch":"rechteck-auf-kegel/rectangle-to-cone-vertical-branch","rectangle-to-cone-vertical-trunk":"rechteck-auf-kegel/rectangle-to-cone-vertical-trunk","rectangle-to-cone-angle-branch":"rechteck-auf-kegel/rectangle-to-cone-angle-branch","rectangle-to-cone-angle-trunk":"rechteck-auf-kegel/rectangle-to-cone-angle-trunk","rectangle-to-oblique-cone-horizontal-branch":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-horizontal-branch","rectangle-to-oblique-cone-horizontal-trunk":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-horizontal-trunk","rectangle-to-oblique-cone-vertical-branch":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-vertical-branch","rectangle-to-oblique-cone-vertical-trunk":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-vertical-trunk","rectangle-to-oblique-cone-angle-branch":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-angle-branch","rectangle-to-oblique-cone-angle-trunk":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-angle-trunk","pipe-to-bend-concentric":"rohr-auf-bogen/pipe-to-bend-concentric","pipe-to-bend-offset":"rohr-auf-bogen/pipe-to-bend-offset","pipe-to-bend-angled":"rohr-auf-bogen/pipe-to-bend-angled", "round-to-round-angled-top":"uebergaenge/uebergang-rund-rund", "round-to-round-axis-angled":"uebergaenge/uebergang-rund-rund", "round-to-round-top-90":"uebergaenge/uebergang-rund-rund", "oval-to-round-centred":"uebergaenge/uebergang-oval-rund", "oval-to-round-offset":"uebergaenge/uebergang-oval-rund", "oval-to-round-angled-top":"uebergaenge/uebergang-oval-rund", "oval-to-oval-centred":"uebergaenge/uebergang-oval-oval", "oval-to-oval-offset":"uebergaenge/uebergang-oval-oval", "oval-to-oval-angled-top":"uebergaenge/uebergang-oval-oval", "oval-to-rectangle-centred":"uebergaenge/uebergang-oval-rechteck", "oval-to-rectangle-offset":"uebergaenge/uebergang-oval-rechteck", "oval-to-rectangle-angled-top":"uebergaenge/uebergang-oval-rechteck", "ellipse-to-round-centred":"uebergaenge/uebergang-ellipse-rund", "ellipse-to-round-offset":"uebergaenge/uebergang-ellipse-rund", "ellipse-to-round-angled-top":"uebergaenge/uebergang-ellipse-rund", "ellipse-to-ellipse-centred":"uebergaenge/uebergang-ellipse-ellipse", "ellipse-to-ellipse-offset":"uebergaenge/uebergang-ellipse-ellipse", "ellipse-to-ellipse-angled-top":"uebergaenge/uebergang-ellipse-ellipse", "ellipse-to-rectangle-centred":"uebergaenge/uebergang-ellipse-rechteck", "ellipse-to-rectangle-offset":"uebergaenge/uebergang-ellipse-rechteck", "ellipse-to-rectangle-angled-top":"uebergaenge/uebergang-ellipse-rechteck", "hexagon-to-round-centred":"uebergaenge/uebergang-sechseck-rund", "hexagon-to-round-offset":"uebergaenge/uebergang-sechseck-rund", "octagon-to-round-centred":"uebergaenge/uebergang-achteck-rund", "octagon-to-round-offset":"uebergaenge/uebergang-achteck-rund", "register-boot-straight":"uebergaenge/registerstutzen", "register-boot-offset":"uebergaenge/registerstutzen", "register-boot-end":"uebergaenge/registerstutzen", "register-boot-side":"uebergaenge/registerstutzen" };
+if (/^#tool=[a-z0-9-]+$/.test(location.hash)) { var _tp = JSM_PUBLIC_PATHS[location.hash.slice(6)]; if (_tp) location.replace("/" + _tp + "/" + location.search); }
+
+/* ---- LINKS: real URLs, verified against the live catalogue ----
+   The tool app lives under /app/; this landing page is the root. */
+const LINKS = {
+  bends: "https://jsm-metalworks.com/de/segmentbogen/segmentbogen-rund/",
+  reducers: "https://jsm-metalworks.com/de/kegel-und-reduzierungen/konzentrische-reduzierung/",
+  transitions: "https://jsm-metalworks.com/de/uebergaenge/uebergang-eckig-auf-rund/",
+  branches: "https://jsm-metalworks.com/de/rohr-auf-rohr/",
+  caps: "https://jsm-metalworks.com/de/gewoelbte-boeden/halbkugel-boden/",
+  pipedata: "https://jsm-metalworks.com/de/rohrgroessen/",
+  sheet: "https://jsm-metalworks.com/de/blech-mit-mehreren-biegungen/"
+};
+document.querySelectorAll("[data-link]").forEach(a=>{a.href=LINKS[a.dataset.link]||(a.dataset.link==="kofi"?"#":"https://jsm-metalworks.com/");});
+
+/* Review helper: open with ?h=2 or ?h=3 to compare headlines */
+const HEADLINES={"2":"Key in the sizes. Cut the pattern.","3":"From D, R and A to a 1:1 template."};
+const h=new URLSearchParams(location.search).get("h");
+if(HEADLINES[h]) document.getElementById("headline").textContent=HEADLINES[h];
+
+/* Tools dropdown */
+const btn=document.getElementById("toolsBtn"), menu=document.getElementById("toolsMenu");
+const setMenu=o=>{menu.hidden=!o;btn.setAttribute("aria-expanded",o)};
+btn.addEventListener("click",()=>setMenu(menu.hidden));
+document.addEventListener("click",e=>{if(!e.target.closest(".drop")||e.target.closest(".menu a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){setMenu(false);btn.focus()}});
+
+/* ---- THEME (pt-theme-v1, landing only; the app has its own key, pt-theme-app-v1) ---- */
+var THEME_KEY="pt-theme-v1";
+var themeMeta=document.querySelector('meta[name="color-scheme"]');
+function migrateTheme(t){if(t==="black"||t==="system")return "dark";if(t==="light"||t==="dark"||t==="auto")return t;return "dark";}
+function readTheme(){try{return migrateTheme(window.localStorage.getItem(THEME_KEY));}catch(e){}return "dark";}
+function applyTheme(choice){choice=migrateTheme(choice);var shown=choice==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):choice;document.documentElement.setAttribute("data-theme",shown);if(themeMeta)themeMeta.setAttribute("content",shown);try{window.localStorage.setItem(THEME_KEY,choice);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");}
+document.getElementById("themeBtn").addEventListener("click",toggleTheme);
+applyTheme(readTheme());
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").addEventListener)matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){if(readTheme()==="auto")applyTheme("auto")});
+/* ---- /THEME ---- */
+
+/* ---- MOBILE MENU (floating bottom-right hamburger, ≤1000px) ---- */
+var fab=document.getElementById("navFab"), mMenu=document.getElementById("mobileMenu");
+function setMobileMenu(o){mMenu.hidden=!o;fab.setAttribute("aria-expanded",String(o));}
+fab.addEventListener("click",function(){setMobileMenu(mMenu.hidden);});
+mMenu.addEventListener("click",function(e){if(e.target.closest("a"))setMobileMenu(false);});
+document.addEventListener("click",function(e){if(!mMenu.hidden&&!e.target.closest("#navFab,#mobileMenu"))setMobileMenu(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mMenu.hidden){setMobileMenu(false);fab.focus();}});
+window.addEventListener("resize",function(){if(window.innerWidth>1000&&!mMenu.hidden)setMobileMenu(false);});
+/* ---- /MOBILE MENU ---- */
+
+</script>
+<!-- SHELL PREFETCH (2026-12-11): idle cache warm-up for the shared shell; URLs generated by apply-shell-prefetch.py from the tool pages' own script tags — do not hand-edit. -->
+<script>
+(function(){
+  var URLS = ["/assets/shell-layer.js?v=115", "/footer.js?v=31"];
+  function warm(){
+    for (var i = 0; i < URLS.length; i++){
+      try { fetch(URLS[i], { credentials: "same-origin" }).catch(function(){}); } catch (e) {}
+    }
+  }
+  function arm(){
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 });
+    else setTimeout(warm, 1200);
+  }
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm);
+})();
+</script>
+<!-- /SHELL PREFETCH -->
+</body>
+</html>

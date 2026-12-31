@@ -1,0 +1,10 @@
+{
+	"appId": "com.jsm.metalworks",
+	"appName": "Metalworks",
+	"webDir": "www",
+	"packageClassList": [
+		"FilesystemPlugin",
+		"SharePlugin",
+		"JSMTipsPlugin"
+	]
+}

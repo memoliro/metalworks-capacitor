@@ -1,0 +1,15 @@
+{
+  "name": "jsm-metalworks-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JSM Metalworks \u2014 Capacitor wrapper for jsm-metalworks.com (App Store + Play, free).",
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/cli": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/ios": "^8.6.0",
+    "@capacitor/share": "^8.0.3",
+    "@jsm/tipjar": "file:plugins/jsm-tipjar"
+  }
+}

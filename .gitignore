@@ -1,0 +1,3 @@
+node_modules/
+ios-signing/*
+!ios-signing/metalworks-dist.p12

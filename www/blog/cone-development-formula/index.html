@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Cone development formula — the radial line method, worked in full | JSM Metal Works</title>
+<meta name="description" content="The radial line development of a truncated cone: find the apex, the slant height, the two sector radii and the sector angle, with the arc checks — a Ø 500 to Ø 250 reducer, 400 high, worked in full.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/cone-development-formula/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/formule-de-developpement-du-cone/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/kegel-abwicklung-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/formula-del-desarrollo-de-cono/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/koni-acinim-formulu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Cone Development Formula — Radial Line Method">
+<meta property="og:description" content="The radial line development of a truncated cone: the apex, the slant height, the sector radii and angle, and the arc checks — Ø 500 to Ø 250, 400 high, worked in full.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/cone-development-formula/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cone Development Formula — Radial Line Method",
+  "description": "The radial line development of a truncated cone: find the apex, the slant height, the two sector radii and the sector angle, with the arc checks — a Ø 500 to Ø 250 reducer, 400 high, worked in full.",
+  "image": "https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-30",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/cone-development-formula/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">From the bench · 18 December 2026 · 6 min read</p>
+  <h1>Cone Development Formula — Radial Line Method</h1>
+  <p class="lede">Every cone, whole or truncated, develops into a piece of a circle. That is the whole promise of the radial line method: find the apex the cone came from, swing two arcs from it, and the sector between them rolls up into the frustum with no stretching and no forcing. This article works the formula step by step and finishes a reducer in full.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="cone-diagram.png" alt="The calculator's drawing of the worked truncated cone: front view from diameter 500 to diameter 250, 400 mm high, and the plan view with both circles — sheet metal flat pattern" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>The worked job as the calculator itself draws it — front and plan: Ø 500 to Ø 250, 400 mm high. The flat pattern below is the calculator's own sector for the same job.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#frustum">The frustum is part of a full cone</a></li>
+    <li><a href="#formula">The formula, step by step</a></li>
+    <li><a href="#worked">A cone worked in full</a></li>
+    <li><a href="#marking">Marking it out</a></li>
+    <li><a href="#watch">What to watch for</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="frustum">The frustum is part of a full cone</h2>
+  <p>A truncated cone — a frustum — is what remains when the top of a full cone is cut off parallel to its base. Sheet metal work meets it constantly: reducers, hoppers, tapered sleeves, any piece that changes diameter while staying round and straight-sided. The cut removes the point, but it does not remove the geometry. Extend the sloping sides and they still meet at the original apex, at a definite height above the large end.</p>
+  <p>That apex is the key to the development. Every line down the side of a cone passes through it, which is why cone layout is called the <strong>radial line method</strong>: in the flat pattern, all those side lines radiate from the apex point. A point at a fixed distance down the slope stays at a fixed distance from the apex when unrolled, so each circular edge of the cone becomes a circular arc in the pattern, centred on the apex. Cone layout in sheet metal follows it whether the cone is a funnel or a two-metre reducer.</p>
+  <p>A full cone therefore develops as a plain sector — a wedge of a disc. A frustum develops as the same sector with a smaller, similar sector removed from its point: an annular sector, bounded by two arcs and two straight radial edges. Everything in the formula exists to size that one shape.</p>
+
+  <h2 id="formula">The formula, step by step</h2>
+  <p>Take the large diameter as <strong>D1</strong>, the small diameter as <strong>D2</strong>, and the vertical height as <strong>H</strong>. Four steps produce the whole pattern. This is the cone layout formula used in the shop, and it needs nothing beyond a square root.</p>
+  <p><strong>1. Slant height.</strong> The side drops from D1 to D2 over the height H, so its radial inset is (D1 − D2) ÷ 2. The slant height — the true length of the side — is the hypotenuse: s = √(H² + ((D1 − D2) ÷ 2)²). This, not the vertical height, is the length that appears in the pattern.</p>
+  <p><strong>2. Apex height.</strong> By similar triangles, the apex stands at H × D1 ÷ (D1 − D2) above the large end. The same ratio scales every length measured along the slope.</p>
+  <p><strong>3. The two radii.</strong> The pattern's outer radius is the slant distance from the apex to the large end: R = s × D1 ÷ (D1 − D2). The inner radius is the slant distance from the apex to the small end: r = s × D2 ÷ (D1 − D2). As a check, R − r must equal the slant height s — the frustum's side is the part of the full cone's side between the two arcs.</p>
+  <p><strong>4. Sector angle.</strong> The outer arc of the pattern is the large circumference, π × D1, wrapped round a circle of radius R. The sector angle is therefore 360° × D1 ÷ (2 × R) — or, in words, the circumference divided by the radius, converted to degrees. No other angle in the job is the sector angle; in particular it is not the cone's apex angle, and confusing the two is the commonest cone-layout error there is.</p>
+
+  <h2 id="worked">A cone worked in full</h2>
+  <p>The job: a truncated cone from <strong>Ø 500</strong> at the large end to <strong>Ø 250</strong> at the small end, <strong>400 mm</strong> high, in <strong>0.8 mm</strong> sheet with sizes on the <strong>mean surface</strong>. Worked by the formula:</p>
+  <div class="sum">
+    Slant height = √(400² + ((500 − 250) ÷ 2)²) = √(160,000 + 15,625) = <strong>419.1 mm</strong>.<br>
+    Apex height = 400 × 500 ÷ (500 − 250) = <strong>800.0 mm</strong>.<br>
+    Outer radius R = 419.1 × 500 ÷ 250 = <strong>838.2 mm</strong>.<br>
+    Inner radius r = 419.1 × 250 ÷ 250 = <strong>419.1 mm</strong> — and 838.2 − 419.1 = 419.1, the slant height, as it must be.<br>
+    Sector angle = 360 × 500 ÷ (2 × 838.2) = <strong>107.4°</strong>.
+  </div>
+  <p>Set the same job in the <a href="/cones-and-reducers/cone/">cone calculator</a> and it returns exactly these figures, together with the checks that prove the sector before any metal is cut: the outer arc measures <strong>1,570.8 mm = π × 500</strong>, the inner arc <strong>785.4 mm = π × 250</strong>, the half-angle at the apex is 17.4°, and the net lateral area is <strong>0.4937 m²</strong>. The arc checks are the development's own verdict — a sector whose arcs are the two circumferences cannot roll up to anything but the two diameters it was made for.</p>
+  <p>For marking points round the sector, the calculator's ordinate table steps the arcs and the angle together:</p>
+  <table class="mult">
+    <tr><th>Position</th><th>Outer arc</th><th>Inner arc</th><th>Angle</th></tr>
+    <tr><td>0%</td><td>0.0</td><td>0.0</td><td>0.0°</td></tr>
+    <tr><td>25%</td><td>392.7</td><td>196.3</td><td>26.8°</td></tr>
+    <tr><td>50%</td><td>785.4</td><td>392.7</td><td>53.7°</td></tr>
+    <tr><td>75%</td><td>1,178.1</td><td>589.0</td><td>80.5°</td></tr>
+    <tr><td>100%</td><td>1,570.8</td><td>785.4</td><td>107.4°</td></tr>
+  </table>
+  <p>One distinction matters before those net figures become a blank. The calculator run for this job carried its standard <strong>5 mm lap</strong> on all four sides, and lap belongs outside the net sector lines: with the lap included, the blank's bounding size is <strong>1,358.9 × 599.0 mm</strong>, its area <strong>0.5097 m²</strong>, and its cutting length <strong>3,234.3 mm</strong>. Quote the net sector when you are checking geometry; quote the with-lap blank when you are ordering or cutting sheet.</p>
+  <figure>
+    <img src="cone-pattern.png" alt="The calculator's flat pattern for the worked cone: a sector blank 1,358.9 by 599.0 mm with the 5 mm lap drawn dashed round the net sector" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>The calculator's flat pattern for this job, lap included: the blank measures 1,358.9 × 599.0 mm, with the 5 mm lap drawn in as the dashed allowance. Inside the lap sits the net sector worked out above — R 838.2 mm, r 419.1 mm, 107.4° — whose arcs are the two circumferences, 1,570.8 and 785.4 mm.</figcaption>
+  </figure>
+  <p><a class="try" href="/cones-and-reducers/cone/">Open the cone calculator</a></p>
+
+  <h2 id="marking">Marking it out</h2>
+  <p>Strike the apex point and set a trammel to the outer radius, 838.2 mm. Swing the outer arc. Without moving the apex, reset the trammel to the inner radius, 419.1 mm, and swing the inner arc. Draw the two radial edges at the sector angle, 107.4°, and the net body of the frustum is on the sheet.</p>
+  <p>If the angle is awkward to set, work from the arc instead: walk a tape along the outer arc and close the sector when it measures 1,570.8 mm. The calculator's marking notes give both routes and both checks — before cutting, the inner arc must measure 785.4 mm and the radial edges 419.1 mm, the slant height. An error at the apex or in a radius shows up in those measurements while it is still pencil, not after the piece is rolled.</p>
+  <p>On large work the apex may fall off the sheet altogether. The geometry does not care: extend the trammel, work from a batten pinned at the true apex position off the sheet's edge, or lay the sector out from the ordinate table. What cannot be done is to move the apex for convenience — every arc and radial line in the pattern is measured from that one point.</p>
+
+  <h2 id="watch">What to watch for</h2>
+  <ul>
+    <li><strong>Using the vertical height as the slant height.</strong> On this job that is 400 in place of 419.1 — every radius shrinks in proportion, and the rolled piece comes out small at both ends. The side of the cone is the hypotenuse, always.</li>
+    <li><strong>Confusing the sector angle with the cone angle.</strong> The cone's half-angle here is 17.4°; the sector angle is 107.4°. Lay out 17.4° of sector and you have made a narrow wedge that rolls into a spike, not a reducer.</li>
+    <li><strong>Treating a frustum as a plain sector.</strong> Forget the inner arc and the blank includes the missing top of the cone — 419.1 mm of extra radius all round. A truncated cone's pattern is a sector with the middle taken out.</li>
+    <li><strong>Counting the lap twice — or not at all.</strong> The net sector is the finished surface. Lap is added outside its lines, once, where the joint needs it. The worked job's 5 mm lap is the difference between the 0.4937 m² net area and the 0.5097 m² blank.</li>
+    <li><strong>Mixing inside, outside and mean diameters.</strong> The formula scales everything from the two diameters, so a basis error scales too. This example is on the mean surface throughout; pick one basis for the job and keep it.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>What changes for a full cone with no truncation?</h3>
+    <p>The small diameter becomes zero, the inner radius becomes zero, and the pattern is a plain sector: radius equal to the full slant height, angle 360° × D ÷ (2 × slant height). It is the same formula with the inner arc shrunk to the apex point.</p>
+    <h3>Is a concentric reducer developed the same way?</h3>
+    <p>Yes — a concentric reducer is a frustum: two round ends on one centreline, joined by a straight taper. The radial line method is its development, and the same calculator family covers it. An eccentric reducer, whose ends are offset, is a different surface and a different layout.</p>
+    <h3>Why must the outer arc equal the circumference exactly?</h3>
+    <p>Because rolling neither stretches nor compresses the edge. The large end of the finished cone is a circle of Ø 500, whose edge measures π × 500 = 1,570.8 mm. The flat arc that becomes it must measure the same, or the rolled piece cannot close on Ø 500.</p>
+    <h3>How big can a cone be before the apex method stops working?</h3>
+    <p>The geometry has no size limit; the bench does. When the apex falls beyond the sheet or the trammel's reach, lay the sector out from calculated ordinates instead of swinging it, and keep the arc checks — they do not depend on how the lines were drawn.</p>
+  </div>
+
+  <p class="updated">Published 18 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/cones-and-reducers/cone/">The cone calculator</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

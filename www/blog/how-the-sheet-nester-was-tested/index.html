@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>How the true-shape nester was tested: 1,276 placements, zero overlaps | JSM Metal Works</title>
+<meta name="description" content="What was checked before the free true-shape nester went public: 1,276 audited placements with zero overlaps, zero gap breaks and zero parts off the sheet, the test cases and what each one probed, and the two layouts the tests led to improving.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/wie-die-freiform-schachtelung-getestet-wurde/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/como-se-probo-el-anidado-de-formas-reales/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="How the true-shape nester was tested: 1,276 placements, zero overlaps">
+<meta property="og:description" content="What was checked before the free true-shape nester went public: 1,276 audited placements with zero overlaps, zero gap breaks and zero parts off the sheet, the test cases and what each one probed, and the two layouts the tests led to improving.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How the true-shape nester was tested: 1,276 placements, zero overlaps",
+  "description": "What was checked before the free true-shape nester went public: 1,276 audited placements with zero overlaps, zero gap breaks and zero parts off the sheet, the test cases and what each one probed, and the two layouts the tests led to improving.",
+  "image": "https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">From the tests · 23 December 2026 · 4 min read</p>
+  <h1>How the true-shape nester was tested: 1,276 placements, zero overlaps</h1>
+  <p class="lede">A nesting plan is only useful if you can cut from it without checking every part by hand. So before the free <a href="/nesting/shapes/">true-shape nester</a> went public, it was put through stress tests run separately from the code that makes the plans, with every placement audited. Here is what was checked, what came out, and what the tests changed. It is free plate nesting software in a web page, so you can repeat the tests yourself.</p>
+
+  <figure>
+    <img src="/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png?v=2" alt="Sheet 1 of the mixed test job: two long stringers at a slant, rings, gears, gore segments, T-shapes, crosses, trapezoids and many small discs on a 3000 by 1500 mm sheet — sheet metal nesting" width="640" height="423" fetchpriority="high">
+    <figcaption>Sheet 1 of the mixed test job: 16 of its 19 part types together on one 3000 × 1500 mm sheet, 71% used. A gear (5) sits inside a big ring (2) with a small disc (19) in its bore.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#checks">What was checked on every part</a></li>
+    <li><a href="#results">The results</a></li>
+    <li><a href="#cases">The test cases</a></li>
+    <li><a href="#short">What the tests changed</a></li>
+    <li><a href="#exact">What exact means here</a></li>
+    <li><a href="#tools">The three nesters</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="checks">What was checked on every part</h2>
+  <p>Each test job was run through the tool, and the plan that came back was audited placement by placement. Three things were checked for every part on every sheet:</p>
+  <ul>
+    <li><strong>No overlap.</strong> No part may cover any other part, anywhere along its outline.</li>
+    <li><strong>No gap break.</strong> No two parts may come closer than the gap that was typed, measured on the real outlines.</li>
+    <li><strong>On the sheet.</strong> Every part must lie wholly on the sheet, inside the edge margin.</li>
+  </ul>
+  <p>The test jobs were built to be hard on purpose: parts that only fit if they interlock, parts that only fit inside holes, huge and tiny parts in one job, outlines with hundreds of points, and crowds of many different shapes.</p>
+
+  <h2 id="results">The results</h2>
+  <div class="sum">Across all the stress batteries: <strong>1,276 placements audited</strong>.<br>
+  <strong>0 overlaps. 0 gap breaks. 0 parts off the sheet.</strong><br>
+  Parts that could meet were pushed together to exactly the set gap, holes were used as real nesting space, and freeform DXF outlines came through point for point.</div>
+
+  <h2 id="cases">The test cases</h2>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>Test</th><th>What it probed</th><th>What came out</th></tr></thead>
+    <tbody>
+      <tr><td>U-channels</td><td>Parts that only fit if they interlock</td><td>4 on 1 sheet instead of 2 (<a href="/blog/true-shape-nesting-real-outlines/#u">see the plan</a>)</td></tr>
+      <tr><td>Crescents and discs</td><td>Curves into curves, at the gap</td><td>Discs in the bowls, touching at exactly the gap; a 474.2 mm offcut kept (<a href="/blog/true-shape-nesting-real-outlines/#crescent">see</a>)</td></tr>
+      <tr><td>Ring in a ring</td><td>Holes as nesting space</td><td>The 650 mm ring inside the 900 mm ring's hole, at the gap (<a href="/blog/nesting-parts-inside-holes/#ring">see</a>)</td></tr>
+      <tr><td>Scale mix</td><td>One huge part and 220 small ones</td><td>All on 1 sheet, 91.3% covered (<a href="/blog/mixed-sizes-and-dxf-nesting/#scale">see</a>)</td></tr>
+      <tr><td>DXF gear</td><td>A 240-point freeform outline</td><td>Nested six-up, every point kept (<a href="/blog/mixed-sizes-and-dxf-nesting/#dxf">see</a>)</td></tr>
+      <tr><td>Stringers</td><td>Long straight parts and the turning modes</td><td>1 sheet, the exact stack; Any angle too since the 23 December update (<a href="/blog/true-shape-nesting-real-outlines/#turning">see</a>)</td></tr>
+      <tr><td>Mixed crowd</td><td>19 part types at once, then doubled</td><td>71% and 73% used on the first sheets, parts three deep in holes (<a href="/blog/nesting-parts-inside-holes/#deep">see</a>)</td></tr>
+      <tr><td>Demo job</td><td>Gores, flanges, discs and plates on 10 × 4 ft sheets</td><td>Discs ride free in gore hollows and flange holes (<a href="/blog/nesting-parts-inside-holes/#job">see</a>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="short">What the tests changed</h2>
+  <p>Safe is not the same as best, and the tests looked at both. Every plan was safe to cut, but two kinds of job came out on more sheets than they needed:</p>
+  <ul>
+    <li><strong>Long strips under Any angle.</strong> Six 2600 × 120 mm stringers took 1 sheet with Quarter turns but 2 with Any angle, because the strips were laid at a slant (<a href="/blog/true-shape-nesting-real-outlines/#turning">both plans are shown here</a>).</li>
+    <li><strong>Trapezoids that should pair up.</strong> Trapezoids that fit nose to tail in pairs were not always paired.</li>
+  </ul>
+  <p>Both led to an update to the engine, live since 23 December 2026. The six stringers now take 1 sheet under Any angle as well, checked on the live tool.</p>
+
+  <h2 id="exact">What exact means here</h2>
+  <p>Exact here means the gap you type is the gap you get: never less, measured on the real outlines, and parts that can meet do meet at it. At a gap of 0, parts that tile a sheet fill it with no waste.</p>
+  <p>It does not mean the plan is proven to be the best one possible. Nesting has no quick perfect answer. The page tries many part orders for a few seconds and shows the plan that buys the least sheet. And as with any tool, check the sizes against your drawing, and check the DXF in your CAM software before cutting.</p>
+
+  <h2 id="tools">The three nesters</h2>
+  <p>All three are free, need no account and run on your device:</p>
+  <ul>
+    <li><strong><a href="/nesting/">Bar nester</a></strong> for bars, tubes and flat bar cut to length (<a href="/nesting/guide/">guide</a>).</li>
+    <li><strong><a href="/nesting/plates/">Plate nester</a></strong> for rectangles on sheets (<a href="/nesting/plates/guide/">guide</a>).</li>
+    <li><strong><a href="/nesting/shapes/">True-shape nester</a></strong> for real outlines, holes and DXF parts (<a href="/nesting/shapes/guide/">guide</a>).</li>
+  </ul>
+  <p><a class="try" href="/nesting/shapes/">Open the true-shape nester</a></p>
+
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Were the pictures made for this article?</h3>
+  <p>No. Every plan shown on this blog is a real result from the live tool during the tests, with the sizes given in the text.</p>
+  <h3>Can I run the same tests?</h3>
+  <p>Yes. Type the sizes from any of these articles into the <a href="/nesting/shapes/">true-shape nester</a>, or use Copy link to this job on a plan of your own to keep and share it.</p>
+  <h3>What if I find a layout that looks wrong?</h3>
+  <p>Use Copy link to this job and send it through the <a href="/contact/">contact page</a>. The link holds the whole job, so it can be opened and checked exactly as you saw it.</p>
+  </section>
+
+  <p class="updated">Published 23 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/nesting/shapes/">The true-shape nester</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

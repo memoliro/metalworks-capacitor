@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Bar and tube cut list optimiser: fewer bars, less waste | JSM Metal Works</title>
+<meta name="description" content="How the free bar and tube nester turns a cutting list into a buying list and a cutting plan: saw cut, end trim and kept offcuts, two real jobs read off the live tool, mixed 6 m and 7.5 m bars, sections kept apart, and the exports.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/optimiser-liste-de-coupe-barres-et-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/stangen-und-rohre-zuschnittliste-optimieren/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/optimizador-lista-de-corte-barras-y-tubos/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/cubuk-ve-boru-kesim-listesi-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Bar and tube cut list optimiser: how the bar nester plans every cut">
+<meta property="og:description" content="How the free bar and tube nester turns a cutting list into a buying list and a cutting plan: saw cut, end trim and kept offcuts, two real jobs read off the live tool, mixed 6 m and 7.5 m bars, sections kept apart, and the exports.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bar and tube cut list optimiser: how the bar nester plans every cut",
+  "description": "How the free bar and tube nester turns a cutting list into a buying list and a cutting plan: saw cut, end trim and kept offcuts, two real jobs read off the live tool, mixed 6 m and 7.5 m bars, sections kept apart, and the exports.",
+  "image": "https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">How it works · 25 December 2026 · 7 min read</p>
+  <h1>Bar and tube cut list optimiser: how the bar nester plans every cut</h1>
+  <p class="lede">A cutting list says what to cut. It does not say how many bars to buy or which lengths share a bar. The <a href="/nesting/">bar and tube nester</a> works that out for bars, tubes and sections, on your device with nothing uploaded. Both jobs below were run on the live tool and every number is the one it printed.</p>
+
+  <figure>
+    <img src="/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg" alt="Bar and tube nester on jsm-metalworks.com with a gate frame job in 40x40x3 SHS: saw cut 3 mm, 6000 mm stock, cutting plan of 4 new bars, 24 m of stock, 1.3% waste, with posts of 1450 mm, rails of 980 mm and braces of 620 mm laid out on each bar" width="1000" height="488" fetchpriority="high">
+    <figcaption>The gate frame from the nester's own guide: 8 posts, 6 rails and 10 braces in 40x40x3 SHS from 6 m bars. Four bars, 1.3% waste, and the page says it is the fewest bars possible.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#why">Why the order of cuts matters</a></li>
+    <li><a href="#inputs">What you type in</a></li>
+    <li><a href="#gate">A gate frame, worked on the live tool</a></li>
+    <li><a href="#mixed">Two sections, two bar lengths, end trim</a></li>
+    <li><a href="#read">Reading the plan</a></li>
+    <li><a href="#out">Offcuts, exports and hand-offs</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="why">Why the order of cuts matters</h2>
+  <p>Most shops cut a list the way it is written: all the posts, then all the rails, then the braces. Each bar takes one length until the next no longer fits, and the end goes on the scrap pile. The number of bars you buy is set by how well the lengths <em>mix</em> on each bar, not by the total length.</p>
+  <p>The nester runs two methods on every change. One fills each new bar as fully as the remaining parts allow; the other places the longest parts first. It shows the plan that uses less stock, and when both use the same amount, the one that leaves the waste in fewer, longer offcuts.</p>
+
+  <h2 id="inputs">What you type in</h2>
+  <p>Three blocks on the left, the cutting plan on the right.</p>
+  <ul>
+    <li><strong>Settings:</strong> units (mm or in), <strong>Saw cut</strong>, the blade width lost at each cut, <strong>End trim</strong>, cut off each bar first for a square or clean end, and <strong>Keep offcuts from</strong>, the shortest end worth putting back on the rack.</li>
+    <li><strong>Stock bars:</strong> section, length and how many. Quick buttons add 6 m, 6.1 m or 12 m bars. Leave How many empty for no limit; set it when only a few of one length are on the rack.</li>
+    <li><strong>Parts to cut:</strong> name, section, length and quantity. <strong>Paste a list</strong> takes one part per line (name, length, quantity, section), and rows copied from a spreadsheet work too.</li>
+  </ul>
+  <p>The <strong>section</strong> keeps profiles apart. A part goes only on a bar of its own section, such as C150 or 50x50x3 SHS, or on a bar whose section is left empty. Each part takes its length plus one saw cut, except the last piece on a bar when it ends exactly at the bar end, and the usable length of a bar is its length minus the end trim.</p>
+  <p>In inches, lengths can be typed as 148 1/2, 12' 4-1/2", 20' or 3.5 m, and the plan follows the unit you choose.</p>
+
+  <h2 id="gate">A gate frame, worked on the live tool</h2>
+  <p>The job from the <a href="/nesting/guide/">nesting guide</a>: gate frames in <strong>40x40x3 SHS</strong>, bought in <strong>6 m</strong> lengths, cut with a <strong>3 mm</strong> saw cut, no end trim, offcuts kept from 500 mm.</p>
+  <ul>
+    <li>8 posts at 1450 mm</li>
+    <li>6 rails at 980 mm</li>
+    <li>10 braces at 620 mm</li>
+  </ul>
+  <p>The parts add up to 23.68 m, so no plan can use fewer than four 6 m bars. Cut one length at a time and it takes five: two bars of posts, one of rails, two of braces. The nester's answer, as it printed it:</p>
+  <div class="sum">4 new bars to buy, 24 m of stock, 1.3% waste with the kerf included, 0 offcuts to keep. "4 × 6 m. Parts 23.68 m, saw cuts 72 mm. This is the fewest bars possible."</div>
+  <ul>
+    <li><strong>2 × bar 6 m:</strong> 3 posts, a rail and a brace, scrap 35 mm.</li>
+    <li><strong>1 × bar 6 m:</strong> a rail and 8 braces, scrap 33 mm.</li>
+    <li><strong>1 × bar 6 m:</strong> 2 posts and 3 rails, scrap 145 mm.</li>
+  </ul>
+  <p>You can check the first bar by hand: 3 × 1450 + 980 + 620 is 5950 mm of parts, five cuts at 3 mm is 15 mm, and 6000 less 5965 leaves the 35 mm shown. Scrap 248 mm plus 72 mm of saw cuts, out of 24 000 mm, is the 1.3%. Every end is under the 500 mm keep length, so nothing is listed for the rack, and the "fewest bars possible" line appears because one bar length with no limit lets the page prove it.</p>
+
+  <h2 id="mixed">Two sections, two bar lengths, end trim</h2>
+  <figure>
+    <img src="/blog/bar-and-tube-cut-list-nesting/assets/two-sections-plan.jpg" alt="Bar nester cutting plan for a mixed job: 5 new bars, 33 m stock, 14.2% waste, 3 offcuts to keep; two C150 bars of 6 m each with a 4200 mm stringer and a 1788 mm offcut, and 50x50x3 SHS cut from two 7500 mm bars and one 6 m bar" width="763" height="778" loading="lazy" decoding="async">
+    <figcaption>A stair-style job in two sections. The C150 stringers and the SHS posts, rails and braces are planned separately, each on its own stock, and the hatched ends are the offcuts.</figcaption>
+  </figure>
+  <p>A harder job, run on the live page: <strong>2 mm</strong> saw cut, <strong>10 mm</strong> end trim, offcuts kept from <strong>400 mm</strong>. Stock is C150 channel in 6 m and 50x50x3 SHS in both 6 m and 7.5 m. Parts: 2 stringers of 4200 mm in C150; 7 posts of 1100 mm, 3 rails of 2350 mm and 6 braces of 860 mm in SHS.</p>
+  <p>The plan: <strong>5 new bars, 33 m of stock, 14.2% waste, 3 offcuts to keep</strong>, laid out section by section.</p>
+  <ul>
+    <li><strong>C150:</strong> 2 × 6 m, parts 8.4 m, saw cuts 4 mm, the fewest bars possible. Each bar gives one stringer and a <strong>1788 mm offcut to keep</strong>: 6000 less the 10 mm trim, the 4200 mm stringer and one 2 mm cut.</li>
+    <li><strong>50x50x3 SHS:</strong> 2 × 7500 mm + 1 × 6 m, parts 19.91 m, saw cuts 32 mm. One 7.5 m bar takes 6 posts and a brace (scrap 16 mm), the other 2 rails and 3 braces (scrap 200 mm), and the 6 m bar a rail, a post and 2 braces, leaving an <strong>812 mm offcut to keep</strong>.</li>
+  </ul>
+  <p>With two lengths on offer, each new bar takes the one the remaining parts fill best. Here that is a mix, two long bars and one short, rather than three of either.</p>
+  <p>The 14.2% looks high, but the waste figure counts everything that is not a part, the trims and the kept offcuts included. Most of it, 1788 + 1788 + 812 mm, goes back on the rack as stock for the next job.</p>
+
+  <h2 id="read">Reading the plan</h2>
+  <p>Four tiles sit on top: new bars to buy, total stock length, waste with the kerf included, and offcuts to keep. Below them, each section has its own heading and summary line. Identical bars are grouped, "2 × bar 6 m" with one drawing, so you cut that pattern twice. Each bar is drawn to scale with its parts in order from the left, the end trim as a thin slice at the start and the end hatched, labelled <em>keep offcut</em>, <em>scrap</em> or <em>no offcut</em>.</p>
+  <p>The page also warns in plain words when a part is longer than every usable stock bar (it needs a longer bar or a splice), when a section has no stock listed, or when a limited How many runs out.</p>
+
+  <h2 id="out">Offcuts, exports and hand-offs</h2>
+  <p>When a plan has offcuts to keep, a <strong>Save these offcuts</strong> button appears beside Export. Saved offcuts stay on this device; next time, choose <strong>Use them as stock first</strong> and they are cut before any new bar. <strong>Remember my parts and settings on this device</strong> is off unless you tick it.</p>
+  <p>The <strong>Export</strong> menu holds <strong>Copy cut list</strong> (a plain-text list, bar by bar), <strong>Copy link to this job</strong>, <strong>Print</strong>, <strong>Download PDF</strong> and <strong>Download CSV</strong>. The PDF, with each bar drawn as a strip, is covered in <a href="/blog/nesting-pdf-and-gcode-export/">PDF and G-code export from the nesters</a>; bars get no G-code, because they are cut to length on a saw.</p>
+  <p>Parts can also arrive from another page. A link to the nester carries the job in the address, and the page says "Parts loaded from a link" above the settings. On JSM Staircase, the Export menu of the calculators has <strong>Send to bar nester</strong>, which brings the stair's cut list here with each section named; the page then notes where the parts came from and asks you to check the stock bars and saw cut before reading the plan. Flat patterns from the Metal Works tools are sent to the <a href="/nesting/shapes/">true-shape nester</a> instead, and rectangular plates are nested on the <a href="/nesting/plates/">plate nester</a>.</p>
+  <p><a class="try" href="/nesting/">Open the bar and tube nester</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Is the plan the best possible?</h3>
+    <p>It is a strong practical answer, not a proof. With a single bar length and no limit, the page tells you when the plan already uses the fewest bars the total length allows, as on the gate frame and the C150 above.</p>
+    <h3>What saw cut should I type?</h3>
+    <p>The nester's guide gives 1.5 to 2 mm for a band saw, 2 to 3 mm for a cut-off disc and about 3 mm for a cold saw. Ten cuts at 3 mm is 30 mm, enough to decide whether a piece fits.</p>
+    <h3>Can I mix 6 m and 12 m bars?</h3>
+    <p>Yes. Add both under Stock bars and each new bar takes the length the remaining parts fill best. Set How many when you only have a few of one length.</p>
+  </div>
+
+
+  <p class="updated">Published 25 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/nesting/guide/">Bar nesting guide</a> · <a href="/nesting/plates/">Plate nesting</a> · <a href="/nesting/shapes/">True-shape nesting</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

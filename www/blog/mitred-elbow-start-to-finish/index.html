@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>A mitred elbow from radius and angle — pattern, bench sheet, and a 3D file checked by hand | JSM Metal Works</title>
+<meta name="description" content="One ordinary shop job walked through in full: a two-piece mitred elbow (Ø250, R 900, 50°) from sizes to flat pattern, bench sheet, DXF and a STEP model — and the hand calculation that proves the exported file before any metal is cut.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/coude-a-onglets-de-bout-en-bout/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/gehrungsbogen-von-anfang-bis-ende/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/codo-a-inglete-de-principio-a-fin/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gonyeli-dirsek-bastan-sona/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="A mitred elbow, start to finish — and how I check the file before I trust it">
+<meta property="og:description" content="Sizes in, pattern read, drawing checked, sheet printed, files out — then one measurement and one hand sum to prove the exported 3D model. A Ø250, R 900, 50° elbow, worked in full.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png">
+<meta property="article:published_time" content="2026-12-16">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/858b8b326052.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A mitred elbow, start to finish — and how I check the file before I trust it",
+  "description": "One ordinary shop job walked through in full: a two-piece mitred elbow (Ø250, R 900, 50°) from sizes to flat pattern, bench sheet, DXF and a STEP model — and the hand calculation that proves the exported file before any metal is cut.",
+  "image": "https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">From the bench · 16 December 2026 · 6 min read</p>
+  <h1>A mitred elbow, start to finish — and how I check the file before I trust it</h1>
+  <p class="lede">Most weeks in a sheet-metal shop are the same few shapes coming back through the door. This is one of them — a two-piece mitred elbow — taken from the sizes on a scrap of paper to a flat pattern, a bench sheet and a 3D file, with the check I run before I trust any of it.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="assets/step-solid-cream.png?v=2" alt="The exported 3D model of the elbow in this article, rendered from the actual downloaded STEP file — sheet metal flat pattern" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>The end of the road: the finished elbow as a solid file, rendered from the actual export of the job below — mitre, wall and seam line all in it. How it got there, and how I proved it, is the rest of this piece.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#shapes">The shapes that come back every week</a></li>
+    <li><a href="#job">The job: set the sizes</a></li>
+    <li><a href="#pattern">Reading the flat pattern</a></li>
+    <li><a href="#drawing">The finished-part drawing</a></li>
+    <li><a href="#sheet">The sheet that goes to the bench</a></li>
+    <li><a href="#files">Files out: DXF, then the 3D model</a></li>
+    <li><a href="#check">The check: one measurement, one sum</a></li>
+    <li><a href="#watch">What to watch for</a></li>
+  </ol></nav>
+
+  <h2 id="shapes">The shapes that come back every week</h2>
+  <p>Ask anyone who lays out sheet metal for a living what they actually make, week in and week out, and the list is short. Five shapes cover most of the work:</p>
+  <ul>
+    <li><strong>Square-to-round transition</strong> — joins a rectangular duct or hopper to a round pipe. Watch the corners: they are developed by triangulation, and a sloppy corner line comes back as a twist you cannot dress out.</li>
+    <li><strong>Mitred elbow</strong> — turns a run through an angle, built from straight pieces cut on the mitre. Watch the seam position, and whether your sizes are inside, outside or mean — the blank moves by the thickness.</li>
+    <li><strong>Cone / concentric reducer</strong> — steps a round duct down or up in size, staying centred. Watch the apex: every length on the pattern hangs off that one point, so a small error there grows down the whole piece.</li>
+    <li><strong>Pipe branch — tee or Y-piece</strong> — one pipe joining another. Watch the saddle curve where the branch meets the main; that line decides whether it sits tight or gaps.</li>
+    <li><strong>The offset</strong> — moves a run sideways and brings it back parallel. Watch the centre-line maths: two bends that must cancel exactly, or the run walks off line.</li>
+  </ul>
+  <p>The elbow is the one I will walk through, because its road is the whole road — pattern, drawing, sheet, cutting file, and a solid model at the end of it.</p>
+
+  <h2 id="job">The job: set the sizes</h2>
+  <p>The job is a two-piece mitred elbow set out from radius and angle: <strong>Ø250 mm pipe, 900 mm centre-line radius, 50° bend, 0.8 mm aluminium, sizes measured on the mean, seams in one line — both on the inside of the bend</strong>. Two pieces, one mitre between them, a butt joint with no allowance.</p>
+  <p>The tool I use for the layout is <a href="/elbows/mitred-elbow-radius/">this free online flat-pattern calculator</a> — but the tool is not the point of this piece. The steps are, and they are the same steps whatever lays the pattern out, including a pencil and a trammel.</p>
+
+  <figure>
+    <img src="assets/tool-job.png?v=2" alt="The elbow tool with the job set: Ø250 pipe, 900 bend radius, 50 degree bend angle, seams on the same side inside the bend — sheet metal flat pattern" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>The job as it stands on screen: diameter 250, radius 900, angle 50, Sheet metal mode, and the cut type set to “seams on the same side, inside the bend”. Everything downstream — pattern, sheet and both files — reads this one set of choices.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/step-strip.png?v=2" alt="The six steps of the job in order: set the job, read the pattern, check the drawing, print the sheet, export the files, check the solid" width="1188" height="660" loading="lazy" decoding="async">
+    <figcaption>The road in six pictures, all from this one job. The rest of the article walks them in order.</figcaption>
+  </figure>
+
+  <h2 id="pattern">Reading the flat pattern</h2>
+  <p>A two-piece elbow from radius and angle gives you <strong>two identical blanks</strong> — cut two of the same piece. Each blank is <strong>785.4 mm wide</strong>, which is no mystery: it is the circumference of the pipe at the mean diameter, π × 250. Its long edge — the heel, the outside of the bend — runs <strong>478.0 mm</strong>; its short edge, the throat, <strong>361.4 mm</strong>; and each leg measures <strong>419.7 mm</strong> from its open end to the meeting point at the mitre. Hold those three numbers; the last one is the key to the check at the end.</p>
+  <p>Down each blank run <strong>23 numbered press lines</strong>. The circumference is divided into stations, the mitre curve is plotted through the length at each station, and the lines are where you work the metal when you roll or press the blank round — a few millimetres at a time, station by station, so the curve comes up even instead of kinked. The numbers keep the stations in order and tell you which end of the blank is which when the two pieces come together.</p>
+
+  <figure>
+    <img src="assets/flat-pattern-full.png?v=2" alt="The flat pattern for the job: two identical blanks, each 785.40 mm wide and 477.97 mm at the heel, with numbered press lines" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>Both blanks, full screen. The wavy top edge is the mitre, unrolled: longest at the heel, shortest at the throat, and the numbered lines are the stations it was plotted through.</figcaption>
+  </figure>
+
+  <h2 id="drawing">The finished-part drawing</h2>
+  <p>Before anything is cut, the drawing earns a minute. The front view carries the geometry that matters: the <strong>50°</strong> is the bend measured off the first leg's axis, so the angle between the two centre lines is <strong>130°</strong> — the number you need when the elbow has to land between two fixed runs. The <strong>R 900</strong> runs to the centre point both legs swing from, and the plan view shows the round mouth the next piece has to meet. Overall, the finished part stands <strong>526.8 × 785.2 × 250.0 mm</strong> — the size of the space it has to fit into, checked now, while it is still cheap.</p>
+
+  <figure>
+    <img src="assets/drawing.png?v=2" alt="The finished-part drawing: front view with the 50 degree angle, R 900 radius and D 250 marked, and the plan view below — sheet metal flat pattern" width="858" height="1728" loading="lazy" decoding="async">
+    <figcaption>Front and plan. The dashed curve inside the front view is the inside of the bend — the throat line the pattern's short edge comes from.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/elbow-3d-view.png?v=2" alt="The same elbow in the tool's 3D view, with the seam line running down the inside leg — sheet metal flat pattern" width="858" height="1676" loading="lazy" decoding="async">
+    <figcaption>The same part turned in the hand, in the tool's own 3D view. The thin line down the leg is the seam — on the inside of the bend, where this job puts it.</figcaption>
+  </figure>
+
+  <h2 id="sheet">The sheet that goes to the bench</h2>
+  <p>The wide sheet puts the whole job on one A3 page: both blanks, the drawing, the results and a title block. The pieces are drawn at <strong>1:8</strong> and the views at <strong>1:12.5</strong>, and both scales are printed on the sheet, so nobody scales off the paper by mistake. When I need a blank full size instead, the same job prints tiled at 1:1 across sheets.</p>
+  <p>At the foot of the sheet is a black bar that <strong>must measure 100 mm</strong> on the print. Measure it before you trust anything else on the page — printers rescale quietly, and a sheet that is 2% small will have you chasing a fit problem that does not exist.</p>
+
+  <figure>
+    <img src="assets/wide-sheet.png?v=2" alt="The wide sheet (A3) for the job: both blanks, the finished-part drawing, the results and the title block on one page, with the 100 mm print check bar at the foot — sheet metal flat pattern" width="1304" height="903" loading="lazy" decoding="async">
+    <figcaption>The bench sheet for this job. Everything on it — the 419.7 mm leg, the 130° between centre lines, the 1.424 kg of aluminium — comes from the same set of sizes as the pattern and the files.</figcaption>
+  </figure>
+
+  <h2 id="files">Files out: DXF, then the 3D model</h2>
+  <p>Two files leave the job. The <strong>DXF</strong> takes the pattern to the cutting table — the outline and the press lines, at full size. The <strong>3D model</strong> is a STEP file of the finished part: the solid, with its 0.8 wall, its mitre, and its seam sitting where the pattern puts it — built from the job exactly as it stands on screen, cut type included.</p>
+
+  <figure>
+    <img src="assets/export-menu.png?v=2" alt="The Export menu: Print, SVG, DXF, STEP, 3D model and Wide sheet (A3) — sheet metal flat pattern" width="436" height="826" loading="lazy" decoding="async">
+    <figcaption>One menu, one job. DXF is the flat pattern for cutting; “3D model” is the finished part as a solid.</figcaption>
+  </figure>
+
+  <h2 id="check">The check: one measurement, one sum</h2>
+  <p>Here is the part of the road I will not skip. An exported file can look right and still be quietly wrong — built on the wrong surface, a thickness out — and you find out at the fit-up, which is the most expensive place to find out. So before the STEP goes anywhere near a real job, I open it in my CAD program and measure something the file cannot fake: <strong>the outside skin of one leg</strong>.</p>
+
+  <figure>
+    <img src="assets/cad-measure.png?v=2" alt="The exported solid with one leg's outer skin measured: 330,668.22 square millimetres — sheet metal flat pattern" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>The exported file, opened and measured: the blue leg's outer skin reads 330,668.22 mm². (Rendered from the actual downloaded file, with the measured face picked out — the same face, the same number.)</figcaption>
+  </figure>
+
+  <p>The CAD program says <strong>330,668.22 mm²</strong>. Now the sum, by hand, the way you would on the back of the sheet:</p>
+  <div class="sum">
+    A mitred leg is a piece of cylinder, so its outside skin is the outside circumference times the leg's centre length.<br>
+    Outside diameter: 250 mean + the 0.8 wall = <strong>250.8 mm</strong>.<br>
+    Centre length: the leg runs from its open end to the meeting point along the centre line — radius × tan(half the bend) = 900 × tan 25° = <strong>419.68 mm</strong> (the 419.7 on the sheet).<br>
+    Skin = π × 250.8 × 419.68 = <strong>330,668 mm²</strong>.
+  </div>
+  <p>The file agrees with the sum, to the unit. That is not a small thing: it means the solid was built on the right surface, at the right radius, with the mitre in the right place.</p>
+  <p>One more thing the numbers explain. The pattern's own area for one piece is 329,613 mm² — about <strong>0.3% less</strong> than the CAD face. That is not an error in either of them. The pattern is developed on the <em>mean</em> surface, Ø250; the face I measured is the <em>outer</em> skin, Ø250.8 — and 250.8 ÷ 250 = 1.0032, the 0.3% exactly. The difference is the wall, showing up precisely where it should and nowhere else. If the export had been built on the wrong surface, the two figures would have disagreed by that much, and I would have known before any metal was cut.</p>
+  <p><strong>Don't trust an export you haven't checked.</strong> One measurement and one sum is all it takes.</p>
+
+  <h2 id="watch">What to watch for</h2>
+  <ul>
+    <li><strong>Seam placement is a choice, not a detail.</strong> In line — both seams on the inside of the bend — or alternating, one in and one out. The pattern and both files follow the choice on screen. Change your mind after exporting, and you export again.</li>
+    <li><strong>Mean, inside or outside.</strong> The same elbow laid out on inside sizes instead of mean comes out a thickness different on its lengths. Know which one your shop works to before you start, and keep it the same from pattern to file.</li>
+    <li><strong>The check bar, every print.</strong> 100 mm, measured with a rule, before a single size is taken off the paper.</li>
+  </ul>
+  <p>That is the whole road: sizes in, pattern read, drawing checked, sheet printed, files out — and the file itself checked before it is trusted. The other shapes on the list travel the same road. Only the inputs change.</p>
+
+  <p class="updated">Published 16 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/elbows/">The elbows family</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

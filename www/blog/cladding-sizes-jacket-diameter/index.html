@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Cladding sizes: how the jacket diameter is worked out | JSM Metal Works</title>
+<meta name="description" content="The jacket diameter is the pipe diameter plus twice the insulation thickness. The rule, a worked example in full (Ø350 + 25 mm → Ø400 jacket, 1,276.6 mm cut width), end rings, and the sizes that do not grow.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/cotes-de-calorifugeage-diametre-de-tole/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/ummantelung-masse-manteldurchmesser/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/medidas-de-revestimiento-y-diametro-de-chaqueta/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kaplama-olculeri-ve-ceket-capi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Cladding Sizes: How the Jacket Diameter Is Worked Out">
+<meta property="og:description" content="Jacket diameter = pipe diameter + 2 × insulation thickness. One rule, one example worked in full, and the list of what does not grow: lengths, positions, radii and angles.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png">
+<meta property="article:published_time" content="2026-12-19">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cladding Sizes: How the Jacket Diameter Is Worked Out",
+  "description": "The jacket diameter is the pipe diameter plus twice the insulation thickness. The rule, a worked example in full (Ø350 + 25 mm → Ø400 jacket, 1,276.6 mm cut width), end rings, and the sizes that do not grow.",
+  "image": "https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-30",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+
+  <p class="post-meta">From the bench · 19 December 2026 · 4 min read</p>
+  <h1>Cladding Sizes: How the Jacket Diameter Is Worked Out</h1>
+  <p class="lede">Every cladding mistake I have seen — mine included — was the same mistake: a jacket cut to the pipe size, or grown by the insulation thickness once instead of twice. The jacket does not sit on the pipe. It sits on the <em>outside of the insulation</em>, and every size in the job follows from that one fact. This article gives the rule, works one example in full, and then lists the sizes that do <strong>not</strong> grow — because knowing which is which is most of the craft.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="cylinder-pattern.png" alt="The cylinder calculator in Cladding mode: the flat pattern for a 350 mm pipe with 25 mm insulation and 700 mm length, developed at the grown 400 mm diameter as a rectangle 1256.6 by 700 mm with numbered press lines" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>The worked example as a pattern: &Oslash;350 pipe, 25&nbsp;mm insulation, 700&nbsp;mm long. In Cladding mode the Cylinder tool develops the jacket at the grown &Oslash;400 — a 1,256.6&nbsp;mm circumference — and the lap is added when the jacket is cut, for a 1,276.6&nbsp;mm cut width.</figcaption>
+  </figure>
+
+  <nav class="post-toc"><b>Contents</b><ol>
+    <li><a href="#one-rule">The one rule</a></li>
+    <li><a href="#worked">The worked example, in full</a></li>
+    <li><a href="#rings">End rings and covers</a></li>
+    <li><a href="#not-grow">What does not grow</a></li>
+    <li><a href="#laps">Laps, beads and screws</a></li>
+    <li><a href="#both-ways">Worked both ways — the tools</a></li>
+  </ol></nav>
+
+  <h2 id="one-rule">The one rule</h2>
+  <p>Insulation wraps the pipe on <strong>all sides</strong>. A pipe of diameter <strong>D</strong> with insulation <strong>t</strong> thick presents a cylindrical surface of diameter <strong>D + 2t</strong> — the pipe&rsquo;s diameter plus the insulation thickness on the near side and on the far side. That grown diameter is the <strong>jacket diameter</strong>, and it is the diameter the cladding is developed on: Every pipe insulation cladding calculation starts from that one sum.</p>
+  <div class="sum">
+    Jacket diameter = pipe diameter + 2 &times; insulation thickness.
+  </div>
+  <p>The &ldquo;twice&rdquo; is where jobs go wrong. Growing by the thickness once — D + t — is the natural slip, and it produces a jacket that is one thickness too small all the way round: it will not close, and the seam will not meet. If you take one sentence from this article, take that one: <strong>the insulation is on both sides of the pipe, so it goes into the sum twice</strong>.</p>
+  <p>Everything round in the job obeys the same rule, because everything round sits on the same build-up:</p>
+  <ul>
+    <li>A branch of &Oslash;200 on the same job is cladded at &Oslash;250.</li>
+    <li>A reducer from &Oslash;350 to &Oslash;200 is cladded from &Oslash;400 to &Oslash;250 — both ends grown, by the same amount.</li>
+    <li>A bend in &Oslash;350 is cladded as a bend in &Oslash;400, on the <strong>same centre-line radius</strong> — the radius is measured to the centre of the pipe, and the centre does not move. Only the tube gets fatter.</li>
+  </ul>
+
+  <h2 id="worked">The worked example, in full</h2>
+  <p>The plainest job there is: a straight run of <strong>&Oslash;350 pipe</strong>, <strong>700&nbsp;mm</strong> of it to be covered, with <strong>25&nbsp;mm</strong> of insulation.</p>
+  <div class="sum">
+    Jacket diameter = 350 + 2 &times; 25 = <strong>400&nbsp;mm</strong>.<br>
+    Circumference at the jacket = &pi; &times; 400 = <strong>1,256.6&nbsp;mm</strong>.<br>
+    Add the seam lap — a 20&nbsp;mm lap joint: cut width = 1,256.6 + 20 = <strong>1,276.6&nbsp;mm</strong>.<br>
+    Cut length = <strong>700&nbsp;mm</strong> — lengths do not grow (see below).
+  </div>
+  <p>So the jacket blank is a rectangle <strong>1,276.6 &times; 700&nbsp;mm</strong>, rolled to &Oslash;400 and closed on the lap. This is exactly what the tools on this site do in Cladding mode: you type the pipe size and the insulation thickness, and every size in the job is grown by the rule before the pattern is developed. Try it on the plain <a href="/cylinders/cylinder/">Cylinder tool</a>: enter &Oslash;350, set the mode to Cladding, set Insulation to 25, and the pattern comes out at the &Oslash;400 circumference — the sum above, drawn.</p>
+
+  <h2 id="rings">End rings and covers</h2>
+  <p>Where a run ends — at a flange, a valve, the end of the insulation — the insulation&rsquo;s end face is closed by a flat ring (an annulus) of cladding, or by a dished cover on larger sizes. The ring&rsquo;s sizes come from the same build-up, read off the two surfaces it spans:</p>
+  <div class="sum">
+    Ring outside diameter = the jacket diameter (D + 2t).<br>
+    Ring inside diameter = the pipe diameter (D).
+  </div>
+  <p>For the worked example: a ring of <strong>&Oslash;400 outside, &Oslash;350 inside</strong> — a 25&nbsp;mm-wide annulus, exactly the insulation thickness, as it must be: the ring covers the end face of the insulation and nothing else. The tools draw and cut these rings as part of the job in Cladding mode; a ring worked from the jacket diameter on both edges, or from the pipe diameter on both edges, is the same one-layer mistake in miniature.</p>
+
+  <h2 id="not-grow">What does not grow</h2>
+  <p>The rule grows <strong>diameters</strong> — sizes measured across the build-up. Sizes measured <em>along</em> the pipe, and sizes that belong to the pipe&rsquo;s own geometry, stay exactly as typed:</p>
+  <ul>
+    <li><strong>Lengths along the pipe.</strong> A 700&nbsp;mm run needs a 700&nbsp;mm jacket (plus whatever end allowance the detail calls for). The insulation adds nothing along the axis.</li>
+    <li><strong>Heights and positions.</strong> A branch&rsquo;s height above the trunk, a hole&rsquo;s position along the run — unchanged. The hole gets <em>wider</em> (it is opened for the grown branch), but it is not <em>longer</em>, and it does not move.</li>
+    <li><strong>Centre-line radius of a bend.</strong> The bend turns around the same centre; the tube on it is fatter, the path is the same.</li>
+    <li><strong>Angles.</strong> A 90&deg; branch is a 90&deg; branch at any insulation thickness. Angles never grow.</li>
+  </ul>
+
+  <figure>
+    <img src="trunk-pattern.png" alt="The pipe to pipe calculator, Trunk variant in Cladding mode: the trunk jacket pattern 1256.6 by 700 mm for a 350 mm main pipe with 25 mm insulation, with the hole for the grown 250 mm branch opened in it and press lines stopping at the hole" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Grown across, unchanged along: the trunk jacket for a &Oslash;350 main with 25&nbsp;mm insulation is developed on the grown &Oslash;400 — 1,256.6&nbsp;mm wide — and stays 700&nbsp;mm long. The branch hole is opened at the grown &Oslash;250, in the same position it holds on the bare pipe.</figcaption>
+  </figure>
+
+  <h2 id="laps">Laps, beads and screws</h2>
+  <p>The allowances that close and stiffen the jacket are <strong>not</strong> grown either — they belong to the sheet, not to the build-up. A 20&nbsp;mm seam lap is 20&nbsp;mm on a &Oslash;100 jacket and on a &Oslash;1000 one; the lap in the worked example above is added after the growth, at its full value, not grown with the diameter. The same goes for the swaged beads rolled into a straight&rsquo;s edges to stiffen it, and for screw spacing along a seam: sheet details, set by the sheet and the practice of the shop, identical in both modes.</p>
+  <p>In the tools, the joint is set on the job in Sheet metal mode: choose the joint type and lap allowance and the sheet sizes carry them. In Cladding mode the pattern stays the net jacket at the grown sizes, and the lap is added when the jacket is cut, as in the worked example — the growth changes the sizes, never the jointing logic.</p>
+
+  <figure>
+    <img src="reducer-3d.png" alt="The concentric reducer calculator in Cladding mode, 3D view: a reducer from 350 to 200 mm with 25 mm insulation and 300 mm height, the gold jacket over the yellow insulation ring at the open end" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Both ends grow by the same rule: the reducer jacket runs from &Oslash;400 at the big end to &Oslash;250 at the small end — &Oslash;350&nbsp;&rarr;&nbsp;&Oslash;400, &Oslash;200&nbsp;&rarr;&nbsp;&Oslash;250 — over 25&nbsp;mm of insulation.</figcaption>
+  </figure>
+
+  <h2 id="both-ways">Worked both ways — the tools</h2>
+  <p>Every calculator on this site that carries the <strong>Cladding</strong> mode does this arithmetic for you: type the pipe sizes and the insulation thickness once, and the drawing, the 3D view and the flat pattern all come out at the jacket sizes — the growth applied to every diameter, to holes and gores and rings, and to nothing else. The <a href="/segmented-bends/segmented-bend-round/">segmented bend</a>, the <a href="/elbows/mitred-elbow-90/">mitred elbow</a>, the <a href="/pipe-to-pipe/">pipe tee</a> and the <a href="/cones-and-reducers/concentric-reducer/">reducers</a> all work this way. If you are coming to this cold, <a href="/blog/what-is-cladding/">What is cladding?</a> separates the layers themselves; and <a href="/blog/cutting-cladding-elbows-tees-reducers/">Cutting cladding</a> takes the grown sizes into the shapes — gore sets, tee holes and reducer jackets.</p>
+
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

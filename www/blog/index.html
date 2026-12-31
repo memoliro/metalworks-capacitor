@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Blog — sheet metal flat patterns, exports and workshop notes | JSM Metal Works</title>
+<meta name="description" content="News and notes from the free online sheet metal flat pattern calculator: new exports like the 3D model (STEP) download, how the flat patterns are checked, and workshop guides for pipe fitting, ductwork and cladding.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Blog — sheet metal patterns, exports and workshop notes">
+<meta property="og:description" content="New features, verification notes and workshop guides from the JSM Metal Works flat pattern tools.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/3d-model-step-download/step-solid-cream.jpg">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/620cfc57ff78.css">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue blogi">
+<main class="blog-wrap">
+  <section class="blog-hero">
+    <p class="eyebrow">Blog</p>
+    <h1>Patterns, exports and workshop notes</h1>
+    <p class="lead">New features, how the tools are checked, and guides for the bench — written when there is something worth announcing.</p>
+  </section>
+  <section>
+    <div class="post-cards">
+      <!-- feature-posts:start -->
+      <a class="post-card" href="/blog/pipe-tee-branch-saddle-template/">
+        <span class="post-thumb"><img src="/assets/blog/pipe-branch-tee.jpg" alt="3D pipe tee: a steel main pipe with a gold branch pipe, the part this flat pattern makes" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Pipe tee and branch saddle template: the branch wrap and the trunk hole from one curve</span>
+          <span class="c-desc">A Ø350 trunk with a Ø200 branch, taken from the live tool: the saddle wrap, the trunk with its hole, the offset, the bore warning, and the ten branch families beyond a plain tee.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/breeches-y-piece-pattern/">
+        <span class="post-thumb"><img src="/assets/blog/reducing-breech-3-equal.jpg" alt="3D breeches Y-piece in sheet metal: one body pipe and two tapered branches" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Breeches and Y-piece flat patterns: every leg cut on its true junction curve</span>
+          <span class="c-desc">A Ø500 three-leg breech and a Ø700 body splitting into two Ø400 cone branches, read off the live tool: the inputs, every piece, the press lines and the marking steps for all eight breeches.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/lobster-back-segmented-bend-pattern/">
+        <span class="post-thumb"><img src="/assets/blog/segmented-bend-90.jpg" alt="3D lobster-back bend: a segmented 90 degree sheet metal elbow" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Lobster-back (segmented) bend patterns: every gore of the bend in one strip</span>
+          <span class="c-desc">A Ø2000 lobster-back bend in five segments, read off the live tool: why the pieces nest into one rectangle, how to read the press-line table, the cut types, and the oval and tapered versions.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/dished-end-vessel-head-gores/">
+        <span class="post-thumb"><img src="/assets/blog/vessel-end-cap-hemispherical.jpg" alt="3D dished end: a hemispherical vessel head made of flat gores" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Dished ends and vessel heads from flat sheet: one gore template, cut n times</span>
+          <span class="c-desc">A Ø1200 hemispherical head in eight gores and a torispherical head in 24, read off the live tool: the template, the press lines, the flat-sided rim to check before welding to a shell, and the marking steps.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/rectangular-duct-fittings-flat-patterns/">
+        <span class="post-thumb"><img src="/assets/blog/rectangular-duct-bend.jpg" alt="3D radiused rectangular duct elbow in sheet metal" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Rectangular duct fittings: every elbow, reducer, branch and Y as flat plates</span>
+          <span class="c-desc">Nine duct families and 21 shapes, each drawn as flat plates at true size: a radiused elbow, a 90° branch and a symmetrical Y worked from the live tool, with the press lines and plate sizes.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/hopper-and-pyramid-flat-pattern/">
+        <span class="post-thumb"><img src="/assets/blog/pyramid-frustum.jpg" alt="3D cut pyramid in sheet metal, the shape of a hopper turned over" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Hopper and pyramid flat patterns: prism chutes, box tubes and cut pyramids</span>
+          <span class="c-desc">Ten flat-faced shapes in three families: a five-sided cut pyramid hopper marked out from its apex arcs, a prism with a sloping top, and a box tube clad over 25 mm of insulation, all read off the live tool.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/pipe-cut-by-a-plane-cylinder-patterns/">
+        <span class="post-thumb"><img src="/assets/blog/pipe-cut-by-plane.jpg" alt="3D pipe cut by a slanted plane, the cylinder behind this flat pattern" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Pipe cut by a plane, plate holes and cylinder patterns: one strip, one curve</span>
+          <span class="c-desc">Twenty-two cylinder shapes in four families: a Ø150 pipe cut by a sloping plate, the oval hole it makes in that plate, and two pipes standing in a V, all worked from the live tool.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/auger-flight-helix-development/">
+        <span class="post-thumb"><img src="/assets/blog/helix-angled-flight.jpg" alt="3D auger flight: a sheet metal helix winding around a shaft" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Auger flight and helix flat patterns: the sector blank, tapered and angled flights, and helical ramps</span>
+          <span class="c-desc">A Ø900 auger flight at 1200 pitch, a ten-turn tapered flight and a six-turn ramp, read off the live tools: sector radii, removed wedge, per-turn blanks and how to mark them out.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/rain-head-post-cap-roof-flashing-patterns/">
+        <span class="post-thumb"><img src="/assets/blog/rain-head-conical.jpg" alt="3D conical rain head in sheet metal with a flat back" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Rain head, hopper head, post cap and roof flashing: flat patterns for the small parts at the top of a run</span>
+          <span class="c-desc">Six small formed parts read off the live tools: a conical rain head and its back plate, a hopper head as one flower net, a post cap, and a roof flashing collar with its plate hole.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/press-brake-profile-flat-length/">
+        <span class="post-thumb"><img src="/assets/blog/press-profile-hat.jpg" alt="3D hat profile folded on a press brake" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Press brake profile flat length: L, U, Z, step, hat and lipped C blanks with their bend lines</span>
+          <span class="c-desc">Six folded sections and the multi-bend calculator, read off the live tools: outside sizes in, flat length and bend-line positions out, with the V-die and tonnage the multi-bend tool adds.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/pipe-size-chart-nps-dn-schedule/">
+        <span class="post-thumb"><img src="/blog/pipe-size-chart-nps-dn-schedule/assets/thumb.jpg" alt="EN 10220 pipe size table on jsm-metalworks.com with the DN 20, DN 25, DN 32, DN 65 and DN 125 rows highlighted where the ASME outside diameter differs" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 6 min read</span>
+          <span class="c-name">Pipe size chart: what NPS, DN, outside diameter and schedule really mean</span>
+          <span class="c-desc">NPS and DN are labels, the outside diameter is the number you cut to. Real rows from the live tables: 2 inch is 60.3 mm, DN65 is 76.1 mm, and five sizes where ASME and EN part ways.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/bar-and-tube-cut-list-nesting/">
+        <span class="post-thumb"><img src="/blog/bar-and-tube-cut-list-nesting/assets/thumb.jpg" alt="Cutting plan from the bar nester on jsm-metalworks.com: two C150 bars with a 4200 mm stringer and a 1788 mm offcut to keep, and three 50x50x3 SHS bars with posts, rails and braces" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Bar and tube cut list optimiser: how the bar nester plans every cut</span>
+          <span class="c-desc">Two real jobs from the live bar nester: a gate frame that needs 4 bars instead of 5, and a mixed job in C150 and SHS with end trim, two stock lengths and three offcuts worth keeping.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/print-1-to-1-dxf-svg-step-job-files/">
+        <span class="post-thumb"><img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/thumb.jpg" alt="A3 wide sheet from jsm-metalworks.com for a two-piece 90° mitred elbow: both flat pattern pieces, the finished part drawing, a cut list and a drawing title block" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">Getting the pattern off the screen: 1:1 prints, DXF, SVG, STEP and job files</span>
+          <span class="c-desc">A two-piece Ø250 mitred elbow taken all the way out of the tool: 33 tiled A4 sheets at 1:1, an A3 job sheet with a cut list and title block, DXF, SVG and STEP files, a saved job and the project basket.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/shop-helper-search-and-settings/">
+        <span class="post-thumb"><img src="/blog/shop-helper-search-and-settings/assets/thumb.jpg" alt="Shop helper on jsm-metalworks.com showing a pipe branch card with branch pipe 300 mm and main pipe 500 mm and an Open the pattern button" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">25 December 2026 · 7 min read</span>
+          <span class="c-name">The shop helper, the fitting search and Settings: what they do on every page</span>
+          <span class="c-desc">Type &quot;pipe 300, what does it weigh?&quot; and the helper sets the size and answers 3.461 kg. Tested live: the helper, the fitting search, the homepage search, Settings, units, theme, languages and feedback.</span>
+        </span>
+      </a>
+      <!-- feature-posts:end -->
+      <a class="post-card" href="/blog/nesting-pdf-and-gcode-export/">
+        <span class="post-thumb"><img src="/blog/nesting-pdf-and-gcode-export/assets/thumb.jpg?v=2" alt="A PDF layout page: six flanges with discs in their holes and eight more discs on a 2000 by 1000 mm sheet, drawn at scale 1:8 on A4, with a 558.1 by 1000 mm offcut — sheet metal nesting" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">23 December 2026 · 9 min read</span>
+          <span class="c-name">PDF and G-code export: the job sheet for the shop, the file for the machine</span>
+          <span class="c-desc">Print the plan as a job sheet with a cut list and a scaled layout for every sheet, or download one G-code file per sheet for the machine. What is inside each file, and what is left out.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/true-shape-nesting-real-outlines/">
+        <span class="post-thumb"><img src="/blog/true-shape-nesting-real-outlines/assets/thumb.jpg?v=2" alt="Two crescents nested facing each other on a 1200 by 700 mm sheet, with two 200 mm discs inside their bowls and a 474.2 by 700 mm offcut at the end" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">23 December 2026 · 6 min read</span>
+          <span class="c-name">True-shape nesting: why the real outline beats the box</span>
+          <span class="c-desc">Four U-channels on one sheet instead of two, crescents with discs in their bowls, what the gap really is, and how the turning modes change a layout.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/nesting-parts-inside-holes/">
+        <span class="post-thumb"><img src="/blog/nesting-parts-inside-holes/assets/thumb.jpg?v=2" alt="A mixed sheet with a gear inside a big ring and a disc inside a medium ring inside another big ring — sheet metal nesting" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">23 December 2026 · 5 min read</span>
+          <span class="c-name">Nesting parts inside holes: rings, flanges and discs on one sheet</span>
+          <span class="c-desc">A ring inside a ring, discs in the hollows of elbow gores and the holes of flanges, and parts nested three deep, from real plans.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/mixed-sizes-and-dxf-nesting/">
+        <span class="post-thumb"><img src="/blog/mixed-sizes-and-dxf-nesting/assets/thumb.jpg?v=2" alt="Six gear outlines opened from DXF, nested in staggered columns on a 2000 by 1500 mm sheet, with an offcut at the right" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">23 December 2026 · 4 min read</span>
+          <span class="c-name">One big plate, 220 small parts, and freeform DXF outlines</span>
+          <span class="c-desc">A notched 2900 × 1400 plate and 220 small parts on one sheet at 91.3%, and a 240-point DXF gear nested six-up with every point kept.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/how-the-sheet-nester-was-tested/">
+        <span class="post-thumb"><img src="/blog/how-the-sheet-nester-was-tested/assets/thumb.jpg?v=2" alt="A crowded 3000 by 1500 mm test sheet holding stringers, rings, gears, T-shapes, trapezoids and many small discs — sheet metal nesting" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">23 December 2026 · 4 min read</span>
+          <span class="c-name">How the true-shape nester was tested: 1,276 placements, zero overlaps</span>
+          <span class="c-desc">1,276 audited placements, zero overlaps, zero gap breaks, zero parts off the sheet: the test cases, what each probed, and what they led to improving.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/what-is-cladding/">
+        <span class="post-thumb"><img src="/blog/what-is-cladding/cladding-layers-3d.png?v=2" alt="The pipe to pipe calculator in Cladding mode, 3D view: a branch wrap on a 350 mm main pipe with a 200 mm branch and 25 mm of insulation, showing the grey pipe, the yellow insulation and the gold metal jacket" width="1200" height="900" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">19 December 2026 · 5 min read</span>
+          <span class="c-name">What Is Cladding? Insulation vs Cladding, Explained Plainly</span>
+          <span class="c-desc">Cladding is the metal jacket over insulation — not the insulation itself. The two layers, the words each market uses for the jacket, and what the difference does to the sizes.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/cladding-sizes-jacket-diameter/">
+        <span class="post-thumb"><img src="/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png?v=2" alt="The cylinder calculator in Cladding mode: the flat pattern for a 350 mm pipe with 25 mm insulation and 700 mm length, developed at the grown 400 mm diameter as a rectangle 1256.6 by 700 mm with numbered press lines" width="1200" height="900" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">19 December 2026 · 4 min read</span>
+          <span class="c-name">Cladding Sizes: How the Jacket Diameter Is Worked Out</span>
+          <span class="c-desc">The jacket diameter is the pipe diameter plus twice the insulation thickness. The rule, a worked example in full, end rings, and the sizes that do not grow.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/cutting-cladding-elbows-tees-reducers/">
+        <span class="post-thumb"><img src="/blog/cutting-cladding-elbows-tees-reducers/gore-set-pattern.png?v=2" alt="The segmented bend calculator in Cladding mode: the pattern for a five-piece 90 degree bend in 350 mm pipe with 25 mm insulation, the five gore pieces stacked in one sheet at the grown 400 mm diameter with numbered press lines" width="1200" height="900" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">19 December 2026 · 5 min read</span>
+          <span class="c-name">Cutting Cladding for Elbows, Tees and Reducers</span>
+          <span class="c-desc">Elbow gore sets at the grown diameter, tee wraps and trunk holes that must agree, reducer jackets grown at both ends, end rings, and a pre-cut checklist.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/elbow-development-marking-and-formula/">
+        <span class="post-thumb"><img src="/assets/blog/mitred-elbow-90.jpg" alt="3D two-piece 90 degree mitred elbow in sheet metal" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">From the bench · 6 min read</span>
+          <span class="c-name">90° Elbow Development — Marking and Formula</span>
+          <span class="c-desc">The parallel line development of a two-piece 90° elbow: the circumference blank, the mitre curve, and the length of every line round the pipe — Ø 300 with 600 mm legs, worked in full.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/square-to-round-development/">
+        <span class="post-thumb"><img src="/assets/blog/rectangle-to-round-centred.jpg" alt="3D square to round transition in sheet metal" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">From the bench · 6 min read</span>
+          <span class="c-name">Square to Round Development — Triangulation Method</span>
+          <span class="c-desc">The triangulation development of a transition piece: true lengths from the plan and the height, stepped out with dividers — 600 × 400 to Ø 300, 350 high, worked in full.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/cone-development-formula/">
+        <span class="post-thumb"><img src="/assets/blog/concentric-reducer.jpg" alt="3D cut cone in sheet metal, the shape this formula unrolls" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">From the bench · 6 min read</span>
+          <span class="c-name">Cone Development Formula — Radial Line Method</span>
+          <span class="c-desc">The radial line development of a truncated cone: the apex, the slant height, the sector radii and angle, and the arc checks — Ø 500 to Ø 250, 400 high, worked in full.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/steel-stair-rise-and-run/">
+        <span class="post-thumb"><img src="/blog/steel-stair-rise-and-run/stair-diagram.png?v=2" alt="Side profile of a steel stair with the total rise, total run, one riser and one tread marked, and the stringer under the steps — sheet metal flat pattern" width="1200" height="900" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">From the bench · 8 min read</span>
+          <span class="c-name">Working out a steel stair before you cut it — rise, run and the stringer</span>
+          <span class="c-desc">The total rise measured finished floor to finished floor and divided into equal risers; treads, total run and the stringer off the pitch line — a 2,740 mm stair worked in full, with the sister site's calculator live on the page.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/bend-allowance-and-bend-deduction/">
+        <span class="post-thumb"><img src="/blog/bend-allowance-and-bend-deduction/bend-diagram.png?v=2" alt="Cross-section of a 90 degree bend in 2 mm mild steel, with the neutral axis, setback and leg dimensions marked — sheet metal flat pattern" width="1200" height="900" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">From the bench · 8 min read</span>
+          <span class="c-name">Bend allowance, worked properly — K factor, setback, bend deduction and the flat blank</span>
+          <span class="c-desc">Why the blank is never the two legs added up: the neutral axis, the K factor without the mystique, and one bend worked in full — 50 + 50 legs in 2 mm mild steel, with the calculator live on the page.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/pipe-offset-travel-and-run/">
+        <span class="post-thumb"><img src="/blog/pipe-offset-travel-and-run/offset-diagram.png?v=2" alt="A flat pipe offset diagram: two parallel runs joined by a diagonal travel piece, with the run and offset marked — sheet metal flat pattern" width="1200" height="900" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">From the bench · 6 min read</span>
+          <span class="c-name">Pipe offsets, worked properly — true offset, travel, run and the cut length</span>
+          <span class="c-desc">The three lengths every offset turns on, the multipliers for the standard elbows, and a rolling offset worked end to end — 450 sideways, 200 up, on 45° elbows.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/mitred-elbow-start-to-finish/">
+        <span class="post-thumb"><img src="/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png?v=2" alt="The exported 3D model of the mitred elbow in the article, rendered from the actual downloaded STEP file — sheet metal flat pattern" width="1200" height="900" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">From the bench · 6 min read</span>
+          <span class="c-name">A mitred elbow, start to finish — and how I check the file before I trust it</span>
+          <span class="c-desc">One ordinary job walked in full — sizes, flat pattern, bench sheet, DXF and a 3D model — and the hand sum that proves the exported file before any metal is cut.</span>
+        </span>
+      </a>
+      <a class="post-card" href="/blog/3d-model-step-download/">
+        <span class="post-thumb"><img src="/blog/3d-model-step-download/step-solid-cream.jpg?v=2" alt="The exported STEP solid of a two-piece mitred elbow, rendered from the actual downloaded file — sheet metal flat pattern" width="1200" height="900" loading="lazy" decoding="async"></span>
+        <span class="c-body">
+          <span class="c-meta">New feature · 4 min read</span>
+          <span class="c-name">Download a true 3D model of your elbow — STEP export is here</span>
+          <span class="c-desc">The finished part as a true CAD solid — wall thickness, seam line and all — proven by re-import before any tool earns the item.</span>
+        </span>
+      </a>
+    </div>
+    <p class="blog-more">New to the tools? Start with the guide: <a href="/sheet-metal-flat-pattern-calculator/">how the flat patterns work</a>.</p>
+  </section>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

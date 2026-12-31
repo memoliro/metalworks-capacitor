@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>PDF and G-code export for nesting: the job sheet and the cutting file | JSM Metal Works</title>
+<meta name="description" content="How to download a nesting plan as a printable PDF job sheet (summary, cut list, one scaled layout per sheet) and as G-code for the cutting machine (G21 or G20, G90, one file per sheet, holes first), and what v1 leaves out.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/export-pdf-et-g-code-de-l-imbrication/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/exportar-pdf-y-codigo-g-del-anidado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="PDF and G-code export: the job sheet for the shop, the file for the machine">
+<meta property="og:description" content="How to download a nesting plan as a printable PDF job sheet (summary, cut list, one scaled layout per sheet) and as G-code for the cutting machine (G21 or G20, G90, one file per sheet, holes first), and what v1 leaves out.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/c31cdb4cf3ec.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PDF and G-code export: the job sheet for the shop, the file for the machine",
+  "description": "How to download a nesting plan as a printable PDF job sheet (summary, cut list, one scaled layout per sheet) and as G-code for the cutting machine (G21 or G20, G90, one file per sheet, holes first), and what v1 leaves out.",
+  "image": "https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">Step by step · 23 December 2026 · 9 min read</p>
+  <h1>PDF and G-code export: the job sheet for the shop, the file for the machine</h1>
+  <p class="lede">All three nesters on this site can now hand you two more files. The PDF is the job sheet: a summary page, the cut list and one scaled drawing per sheet, ready to print for the workshop. The G-code is a plain cutting program, one file per sheet layout, for the plate and true-shape nesters. Both are made on your device from the plan on screen, and nothing is uploaded.</p>
+
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png?v=2" alt="PDF layout page from the true-shape nester: six flanges with a disc in each hole and eight loose discs on a 2000 by 1000 mm sheet, a 558.1 by 1000 mm offcut on the right, scale 1:8 on A4 with a 250 mm scale bar" width="960" height="596" fetchpriority="high">
+    <figcaption>Page 2 of the PDF for the true-shape guide's flange job: the sheet drawn at a scale of 1:8 on A4, part numbers as on screen, the offcut to keep and a 250 mm scale bar to measure with.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#what">Two files, two readers</a></li>
+    <li><a href="#steps">Step by step</a></li>
+    <li><a href="#pdf">Inside the PDF</a></li>
+    <li><a href="#gcode">Inside the G-code</a></li>
+    <li><a href="#leftout">What v1 leaves out, on purpose</a></li>
+    <li><a href="#tested">How the exports were checked</a></li>
+    <li><a href="#try">Try it on your own job</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="what">Two files, two readers</h2>
+  <p>A nesting plan is read twice: once by the person who buys the sheets and sorts the parts, and once by the machine that cuts them. The two exports are built for those two readers.</p>
+  <ul>
+    <li><strong>The PDF is for people.</strong> It is the job sheet you print and pin next to the saw or the table: how many sheets or bars to buy, how much is waste, which parts go on which sheet, and a drawing of each layout. It works on all three nesters: <a href="/nesting/">bars and tubes</a>, <a href="/nesting/plates/">plates and sheets</a> and <a href="/nesting/shapes/">true shapes</a>.</li>
+    <li><strong>The G-code is for the machine.</strong> It is a plain RS274 program, saved as an .nc file, that traces every part outline of one sheet layout. It is on the plate and true-shape nesters, one file per sheet layout. The bar nester has no G-code, because bars are cut to length.</li>
+  </ul>
+  <p>Both files come from the plan you see on the page. Nothing is worked out again in a different way, so the PDF and the G-code say what the screen says.</p>
+
+  <h2 id="steps">Step by step</h2>
+  <ol>
+    <li><strong>Build the job.</strong> In any of the three nesters, enter your stock and your parts, or send pieces from a Metalworks flat pattern tool, or open a DXF.</li>
+    <li><strong>Read the plan.</strong> Check the sheets or bars to buy, the waste, the offcuts and each layout. The page keeps trying other layouts for a few seconds, so wait until it settles: the files always hold the plan on screen at the moment you export.</li>
+    <li><strong>Download the PDF.</strong> Open the Export menu under the plan and choose Download PDF. The file is ready at once.</li>
+    <li><strong>Download the G-code</strong> (plates and shapes). In the same Export menu, choose Download G-code. A small box opens under the plan with a feed rate field and one button for each sheet layout. Type your feed rate, then press the button for the sheet you want. A layout used on several sheets has one file, and its button says how many times to cut it, for example Sheet 2, cut 3×.</li>
+  </ol>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/export-menu.png?v=2" alt="The Export menu under a true-shape plan, open on Copy cut list, Copy link to this job, Print, Download PDF, Download DXF, Download G-code and Download CSV, and beside it the G-code box: Feed rate (mm/min) set to 1000 and one button, Sheet 1 — sheet metal nesting" width="922" height="398" loading="lazy" decoding="async">
+    <figcaption>On the live true-shape nester: the Export menu under the plan, and the G-code box it opens, with the feed rate field, one button per sheet layout and a reminder of what the file does and does not contain.</figcaption>
+  </figure>
+  <p>The feed rate starts at 1000 mm/min for a job in millimetres and 40 in/min for a job in inches. Switch the job's units and the feed is converted with it. A feed of zero or less is refused, so a file never goes out without one.</p>
+
+  <h2 id="pdf">Inside the PDF</h2>
+  <p>The first page is the summary. It carries the nester's name, the date and the page address, the gap and edge margin you used, and the same four figures as the screen: sheets to buy, sheet area, waste with the gaps included, and offcuts to keep. Under them comes the coverage line and the cut list.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-summary.png?v=2" alt="PDF summary page: 1 new sheet to buy, 2.00 m² of sheet, 53.9% waste with gaps included, 1 offcut to keep, parts covering 46.1% of the sheet, and a cut list row: 1× sheet 2000 by 1000 mm, 6 flanges and 14 discs, keep offcut 558.1 by 1000 mm — sheet metal nesting" width="960" height="297" loading="lazy" decoding="async">
+    <figcaption>Page 1 for the flange job: 1 sheet of 2000 × 1000 mm, 53.9% waste with the gaps counted, parts covering 46.1%, and one row in the cut list with the 558.1 × 1000 mm offcut to keep.</figcaption>
+  </figure>
+  <p>The cut list has one row per sheet layout: its number, how many sheets use it, the sheet size and how much of it is used, the parts on it with their numbers, and the offcut worth keeping. Then each layout gets a page of its own, like the one at the top of this article:</p>
+  <ul>
+    <li><strong>The drawing, exactly as planned.</strong> Parts sit where they sit on screen, holes open, with the same part numbers and colours, the edge margin dashed and the offcut shaded and sized.</li>
+    <li><strong>A real scale.</strong> The drawing is printed at a round scale, such as 1:8, and says so, with a scale bar beside it, so you can measure a distance on paper with a rule. Jobs in millimetres print on A4 landscape, jobs in inches on US Letter landscape.</li>
+    <li><strong>Part labels and press lines.</strong> Every part carries its number from the parts list. Bend and press lines that came with a flat pattern are drawn dashed.</li>
+  </ul>
+  <p>The PDF is written in the language of the page you used, so the French nester gives a French job sheet. Each page ends with a plain reminder: check all sizes before cutting.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-bars.png?v=2" alt="PDF bar layouts page for 40x40x3 SHS: 2 bars of 6 m with three 1450 mm posts, a 980 mm rail and a 620 mm brace, 35 mm scrap; 1 bar with a rail and eight braces, 33 mm scrap; 1 bar with two posts and three rails, 145 mm scrap — sheet metal nesting" width="960" height="316" loading="lazy" decoding="async">
+    <figcaption>The bar nester's PDF draws each bar as a strip, piece by piece, with the scrap at the end: here the bar guide's example, four 6 m bars of 40x40x3 SHS.</figcaption>
+  </figure>
+  <p>For bars and tubes the layout pages are called bar layouts, and several bars share a page. Each bar shows its pieces in order along the bar, the number of bars cut that way and the scrap left over.</p>
+
+  <h2 id="gcode">Inside the G-code</h2>
+  <p>Each .nc file is one sheet layout. Here is the start and end of the first file for the plate guide's example job:</p>
+<pre><code>%
+(Plate and sheet nesting - JSM Metalworks)
+(jsm-metalworks.com/nesting/plates/ - 2026-12-23)
+(Layout 1 of 2: sheet 2500 x 1250 mm)
+(This layout is used on 1 sheet: run this program once per sheet)
+(Units mm, absolute. X0 Y0 = bottom-left corner of the sheet, Y up, as in the DXF)
+(Outlines only: no kerf compensation, no lead-ins. Holes are cut before their part's outline)
+(Feed F1000 mm/min. 22 parts on this sheet)
+G21
+G90
+M5
+(Part 1 of 22: Cap plate 800 x 500 turned)
+(Part 1 outline)
+G0 X10 Y440
+M3
+G1 X510 Y440 F1000
+G1 X510 Y1240
+G1 X10 Y1240
+G1 X10 Y440
+M5
+(Part 2 of 22: Cap plate 800 x 500 turned)
+...
+G0 X0 Y0
+M30
+%</code></pre>
+  <p>What each part of that does:</p>
+  <ul>
+    <li><strong>The header</strong> is a set of comments in brackets: the job, the date, which layout this is and on how many sheets it is used, where the zero is, what the file leaves out, the feed rate and the number of parts. The comments are written in English in every language, in plain letters only.</li>
+    <li><strong>Units and positions.</strong> <code>G21</code> for a job in millimetres, <code>G20</code> for a job in inches, never both in one file. <code>G90</code> sets absolute positions. X0 Y0 is the bottom-left corner of the sheet, with Y going up, exactly as in the DXF from the same plan, so the two files line up. Coordinates carry 3 decimals in millimetres and 4 in inches.</li>
+    <li><strong>One profile at a time.</strong> For each outline: a rapid move <code>G0</code> to its start point, <code>M3</code> to switch the cutter on, <code>G1</code> moves all the way round and back to the start, then <code>M5</code> to switch off. The feed rate you typed is set on the first cutting move. Curves are cut as many short straight moves.</li>
+    <li><strong>Holes first.</strong> A part's holes are cut before its outline, so the part is still held by the sheet while its inside is cut. A part that sits inside another part's hole is cut before that part too.</li>
+    <li><strong>The end.</strong> <code>G0 X0 Y0</code> back to the corner, <code>M30</code> to end the program.</li>
+  </ul>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/gcode-plot.png?v=2" alt="The G-code for the flange job drawn back on a 2000 by 1000 mm sheet: gold cut paths for 20 parts and 6 holes, dashed rapid moves, and numbered start points from 1 to 26 — sheet metal nesting" width="960" height="509" loading="lazy" decoding="async">
+    <figcaption>The flange job's G-code drawn back from the file itself: 26 profiles for 20 parts, gold where it cuts and dashed where it moves. Profiles 1 to 6 are the discs sitting inside the flange holes, then each flange's hole goes before its outline.</figcaption>
+  </figure>
+  <p>That order matters on the flange job. Six discs sit inside the six flange holes. If a flange's hole were cut first, the disc inside it would lose the sheet around it and could drop or tip before it is cut. So the discs come first, then each flange hole, then each flange outline.</p>
+
+  <h2 id="leftout">What v1 leaves out, on purpose</h2>
+  <p>This first version cuts the outlines exactly as planned and nothing more. Three things are left out on purpose, and the file says so in its header:</p>
+  <ul>
+    <li><strong>No kerf compensation.</strong> The cut runs on the outline itself. A part therefore comes out smaller by half the cut width on every side, and a hole larger by the same. Set the offset in your controller, or bring the DXF into your CAM software, when that matters.</li>
+    <li><strong>No lead-ins or lead-outs.</strong> Each profile starts and ends on its own outline. Many shops prefer to pierce off the part and run in, which you add in your controller or CAM software.</li>
+    <li><strong>No machine-specific codes.</strong> No torch height, pierce delays, Z moves or controller dialect. <code>M3</code> and <code>M5</code> are the common switch on and switch off, but machines differ in what they expect.</li>
+  </ul>
+  <p>So treat the file as a clean starting point: run it dry or on scrap first, and check it on your own machine before you cut a full sheet.</p>
+
+  <h2 id="tested">How the exports were checked</h2>
+  <p>Before this article, the exports on the live site were put through a read-back test: the files were downloaded, opened and measured against the plans they came from.</p>
+  <ul>
+    <li>Every number printed in the PDF matched the plan on screen exactly.</li>
+    <li>The layout drawings in the PDF, plotted again from the file, sat within 0.07 mm of the screen plan.</li>
+    <li>The G-code toolpaths, plotted again, sat within 0.07 mm of the part positions on the page.</li>
+    <li>Holes were cut before the outlines of their parts, every time.</li>
+    <li>Units were never mixed: millimetre jobs gave millimetre files and inch jobs gave inch files.</li>
+  </ul>
+  <p>The pictures in this article are those files as well: the PDF pages and the G-code drawing come from the same flange plan, exported by the tool itself.</p>
+
+  <h2 id="try">Try it on your own job</h2>
+  <p>All three nesters are free, need no account and run on your device. Each has a guide with a worked example you can open with one click and export straight away: <a href="/nesting/guide/">bars</a>, <a href="/nesting/plates/guide/">plates</a> and <a href="/nesting/shapes/guide/">true shapes</a>.</p>
+  <p><a class="try" href="/nesting/plates/">Open the plate nester</a></p>
+  <p>More about the nesters: <a href="/blog/true-shape-nesting-real-outlines/">why the real outline beats the box</a>, <a href="/blog/nesting-parts-inside-holes/">nesting parts inside holes</a>, <a href="/blog/mixed-sizes-and-dxf-nesting/">one big plate with 220 small parts, and DXF outlines</a>, and <a href="/blog/how-the-sheet-nester-was-tested/">how the true-shape nester was tested</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Is anything uploaded when I export?</h3>
+  <p>No. The PDF and the G-code are made on your device from the plan on the page, like the plan itself.</p>
+  <h3>Can I send the G-code straight to my machine?</h3>
+  <p>It is a plain program with no kerf compensation and no lead-ins, so check it first: run it dry or on scrap, and set your cut offset in the controller if the part size matters. For finished CAM work, take the DXF into your CAM software.</p>
+  <h3>Why is there no G-code on the bar nester?</h3>
+  <p>Bars and tubes are cut to length on a saw, so the plan is the cutting list. The bar nester's PDF draws each bar with its pieces in order along it and the scrap at the end.</p>
+  <h3>What is the difference between the PDF and Print?</h3>
+  <p>Print sends the page to your printer as it looks in the browser. The PDF is a proper job sheet with a summary page, a cut list and one scaled drawing per sheet, which you can keep, send or print later.</p>
+  </section>
+
+  <p class="updated">Published 23 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/nesting/plates/">The plate nester</a> · <a href="/nesting/shapes/">The true-shape nester</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

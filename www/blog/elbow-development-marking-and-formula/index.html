@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>90° elbow development — marking and formula for a two-piece mitred elbow | JSM Metal Works</title>
+<meta name="description" content="How a two-piece 90° mitred elbow is developed by the parallel line method: the circumference blank, the line-length formula, the marking, and one elbow worked in full — Ø 300 with 600 mm legs.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="90° Elbow Development — Marking and Formula">
+<meta property="og:description" content="The parallel line development of a two-piece 90° elbow: why the mitre becomes a curve, the length of every line round the pipe, and a Ø 300 elbow with 600 mm legs worked in full.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "90° Elbow Development — Marking and Formula",
+  "description": "How a two-piece 90° mitred elbow is developed by the parallel line method: the circumference blank, the line-length formula, the marking, and one elbow worked in full — Ø 300 with 600 mm legs.",
+  "image": "https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-30",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">From the bench · 18 December 2026 · 6 min read</p>
+  <h1>90° Elbow Development — Marking and Formula</h1>
+  <p class="lede">A two-piece 90° mitred elbow looks simple because it is only two lengths of pipe joined on one diagonal cut. Its flat development is equally direct once the right lines are followed: unroll the circumference, keep every line parallel, and let the mitre become a smooth curve. This article gives the layout, the formula behind each line length, and one elbow worked in full.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="elbow-diagram.png" alt="The calculator's drawing of the worked 90 degree mitred elbow: front view with diameter 300 and two 600 mm legs at 90 degrees, and the plan view — sheet metal flat pattern" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>The worked job as the calculator itself draws it — front and plan: Ø 300, both legs 600 mm, 90°. The pieces and the flat pattern below are the calculator's own views of the same job.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#shape">Two pieces and one mitre</a></li>
+    <li><a href="#parallel">The parallel-line layout</a></li>
+    <li><a href="#formula">The line-length formula</a></li>
+    <li><a href="#worked">A 90° elbow worked in full</a></li>
+    <li><a href="#marking">Marking it out on the sheet</a></li>
+    <li><a href="#watch">What to watch for</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="shape">Two pieces and one mitre</h2>
+  <p>A two-piece 90° elbow is made from two straight pipe lengths. One end of each length stays round and open; the other end is cut on a plane that bisects the finished bend. Put the two cut faces together and the direction changes by 90°. There are no gores to distribute and no second joint to figure: the whole development turns on the shape of that one cut as it travels round the pipe.</p>
+  <p>The cut is shortest where it crosses the inside of the bend — the throat — and longest where it crosses the outside — the heel. Between those extremes it changes continuously. A line drawn along the pipe at the throat, at the side, or at the heel therefore has a different length in each position. The flat pattern must preserve all of those lengths, in the right order, round the full circumference.</p>
+  <p>That is why the finished pattern has one straight edge and one curved edge. The straight edge is the open end of the pipe. The curved edge is not an artistic approximation of the mitre; it is the mitre itself, unrolled. Every point on the curve is fixed by two measurements: its distance round the circumference from the seam, and the length of the pipe generator at that position.</p>
+  <figure>
+    <img src="elbow-pieces.png" alt="The calculator's pieces view for the worked elbow: piece 1, pipe leg 1, two identical pieces, each 942.5 by 750.0 mm — sheet metal flat pattern" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>The calculator's pieces view for this job: Piece 1 — pipe leg 1 — ×2 identical, 942.5 × 750.0 mm. The elbow is two copies of this one blank; the sheet layout stacks them with no gap.</figcaption>
+  </figure>
+
+  <h2 id="parallel">The parallel-line layout</h2>
+  <p>Pipe development uses the <strong>parallel-line method</strong> because the surface is cylindrical. Lines that run along a pipe — its generators — are parallel to one another in the finished piece, and they remain parallel when the surface is unrolled. The circumference becomes a straight horizontal line, the generators become a family of vertical lines across it, and the development is built by setting the true length on each generator. Elbow pattern development is nothing more than those parallel lines, each marked at its own length.</p>
+  <p>The bench layout follows the same order:</p>
+  <ul>
+    <li>Divide the pipe circumference into equal parts. More divisions give more points on the mitre curve and a fairer line through them.</li>
+    <li>Draw one generator at each division, square to the open-end edge.</li>
+    <li>Set the calculated or projected length on each generator.</li>
+    <li>Join the ends with one smooth curve. That curve is the cutting line for the mitre.</li>
+  </ul>
+  <p>The worked example below uses 24 divisions, so the circumference is stepped in 15° increments. The calculator's table gives a length at every step. For hand marking, the points every 30° are enough to show the shape of the formula clearly, and they are the values tabulated in the worked example.</p>
+
+  <h2 id="formula">The line-length formula</h2>
+  <p>Call the pipe radius <strong>r</strong>, the leg length <strong>L</strong>, and the angle round the pipe from the inside of the bend <strong>θ</strong>. For a two-piece elbow whose legs meet at 90°, the mitre plane lies at 45° — half the bend angle — to each leg. A generator displaced from the centre plane toward the heel meets that plane farther from the open end; a generator displaced toward the throat meets it sooner.</p>
+  <div class="sum">
+    Length at angle θ = L − r × tan(45°) × cos θ.<br>
+    Since tan 45° = 1, this becomes <strong>Length = L − r cos θ</strong> for a 90° two-piece elbow.
+  </div>
+  <p>The three landmark values fall straight out of it. At the throat, θ = 0° and cos θ = 1, so the length is L − r. Halfway round, θ = 90° and cos θ = 0, so the length is exactly L. At the heel, θ = 180° and cos θ = −1, so the length is L + r. The curve is therefore symmetrical: what the mitre takes away on the throat side, it adds on the heel side.</p>
+  <p>For another two-piece bend angle A, the same geometry gives L − r × tan(A ÷ 2) × cos θ. The 90° case is the familiar one because tan 45° is exactly 1, which is why its throat and heel differ from the leg length by exactly one radius each — not by one diameter, a distinction that matters at the saw. That one line is the whole mitered elbow formula.</p>
+
+  <h2 id="worked">A 90° elbow worked in full</h2>
+  <p>The job is a two-piece elbow in <strong>Ø 300</strong> pipe, with <strong>both legs 600 mm</strong>, <strong>0.8 mm</strong> thickness, sizes taken on the <strong>mean surface</strong>, a <strong>butt joint</strong> with no allowance, <strong>24 divisions</strong>, and the seams placed together on the inside of the bend. Entered in the <a href="/elbows/mitred-elbow-90/">mitred elbow calculator</a> exactly as stated, it returns the following development:</p>
+  <div class="sum">
+    Circumference = π × 300 = <strong>942.5 mm</strong> — the width of each piece.<br>
+    Shortest line = 600 − 150 × tan 45° = <strong>450.0 mm</strong> at the throat.<br>
+    Line at the side = <strong>600.0 mm</strong>.<br>
+    Longest line = 600 + 150 × tan 45° = <strong>750.0 mm</strong> at the heel.<br>
+    Each piece blank = <strong>942.5 × 750.0 mm</strong>; the two pieces together occupy <strong>942.5 × 1500.0 mm</strong>.
+  </div>
+  <p>The length at every 30° from the seam is:</p>
+  <table class="mult">
+    <tr><th>Angle from the seam</th><th>Length</th></tr>
+    <tr><td>0° — throat</td><td>450.0</td></tr>
+    <tr><td>30°</td><td>470.1</td></tr>
+    <tr><td>60°</td><td>525.0</td></tr>
+    <tr><td>90° — side</td><td>600.0</td></tr>
+    <tr><td>120°</td><td>675.0</td></tr>
+    <tr><td>150°</td><td>729.9</td></tr>
+    <tr><td>180° — heel</td><td>750.0</td></tr>
+  </table>
+  <p>The second half of the circumference mirrors the first: 729.9, 675.0, 600.0 and back to 450.0 at the seam. The calculator gives all 24 steps, 46 press lines across the two pieces, a true cut area of <strong>1.1310 m²</strong>, and a total cutting length of <strong>5,977.1 mm</strong>. Those are not separate estimates added afterward; they all come from the same pattern geometry.</p>
+  <p><a class="try" href="/elbows/mitred-elbow-90/">Open the mitred elbow calculator</a></p>
+  <p>Because the two legs are equal here, the two pieces are identical. With unequal legs, the mitre curve keeps the same rise and fall round the circumference, but each piece is measured from its own leg length. The calculator keeps the two pieces separate for exactly that reason.</p>
+  <figure>
+    <img src="elbow-pattern.png" alt="The calculator's flat pattern for the worked elbow: two identical pieces stacked, each 942.5 by 750.0 mm with 23 numbered press lines" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>The calculator's flat pattern for this job: the two identical pieces stacked with no gap, each 942.5 × 750.0 mm — the width is the circumference of Ø 300 — with 23 numbered press lines per piece, 46 in all. The curve runs from 450.0 mm at the seam to 750.0 mm at the heel.</figcaption>
+  </figure>
+
+  <h2 id="marking">Marking it out on the sheet</h2>
+  <p>Start with the open end, not with the curve. Draw the straight edge that will become the open end of the piece, and mark the division positions along it from the seam. In the worked job the full width is 942.5 mm and the 24 divisions are about 39.3 mm apart. At each mark, draw a line square to the edge and set off that generator's length. Join the ends with a fair curve, then draw the two seam edges.</p>
+  <p>The calculator's own marking instruction says the same thing in bench order: along the straight bottom edge, mark each position from the table; there, set off that line's length square to the edge; draw the side edges and one smooth curve through the line ends. Both pieces in this job are symmetrical about their centre lines, so either face may be marked, with the marked face rolled inside.</p>
+  <p>Cut both pieces, roll them to Ø 300, and bring the mitres together with both longitudinal seams on the inside of the bend, as specified for this job. Check the angle between the centrelines before the joint is closed: the development can be perfect and the elbow still wrong if the two pieces are rolled or offered up out of square.</p>
+
+  <h2 id="watch">What to watch for</h2>
+  <ul>
+    <li><strong>Marking from the wrong edge.</strong> The lengths in the table run from the open end to the mitre. Set them off from the curved edge, or from a random blank edge, and every generator is displaced. The straight open end is the datum.</li>
+    <li><strong>Using the diameter where the formula needs the radius.</strong> On this job that error would move the throat and heel by 150 mm each — the pattern would run from 300.0 to 900.0 instead of 450.0 to 750.0. The check is simple: at the side of the pipe, the length must come back to the leg length, 600.0.</li>
+    <li><strong>Too few divisions.</strong> A handful of points joined by straight chords makes a polygonal mitre, not the smooth intersection the two faces need. Twenty-four divisions give a fair curve on a pipe of this size; larger work earns more.</li>
+    <li><strong>Losing the seam position.</strong> Here both seams are specified in one line on the inside of the bend. If a piece is rolled with its seam elsewhere, the pattern still forms a pipe, but the seam lands where the job did not put it.</li>
+    <li><strong>Mixing size bases.</strong> This example is figured on the mean surface at 0.8 mm thick. Inside, outside and mean sizes are close on thin sheet, but they are not interchangeable when the pattern is being checked to a tenth.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Why is the flat pattern wider than the pipe is round?</h3>
+    <p>It is not wider than the pipe's circumference — it is exactly the circumference unrolled. For Ø 300 that is π × 300 = 942.5 mm. Rolling the flat piece brings its two 450.0 mm seam edges together and restores the round section.</p>
+    <h3>Why is the mitre a curve if the cut itself is flat?</h3>
+    <p>The cutting plane is flat, but it crosses a cylindrical surface. Unrolling that cylinder turns the plane's intersection into a curve. On the finished piece the cut lies in one plane again; on the flat sheet its generators have different lengths, so its edge is curved.</p>
+    <h3>Does the same formula work for a bend angle other than 90°?</h3>
+    <p>Yes, for a two-piece elbow: use L − r × tan(A ÷ 2) × cos θ, where A is the angle between the legs. At 90° the tangent term is 1. Multi-piece and segmented bends are a different layout because the turn is shared between several mitres.</p>
+    <h3>Where should the seam go?</h3>
+    <p>Where the job specifies it. In the worked example both seams are in one line on the inside of the bend. The development must be read with that seam position, because the table's zero angle is the seam at the throat.</p>
+  </div>
+
+  <p class="updated">Published 18 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/elbows/mitred-elbow-90/">The mitred elbow calculator</a> · <a href="/blog/mitred-elbow-start-to-finish/">A mitred elbow, start to finish</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

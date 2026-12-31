@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Bend allowance — K factor, setback, bend deduction and the flat blank length | JSM Metal Works</title>
+<meta name="description" content="How a flat blank length is figured for a sheet metal bend: bend allowance and the neutral axis, the K factor in plain terms, setback and bend deduction, one bend worked in full, and the mistakes that make parts come out long or short.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/valeur-de-pliage-et-perte-au-pli/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/biegezugabe-und-biegeverkuerzung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/bukum-payi-ve-bukum-dusumu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Bend allowance, worked properly — K factor, setback, bend deduction and the flat blank">
+<meta property="og:description" content="Why the blank is never just the two legs added up: the neutral axis, the K factor, setback and bend deduction, with one bend worked in full — 50 + 50 legs in 2 mm mild steel.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/96a972b1ff02.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bend allowance, worked properly — K factor, setback, bend deduction and the flat blank",
+  "description": "How a flat blank length is figured for a sheet metal bend: bend allowance and the neutral axis, the K factor in plain terms, setback and bend deduction, one bend worked in full, and the mistakes that make parts come out long or short.",
+  "image": "https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">From the bench · 17 December 2026 · 8 min read</p>
+  <h1>Bend allowance, worked properly — K factor, setback, bend deduction and the flat blank</h1>
+  <p class="lede">Every bent part starts as a flat blank, and the blank is never the two finished legs simply added together. The bend itself consumes length — some of it gained, some of it lost — and three numbers account for it: the bend allowance, the setback and the bend deduction. This piece works them from the metal outward, puts a value on the K factor without the mystique, finishes one bend end to end, and ends with the mistakes that make parts come off the brake long or short.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="bend-diagram.png" alt="Cross-section of a 90 degree bend in 2 mm mild steel: two outside legs of 50 mm meeting at a mould point, the inside radius R3, the dashed neutral axis through the bend, and the setback of 5.0 mm marked from the apex — sheet metal flat pattern" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>The bend this article works, in cross-section. The two outside legs are measured to the mould point — the apex where their outer faces would meet if the corner were sharp. Inside the bend, the dashed neutral axis is the one line that neither stretches nor squeezes, and its length through the bend is the bend allowance.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#flat">Why the blank is not the two legs added up</a></li>
+    <li><a href="#three">The three numbers: allowance, setback, deduction</a></li>
+    <li><a href="#k">The K factor, in plain terms</a></li>
+    <li><a href="#worked">A bend worked in full</a></li>
+    <li><a href="#tryit">Work it out here</a></li>
+    <li><a href="#metals">Same legs, different metal</a></li>
+    <li><a href="#watch">What to watch for</a></li>
+    <li><a href="#many">One bend or many</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="flat">Why the blank is not the two legs added up</h2>
+  <p>When sheet metal bends, the outside of the bend stretches and the inside compresses. Somewhere between the two faces there is a layer that does neither — the <strong>neutral axis</strong>. It is not at the middle of the thickness, exactly; it sits a little toward the inside face, and precisely where it sits is what the K factor describes. But the practical point comes first: the length of the finished part, measured along that neutral layer, is conserved. The flat blank is that same layer, unrolled. So a blank length is always figured along the neutral axis — straight along the legs, around the arc through the bend.</p>
+  <p>That is why the naive sum fails. Add the two outside legs of a bent bracket together and you have measured a path that runs up one outside face, around a sharp imaginary corner, and back down the other — a longer path than the neutral layer actually travels, because the outside of a bend is stretched, not conserved. The difference is small on one bend and decisive on a part with six of them. The whole of bend-allowance work is putting an exact number on that difference, bend by bend.</p>
+  <p>One convention governs everything that follows, and it matches how parts are drawn and measured: <strong>legs are outside dimensions, measured to the mould point</strong> — the apex where the two outside faces would meet if the corner came to a sharp point instead of a radius. That is the convention the calculator on this page uses, and the one the worked example below is figured on. (If your legs are measured to the tangent points instead, the same job is done by adding the allowance rather than subtracting the deduction — the two routes are reconciled in the worked example, and mixing them up is one of the classic errors in the last section.)</p>
+
+  <h2 id="three">The three numbers: allowance, setback, deduction</h2>
+  <p><strong>Bend allowance (BA).</strong> The length of the neutral axis through the bend — the arc, unrolled. It is the angle of the bend, in radians, times the radius of the neutral axis: BA = angle × (R + K × t), where R is the inside radius, t the thickness, and K the K factor. At 90° the angle in radians is π/2, so the allowance is one quarter of the circumference of the neutral-axis circle. This is the length the bend contributes to the flat blank.</p>
+  <p><strong>Setback — also called outside setback (OSSB).</strong> The distance from the mould point back to where the bend actually starts — the tangent point where the flat leg ends and the curve begins. It is (R + t) × tan(angle ÷ 2): the geometry of the two outside faces and the arc between them. At 90° the tangent of 45° is exactly 1, so the setback is simply R + t — the neatest sum in the whole subject. The setback is also a bench number, not just a blank number: the bend line is marked one setback back from the end of the leg.</p>
+  <p><strong>Bend deduction (BD).</strong> The amount the naive sum overstates the blank by: BD = 2 × setback − bend allowance. Two setbacks because the mould-point measurement counts the corner region twice, once from each leg; the allowance is what the bend really uses; the difference is what comes off. <strong>Flat blank = leg A + leg B − bend deduction.</strong> That single line, with an honest K, is the whole calculation — everything else in this article is about feeding it the right numbers.</p>
+  <p>Note what the angle does. Open the worked bend below out to 45° and the same legs need a blank of 98.9 mm, not 96.1: the allowance falls to 3.0 and the deduction to 1.1, because a shallower bend both curves less metal and cuts the corner less. Angle, radius, thickness and K — change any one and the blank moves. There is no universal "take off 4 mm per bend" that survives contact with a different radius.</p>
+
+  <h2 id="k">The K factor, in plain terms</h2>
+  <p>The K factor is one number: <strong>where the neutral axis sits, as a fraction of the thickness, measured from the inside face of the bend.</strong> K = 0 would put it on the inside face itself; K = 1 on the outside face; K = 0.5 exactly halfway. Real bends put it between about 0.3 and 0.5. Soft, annealed material lets the inside compress more, so the axis sits closer to the inside face and K is low; hard material resists, the axis stays nearer the middle, and K is higher. That is the whole idea — a position, expressed as a fraction.</p>
+  <p>It follows that K is <strong>an estimate, not a material constant</strong>. It moves with the ratio of radius to thickness, with temper, and with how the bend is formed — air bending, bottoming and coining do not leave the axis in the same place. The values the calculator carries are starting points, the same ones the full multi-bend tool opens with:</p>
+  <table class="mult">
+    <tr><th>Material</th><th>Starting K</th></tr>
+    <tr><td>Mild steel</td><td>0.440</td></tr>
+    <tr><td>Stainless 304</td><td>0.460</td></tr>
+    <tr><td>Aluminium 5052-H32</td><td>0.415</td></tr>
+    <tr><td>Aluminium 6061-T6</td><td>0.435</td></tr>
+    <tr><td>Aluminium 6061-O</td><td>0.365</td></tr>
+  </table>
+  <p>Read the spread: the softest temper on the list sits at 0.365 and stainless at 0.460 — there is no single "aluminium K", let alone a single K for metal. How much does the choice matter? At 2 mm thickness on a 90° bend, each 0.01 of K moves the allowance by about 0.03 mm. That sounds like nothing until it is multiplied by every bend on the part and compared with a tolerance: take K as 0.30 for the worked example below — a value sometimes quoted for soft sheet — and the blank comes out at 95.7 mm instead of 96.1, four tenths short on a single bend. The professional answer is a test coupon: bend a scrap of the actual material at the actual radius on the actual brake, measure the legs and the flat, and back the K out of them — K = [(BA ÷ angle in radians) − R] ÷ t. The full tool has a coupon section that does that arithmetic for you and averages several coupons.</p>
+
+  <h2 id="worked">A bend worked in full</h2>
+  <p>The job: a simple bracket leg pair — <strong>outside legs 50 mm and 50 mm</strong>, in <strong>2 mm mild steel</strong>, bent at <strong>90°</strong> over an <strong>inside radius of 3 mm</strong>, with the mild-steel starting K of <strong>0.440</strong>. Here is the whole of it, in the order the calculator works it:</p>
+  <div class="sum">
+    Bend allowance = (π ÷ 2) × (R + K × t) = 1.5708 × (3 + 0.440 × 2) = 1.5708 × 3.88 = <strong>6.1 mm</strong>.<br>
+    Setback = (R + t) × tan(90° ÷ 2) = (3 + 2) × 1 = <strong>5.0 mm</strong>.<br>
+    Bend deduction = 2 × setback − allowance = 2 × 5.0 − 6.1 = <strong>3.9 mm</strong>.<br>
+    Flat blank = 50 + 50 − 3.9 = <strong>96.1 mm</strong>.
+  </div>
+  <p>Now check it the other way, along the neutral axis, because a sum you cannot check is a sum you should not cut to. Each leg measured to its tangent point is 50 − 5.0 = 45.0 mm; two tangent legs plus the allowance: 45.0 + 45.0 + 6.1 = <strong>96.1 mm</strong>. The two routes — outside legs less the deduction, tangent legs plus the allowance — land on the same blank, as they must; they are the same path measured from different ends. And the bench numbers fall out of the same work: mark the bend line 5.0 mm back from where a sharp corner would sit — one setback from the mould point — and cut the blank at 96.1.</p>
+  <p>Set the same numbers in the calculator below — legs 50 and 50, thickness 2, radius 3, 90°, mild steel — and it returns exactly these figures, to the same decimal. It opens on this very job, so the check takes ten seconds.</p>
+
+  <h2 id="tryit">Work it out here</h2>
+  <p>This is the calculator itself, live on this page — the single-bend version of the site's multi-bend tool, with the same engine and the same material presets. Change any value and the blank, the allowance and the deduction follow. It opens on the worked example above.</p>
+  <figure class="embed-fig">
+    <iframe src="https://jsm-metalworks.com/embed/bend-allowance/?units=mm&amp;theme=dark" width="100%" height="680" style="border:0;max-width:720px" loading="lazy" title="Bend allowance calculator by JSM Metal Works"></iframe>
+    <p><small>Sheet metal calculator by <a href="https://jsm-metalworks.com" target="_blank" rel="noopener">JSM Metal Works</a></small></p>
+  </figure>
+  <p>Running a fabrication, HVAC or maker site of your own? The same calculator can sit on your pages the same way — the <a href="/embed-bend-calculator/">embed page</a> has the code and the options. It is free, and the credit line under it is the whole price.</p>
+
+  <h2 id="metals">Same legs, different metal</h2>
+  <p>Hold the job fixed — 50 + 50 legs, 2 mm thick, R3, 90° — and change only the material preset. The setback never moves (it is pure geometry: radius and thickness), but the allowance, the deduction and the blank all follow K:</p>
+  <table class="mult">
+    <tr><th>Material</th><th>K</th><th>Allowance</th><th>Deduction</th><th>Flat blank</th></tr>
+    <tr><td>Mild steel</td><td>0.440</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Stainless 304</td><td>0.460</td><td>6.2</td><td>3.8</td><td>96.2</td></tr>
+    <tr><td>Aluminium 5052-H32</td><td>0.415</td><td>6.0</td><td>4.0</td><td>96.0</td></tr>
+    <tr><td>Aluminium 6061-T6</td><td>0.435</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Aluminium 6061-O</td><td>0.365</td><td>5.9</td><td>4.1</td><td>95.9</td></tr>
+  </table>
+  <p>Three tenths of a millimetre separate the longest blank from the shortest — on identical legs, at identical radius. On a one-off bracket nobody will ever know. On a part that has to fit a mating part, or on the fourth bend of a tray where the errors have been adding in the same direction, it is the difference between a part that assembles and a part that gets re-cut. The metal is an input to the sum, not a detail.</p>
+
+  <h2 id="watch">What to watch for</h2>
+  <ul>
+    <li><strong>Adding the legs and cutting that.</strong> The commonest blank error there is. Cut the worked example at 50 + 50 = 100 mm and the part comes off the brake 3.9 mm long — the whole bend deduction, still in the metal. The deduction always comes off; that is what it is.</li>
+    <li><strong>A K borrowed from the wrong metal — or the wrong temper.</strong> "Aluminium" is not a K: the table above puts 6061-O at 0.365 and 6061-T6 at 0.435, and a generic 0.30 puts the worked blank 0.4 mm short on one bend. Errors from a wrong K repeat identically on every bend of the part, so they add rather than average out.</li>
+    <li><strong>Measuring the legs to the wrong point.</strong> The deduction route needs outside legs to the mould point; the allowance route needs legs to the tangent points. Feed tangent legs into the deduction route and the setbacks come off twice — the part lands short by roughly two setbacks per bend. Pick one convention per job and stay on it.</li>
+    <li><strong>Forgetting the setback at the bench.</strong> The blank can be right and the part still wrong: the bend line is marked one setback back from the mould point (5.0 mm in the example), not at the leg length. Mark it at 50 from the end and the bend starts late, one leg long and the other short, on a blank of exactly the right length.</li>
+    <li><strong>A chart K for a different radius or method.</strong> K drifts with the radius-to-thickness ratio and with the forming method — a value proven air bending a generous radius will not hold for a tight bottomed bend. When the job matters, the coupon on your own brake outranks any table, this one included.</li>
+  </ul>
+
+  <h2 id="many">One bend or many</h2>
+  <p>The single-bend answer is the whole answer more often than the software catalogue suggests. A bracket, a simple angle, a one-bend clip or cover: one bend, one deduction, cut the blank. The calculator above is enough, and the worked example is the whole method. It is also the right tool for checking — pricing a job, sanity-checking a drawing's blank callout, confirming a chart value against your own radius.</p>
+  <p>Where it stops being enough is the second bend. A channel, a tray, a box: every bend takes its own deduction, bends interact through the legs they share, directions alternate, and radii and K can differ bend by bend. That is the full tool's job — it chains up to twenty bends, keeps a per-bend radius and K, calibrates K from your test coupons, and produces the printable pattern and the DXF. The route between the two is one tap: the calculator above carries your bend into it, numbers and all.</p>
+  <p><a class="try" href="/multi-bend-sheet-metal/">Open the full multi-bend calculator</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>What is bend allowance, in one sentence?</h3>
+    <p>The length of the neutral axis through the bend — the arc of metal the bend actually consumes, measured along the one layer that neither stretches nor compresses. Add it to the tangent legs, or work through the deduction from the outside legs; both describe the same blank.</p>
+    <h3>What is the difference between bend allowance and bend deduction?</h3>
+    <p>They are two views of the same bend. The allowance is added to the legs measured to the tangent points; the deduction is subtracted from the legs measured to the mould point. Deduction = 2 × setback − allowance, so the two routes always agree — in the worked example, 45.0 + 45.0 + 6.1 and 50 + 50 − 3.9 both give 96.1 mm.</p>
+    <h3>Which K factor should I use?</h3>
+    <p>Start with the preset for your actual material and temper — 0.440 for mild steel, 0.460 for stainless 304, 0.415 for 5052-H32, 0.435 for 6061-T6, 0.365 for 6061-O — then, for work that has to fit, calibrate it: bend a coupon of the real material at the real radius on your brake, measure it, and back K out of the measurement. No table value, ours included, knows your tooling.</p>
+    <h3>Why did my part come out the wrong size?</h3>
+    <p>Almost always one of three: the blank was cut at the sum of the legs with no deduction taken off; the legs were measured to the tangent points but figured as mould-point legs (or the reverse), so the setbacks were counted twice or not at all; or the K came from a different material, temper or radius than the job. The watch list above takes them in order.</p>
+  </div>
+
+  <p class="updated">Published 17 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/multi-bend-sheet-metal/">The multi-bend sheet metal calculator</a> · <a href="/embed-bend-calculator/">Embed this calculator</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

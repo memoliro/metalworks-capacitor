@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>One big plate, 220 small parts, and freeform DXF outlines on one sheet | JSM Metal Works</title>
+<meta name="description" content="Two hard cases for a nester, from real plans: a notched 2900 × 1400 plate and 220 small parts on one 3000 × 1500 sheet at 91.3% coverage, and a 240-point gear outline opened from DXF and nested six-up.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/grande-plaque-petites-pieces-et-dxf/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/grosse-platte-kleinteile-und-dxf/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/placa-grande-piezas-pequenas-y-dxf/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/buyuk-plaka-kucuk-parcalar-ve-dxf/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="One big plate, 220 small parts, and freeform DXF outlines">
+<meta property="og:description" content="Two hard cases for a nester, from real plans: a notched 2900 × 1400 plate and 220 small parts on one 3000 × 1500 sheet at 91.3% coverage, and a 240-point gear outline opened from DXF and nested six-up.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/assets/big-plate-small-parts.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "One big plate, 220 small parts, and freeform DXF outlines",
+  "description": "Two hard cases for a nester, from real plans: a notched 2900 × 1400 plate and 220 small parts on one 3000 × 1500 sheet at 91.3% coverage, and a 240-point gear outline opened from DXF and nested six-up.",
+  "image": "https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/assets/big-plate-small-parts.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/mixed-sizes-and-dxf-nesting/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">How it works · 23 December 2026 · 4 min read</p>
+  <h1>One big plate, 220 small parts, and freeform DXF outlines</h1>
+  <p class="lede">Two things trip nesters up: parts of wildly different sizes in one job, and outlines with hundreds of points. Both came up in the tests of the free <a href="/nesting/shapes/">true-shape nester</a>. These are the real plans, with the sizes that went in. It is free nesting software with no licence and no subscription, so you can try the same jobs.</p>
+
+  <figure>
+    <img src="/blog/mixed-sizes-and-dxf-nesting/assets/big-plate-small-parts.png?v=2" alt="A notched 2900 by 1400 mm plate filling a 3000 by 1500 mm sheet, with 200 small parts in the notch and along the top edge, and 20 thin slivers along the top left — sheet metal nesting" width="648" height="415" fetchpriority="high">
+    <figcaption>One notched 2900 × 1400 mm plate, 200 small parts of 30 × 20 mm and 20 slivers of 300 × 8 mm, all on one 3000 × 1500 mm sheet: 91.3% covered. The small parts fill the notch and the strip above the plate.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#scale">A big plate and 220 small parts</a></li>
+    <li><a href="#why">Why mixed sizes are hard</a></li>
+    <li><a href="#dxf">A 240-point gear from DXF</a></li>
+    <li><a href="#rules">What a DXF needs</a></li>
+    <li><a href="#own">Bringing in your own parts</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="scale">A big plate and 220 small parts</h2>
+  <p>The job in the picture at the top: <strong>1 plate of 2900 × 1400 mm with a notch in one edge, 200 parts of 30 × 20 mm and 20 slivers of 300 × 8 mm, on a 3000 × 1500 mm sheet, gap 2 mm, quarter turns.</strong></p>
+  <div class="sum">Result: <strong>all 221 parts on 1 sheet, 91.3% of it covered.</strong><br>
+  The big plate takes the sheet. The 200 small parts fill the notch and the 98 mm strip along the top. The slivers lie along the top edge. What is left is a 98 × 1500 mm strip at the end of the sheet: 3000 − 2900 − the 2 mm gap.</div>
+  <p>That is what you would do by hand with a notched base plate and a bag of small tabs: put the plate down, then fill the gaps around it with the small stuff. The nester got there by itself.</p>
+
+  <h2 id="why">Why mixed sizes are hard</h2>
+  <p>A nester has to decide which part goes where first. Put the small parts down first and they can scatter across the sheet, leaving no room for the big one. Put the big one first and the small parts must find the leftovers, including awkward spaces like the inside of a notch.</p>
+  <p>This nester places parts from one end of the sheet so the free strip is left at the other end as a usable offcut, checks every spot on the real outlines, and keeps trying other part orders for a few seconds. It then shows the plan that buys the least sheet. In this test, the plan that won lays the plate across the sheet and fits every small part around it.</p>
+
+  <h2 id="dxf">A 240-point gear from DXF</h2>
+  <p>The second test is about the shape rather than the mix. A gear outline drawn in CAD and saved as DXF, <strong>579.8 mm across with 240 points on its outline, 6 of them on a 2000 × 1500 mm sheet, gap 5 mm, any angle.</strong></p>
+  <figure>
+    <img src="/blog/mixed-sizes-and-dxf-nesting/assets/dxf-gear.png?v=2" alt="Six gear outlines, 579.8 mm across, nested in three staggered columns on a 2000 by 1500 mm sheet, with a 402.2 by 1500 mm offcut at the right" width="648" height="580" loading="lazy" decoding="async">
+    <figcaption>Six gears from one DXF, every one of the 240 outline points kept. The middle column sits half a gear lower, tucked between its neighbours. A 402.2 × 1500 mm offcut is kept at the end.</figcaption>
+  </figure>
+  <p>Two things matter here. First, the outline is not simplified: all 240 points of every gear come through, so what is nested is what was drawn. Second, the staggered columns. Boxed as 579.8 mm squares, six gears also fit one sheet, three across and two up, but they use 3 × 579.8 + 2 × 5 = 1,749.4 mm of the length and leave a strip of about 250 mm. By their real outline the middle column slides down into the space between the others, the whole job ends sooner, and the offcut is <strong>402.2 mm</strong> wide instead.</p>
+
+  <h2 id="rules">What a DXF needs</h2>
+  <ul>
+    <li><strong>Closed outlines.</strong> Each closed outline becomes a part. Holes inside it stay holes, so other parts can nest in them.</li>
+    <li><strong>Freeform is fine.</strong> Curves, teeth, notches and odd shapes come in as drawn, with their points intact.</li>
+    <li><strong>No figure eights.</strong> An outline that crosses itself, or has no area, is left out and named under the plan, so you know which one to fix.</li>
+  </ul>
+
+  <h2 id="own">Bringing in your own parts</h2>
+  <p>Click Open DXF on the <a href="/nesting/shapes/">true-shape nester</a>, or drop the file on the parts panel. You can mix DXF parts with pieces sent from any Metalworks flat pattern tool (Export, then Send to sheet nester) and with rectangles, discs and rings typed by size. If the page is already open in another tab, sent pieces are added to it, so a whole job can be collected from several tools.</p>
+  <p>When the plan is right, Download DXF gives every sheet with the cut outlines, press lines and offcut on their own layers. Check it in your CAM software before cutting. The <a href="/nesting/shapes/guide/">guide</a> has a full worked example.</p>
+  <p><a class="try" href="/nesting/shapes/">Open the true-shape nester</a></p>
+  <p>More from the same tests: <a href="/blog/true-shape-nesting-real-outlines/">why the real outline beats the box</a>, <a href="/blog/nesting-parts-inside-holes/">nesting parts inside holes</a>, and <a href="/blog/how-the-sheet-nester-was-tested/">how the nester was tested</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Is my DXF uploaded anywhere?</h3>
+  <p>No. The file is read on your device and never leaves it.</p>
+  <h3>Do I need the true-shape nester for rectangles?</h3>
+  <p>No. If every part is a rectangle, the <a href="/nesting/plates/">plate nester</a> is simpler and gives the same answer.</p>
+  <h3>How long does a big job take?</h3>
+  <p>The first plan shows quickly, then the page keeps trying other part orders for a few seconds and swaps in a better plan if it finds one.</p>
+  </section>
+
+  <p class="updated">Published 23 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/nesting/shapes/">The true-shape nester</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

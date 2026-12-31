@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Pipe offset maths — true offset, travel, run and cut length, worked in full | JSM Metal Works</title>
+<meta name="description" content="How a pipe offset is figured: the true offset from offset and roll, travel and run for 45°, 60°, 30° and 22.5° elbows, a rolling offset worked end to end, and how centre-to-centre travel becomes the cut length.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/calculs-de-deport-de-tube/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/rohrversatz-berechnen/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/calculo-del-desvio-de-tubo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/boru-ofset-hesabi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Pipe offsets, worked properly — true offset, travel, run and the cut length">
+<meta property="og:description" content="The three lengths every offset turns on, the multipliers for the standard elbows, and a rolling offset worked in full — 450 sideways, 200 up, on 45° elbows.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Pipe offsets, worked properly — true offset, travel, run and the cut length",
+  "description": "How a pipe offset is figured: the true offset from offset and roll, travel and run for the standard elbow angles, a rolling offset worked end to end, and how centre-to-centre travel becomes the cut length.",
+  "image": "https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">From the bench · 17 December 2026 · 6 min read</p>
+  <h1>Pipe offsets, worked properly — true offset, travel, run and the cut length</h1>
+  <p class="lede">Sooner or later every run meets something it has to step around — a beam, a wall, another pipe — and has to come back parallel on the other side. That step is an offset, and it stands or falls on three lengths. This piece works them from the definitions up, finishes a rolling offset end to end, and ends where the bench work ends: the cut length.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="offset-diagram.png" alt="A flat pipe offset: two parallel runs joined by a diagonal travel piece at 45 degrees, with the run and the offset marked as dashed lines — sheet metal flat pattern" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>The whole geometry in one picture. Two parallel runs, the diagonal travel piece between the two elbow centres (the dots), the run along the original direction, and the offset between the centrelines. Everything below is these four lines and one angle.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#what">What an offset is</a></li>
+    <li><a href="#lengths">The three lengths the job turns on</a></li>
+    <li><a href="#multipliers">The standard elbows and their multipliers</a></li>
+    <li><a href="#worked">A rolling offset, worked in full</a></li>
+    <li><a href="#cut">From travel to cut length</a></li>
+    <li><a href="#clad">Offsets under insulation and cladding</a></li>
+    <li><a href="#watch">What to watch for</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="what">What an offset is</h2>
+  <p>An offset moves a pipe run sideways — or sideways and up at once — while keeping the two runs parallel. Two elbows and one straight piece do the work: the first elbow turns the run onto a diagonal, the diagonal piece crosses the gap, and the second elbow turns it back onto its original direction, shifted by exactly the amount you needed.</p>
+  <p>You describe the job with three inputs. The <strong>offset</strong> is the sideways shift between the two runs. The <strong>roll</strong> is the up-or-down shift — nought for a flat offset, where the whole step happens in one plane. And the <strong>elbow angle</strong> is the angle of the two fittings, which sets how sharply the diagonal crosses. A flat offset is the simple case; as soon as the shift has both a sideways and an up/down part, the offset is a <strong>rolling offset</strong>, and one extra step of maths appears — the subject of the worked example below.</p>
+  <p>One convention governs everything that follows, and it is worth stating before any numbers: <strong>every length in an offset is measured on the centrelines</strong> — centre of the first elbow to centre of the second, centreline of one run to centreline of the other. Not wall to wall, not face to face. Centre-to-centre is the fixed geometry of the layout; the fittings in your hand are dealt with once, at the end, when the travel becomes a cut length.</p>
+
+  <h2 id="lengths">The three lengths the job turns on</h2>
+  <p><strong>True offset.</strong> The straight-line distance between the two run centrelines. On a flat offset it is simply the offset you asked for. On a rolling offset the sideways shift and the roll are the two sides of a right-angled triangle, and the true offset is its hypotenuse: the square root of (offset² + roll²). This is the length the diagonal actually has to cross, so it — never the sideways figure alone — is what the rest of the sums are built on.</p>
+  <p><strong>Travel.</strong> The length of the diagonal piece, measured centre-to-centre between the two elbows. The true offset and the travel form a right-angled triangle with the elbow angle at its corner, and the travel is the true offset divided by the sine of that angle. It is always the longest of the three lengths.</p>
+  <p><strong>Run — also called the advance.</strong> How far the pipe progresses along its original direction while it makes the diagonal: the true offset divided by the tangent of the elbow angle. The run is the length that decides whether the offset fits the space you have — it is the amount of straight-line room the step consumes before the run is back on its new line.</p>
+  <p>A rolling offset returns one more number: the <strong>offset direction</strong>, the angle of the true-offset diagonal from flat — the angle whose tangent is the roll divided by the offset. It tells you how far the fitting has to be rolled off the flat plane so the diagonal points where the shift actually goes. On a flat offset it is 0°, and it is the number that turns a rolling offset from guesswork into a setting.</p>
+  <p>Those are the whole definitions. Everything else — the table, the example, the cut length — is arithmetic on them. They are also exactly the numbers the pipe offset maths gives back, in the same words: true offset, travel (centre–centre), run / advance, and offset direction.</p>
+
+  <h2 id="multipliers">The standard elbows and their multipliers</h2>
+  <p>Because the travel and the run both scale in direct proportion to the true offset, each standard elbow angle has two multipliers worth knowing: multiply the true offset by the first to get the travel, by the second to get the run.</p>
+  <table class="mult">
+    <tr><th>Elbow angle</th><th>Travel = true offset ×</th><th>Run = true offset ×</th></tr>
+    <tr><td>60°</td><td>1.1547</td><td>0.5774</td></tr>
+    <tr><td>45°</td><td>1.4142</td><td>1.0000</td></tr>
+    <tr><td>30°</td><td>2.0000</td><td>1.7321</td></tr>
+    <tr><td>22.5°</td><td>2.6131</td><td>2.4142</td></tr>
+  </table>
+  <p>Any other angle works the same way — divide by its sine for the travel, by its tangent for the run.</p>
+  <p>Read the table as a trade-off, because that is what it is. A steep angle crosses the shift quickly and eats little room along the run — at 60° the run is barely over half the true offset — but the diagonal changes direction sharply. A shallow angle is gentle and eats room at a startling rate: at 22.5° the travel is more than two and a half times the true offset, and the run nearly as much again. The 45° sits where it sits for a reason: the run equals the true offset exactly, and the travel is the true offset times √2 — the easiest offset in the book to check in your head.</p>
+
+  <h2 id="worked">A rolling offset, worked in full</h2>
+  <p>The job: a run has to step <strong>450 mm sideways</strong> and <strong>200 mm up</strong> to clear what is in its way, and the fittings on the shelf are <strong>45° elbows</strong>. Both shifts at once, so this is a rolling offset. Here is the whole of it, in the order the maths works it:</p>
+  <div class="sum">
+    True offset = √(450² + 200²) = √(202,500 + 40,000) = √242,500 = <strong>492.4 mm</strong>.<br>
+    Travel = true offset ÷ sin 45° = 492.4 ÷ 0.7071 = <strong>696.4 mm</strong> (492.4 × 1.4142, the table's multiplier).<br>
+    Run = true offset ÷ tan 45° = 492.4 ÷ 1 = <strong>492.4 mm</strong>.<br>
+    Offset direction = the angle whose tangent is 200 ÷ 450 = <strong>24.0° from flat</strong>.
+  </div>
+  <p>Read those back against the job. The diagonal piece spans 696.4 mm centre-to-centre; while it crosses, the run advances 492.4 mm along its original direction — that is the room the step needs, measured before anything is cut; and the pair of elbows is rolled 24.0° off flat, so the diagonal points along the true shift instead of along the sideways one. Work the same numbers through by hand — offset 450, roll 200, 45° elbows — and you land on exactly these four figures, to the same decimal.</p>
+  <p>Now change one thing. Same shifts, but 22.5° elbows, because the diagonal has to stay gentle: the true offset does not move — it is a property of the shift, not the fittings — but the travel stretches to <strong>1,286.8 mm</strong> and the run to <strong>1,188.9 mm</strong>. On 60° elbows the same job comes back the other way: travel <strong>568.6 mm</strong>, run <strong>284.3 mm</strong>. One job, three very different amounts of room — which is why the angle is a decision, not a default.</p>
+  
+
+  <h2 id="cut">From travel to cut length</h2>
+  <p>The travel is a centre-to-centre length, and no saw cuts a centre. The piece that goes between the two elbows is shorter than the travel by the room the elbows themselves take up, and longer by the gaps you weld across. The whole rule, word for word, is one line: <strong>to get the cut length of the travel piece, subtract the two elbows' centre-to-end take-outs from the travel, and add your weld gaps.</strong></p>
+  <p>For the worked example that reads: cut length = 696.4 − take-out − take-out + gap + gap, with the take-outs read off the actual elbows in your hand. Why the job is figured this way — centre-to-centre first, fittings second — is that take-outs differ between elbow makes, sizes and pressure classes, while the centre-to-centre travel is the fixed geometry of the layout. Figure the geometry once, in numbers that cannot change; then subtract the fittings you actually hold. The same layout serves any make of elbow, because only the last step knows which make it is.</p>
+
+  <h2 id="clad">Offsets under insulation and cladding</h2>
+  <p>The same centre-to-centre travel maths is what you use when the run is insulated and clad. The offset is set out on the pipe centreline first, exactly as above, and the cladding elbows are then cut to the jacket diameter over the insulation. The shift, the angle and the three lengths do not change because the pipe grew a jacket — the centreline is the centreline, and the offset is figured on it before the cladding sizes are taken from it.</p>
+
+  <h2 id="watch">What to watch for</h2>
+  <ul>
+    <li><strong>Cutting the travel as the cut length.</strong> The commonest offset error there is. The travel is centre-to-centre; cut it as it stands and the piece comes up long by both take-outs, less your gaps — and the second run lands past its line.</li>
+    <li><strong>Working a rolling offset as a flat one.</strong> Figure the worked example on its sideways shift alone — 450 instead of the true 492.4 — and the travel comes out at 636.4 mm: 60 mm short, with the run landing low as well as short. If there is a roll, the true offset comes first, every time.</li>
+    <li><strong>Measuring the shift off the pipe wall.</strong> The offset is centreline to centreline. A shift paced off the outside of the pipe is short by the pipe's own diameter before any fitting is reached, and no adjustment at the elbows will buy it back.</li>
+    <li><strong>A shallow angle without the room for it.</strong> A 22.5° offset consumes nearly two and a half times its true offset in run. Check the run against the space before the elbows are chosen, not after the piece is cut.</li>
+    <li><strong>Rolling the fitting by eye.</strong> The offset direction is a number, not a judgement — 24.0° from flat in the worked example. Set the roll to the number and the diagonal points along the shift; guess it, and the run leaves the plane you measured in.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>What is the difference between travel and run?</h3>
+    <p>The travel is the diagonal itself, measured centre-to-centre between the two elbows; the run (or advance) is how far the pipe progresses along its original direction while making that diagonal. Travel is always the longer of the two — at 45° the travel is the true offset times √2, while the run equals the true offset.</p>
+    <h3>What makes an offset "rolling"?</h3>
+    <p>A flat offset shifts the run in one plane only. As soon as the shift has both a sideways and an up/down component, the offset rolls: the true offset is the diagonal of the two shifts, and the offset direction tells you the angle of that diagonal from flat, so the fitting can be rolled to match.</p>
+    <h3>Why centre-to-centre?</h3>
+    <p>Because take-outs differ between elbow makes, sizes and pressure classes. Centre-to-centre travel is the fixed geometry of the layout; subtracting the take-outs of the actual elbows in your hand gives the cut length for those fittings, whatever make they are.</p>
+    <h3>Which angles does it work for?</h3>
+    <p>The standard elbows — 45°, 22.5°, 30° and 60° — and any other angle you need, from just above 0° up to 90°. The same three lengths come back for every angle.</p>
+    
+  </div>
+
+  <p class="updated">Published 17 December 2026 · <a href="/blog/">More from the blog</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Pipe size chart: NPS, DN, outside diameter and Schedule 40 wall | JSM Metal Works</title>
+<meta name="description" content="How to read the free pipe size tables: ASME B36.10 NPS sizes with outside diameter, Schedule 40 wall and bore, the EN 10220 DN table, the five sizes where the two standards differ, and the Use button that sends a diameter to a tool.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/pipe-size-chart-nps-dn-schedule/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/pipe-size-chart-nps-dn-schedule/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/tableau-dimensions-tubes-nps-dn-schedule/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/rohrgroessen-tabelle-nps-dn-schedule/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/tabla-medidas-de-tubo-nps-dn-schedule/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/boru-olcu-tablosu-nps-dn-schedule/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/pipe-size-chart-nps-dn-schedule/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Pipe size chart: what NPS, DN, outside diameter and schedule really mean">
+<meta property="og:description" content="How to read the free pipe size tables: ASME B36.10 NPS sizes with outside diameter, Schedule 40 wall and bore, the EN 10220 DN table, the five sizes where the two standards differ, and the Use button that sends a diameter to a tool.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/pipe-size-chart-nps-dn-schedule/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/pipe-size-chart-nps-dn-schedule/assets/asme-nps-table.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Pipe size chart: what NPS, DN, outside diameter and schedule really mean",
+  "description": "How to read the free pipe size tables: ASME B36.10 NPS sizes with outside diameter, Schedule 40 wall and bore, the EN 10220 DN table, the five sizes where the two standards differ, and the Use button that sends a diameter to a tool.",
+  "image": "https://jsm-metalworks.com/blog/pipe-size-chart-nps-dn-schedule/assets/asme-nps-table.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/pipe-size-chart-nps-dn-schedule/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">Guide · 25 December 2026 · 6 min read</p>
+  <h1>Pipe size chart: what NPS, DN, outside diameter and schedule really mean</h1>
+  <p class="lede">A pipe called 2 inch is not 2 inches across, and a DN65 pipe from a European mill is not the same pipe as a 2-1/2 inch one from an American mill. The <a href="/pipe-sizes/">pipe sizes page</a> lays out both standards so you can work from the one number that matters for a pattern: the true outside diameter. Every figure below was read off the live tables.</p>
+
+  <figure>
+    <img src="/blog/pipe-size-chart-nps-dn-schedule/assets/asme-nps-table.jpg" alt="ASME B36.10 pipe size table on jsm-metalworks.com: NPS 1/2 to 12 inch with outside diameter in inches and millimetres, Schedule 40 wall and bore, for example 2 inch at 60.3 mm OD, 3.91 mm wall and 52.5 mm bore" width="1000" height="582" fetchpriority="high">
+    <figcaption>The ASME table: fifteen sizes from 1/2″ to 12″, each with its outside diameter in inches and millimetres, the Schedule 40 wall, the bore and a Use button.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#labels">Four words for one pipe</a></li>
+    <li><a href="#asme">The ASME table: NPS, OD, wall and bore</a></li>
+    <li><a href="#en">The European table: DN and EN 10220</a></li>
+    <li><a href="#differ">The five sizes that differ</a></li>
+    <li><a href="#use">From the table to a pattern</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="labels">Four words for one pipe</h2>
+  <p>Pipe is named one way and measured another. Four terms do the work, and it pays to keep them apart:</p>
+  <ul>
+    <li><strong>NPS, nominal pipe size:</strong> the American name of a pipe, in inches, such as 2″ or 1-1/2″. The page puts it plainly: nominal pipe size is a label, not a measurement.</li>
+    <li><strong>DN, nominal diameter:</strong> the metric name of the same idea. The page describes it as roughly 25 times the NPS inch size, so 2″ is DN50 and 4″ is DN100. It is a label too.</li>
+    <li><strong>OD, outside diameter:</strong> the real size across the outside of the pipe, in millimetres or inches. This is the number every pattern, saddle and cladding wrap is developed from.</li>
+    <li><strong>Schedule and wall:</strong> how thick the pipe wall is. At a given NPS the outside diameter stays the same for every schedule; a heavier schedule takes its extra wall from the inside, so the bore gets smaller.</li>
+  </ul>
+  <p>So a 2″ NPS pipe is <strong>60.3 mm</strong> across the outside, and a DN50 pipe is the same 60.3 mm. Neither number is 50 and neither is 2 inches. Always work from the OD in millimetres, never from the nominal label.</p>
+
+  <h2 id="asme">The ASME table: NPS, OD, wall and bore</h2>
+  <p>The page opens on <strong>Steel pipe sizes, ASME B36.10 (American)</strong>. A switch at the top right, labelled Standard, flips between <strong>ASME · NPS</strong> and <strong>European · EN / DN</strong>. The ASME table has five columns and a button on every row:</p>
+  <ul>
+    <li><strong>NPS:</strong> fifteen sizes, 1/2″ to 12″.</li>
+    <li><strong>OD (in)</strong> and <strong>OD (mm):</strong> the outside diameter in both units, such as 2.375 in and 60.3 mm for 2″.</li>
+    <li><strong>Sch 40 wall (mm):</strong> the Schedule 40 wall. The caption says that is the same as STD weight up to 10″.</li>
+    <li><strong>Bore / ID (mm):</strong> the inside diameter at that wall, the OD less twice the wall.</li>
+    <li><strong>Use:</strong> sends that outside diameter to a tool, covered below.</li>
+  </ul>
+  <p>A few rows exactly as the page gives them:</p>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>NPS</th><th>OD (in)</th><th>OD (mm)</th><th>Sch 40 wall (mm)</th><th>Bore / ID (mm)</th></tr></thead>
+    <tbody>
+      <tr><td>1/2″</td><td>0.840</td><td>21.3</td><td>2.77</td><td>15.8</td></tr>
+      <tr><td>2″</td><td>2.375</td><td>60.3</td><td>3.91</td><td>52.5</td></tr>
+      <tr><td>2-1/2″</td><td>2.875</td><td>73.0</td><td>5.16</td><td>62.7</td></tr>
+      <tr><td>4″</td><td>4.500</td><td>114.3</td><td>6.02</td><td>102.3</td></tr>
+      <tr><td>6″</td><td>6.625</td><td>168.3</td><td>7.11</td><td>154.1</td></tr>
+      <tr><td>12″</td><td>12.750</td><td>323.9</td><td>10.31</td><td>303.2</td></tr>
+    </tbody>
+  </table></div>
+  <p>The bore column is simple arithmetic you can check: for 2″, 60.3 less two walls of 3.91 mm is 52.48 mm, shown as 52.5. Only Schedule 40 is tabulated. For another schedule, keep the OD from this table and take the wall from your pipe specification or measure it.</p>
+
+  <h2 id="en">The European table: DN and EN 10220</h2>
+  <figure>
+    <img src="/blog/pipe-size-chart-nps-dn-schedule/assets/en-10220-dn-table.jpg" alt="EN 10220 European pipe size table on jsm-metalworks.com: DN 15 to DN 350 with NPS equivalent, EN outside diameter and ASME outside diameter, rows DN 20, DN 25, DN 32, DN 65 and DN 125 highlighted as differs" width="1000" height="582" loading="lazy" decoding="async">
+    <figcaption>The European table. Highlighted rows are the sizes where the EN 10220 outside diameter and the ASME one are not the same: DN 65 is 76.1 mm to EN against 73.0 mm to ASME.</figcaption>
+  </figure>
+  <p>Press <strong>European · EN / DN</strong> and the table becomes <strong>Steel pipe sizes, EN 10220 (European)</strong>: nineteen sizes from <strong>DN 15 to DN 600</strong>, with four columns. <strong>DN</strong>, the <strong>NPS equiv.</strong>, the <strong>OD EN 10220 (mm)</strong> from Series 1, and the <strong>OD ASME (mm)</strong> for the same nominal size, side by side.</p>
+  <p>There is no wall column here, and the page says why: EN 10220 tabulates several wall series rather than one standard wall, and there is no single European equivalent of Schedule 40. The diameter is fixed, so the table shows that and leaves the wall to the series your specification calls for.</p>
+
+  <h2 id="differ">The five sizes that differ</h2>
+  <p>At most sizes the two standards agree to the tenth of a millimetre: DN 50 and 2″ are both 60.3 mm, DN 100 and 4″ are both 114.3 mm, and from DN 150 up to DN 600 the two columns match. Five rows are highlighted with the word <em>differs</em>:</p>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>DN</th><th>NPS equiv.</th><th>OD EN 10220 (mm)</th><th>OD ASME (mm)</th></tr></thead>
+    <tbody>
+      <tr><td>DN 20</td><td>3/4″</td><td>26.9</td><td>26.7</td></tr>
+      <tr><td>DN 25</td><td>1″</td><td>33.7</td><td>33.4</td></tr>
+      <tr><td>DN 32</td><td>1-1/4″</td><td>42.4</td><td>42.2</td></tr>
+      <tr><td>DN 65</td><td>2-1/2″</td><td>76.1</td><td>73.0</td></tr>
+      <tr><td>DN 125</td><td>5″</td><td>139.7</td><td>141.3</td></tr>
+    </tbody>
+  </table></div>
+  <p>The small ones, a few tenths of a millimetre, matter for a tight saddle or a fitting that has to slide on. <strong>DN 65</strong> is the one that catches people: 3.1 mm bigger to EN than to ASME, so a branch developed at 73.0 mm will not sit on a 76.1 mm pipe. The caption over the European table says it directly: the highlighted rows are not interchangeable, and pipe, fittings and cladding must all follow one standard at those sizes.</p>
+
+  <h2 id="use">From the table to a pattern</h2>
+  <p>Each row's <strong>Use</strong> button takes that outside diameter straight into a tool. Tested on the live page, Use on the 2″ row opens the round <a href="/segmented-bends/segmented-bend-round/">lobster-back bend</a>, any-angle variant, with <strong>Cladding</strong> switched on and 60.3 mm carried into its Diameter field, ready for the insulation thickness. A note under the table adds that you can also pick NPS and DN sizes from the preset lists in the cladding and saddle tools.</p>
+  <p>Which diameter to use depends on the job, and the page gives the rule for both:</p>
+  <div class="sum">Saddle or branch: use the true OD of both pipes, exactly as they are. A branch cut for "2 inch" is developed at 60.3 mm. Cladding: develop the jacket over the insulation, at OD plus twice the insulation thickness. A 2″ pipe with 50 mm of insulation is jacketed at 60.3 + 2 × 50 = 160.3 mm.</div>
+  <p>Tees and saddles are covered in the <a href="/blog/pipe-tee-branch-saddle-template/">pipe tee and branch saddle article</a>, and the jacket arithmetic in <a href="/blog/cladding-sizes-jacket-diameter/">cladding sizes and jacket diameter</a>. The full list of covers for insulated pipe sits under <a href="/cladding/">cladding patterns</a>.</p>
+  <p><a class="try" href="/pipe-sizes/">Open the pipe size tables</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Is DN the same as NPS?</h3>
+    <p>They name the same pipes at most sizes, but they come from two standards, and at DN 20, 25, 32, 65 and 125 the real outside diameters differ. Work from the OD in millimetres, never from the label.</p>
+    <h3>Does a thicker schedule change the outside diameter?</h3>
+    <p>No. The ASME table states that the OD is the same for every schedule at a given NPS. A heavier wall makes the bore smaller, so patterns developed on the OD stay the same.</p>
+    <h3>Why does the European table have no wall column?</h3>
+    <p>EN 10220 lists several wall series rather than one standard wall, and none of them is the European Schedule 40. Take the wall from your specification.</p>
+    <h3>Which diameter do I type into a saddle tool?</h3>
+    <p>The true outside diameter of the actual pipe, from these tables or measured, for both the branch and the main. For a set-on branch, the hole in the main is then marked from the branch bore.</p>
+  </div>
+
+
+  <p class="updated">Published 25 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/pipe-sizes/">Pipe size tables</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

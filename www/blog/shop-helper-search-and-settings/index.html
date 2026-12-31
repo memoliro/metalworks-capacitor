@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Shop helper, fitting search and Settings: the tools around every pattern | JSM Metal Works</title>
+<meta name="description" content="How the shop helper fills sizes and finds tools from plain words, how the fitting search and the homepage search work, and what Settings, mm or inch, light or dark, the five languages and the feedback button change.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/shop-helper-search-and-settings/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/shop-helper-search-and-settings/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/aide-d-atelier-recherche-et-reglages/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/werkstatthelfer-suche-und-einstellungen/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/ayudante-de-taller-busqueda-y-ajustes/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/atolye-yardimcisi-arama-ve-ayarlar/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/shop-helper-search-and-settings/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="The shop helper, the fitting search and Settings: what they do on every page">
+<meta property="og:description" content="How the shop helper fills sizes and finds tools from plain words, how the fitting search and the homepage search work, and what Settings, mm or inch, light or dark, the five languages and the feedback button change.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/shop-helper-search-and-settings/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/shop-helper-search-and-settings/assets/helper-hero.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The shop helper, the fitting search and Settings: what they do on every page",
+  "description": "How the shop helper fills sizes and finds tools from plain words, how the fitting search and the homepage search work, and what Settings, mm or inch, light or dark, the five languages and the feedback button change.",
+  "image": "https://jsm-metalworks.com/blog/shop-helper-search-and-settings/assets/helper-hero.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/shop-helper-search-and-settings/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">Guide · 25 December 2026 · 7 min read</p>
+  <h1>The shop helper, the fitting search and Settings: what they do on every page</h1>
+  <p class="lede">Around every pattern on the site sit the same few helpers: a round <strong>shop helper</strong> button at the bottom right, a search for fittings, a <strong>Settings</strong> panel, the mm and inch switch, the theme, the language and a feedback button. None of them needs an account, and the helper reads what you type in your own browser: its own notes say nothing typed is sent anywhere. Everything below was tried on the live site, mostly on the <a href="/elbows/mitred-elbow-90/">two-piece 90° mitred elbow</a>.</p>
+
+  <figure>
+    <img src="/blog/shop-helper-search-and-settings/assets/helper-hero.jpg" alt="Two-piece 90° mitred elbow tool on jsm-metalworks.com with the shop helper open, answering tee 300 into 500 with a Pipe branch card: branch pipe 300 mm, main pipe 500 mm, branch angle 90°, branch length 400 mm and an Open the pattern button" width="986" height="760" fetchpriority="high">
+    <figcaption>Asked for "tee 300 into 500" on the elbow page, the helper says it is another part and offers a pipe branch card with both sizes filled in.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#helper">The shop helper on a tool page</a></li>
+    <li><a href="#tried">Three questions, tried live</a></li>
+    <li><a href="#away">The helper away from the tools</a></li>
+    <li><a href="#search">Find a fitting and the homepage search</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#units">Units, theme and languages</a></li>
+    <li><a href="#feedback">The feedback button</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="helper">The shop helper on a tool page</h2>
+  <p>Press the round button at the bottom right and the <strong>Shop helper</strong> opens. On a tool page it greets you with: tell me what to change, or describe another part; I use this page's own buttons, and you can undo any change. That is the whole idea. It does not calculate anything of its own. It types into the same size boxes and presses the same buttons you would, so the result is exactly what doing it by hand gives.</p>
+  <p>Ask it "What can you do?" and it lists six kinds of request:</p>
+  <ul>
+    <li><strong>Sizes:</strong> "pipe diameter 250", "add 20 to length 2", "undo".</li>
+    <li><strong>Setup:</strong> inches or mm, Cladding or Sheet metal, joint, divisions, layout, material, paper.</li>
+    <li><strong>Views:</strong> 3D, drawing, pieces, full screen, results, press lines on or off.</li>
+    <li><strong>Answers:</strong> weight, area, blank size, cutting length, press lines, true lengths.</li>
+    <li><strong>Files:</strong> DXF, SVG, STEP, print, A3 sheet, save or open a job, a link to this job, the sheet nester, the project.</li>
+    <li><strong>Other parts:</strong> "300 to 200 reducer, 150 long", "find hopper".</li>
+  </ul>
+  <p>Two rules keep it honest. It never guesses which box a number belongs in: if a number could be more than one size, it asks which size you mean, with a button for each. And every change is listed with its old and new value, with an <strong>Undo</strong> button under it.</p>
+
+  <h2 id="tried">Three questions, tried live</h2>
+  <figure>
+    <img src="/blog/shop-helper-search-and-settings/assets/helper-weight.jpg" alt="Shop helper on the mitred elbow page answering pipe 300, what does it weigh: Changed, pipe diameter 250 to 300 mm, an Undo button, and Weight 3.461 kg" width="366" height="513" loading="lazy" decoding="async">
+    <figcaption>One sentence, two jobs: the size changed with an Undo, then the weight.</figcaption>
+  </figure>
+  <p><strong>"pipe 300, what does it weigh?"</strong> The elbow has one diameter box, so the helper set it: "Changed: Pipe diameter: 250 → 300 mm", with Undo. Then it read the Results and answered <strong>Weight: 3.461 kg</strong>, the 0.8 mm aluminium weight of the bigger elbow. The pattern, the drawing and the page address all updated, so the link in the address bar now opens the elbow at Ø300.</p>
+  <p><strong>"tee 300 into 500".</strong> A tee is not an elbow, so the helper answered "That is another part. Check the sizes, then open it", with a <strong>Pipe branch</strong> card: branch pipe 300 mm and main pipe 500 mm in white, and the sizes it was not told in grey as examples (branch angle 90°, branch length 400 mm, sheet thickness 0.8 mm, no insulation). Type over any of them, then <strong>Open the pattern</strong> opens the <a href="/pipe-to-pipe/">pipe tee tool</a> with those sizes filled in.</p>
+  <p><strong>"find hopper".</strong> The helper answered "I opened the tool finder with hopper", and the Find a fitting panel opened with 14 fittings listed, from the truncated cone to the pyramid hoppers.</p>
+
+  <h2 id="away">The helper away from the tools</h2>
+  <figure>
+    <img src="/blog/shop-helper-search-and-settings/assets/helper-pipe-sizes.jpg" alt="Shop helper on the jsm-metalworks.com homepage answering pipe sizes with a link to the Pipe sizes tool and the article Cladding sizes: how the jacket diameter is worked out" width="366" height="513" loading="lazy" decoding="async">
+    <figcaption>On the homepage, "pipe sizes" gives the tool and a related article.</figcaption>
+  </figure>
+  <p>On the homepage, the blog and the other pages, the helper changes its greeting: tell me what you are making, with the sizes if you have them, and I open the right tool filled in; I can also find any tool or article. Typing <strong>"pipe sizes"</strong> there gave two short lists, <strong>Tools</strong> with a link to the <a href="/pipe-sizes/">pipe sizes</a> page and <strong>Articles and guides</strong> with the cladding sizes article. A sentence with sizes, such as "300 to 200 reducer, 150 long", gets the same kind of card as the tee above. Once a tool is open, it can change sizes, switch views and export.</p>
+
+  <h2 id="search">Find a fitting and the homepage search</h2>
+  <figure>
+    <img src="/blog/shop-helper-search-and-settings/assets/find-a-fitting.jpg" alt="Find a fitting search panel on jsm-metalworks.com with hopper typed and 14 fittings found, grouped under Reducers and cones, Rain heads and caps, and Hoppers, chutes and pyramids" width="392" height="823" loading="lazy" decoding="async">
+    <figcaption>Find a fitting, opened from the magnifier in the side bar: results grouped by family, each with a picture and one line.</figcaption>
+  </figure>
+  <p>On a tool page, the magnifier at the top of the side bar opens <strong>Find a fitting</strong>. Type a word and the list narrows as you type, with a count ("14 fittings match your search") and the matches grouped by family. Each row has a picture, the shape's name and a line on what it makes, so "hopper" also finds the hopper head under rain heads. The grid button under it shows all tools by family instead.</p>
+  <figure>
+    <img src="/blog/shop-helper-search-and-settings/assets/home-search.jpg" alt="Homepage search on jsm-metalworks.com with elbow typed: 2 matches in 2 categories, the tools Mitred elbows and Duct elbow, and 6 articles from the blog about elbows, cladding and pipe offsets" width="498" height="925" loading="lazy" decoding="async">
+    <figcaption>The homepage search for "elbow": two tools and six articles.</figcaption>
+  </figure>
+  <p>On the homepage, <strong>What are you making?</strong> does both jobs in one box. Type a shape and it lists the matching <strong>Tools</strong> and posts <strong>From the blog</strong>, and filters the catalogue below: "elbow" gave 2 tools, the mitred elbows and the duct elbow, and 6 articles. Type a sentence with sizes, or press one of the examples under the box such as "200 pipe into 350 pipe at 45°", and you get a card of what was understood, in boxes you can correct, with a button to open the tool.</p>
+
+  <h2 id="settings">Settings</h2>
+  <figure>
+    <img src="/blog/shop-helper-search-and-settings/assets/settings.jpg" alt="Settings panel on jsm-metalworks.com: default lap allowance 10 mm, eccentric reducer divisions, paper size for 1:1 prints A4 210 by 297, language and theme buttons, and business details for the print title block" width="366" height="823" loading="lazy" decoding="async">
+    <figcaption>Settings: defaults for every tool, the paper for 1:1 prints and the business details that go on print sheets.</figcaption>
+  </figure>
+  <p>The gear in the side bar opens <strong>Settings</strong>, defaults that apply to every tool:</p>
+  <ul>
+    <li><strong>Default lap allowance (mm):</strong> 10 to start with. It updates the open tool when you confirm the value, unless you have already given that tool its own lap.</li>
+    <li><strong>Ordinates, eccentric reducer divisions:</strong> 12, 16, 24 or 32, for the <a href="/cones-and-reducers/eccentric-reducer/">eccentric reducer</a>.</li>
+    <li><strong>Paper size for 1:1 prints:</strong> A4 (210 × 297), Letter (216 × 279) or A3 (297 × 420). This sets how the tiled print is cut up.</li>
+    <li><strong>Business details:</strong> business name, address, phone and email. They print in the title block of the Wide sheet (A3) and the 1:1 templates. Leave one empty and it stays a blank line on the sheet, ready to write on.</li>
+  </ul>
+  <p>The lap and paper choices are remembered on the device. How the prints themselves work is in the <a href="/blog/print-1-to-1-dxf-svg-step-job-files/">guide to prints and exports</a>.</p>
+
+  <h2 id="units">Units, theme and languages</h2>
+  <ul>
+    <li><strong>mm and inch:</strong> the two buttons at the foot of the side bar switch every size box and result between millimetres and inches, and the choice is remembered.</li>
+    <li><strong>Light or dark:</strong> the ◐ button switches the theme. The prints are always black on white paper.</li>
+    <li><strong>Five languages:</strong> English, French, German, Spanish and Turkish, from the language button in the header or in Settings. The first time you land on an English page and your browser is set to one of the other four, the site takes you to that language's page, unless you have already picked one; once you pick, your choice wins.</li>
+  </ul>
+
+  <h2 id="feedback">The feedback button</h2>
+  <p>The speech bubble in the side bar, and "Share your feedback" in the footer, open one short form: <strong>Tell us how it went</strong>. Pick How it went, What was missing or An idea, write your message, and if you like add a rating out of 5, a first name and an email for a reply. Nothing is sent until you press Send. If you took a pattern away and come back another day, the site asks you once how it fitted.</p>
+  <p><a class="try" href="/elbows/mitred-elbow-90/">Open a tool and try the shop helper</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Does the shop helper send what I type to a server?</h3>
+    <p>No. Its sentences are read in the browser, and it works by pressing the page's own buttons and filling its own boxes.</p>
+    <h3>What if it puts a number in the wrong box?</h3>
+    <p>Press Undo under its message. It shows every change with the old and new value, and when a number could mean two sizes it asks you first.</p>
+    <h3>Can I type sizes in inches?</h3>
+    <p>Yes. Switch the side bar to inch, or tell the helper "inches". Ask it about a gauge and it asks for the thickness instead, since gauge thickness depends on the metal.</p>
+    <h3>Where does my business name appear?</h3>
+    <p>In the title block of the A3 wide sheet and on the 1:1 templates, once it is set in Settings.</p>
+  </div>
+
+
+  <p class="updated">Published 25 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/sheet-metal-flat-pattern-calculator/">Flat pattern guide</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

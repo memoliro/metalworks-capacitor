@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Square to round development — the triangulation method, worked in full | JSM Metal Works</title>
+<meta name="description" content="How a square-to-round transition piece is developed by triangulation: true lengths from the plan and the height, the element and diagonal table, and one piece worked in full — 600 × 400 base to a Ø 300 top, 350 high.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/square-to-round-development/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-du-carre-rond/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abwicklung-eckig-auf-rund/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-cuadrado-a-redondo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kareden-yuvarlaga-acinim/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Square to Round Development — Triangulation Method">
+<meta property="og:description" content="The triangulation development of a transition piece: flat triangles, oblique-cone corners, true lengths from plan and height, and a 600 × 400 to Ø 300 piece worked in full.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/square-to-round-development/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Square to Round Development — Triangulation Method",
+  "description": "How a square-to-round transition piece is developed by triangulation: true lengths from the plan and the height, the element and diagonal table, and one piece worked in full — 600 × 400 base to a Ø 300 top, 350 high.",
+  "image": "https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-30",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/square-to-round-development/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">From the bench · 18 December 2026 · 6 min read</p>
+  <h1>Square to Round Development — Triangulation Method</h1>
+  <p class="lede">A square-to-round transition joins two shapes that do not unroll in the same way: a rectangle at one end, a circle at the other, and a surface between them made of flat triangles and curved corner pieces. Triangulation is the method that handles it honestly — divide the surface into triangles, find every side at its true length, and step the flat pattern out one triangle at a time. A square to round duct transition is the fitting most shops meet first.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="transition-diagram.png" alt="The calculator's drawing of the worked square-to-round job: front view with the diameter 300 top, 350 mm height and 400 mm face, and plan view with the 600 by 400 base, diameter 300 top and 30 mm corner radius — sheet metal flat pattern" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>The worked job as the calculator itself draws it — front and plan. The four sides are flat triangles; each corner is part of an oblique cone whose apex sits on the base corner. Every figure in this article is the calculator's own drawing, pieces or flat pattern for this job.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#surface">What the surface is made of</a></li>
+    <li><a href="#triangulation">Why triangulation works</a></li>
+    <li><a href="#true">True length: the one sum</a></li>
+    <li><a href="#worked">A square-to-round worked in full</a></li>
+    <li><a href="#marking">Marking it out</a></li>
+    <li><a href="#watch">What to watch for</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="surface">What the surface is made of</h2>
+  <p>Look at a centred rectangle-to-round from the side and it reads as a simple taper. Look closer and the surface changes character as it travels round. Along the middle of each straight side, the transition can be formed as a flat triangular panel. At each corner, the surface has to turn from a rectangular corner to a round arc; that corner region is part of an oblique cone. A complete transition is therefore a ring of flat triangles alternating with four curved corner pieces.</p>
+  <p>That mixture is why neither of the simpler development methods fits the whole piece. Parallel lines belong to surfaces whose generators stay parallel, like a pipe. Radial lines belong to a cone with one apex. A transition has many sloping lines, running between two different outlines, and most of them are neither parallel nor radiating from a single point. It needs a method that can take each sloping line on its own terms.</p>
+  <figure>
+    <img src="transition-pieces.png" alt="The calculator's pieces view for the worked job in its eight-piece layout: two flat triangle pieces 353.6 mm tall, two flat triangles 380.8 mm tall, and four corner gore pieces — sheet metal flat pattern" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>The same job in the calculator's eight-piece layout. A and B are the flat side triangles — A carries the seam, and its height is the seam slant itself, 353.6 mm; B, standing on the short sides, is 380.8 mm tall. C and D are the corner pieces: parts of oblique cones, not triangles.</figcaption>
+  </figure>
+
+  <h2 id="triangulation">Why triangulation works</h2>
+  <p><strong>Triangulation</strong> divides the surface into a fan of narrow triangles. Each triangle is fixed by three points: two on one outline and one on the other, or the reverse. If all three side lengths are known at their true size, the triangle can be drawn flat without distortion. Join enough of those triangles edge to edge and the flat pattern reproduces the surface — approximately across the curved corner pieces, and more closely as the divisions get finer.</p>
+  <p>The calculator's table names the two lengths that do the work. An <strong>element</strong> is a true-length line from a point on the base outline to the corresponding point on the top circle. A <strong>diagonal</strong> joins that top point to the next base point, closing the triangle. Step element, then diagonal, then element, and the fan builds itself: each new triangle shares a side with the one before it, so the pattern cannot drift into a different shape halfway round.</p>
+  <p>The corner pieces are where the approximation lives. A narrow triangle is flat; the real corner surface is gently curved. With enough divisions the difference becomes small enough to form without forcing, and the top edge closes on the circle it has to meet. That trade — more lines for a fairer curve — is the same one every development method makes; triangulation just makes it visible, one triangle at a time.</p>
+
+  <h2 id="true">True length: the one sum</h2>
+  <p>Almost every sloping line in a transition is seen shortened in plan. The plan shows its horizontal travel correctly, but the line also climbs the height of the piece, and that climb is not in the plan view. The true length is the hypotenuse of those two:</p>
+  <div class="sum">
+    True length = √(plan length² + height²).
+  </div>
+  <p>The worked job's seam gives the cleanest check. Across the middle of a 600 mm side, the base edge is 200 mm from the centre and the Ø 300 top is 150 mm from it, so the plan separation is 50 mm. The piece is 350 mm high. The seam's true slant length is therefore √(50² + 350²) = √125,000 = <strong>353.6 mm</strong> — exactly the figure the calculator returns. Every element and diagonal in the table is that same sum applied to its own plan length.</p>
+  <p>This is the step that cannot be skipped or estimated. A line whose plan length is 200 mm in a 350 mm high transition is not a 200 mm line; it is a 403.1 mm line. Mark the pattern with plan lengths and the finished piece comes up short in every direction at once, with no single seam to blame.</p>
+
+  <h2 id="worked">A square-to-round worked in full</h2>
+  <p>The job: a centred transition from a <strong>600 × 400 mm</strong> rectangular base with <strong>30 mm corner radius</strong> to a <strong>Ø 300 mm</strong> round top, <strong>350 mm</strong> high, in <strong>0.8 mm</strong> sheet on the <strong>mean surface</strong>, with <strong>no lap</strong>. Set in the <a href="/transitions/rectangle-to-round/">rectangle-to-round calculator</a> exactly as stated, it returns a flat pattern of <strong>1,371.3 × 613.9 mm</strong>, a true pattern area of <strong>0.5390 m²</strong>, <strong>28 press lines</strong>, and a cutting length of <strong>3,597.3 mm</strong>.</p>
+  <p>The first rows of its element-and-diagonal table read:</p>
+  <table class="mult">
+    <tr><th>Line</th><th>Element L</th><th>Diagonal D</th></tr>
+    <tr><td>1</td><td>444.9</td><td>449.5</td></tr>
+    <tr><td>2</td><td>427.2</td><td>430.9</td></tr>
+    <tr><td>3</td><td>413.5</td><td>415.9</td></tr>
+    <tr><td>4</td><td>405.0</td><td>406.0</td></tr>
+    <tr><td>5</td><td>402.7</td><td>402.1</td></tr>
+    <tr><td>6</td><td>406.9</td><td>404.7</td></tr>
+    <tr><td>7</td><td>417.0</td><td>417.0</td></tr>
+    <tr><td>14</td><td>444.9</td><td>444.9</td></tr>
+    <tr><td>28</td><td>444.9</td><td>—</td></tr>
+  </table>
+  <p>Read the shape in those numbers. The elements shorten as the fan crosses a corner region, reach their minimum near the middle of a side, and lengthen again toward the next corner. At line 7 the element and diagonal are equal — the fan is passing a symmetrical point — and at line 14 the element is back to its starting value, 444.9. The last element closes the pattern at the seam, which is why it carries no following diagonal.</p>
+  <p>Two checks belong with the table. The calculator gives the top circle chord as <strong>39.3 mm</strong>, and the seam slant as <strong>353.6 mm at 16.0826°</strong>. Above all, the curve through the top points must measure the top circumference when the piece is formed: π × 300 = <strong>942.5 mm</strong>. If the developed top edge does not close on that length, an element or a diagonal has been misread, whatever the rest of the pattern looks like.</p>
+  <figure>
+    <img src="transition-pattern.png" alt="The calculator's flat pattern for the worked square-to-round job: 1,371.3 by 613.9 mm with 28 numbered press lines and a fan of triangulation lines at each corner" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>The calculator's flat pattern for this job: 1,371.3 × 613.9 mm with its 28 numbered press lines. The fan at each corner is one corner cone opening out; the broad flat regions between the fans are the side triangles.</figcaption>
+  </figure>
+  <p><a class="try" href="/transitions/rectangle-to-round/">Open the rectangle-to-round calculator</a></p>
+
+  <h2 id="marking">Marking it out</h2>
+  <p>Triangulation is a divider method. Start at the seam — in this pattern, the height line of the middle flat triangle. Set the dividers to the first element and swing the first top point. Reset them to the first diagonal and swing from that point to fix the next base point. Then the next element, then the next diagonal, reading the table row by row. Each swing closes one triangle against the work already marked, so errors show up immediately instead of accumulating silently to the last line.</p>
+  <p>Along the straight runs of the base, the flat triangles have no press line between their ends — the press lines either side are their edges — so the fan is not a row of identical steps. Follow the table's order rather than a rhythm. When the fan is complete, join the top points with one smooth curve and check its length against 942.5 mm before cutting. The calculator's marking notes make the same demand: the top curve's length must check against π × D.</p>
+  <p>Form the flat triangles on their press lines and let the corner regions take their curve gradually. The corner radius at the base — 30 mm in this job — is part of the input, not a detail to be improvised at the brake: it fixes where the corner pieces begin and how their elements run.</p>
+
+  <h2 id="watch">What to watch for</h2>
+  <ul>
+    <li><strong>Marking with plan lengths.</strong> The classic triangulation error. Every sloping side climbs the full height of the piece; until √(plan² + H²) has been applied, the number is a shadow of the line, not the line.</li>
+    <li><strong>Stepping the wrong diagonal.</strong> Each triangle has two diagonals; only one belongs to the fan's direction of travel. Cross to the other and the pattern folds back over itself in plan long before it does so on the bench.</li>
+    <li><strong>Too few divisions on the round end.</strong> The top edge is a curve built from chords. Too few points and the formed top goes polygonal — it will not sit on a Ø 300 flange or pipe without forcing, and the circumference check will already have told you so.</li>
+    <li><strong>Forgetting the corner radius.</strong> A sharp-corner assumption moves every corner element. On this job the base corners are radiused 30 mm, and the corner pieces are oblique-cone quarters, not flat triangles with a crease.</li>
+    <li><strong>Assuming the top is centred when it is not.</strong> This worked example is centred, so its table repeats symmetrically. Offset the round top and every element changes; no half of the table can be borrowed from the other.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Why not develop a transition by parallel lines or radial lines?</h3>
+    <p>Because its surface is neither a cylinder nor a single cone. The flat side panels, the oblique-cone corners and the lines between them each behave differently. Triangulation makes no assumption about the whole surface — it only needs each triangle's three true lengths — so it handles the mixture.</p>
+    <h3>What is the difference between an element and a diagonal?</h3>
+    <p>An element joins corresponding points on the two outlines — base point to top point. A diagonal joins a top point to the next base point. Together with the outline segment between the base points, they form one triangle of the fan.</p>
+    <h3>Does square-to-round work in reverse — round at the bottom, square at the top?</h3>
+    <p>Yes. The same triangulation describes the same surface read from the other end. Enter the two outlines and the height, and the development is the transition's pattern whichever way up it is installed.</p>
+    <h3>How accurate is a triangulated corner?</h3>
+    <p>As accurate as its divisions. Each flat triangle is exact; the corner's curve is approximated by the triangles across it, and the approximation tightens as the divisions multiply. The circumference check on the top edge is the practical verdict.</p>
+  </div>
+
+  <p class="updated">Published 18 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/transitions/rectangle-to-round/">The rectangle-to-round calculator</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

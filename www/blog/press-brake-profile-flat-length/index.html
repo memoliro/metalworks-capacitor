@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Press brake profile flat length: L, U, Z, step, hat and lipped C | JSM Metal Works</title>
+<meta name="description" content="How the free press brake profile tools turn outside sizes into a flat blank with bend lines for L, U, Z, step, hat and lipped C sections, and how the multi-bend calculator adds per-bend K, V-die opening and bending force.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/press-brake-profile-flat-length/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/press-brake-profile-flat-length/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/longueur-developpee-profile-presse-plieuse/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abkantprofil-zuschnittlaenge-biegelinien/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/longitud-desarrollada-perfil-plegadora/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/abkant-profil-acinim-boyu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/press-brake-profile-flat-length/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Press brake profile flat length: L, U, Z, step, hat and lipped C blanks with their bend lines">
+<meta property="og:description" content="How the free press brake profile tools turn outside sizes into a flat blank with bend lines for L, U, Z, step, hat and lipped C sections, and how the multi-bend calculator adds per-bend K, V-die opening and bending force.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/press-brake-profile-flat-length/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/press-brake-profile-flat-length/assets/hat-profile.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Press brake profile flat length: L, U, Z, step, hat and lipped C blanks with their bend lines",
+  "description": "How the free press brake profile tools turn outside sizes into a flat blank with bend lines for L, U, Z, step, hat and lipped C sections, and how the multi-bend calculator adds per-bend K, V-die opening and bending force.",
+  "image": "https://jsm-metalworks.com/blog/press-brake-profile-flat-length/assets/hat-profile.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/press-brake-profile-flat-length/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">Guide · 25 December 2026 · 7 min read</p>
+  <h1>Press brake profile flat length: L, U, Z, step, hat and lipped C blanks with their bend lines</h1>
+  <p class="lede">A folded profile is a rectangle with bend lines across it. The work is in where those lines go and how long the rectangle is, because every bend eats a little of the outside sizes. The <a href="/folded-profiles/">press brake profile tools</a> do that for six common sections, and the <a href="/multi-bend-sheet-metal/">multi-bend calculator</a> chains up to 20 bends with a K factor for each. The theory of bend allowance and deduction is in <a href="/blog/bend-allowance-and-bend-deduction/">bend allowance and bend deduction</a>; this guide is about the tools. Every number below was read off the live pages at their opening sizes. The U, C, Z and hat profile flat patterns all come from that one rule.</p>
+
+  <figure>
+    <img src="/blog/press-brake-profile-flat-length/assets/hat-profile.jpg" alt="Hat profile tool on jsm-metalworks.com: cross-section of a hat with lips 30 mm, hat height 40 mm, top 50 mm, inside radius 3 mm and 90 degree bends, beside the flat blank 180.80 by 300 mm with four numbered bend lines" width="978" height="760" fetchpriority="high">
+    <figcaption>The hat profile at its opening sizes: lips a 30, height b 40, top c 50, length 300, inside radius 3 and 0.8 mm sheet. Left, the cross-section; right, the blank with its four bend lines.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#sizes">Outside sizes, finished angles</a></li>
+    <li><a href="#k">K factor and bend deduction: three ways</a></li>
+    <li><a href="#six">The six profiles, worked</a></li>
+    <li><a href="#step">The step and the hat: height sides</a></li>
+    <li><a href="#marking">Marking the blank</a></li>
+    <li><a href="#multi">The multi-bend calculator</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="sizes">Outside sizes, finished angles</h2>
+  <p>Every profile tool asks for the same kind of numbers: the <strong>sides</strong> (a, b, c, named on the section drawing), the <strong>length</strong> L that runs into the page, the <strong>bend angles</strong>, the <strong>inside radius</strong> Ri, the <strong>sheet thickness</strong>, a <strong>K factor</strong> and a <strong>bend deduction</strong>. Two rules hold on all six:</p>
+  <ul>
+    <li><strong>Sides are outside sizes.</strong> For a bend of 90° or more each side is measured to where the outside faces would meet if the bend were sharp. The surface basis is locked to Outside; pick Inside or Mean and the tool refuses.</li>
+    <li><strong>An angle is the finished angle between two sides.</strong> 90° is a right angle; the step's opening 135° is a 45° bend away from flat. The tools show both, as "Finished angle" and "Bend", in the bend table.</li>
+  </ul>
+  <p>The second rule matters if you move between tools: the multi-bend calculator counts the other way, degrees turned from flat. More on that below.</p>
+
+  <h2 id="k">K factor and bend deduction: three ways</h2>
+  <p>Each bend has a setback (the inside radius plus the thickness, times the tangent of half the bend, capped at a 90° bend), a bend allowance along the neutral radius, and a deduction of twice the setback less the allowance. The flat length is the sum of the sides less all the deductions, and each bend line sits in the middle of its bend allowance. How the neutral radius is found depends on two fields:</p>
+  <ul>
+    <li><strong>K 0 and bend deduction 0</strong> (the opening state): K comes from DIN 6935, K = min(0.65 + 0.5 × log₁₀(Ri ÷ t), 1) ÷ 2. With Ri 3 and t 0.8 that is <strong>K 0.4685</strong>, a bend allowance of 5.3 mm and a deduction of 2.3 mm for each 90° bend.</li>
+    <li><strong>K typed:</strong> the neutral radius is Ri + K × t.</li>
+    <li><strong>Bend deduction typed:</strong> every bend deducts that figure in place of the worked one.</li>
+  </ul>
+  <p>The Results say which route was used, for example "K factor: 0.4685 from DIN 6935". The tool notes that the two typed routes are the textbook reading.</p>
+
+  <h2 id="six">The six profiles, worked</h2>
+  <p>All at their opening sizes, Ri 3, t 0.8 and L 300:</p>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>Profile</th><th>Sides typed</th><th>Bends</th><th>Flat length</th><th>Bend lines from the left edge</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/folded-profiles/press-profile-l/">L</a></td><td>a 60, b 40</td><td>1 at 90°</td><td>97.7</td><td>58.9</td></tr>
+      <tr><td><a href="/folded-profiles/press-profile-u/">U channel</a></td><td>a 40, b 80, c 40</td><td>2 at 90°, both up</td><td>155.4</td><td>38.9, 116.6</td></tr>
+      <tr><td><a href="/folded-profiles/press-profile-z/">Z</a></td><td>a 40, b 80, c 40</td><td>2 at 90°, up then down</td><td>155.4</td><td>38.9, 116.6</td></tr>
+      <tr><td><a href="/folded-profiles/press-profile-step/">Step</a></td><td>a 40, step 30, c 40</td><td>2 at 135° finished</td><td>120.6</td><td>39.8, 80.9</td></tr>
+      <tr><td><a href="/folded-profiles/press-profile-hat/">Hat</a></td><td>lips 30, height 40, top 50</td><td>4 at 90°</td><td>180.8</td><td>28.9, 66.6, 114.3, 152.0</td></tr>
+      <tr><td><a href="/folded-profiles/press-profile-c/">Lipped C</a></td><td>web 160, flanges 60, lips 20</td><td>4 at 90°, all up</td><td>310.8</td><td>18.9, 76.6, 234.3, 292.0</td></tr>
+    </tbody>
+  </table></div>
+  <p>The U and the Z share a flat length and bend lines; only the direction of the second bend changes, and the table says so with UP and DOWN. The U and Z take two angles, A1 and A2, so one flange can be folded further than the other. The hat uses one angle for all four bends, and the lipped C one for the web corners and one for the lips. On the hat the sum of the outside sides is 190.0 mm and four deductions of 2.3 take 9.2 off it, giving the <strong>180.8 × 300.0 mm</strong> blank.</p>
+
+  <h2 id="step">The step and the hat: height sides</h2>
+  <figure>
+    <img src="/blog/press-brake-profile-flat-length/assets/step-profile.jpg" alt="Stepped press brake profile on jsm-metalworks.com: a joggle with sides 40 mm, step height 30 mm and 135 degree bends, inside radius 3 mm, beside its flat blank 120.63 by 300 mm with two bend lines" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>The step (joggle): 30 mm of offset made by two 45° bends. The sloping side comes out at 41.6 mm, and the blank is 120.63 × 300 mm.</figcaption>
+  </figure>
+  <p>On the step and on the hat, b is not a side length but an <strong>overall height</strong>, outer face to outer face, because the bends at its two ends turn opposite ways. The tool works the sloping side from it, (b − t × cos(180° − angle)) ÷ sin(180° − angle), and lists it in the sides table. For the step at 135° the 30 mm height becomes a <strong>41.6 mm</strong> sloping side, and each 45° bend deducts only 0.5 mm, so the blank is 120.6 mm against 121.6 mm of outside sides.</p>
+
+  <h2 id="marking">Marking the blank</h2>
+  <p>The marking steps are the same on every profile: cut the rectangle, mark the bend lines on one face measuring each from the left edge (the free end of side a, or side c on the lipped C), square them across the whole length, and follow the table, where UP bends toward the marked face and DOWN bends away from it. Choose the bending order so earlier bends do not foul the tooling; since every line is measured from one edge, the order does not move any line.</p>
+  <p>The tool's own fold check covers side lengths and sides crossing each other. It does not check clearance for the thickness, punches, dies or the press, so check the section drawing against your tooling.</p>
+
+  <h2 id="multi">The multi-bend calculator</h2>
+  <figure>
+    <img src="/blog/press-brake-profile-flat-length/assets/multi-bend-hat.jpg" alt="Multi-bend sheet metal calculator on jsm-metalworks.com with the Hat channel preset: legs 30, 40, 60, 40 and 30 mm in 2 mm mild steel, 100 mm wide, and the flat pattern with four bend lines B1 to B4 at 90 degrees" width="1000" height="565" loading="lazy" decoding="async">
+    <figcaption>The multi-bend calculator with its Hat channel preset: outside legs 30, 40, 60, 40, 30 in 2 mm mild steel, R 3 on every bend.</figcaption>
+  </figure>
+  <p>When a section is not one of the six, or the bends need different radii or K factors, the <a href="/multi-bend-sheet-metal/">multi-bend calculator</a> takes over. You pick a <strong>material</strong> (mild steel K 0.440, stainless 304 0.460, aluminium 5052-H32 0.415, 6061-T6 0.435 or 6061-O 0.365, all marked as starting values), a <strong>thickness</strong>, the <strong>width</strong> (bend length), and a row per bend with angle, Up or Down, radius and K. Five presets fill the table: single bend, U-channel, Z, hat channel and tray. Legs can be <strong>outside legs</strong> or <strong>tangent legs</strong>, and switching converts them without changing the part.</p>
+  <p>Here the angle is <strong>degrees turned from flat</strong>: 90° is a right angle and the included angle is 180° less it. That is the opposite reading to the profile tools' finished angle, so a 135° step there is 45° here.</p>
+  <figure>
+    <img src="/blog/press-brake-profile-flat-length/assets/multi-bend-results.jpg" alt="Results of the multi-bend calculator on jsm-metalworks.com: flat length 184.4 mm, blank 184.4 by 100 mm, 4 bends in mild steel, V-die opening 16.0 mm, minimum flange 11.2 mm, air-bend force 16.0 kN per bend, bottoming 63.9 kN, coining 79.9 kN" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>The same job's Results: the flat length, then the brake side of the job, from V-die opening to coining force.</figcaption>
+  </figure>
+  <p>With the hat preset in 2 mm mild steel each bend has an allowance of 6.1 and a deduction of 3.9 mm, so the flat length is <strong>184.4 mm</strong>, and both dimensioning routes agree on it. The bend lines fall at 28.0, 64.1, 120.2 and 156.3 mm from the left edge. Then the brake side, which the profile tools do not show:</p>
+  <ul>
+    <li><strong>V-die opening</strong> 16.0 mm (about 8 × T), air-bend radius about V ÷ 6 = 2.7 mm, minimum flange 0.7 × V = 11.2 mm.</li>
+    <li><strong>Air-bend force</strong> 16.0 kN per bend, from F = 1.42 × Rm × T² × L ÷ V with Rm 450 MPa for mild steel; bottoming about 4× (63.9 kN), coining about 5× (79.9 kN).</li>
+  </ul>
+  <p>Tick <strong>Auto</strong> on a bend for the DIN 6935 estimate from R ÷ T, capped at 0.50 with a small nudge per material, or use the <strong>test coupon</strong> box: bend a 90° coupon, enter up to three measured flats, and it backs out K = [(BA ÷ (A × π ÷ 180)) − R] ÷ T to use on every bend. The page warns that a wrong K costs about 0.03 mm per bend per 0.01 of K at 2 mm thickness, and that bending parallel to the grain needs about 1.5 times the minimum radii. The page address carries the whole bend table, and the bend list downloads as CSV.</p>
+  <p><a class="try" href="/folded-profiles/press-profile-hat/">Open the press brake profile tool</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>Why is the flat length shorter than the sum of the sides?</h3>
+    <p>The sides are outside sizes to sharp corners, and each bend takes its deduction off them. On the hat, 190.0 mm of sides less four deductions of 2.3 mm gives 180.8 mm.</p>
+    <h3>Which K does the profile tool use if I leave K at 0?</h3>
+    <p>With K and bend deduction both 0, it estimates K from DIN 6935 using the inside radius and thickness, and the Results say "from DIN 6935".</p>
+    <h3>Can I get the V-die and tonnage for a profile?</h3>
+    <p>Not on the six profile pages. Enter the same legs in the multi-bend calculator, remembering it counts angles from flat, and it gives the V-die opening, minimum flange and bending force.</p>
+    <h3>Can the cladding trims be made with these tools?</h3>
+    <p>Yes. Trims, flashings and cappings are folded profiles, and the same blank and bend lines apply.</p>
+  </div>
+
+
+  <p class="updated">Published 25 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/folded-profiles/">All folded profiles</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

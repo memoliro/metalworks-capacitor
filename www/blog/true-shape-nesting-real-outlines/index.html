@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>True-shape nesting: why the real outline beats the box | JSM Metal Works</title>
+<meta name="description" content="How true-shape nesting places parts by their real outlines instead of the rectangles around them: four U-channels on one sheet instead of two, crescents with discs in their bowls, the gap explained, and the three turning modes, from real plans made by the free nester.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/freiform-schachtelung-kontur-statt-rechteck/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/anidado-formas-reales-contorno-o-rectangulo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="True-shape nesting: why the real outline beats the box">
+<meta property="og:description" content="How true-shape nesting places parts by their real outlines instead of the rectangles around them: four U-channels on one sheet instead of two, crescents with discs in their bowls, the gap explained, and the three turning modes, from real plans made by the free nester.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "True-shape nesting: why the real outline beats the box",
+  "description": "How true-shape nesting places parts by their real outlines instead of the rectangles around them: four U-channels on one sheet instead of two, crescents with discs in their bowls, the gap explained, and the three turning modes, from real plans made by the free nester.",
+  "image": "https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">How it works · 23 December 2026 · 6 min read</p>
+  <h1>True-shape nesting: why the real outline beats the box</h1>
+  <p class="lede">Most nesting tools box every part in a rectangle and pack the boxes. That is fine for plates, and wasteful for anything curved, notched or hollow. True-shape nesting places each part by its real outline instead. Every picture below is a real plan from the free <a href="/nesting/shapes/">true-shape nester</a>, made while it was being tested, with the sizes that went in.</p>
+
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/u-channels.png?v=2" alt="Four U-channels, 600 by 400 mm, nested in interlocked pairs on one 1400 by 520 mm sheet at a gap of 0" width="648" height="334" fetchpriority="high">
+    <figcaption>Four 600 × 400 mm U-channels on one 1400 × 520 mm sheet. Boxed as rectangles, only two fit on this sheet. By their real outline, each pair interlocks and all four fit, with a 40 mm strip left over.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#box">The trouble with boxes</a></li>
+    <li><a href="#u">U-channels: half the sheets</a></li>
+    <li><a href="#crescent">Crescents: same sheet, a far better offcut</a></li>
+    <li><a href="#gap">What the gap means</a></li>
+    <li><a href="#turning">Turning parts: three modes</a></li>
+    <li><a href="#try">Try it on your own parts</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="box">The trouble with boxes</h2>
+  <p>A rectangle nester never sees your part. It sees the smallest rectangle that holds the part, and it packs those. For a plain plate the two are the same thing. For an elbow gore, a cone blank, a channel or a ring, the box is mostly air: the corners of every box are good metal that the layout cannot use.</p>
+  <p>True-shape nesting works on the outline itself. A curve can tuck against the next curve, a notch can take a corner of the next part, and a hole stays open so a smaller part can sit inside it. The nester on this site checks every placement on the real outlines, then pushes each part along the sheet until it meets the edge margin or another part at the gap you typed.</p>
+
+  <h2 id="u">U-channels: half the sheets</h2>
+  <p>The job in the picture at the top: <strong>4 U-channels, each 600 × 400 mm overall, on a 1400 × 520 mm sheet, gap 0, any angle, flipping allowed.</strong></p>
+  <div class="sum">Boxed as rectangles: a 600 × 400 box fits twice across the 1400 mm length, but only once in the 520 mm width. That is <strong>2 parts a sheet, so 2 sheets</strong> for the job.<br>
+  By the real outline: one U the right way up, the next turned over and slid in, so each has one leg inside the other's mouth. Two such pairs sit side by side: <strong>all 4 parts on 1 sheet</strong>, 54.5% of it covered, and a 1400 × 40 mm strip left at the top.</div>
+  <p>Nothing about this is clever on paper. A person laying out channels by hand would do the same. The point is that a box-based nester cannot, because it never knows the inside of the U is empty.</p>
+
+  <h2 id="crescent">Crescents: same sheet, a far better offcut</h2>
+  <p>True shape does not always cut the sheet count. Sometimes the win is what is left over. The job: <strong>2 crescents, 474.5 × 600 mm overall, and 2 discs of 200 mm, on a 1200 × 700 mm sheet, gap 10 mm.</strong></p>
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/crescents.png?v=2" alt="Two crescents facing each other with their tips crossing, two 200 mm discs in the space between them, and a 474.2 by 700 mm offcut on the right of a 1200 by 700 mm sheet — sheet metal nesting" width="648" height="470" loading="lazy" decoding="async">
+    <figcaption>The two crescents face each other with their tips crossed, and both discs sit in the space between their bowls. Everything is done in the first 726 mm of the sheet.</figcaption>
+  </figure>
+  <p>Boxed as rectangles, these parts also fit one sheet: two crescent boxes side by side and the discs stacked beside them take 474.5 + 10 + 474.5 + 10 + 200 = 1,169 mm of the 1,200 mm length. What is left is a strip about 30 mm wide, which is scrap. By their real shape they take about 726 mm, and the plan keeps a <strong>474.2 × 700 mm offcut</strong> for the next job. Same sheet bought, but a piece of metal worth keeping instead of a sliver.</p>
+
+  <h2 id="gap">What the gap means</h2>
+  <p>The gap is the cut width plus any web of metal you want to leave between parts. On a plasma table it might be a few millimetres; for parts that share a cut line it can be 0. Two rules hold for every plan:</p>
+  <ul>
+    <li><strong>No two parts come closer than the gap.</strong> It is measured on the real outlines, curve to curve, not between boxes.</li>
+    <li><strong>Parts that can meet are pushed together until they meet at exactly the gap.</strong> At a gap of 0 they touch. The U-channels above share their edges with nothing between them.</li>
+  </ul>
+  <p>The edge margin is separate: it is the strip lost along every edge of the sheet, for clamps or a rough mill edge. Keep offcuts from sets the smallest leftover worth keeping, so the plan does not offer you every sliver.</p>
+
+  <h2 id="turning">Turning parts: three modes</h2>
+  <p>How a part may turn changes the layout, so the nester asks:</p>
+  <ul>
+    <li><strong>Quarter turns:</strong> 0°, 90°, 180° and 270°. The usual choice for plates, flat bar and anything that tiles.</li>
+    <li><strong>Any angle:</strong> other angles as well, so curved and odd parts can lean into each other, like the crescents above.</li>
+    <li><strong>Keep the grain:</strong> only 0° and 180°, for brushed, patterned or rolled-direction sheet where every part must run the same way.</li>
+  </ul>
+  <p>A separate tick box allows flipping a part over, for sheet where both faces are the same.</p>
+  <p>Here is one test that shows why the choice matters: <strong>6 stair stringers of 2600 × 120 mm on 3000 × 1500 mm sheets, gap 5 mm.</strong></p>
+  <div class="pair">
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-quarter-turns.png?v=2" alt="Quarter turns: six 2600 by 120 mm strips stacked on one 3000 by 1500 mm sheet, with a 3000 by 750 mm offcut above — sheet metal nesting" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Quarter turns: all six stacked straight on 1 sheet, and a 3000 × 750 mm offcut kept above them.</figcaption>
+    </figure>
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-any-angle.png?v=2" alt="Any angle during the tests: three strips laid at a slant on each sheet, two sheets in all — sheet metal nesting" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Any angle, at the time of the tests: the strips laid at a slant, three to a sheet, so 2 sheets. Since the 23 December update, Any angle gives the 1-sheet plan too.</figcaption>
+    </figure>
+  </div>
+  <p>With quarter turns the answer is exact: six strips of 120 mm plus five gaps of 5 mm stack to 745 mm, and the rest of the sheet, 3000 × 750 mm, is kept as an offcut. When these tests were run, Any angle went looking for a slanted fit and ended on two sheets. That result led to an update, live since 23 December 2026: Any angle now tries the straight layout as well, and the same six stringers come out on <strong>1 sheet with the same 3000 × 750 mm offcut</strong>. The plan on the right is kept to show what the test caught.</p>
+
+  <h2 id="try">Try it on your own parts</h2>
+  <p>The <a href="/nesting/shapes/">true-shape nester</a> is free, needs no account and runs on your device, so nothing is uploaded. Parts come in three ways: from any Metalworks flat pattern tool with Export, then Send to sheet nester; from your own DXF; or as rectangles, discs and rings typed by size. The <a href="/nesting/shapes/guide/">guide</a> walks a flange job through in full.</p>
+  <p>If your parts are all rectangles, the <a href="/nesting/plates/">plate nester</a> is simpler. For bars, tubes and flat bar cut to length, use the <a href="/nesting/">bar nester</a>.</p>
+  <p><a class="try" href="/nesting/shapes/">Open the true-shape nester</a></p>
+  <p>More from these tests: <a href="/blog/nesting-parts-inside-holes/">nesting parts inside holes</a>, <a href="/blog/mixed-sizes-and-dxf-nesting/">one big plate with 220 small parts, and DXF outlines</a>, and <a href="/blog/how-the-sheet-nester-was-tested/">how the nester was tested</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Questions</h2>
+  <h3>Does true-shape nesting always save sheets?</h3>
+  <p>No. When the parts are rectangles, it gives the same answer as a rectangle nester. It saves the most on curved, notched and hollow parts. Sometimes, as with the crescents, the sheet count is the same and the gain is a bigger offcut.</p>
+  <h3>Is the layout the best one possible?</h3>
+  <p>It is a strong practical answer, not a mathematical proof of the best. The page keeps trying other part orders for a few seconds and shows the plan that buys the least sheet.</p>
+  <h3>Can I send the layout to my cutting machine?</h3>
+  <p>Download DXF gives each sheet with the cut outlines, the press lines and the offcut on their own layers. Check it in your CAM software and add lead-ins there before cutting.</p>
+  </section>
+
+  <p class="updated">Published 23 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/nesting/shapes/">The true-shape nester</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

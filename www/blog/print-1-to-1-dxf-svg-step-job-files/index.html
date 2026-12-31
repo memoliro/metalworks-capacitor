@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Print a flat pattern 1:1, or export DXF, SVG and STEP | JSM Metal Works</title>
+<meta name="description" content="Every way a pattern leaves the free tools: tiled 1:1 prints with the 100 mm check bar, the A3 wide sheet with its cut list, DXF, SVG and flat STEP files, saved jobs, Qty and the project basket that sends every part to the nester.">
+<link rel="canonical" href="https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/imprimer-1-1-dxf-svg-step-fichiers-travail/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abwicklung-drucken-1-zu-1-dxf-svg-step/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/imprimir-1-a-1-dxf-svg-step-archivos-de-trabajo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/1-1-baski-dxf-svg-step-is-dosyalari/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Getting the pattern off the screen: 1:1 prints, DXF, SVG, STEP and job files">
+<meta property="og:description" content="Every way a pattern leaves the free tools: tiled 1:1 prints with the 100 mm check bar, the A3 wide sheet with its cut list, DXF, SVG and flat STEP files, saved jobs, Qty and the project basket that sends every part to the nester.">
+<meta property="og:url" content="https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/assets/export-hero.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Getting the pattern off the screen: 1:1 prints, DXF, SVG, STEP and job files",
+  "description": "Every way a pattern leaves the free tools: tiled 1:1 prints with the 100 mm check bar, the A3 wide sheet with its cut list, DXF, SVG and flat STEP files, saved jobs, Qty and the project basket that sends every part to the nester.",
+  "image": "https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/assets/export-hero.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+  <p class="post-meta">How it works · 25 December 2026 · 7 min read</p>
+  <h1>Getting the pattern off the screen: 1:1 prints, DXF, SVG, STEP and job files</h1>
+  <p class="lede">A pattern is only useful once it is on paper or in the cutter. Every tool page on the site shares the same bar along the bottom of the flat pattern: an <strong>Export</strong> menu, a <strong>Qty</strong> box and <strong>Add to project</strong>. This guide walks through each of them on one job, the <a href="/elbows/mitred-elbow-90/">two-piece 90° mitred elbow</a> at its opening sizes in sheet metal mode, with every figure read off the live page. For round work that makes the site a pipe template generator, with printable pipe templates in place of a shop-made paper wrap.</p>
+
+  <figure>
+    <img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/export-hero.jpg" alt="Two-piece 90° mitred elbow tool on jsm-metalworks.com with the Export menu open: Save job, Open job, Copy all, Print, Wide sheet (A3), SVG, DXF, STEP, 3D model, 3D model mesh, Send to sheet nester and Send whole project to sheet nester, over flat patterns 785.40 by 1,025.00 and 785.40 by 925.00 mm" width="978" height="760" fetchpriority="high">
+    <figcaption>The Export menu on the mitred elbow page. The groups are the same on every tool: job files, prints, flat files, 3D files where the shape has them, and the nester.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#job">The worked job</a></li>
+    <li><a href="#results">Results, true lengths and Mark it out</a></li>
+    <li><a href="#print">Print at 1:1 on tiled sheets</a></li>
+    <li><a href="#wide">The wide sheet for A3</a></li>
+    <li><a href="#files">DXF, SVG and STEP files</a></li>
+    <li><a href="#save">Save job, Open job and Copy all</a></li>
+    <li><a href="#project">Qty, Add to project and the Jobs panel</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ol></nav>
+
+  <h2 id="job">The worked job</h2>
+  <p>The elbow page opens on a <strong>Ø250 pipe, Length 1 800 mm and Length 2 900 mm</strong>, 0.8 mm aluminium, 24 divisions, sizes measured on the mean line and a butt joint with no allowance. That gives two pieces, each <strong>785.4 mm</strong> wide, the circumference of the 250 mm pipe: pipe leg 1 is 785.4 × 925.0 mm and pipe leg 2 is 785.4 × 1025.0 mm. On the sheet layout they sit one above the other, so the whole pattern is <strong>785.4 × 1950.0 mm</strong>.</p>
+
+  <h2 id="results">Results, true lengths and Mark it out</h2>
+  <p>Under the pattern, the <strong>Results</strong> panel has three tabs:</p>
+  <ul>
+    <li><strong>Summary:</strong> the pattern size, the blank and the shortest and longest line of each piece (675.0 / 925.0 mm and 775.0 / 1025.0 mm here), <strong>46 press lines</strong> (23 + 23), the true area as cut of 1.3352 m², a cutting length of <strong>6380.9 mm</strong> for both outlines, the weight of <strong>2.884 kg</strong> and a <strong>Print fit</strong> line. Print fit says Fits A3 at 1:1, Fits A3 at 1:2 or, as here, Tile across sheets at 1:1.</li>
+    <li><strong>Weight:</strong> the weight, material, sheet area, thickness and surface basis.</li>
+    <li><strong>True lengths (25):</strong> the ordinate table, one row per press line plus the seam edges. Tap a row and that line lights up on the pattern.</li>
+  </ul>
+  <p>Below that, <strong>Mark it out</strong> gives the job as bench steps with its own numbers. For this elbow it starts: cut 2 pieces, piece 1 at the bottom of the sheet layout and piece 2 above it with no gap; along the straight bottom edge mark each End x from the table and set off that line's length square to the edge; draw the two side edges and one smooth curve through the line ends. It ends with where the seams go: both on the inside of the bend.</p>
+  <p>The <strong>Pieces</strong> tab next to Pattern shows each piece on its own. It is only live when the job has more than one piece.</p>
+
+  <h2 id="print">Print at 1:1 on tiled sheets</h2>
+  <figure>
+    <img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/print-tiles.jpg" alt="1:1 tiled print view on jsm-metalworks.com: tile 1,1 of 3×11 for a two-piece 90° mitred elbow, with dashed overlap lines, press lines and a 100 mm scale bar marked must measure exactly" width="1000" height="786" loading="lazy" decoding="async">
+    <figcaption>Export, then Print: tile 1,1 of 3 × 11 on A4. The dashed lines are where the next tiles overlap, and the bar at the bottom must measure exactly 100 mm.</figcaption>
+  </figure>
+  <p><strong>Print</strong> opens the 1:1 view: the pattern at true size, cut into tiles to suit the paper chosen in Settings, A4, Letter or A3. The 785.4 × 1950.0 mm sheet layout comes to <strong>33 A4 tiles, 3 across and 11 down</strong>. Each tile carries the job's name and its place, such as "tile 2,5 of 3×11", so they go back together in order.</p>
+  <p>The instruction at the top of the view is the one rule that matters: use your browser's or device's print command at <strong>Actual size / 100%</strong>, with fit-to-page <strong>off</strong>. Measure the 100 mm bar on the first tile, and if it is not exactly 100 mm, fix the printer setting before cutting anything. Then tape the tiles together on the dashed overlap lines.</p>
+  <p>The print is more than the one layout. After the sheet layout it adds the <strong>mark-out table</strong> for each piece (the angle, End x, End y and length of every line, measured from the lower left corner of that piece's box), then each piece tiled on its own: here piece 1 and piece 2 at 3 × 6 tiles each. Print stays on white paper whatever theme the page is in.</p>
+
+  <h2 id="wide">The wide sheet for A3</h2>
+  <figure>
+    <img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/wide-sheet.jpg" alt="A3 wide sheet for a two-piece 90° mitred elbow on jsm-metalworks.com: both pattern pieces at 1:8, the front and plan drawing at 1:12.5, a cut list of 785.4 by 925.0 and 785.4 by 1025.0 mm, the results and a drawing title block" width="1000" height="708" loading="lazy" decoding="async">
+    <figcaption>Wide sheet (A3): pieces at 1:8, the finished part at 1:12.5, cut list, results and title block, with its own 100 mm print check bar.</figcaption>
+  </figure>
+  <p><strong>Wide sheet (A3)</strong> puts the whole job on one page for the office or the job folder. It is a drawing, not a template: here the pattern pieces are shown at 1:8 and the finished part at 1:12.5. It carries a job line with every input, the flat pattern pieces with their sizes, the front and plan views with the overall size (1025.0 × 925.0 × 250.0 mm), a <strong>cut list</strong> (piece, qty, size, with the material and thickness), the full results, and a drawing title block with boxes for the company, part number, revision, date, material, scale and sign-offs. Use it when you want a wide sheet flat pattern print to file with the job.</p>
+  <p>Zoom with + and −, then press <strong>Print or PDF</strong> and choose A3, landscape, at 100%; the browser's print dialog also saves it as a PDF. The business name, address, phone and email you enter in Settings fill the Company box; leave them empty and they stay blank lines to write on. The <a href="/blog/shop-helper-search-and-settings/">Settings article</a> covers those fields.</p>
+
+  <h2 id="files">DXF, SVG and STEP files</h2>
+  <p>The middle group of the menu writes files straight from the pattern on screen: A flat pattern DXF download takes one press, with no files to install.</p>
+  <ul>
+    <li><strong>DXF:</strong> in millimetres ($INSUNITS 4), ready for the cutter. Leave kerf to the cutting software: the pattern is the part's true shape, and the site's flat pattern guide says kerf belongs on the machine side.</li>
+    <li><strong>SVG:</strong> true size, with a 100 mm scale bar, for a plotter, a vinyl cutter or a drawing program.</li>
+    <li><strong>STEP:</strong> the flat pattern as a STEP (.stp) file, in millimetres, for CAD and CAM that read STEP.</li>
+  </ul>
+  <p>On shapes that have a finished 3D model, two more items appear. <strong>3D model</strong> downloads the finished part as a true CAD solid with wall thickness, covered in <a href="/blog/3d-model-step-download/">3D model download (STEP) for mitred elbows</a>. <strong>3D model, mesh</strong> offers DXF for SketchUp and AutoCAD, GLB for Blender and Rhino, or OBJ. If the sizes have an error, nothing is exported and the page says to check the sizes first.</p>
+
+  <h2 id="save">Save job, Open job and Copy all</h2>
+  <p><strong>Save job</strong> asks for a file name. On Chrome and Edge you then pick the folder in the system save dialog; elsewhere it downloads under that name. Cancel either step and nothing is saved. A copy is also kept on the device.</p>
+  <p><strong>Open job</strong> reads one of those files back and opens its tool with the saved sizes. Any other file is refused with a message.</p>
+  <p><strong>Copy all</strong> copies the results as text, ready to paste into a note, a message or a quote. If the browser blocks the clipboard, the page says so and the results stay on screen to read from. That includes the sheet metal weight of the part, ready for a price or a lifting check.</p>
+
+  <h2 id="project">Qty, Add to project and the Jobs panel</h2>
+  <figure>
+    <img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/project-panel.jpg" alt="Project panel on jsm-metalworks.com listing 1 × Two-piece mitred elbow 90°, Sheet metal, Al 0.8 mm, with Send whole project to sheet nester and Empty the project buttons" width="366" height="330" loading="lazy" decoding="async">
+    <figcaption>The Jobs panel after one Add to project: each line keeps its quantity, mode and material.</figcaption>
+  </figure>
+  <p>A real job is rarely one fitting. Set <strong>Qty</strong> (1 to 99) and press <strong>Add to project</strong>; the page confirms what was added and how many parts the project now holds, and the count on the <strong>Jobs</strong> button in the side bar goes up.</p>
+  <p>Open <strong>Jobs</strong> to see the project. Every part is kept as it was when you added it, Sheet metal or Cladding, with its material and thickness, and the project stays in this browser. Remove a line with its ×, or press <strong>Empty the project</strong> twice to clear it.</p>
+  <p><strong>Send whole project to sheet nester</strong> hands every part, with its quantity, to the <a href="/nesting/shapes/">true-shape nester</a> in one go. From the Export menu, <strong>Send to sheet nester</strong> sends just the job on screen, piece by piece, at the Qty beside Add to project. Either one opens the nester in a new tab, or adds the parts to a nester tab you already have open. The nester packs the real outlines on your stock sheets and gives you its own DXF.</p>
+  <p><a class="try" href="/elbows/mitred-elbow-90/">Open the mitred elbow tool and try the Export menu</a></p>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <h3>My print came out a little small. What went wrong?</h3>
+    <p>The printer scaled it. Print again at Actual size / 100% with fit-to-page off, and check the 100 mm bar on the first tile with a rule before you cut. The tool asks you to fix the printer setting until that bar is exactly 100 mm.</p>
+    <h3>Which file should I send to a laser or plasma table?</h3>
+    <p>The DXF, in millimetres. Let the machine's software add the kerf, since the pattern is drawn at the part's true size.</p>
+    <h3>Is the wide sheet at full size?</h3>
+    <p>No. It is a job drawing, scaled to fit A3, and says so: here the pieces are at 1:8. Use Print for the 1:1 templates.</p>
+    <h3>Will my project still be there tomorrow?</h3>
+    <p>Yes, in the same browser on the same device. To move a job to another computer, use Save job and open the file there.</p>
+  </div>
+
+
+  <p class="updated">Published 25 December 2026 · <a href="/blog/">More from the blog</a> · <a href="/sheet-metal-flat-pattern-calculator/">Flat pattern guide</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Zuschnittlänge von Abkantprofilen: L, U, Z, Stufe, Hut und C mit Lippen | JSM Metal Works</title>
+<meta name="description" content="Wie die kostenlosen Werkzeuge für Abkantprofile aus Außenmaßen einen flachen Zuschnitt mit Biegelinien für L-, U-, Z-, Stufen-, Hut- und C-Profile mit Lippen machen, und wie der Mehrfachbiege-Rechner K pro Biegung, V-Matrizenöffnung und Biegekraft ergänzt.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/abkantprofil-zuschnittlaenge-biegelinien/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/press-brake-profile-flat-length/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/longueur-developpee-profile-presse-plieuse/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abkantprofil-zuschnittlaenge-biegelinien/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/longitud-desarrollada-perfil-plegadora/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/abkant-profil-acinim-boyu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/press-brake-profile-flat-length/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Zuschnittlänge von Abkantprofilen: Zuschnitte für L, U, Z, Stufe, Hut und C mit Lippen samt Biegelinien">
+<meta property="og:description" content="Wie die kostenlosen Werkzeuge für Abkantprofile aus Außenmaßen einen flachen Zuschnitt mit Biegelinien für L-, U-, Z-, Stufen-, Hut- und C-Profile mit Lippen machen, und wie der Mehrfachbiege-Rechner K pro Biegung, V-Matrizenöffnung und Biegekraft ergänzt.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/abkantprofil-zuschnittlaenge-biegelinien/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/press-brake-profile-flat-length/assets/hat-profile.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Zuschnittlänge von Abkantprofilen: Zuschnitte für L, U, Z, Stufe, Hut und C mit Lippen samt Biegelinien",
+  "description": "Wie die kostenlosen Werkzeuge für Abkantprofile aus Außenmaßen einen flachen Zuschnitt mit Biegelinien für L-, U-, Z-, Stufen-, Hut- und C-Profile mit Lippen machen, und wie der Mehrfachbiege-Rechner K pro Biegung, V-Matrizenöffnung und Biegekraft ergänzt.",
+  "image": "https://jsm-metalworks.com/blog/press-brake-profile-flat-length/assets/hat-profile.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/abkantprofil-zuschnittlaenge-biegelinien/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Leitfaden · 25. Dezember 2026 · 7 Min. Lesezeit</p>
+  <h1>Zuschnittlänge von Abkantprofilen: Zuschnitte für L, U, Z, Stufe, Hut und C mit Lippen samt Biegelinien</h1>
+  <p class="lede">Ein gekantetes Profil ist ein Rechteck mit Biegelinien quer darüber. Die Arbeit liegt darin, wo diese Linien hinkommen und wie lang das Rechteck ist, denn jede Biegung frisst etwas von den Außenmaßen. Die <a href="/de/gekantete-profile/">Werkzeuge für Abkantprofile</a> erledigen das für sechs gängige Profile, und der <a href="/de/blech-mit-mehreren-biegungen/">Mehrfachbiege-Rechner</a> verkettet bis zu 20 Biegungen mit einem K-Faktor für jede. Die Theorie von Biegezugabe und Biegeverkürzung steht in <a href="/de/blog/biegezugabe-und-biegeverkuerzung/">Biegezugabe und Biegeverkürzung</a>; dieser Leitfaden handelt von den Werkzeugen. Jede Zahl unten wurde auf den Live-Seiten bei den Startmaßen abgelesen.</p>
+
+  <figure>
+    <img src="/blog/press-brake-profile-flat-length/assets/hat-profile.jpg" alt="Werkzeug für das Hutprofil auf jsm-metalworks.com: Querschnitt eines Hutprofils mit Lippen 30 mm, Huthöhe 40 mm, Oberseite 50 mm, Innenradius 3 mm und 90-Grad-Biegungen, daneben der flache Zuschnitt 180.80 × 300 mm mit vier nummerierten Biegelinien" width="978" height="760" fetchpriority="high">
+    <figcaption>Das Hutprofil bei seinen Startmaßen: Lippen a 30, Höhe b 40, Oberseite c 50, Länge 300, Innenradius 3 und Blech 0.8 mm. Links der Querschnitt, rechts der Zuschnitt mit seinen vier Biegelinien.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#sizes">Außenmaße, fertige Winkel</a></li>
+    <li><a href="#k">K-Faktor und Biegeverkürzung: drei Wege</a></li>
+    <li><a href="#six">Die sechs Profile, durchgerechnet</a></li>
+    <li><a href="#step">Stufe und Hut: Höhen statt Seiten</a></li>
+    <li><a href="#marking">Den Zuschnitt anreißen</a></li>
+    <li><a href="#multi">Der Mehrfachbiege-Rechner</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="sizes">Außenmaße, fertige Winkel</h2>
+  <p>Jedes Profilwerkzeug fragt dieselbe Art von Zahlen ab: die <strong>Seiten</strong> (a, b, c, auf der Querschnittszeichnung benannt), die <strong>Länge</strong> L, die in die Bildebene hineinläuft, die <strong>Biegewinkel</strong>, den <strong>Innenradius</strong> Ri, die <strong>Blechdicke</strong>, einen <strong>K-Faktor</strong> und eine <strong>Biegeverkürzung</strong>. Bei allen sechs gelten zwei Regeln:</p>
+  <ul>
+    <li><strong>Seiten sind Außenmaße.</strong> Bei einer Biegung von 90° oder mehr wird jede Seite bis dorthin gemessen, wo sich die Außenflächen bei scharfer Kante treffen würden. Die Maßbasis ist auf Außen gesperrt; wählen Sie Innen oder Mittel, lehnt das Werkzeug ab.</li>
+    <li><strong>Ein Winkel ist der fertige Winkel zwischen zwei Seiten.</strong> 90° ist ein rechter Winkel; die anfänglichen 135° der Stufe sind eine Biegung um 45° aus der Ebene. Die Werkzeuge zeigen in der Biegetabelle beides, als „Fertiger Winkel“ und „Biegung“.</li>
+  </ul>
+  <p>Die zweite Regel zählt, wenn Sie zwischen den Werkzeugen wechseln: Der Mehrfachbiege-Rechner zählt andersherum, in Grad aus der Ebene gedreht. Mehr dazu weiter unten.</p>
+
+  <h2 id="k">K-Faktor und Biegeverkürzung: drei Wege</h2>
+  <p>Jede Biegung hat ein Rücksprungmaß (Innenradius plus Dicke, mal Tangens der halben Biegung, begrenzt auf eine 90°-Biegung), eine Biegezugabe entlang des neutralen Radius und eine Biegeverkürzung von zweimal dem Rücksprungmaß minus der Biegezugabe. Die Zuschnittlänge ist die Summe der Seiten minus aller Verkürzungen, und jede Biegelinie liegt in der Mitte ihrer Biegezugabe. Wie der neutrale Radius bestimmt wird, hängt von zwei Feldern ab:</p>
+  <ul>
+    <li><strong>K 0 und Biegeverkürzung 0</strong> (der Startzustand): K kommt aus DIN 6935, K = min(0.65 + 0.5 × log₁₀(Ri ÷ t), 1) ÷ 2. Mit Ri 3 und t 0.8 ergibt das <strong>K 0.4685</strong>, eine Biegezugabe von 5.3 mm und eine Verkürzung von 2.3 mm für jede 90°-Biegung.</li>
+    <li><strong>K eingegeben:</strong> Der neutrale Radius ist Ri + K × t.</li>
+    <li><strong>Biegeverkürzung eingegeben:</strong> Jede Biegung zieht diesen Wert statt des berechneten ab.</li>
+  </ul>
+  <p>Die Ergebnisse sagen, welcher Weg genommen wurde, zum Beispiel „K-Faktor: 0.4685 nach DIN 6935“. Das Werkzeug merkt an, dass die beiden Wege mit eingegebenen Werten der Lehrbuchauslegung entsprechen.</p>
+
+  <h2 id="six">Die sechs Profile, durchgerechnet</h2>
+  <p>Alle bei ihren Startmaßen, Ri 3, t 0.8 und L 300:</p>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>Profil</th><th>Eingegebene Seiten</th><th>Biegungen</th><th>Zuschnittlänge</th><th>Biegelinien ab der linken Kante</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/de/gekantete-profile/winkelprofil/">L</a></td><td>a 60, b 40</td><td>1 mit 90°</td><td>97.7</td><td>58.9</td></tr>
+      <tr><td><a href="/de/gekantete-profile/u-profil/">U-Profil</a></td><td>a 40, b 80, c 40</td><td>2 mit 90°, beide UP</td><td>155.4</td><td>38.9, 116.6</td></tr>
+      <tr><td><a href="/de/gekantete-profile/z-profil/">Z</a></td><td>a 40, b 80, c 40</td><td>2 mit 90°, UP, dann DOWN</td><td>155.4</td><td>38.9, 116.6</td></tr>
+      <tr><td><a href="/de/gekantete-profile/stufenprofil/">Stufe</a></td><td>a 40, Stufe 30, c 40</td><td>2 mit 135° fertig</td><td>120.6</td><td>39.8, 80.9</td></tr>
+      <tr><td><a href="/de/gekantete-profile/hutprofil/">Hut</a></td><td>Lippen 30, Höhe 40, Oberseite 50</td><td>4 mit 90°</td><td>180.8</td><td>28.9, 66.6, 114.3, 152.0</td></tr>
+      <tr><td><a href="/de/gekantete-profile/c-profil/">C mit Lippen</a></td><td>Steg 160, Flansche 60, Lippen 20</td><td>4 mit 90°, alle UP</td><td>310.8</td><td>18.9, 76.6, 234.3, 292.0</td></tr>
+    </tbody>
+  </table></div>
+  <p>U und Z teilen sich Zuschnittlänge und Biegelinien; nur die Richtung der zweiten Biegung ändert sich, und die Tabelle zeigt das mit UP und DOWN. U und Z nehmen zwei Winkel, A1 und A2, sodass ein Flansch weiter gekantet werden kann als der andere. Der Hut nutzt einen Winkel für alle vier Biegungen, das C mit Lippen einen für die Stegecken und einen für die Lippen. Beim Hut beträgt die Summe der Außenseiten 190.0 mm, und vier Verkürzungen zu 2.3 ziehen 9.2 davon ab, was den Zuschnitt <strong>180.8 × 300.0 mm</strong> ergibt.</p>
+
+  <h2 id="step">Stufe und Hut: Höhen statt Seiten</h2>
+  <figure>
+    <img src="/blog/press-brake-profile-flat-length/assets/step-profile.jpg" alt="Abkantprofil mit Stufe auf jsm-metalworks.com: eine Kröpfung mit Seiten 40 mm, Stufenhöhe 30 mm und 135-Grad-Biegungen, Innenradius 3 mm, daneben ihr flacher Zuschnitt 120.63 × 300 mm mit zwei Biegelinien" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>Die Stufe (Kröpfung): 30 mm Versatz aus zwei 45°-Biegungen. Die schräge Seite ergibt sich zu 41.6 mm, und der Zuschnitt misst 120.63 × 300 mm.</figcaption>
+  </figure>
+  <p>Bei Stufe und Hut ist b keine Seitenlänge, sondern eine <strong>Gesamthöhe</strong>, Außenfläche zu Außenfläche, weil die Biegungen an seinen beiden Enden in entgegengesetzte Richtungen gehen. Das Werkzeug berechnet daraus die schräge Seite, (b − t × cos(180° − Winkel)) ÷ sin(180° − Winkel), und führt sie in der Seitentabelle auf. Bei der Stufe mit 135° wird aus der Höhe von 30 mm eine schräge Seite von <strong>41.6 mm</strong>, und jede 45°-Biegung verkürzt nur um 0.5 mm, der Zuschnitt misst also 120.6 mm gegenüber 121.6 mm Außenseiten.</p>
+
+  <h2 id="marking">Den Zuschnitt anreißen</h2>
+  <p>Die Anreißschritte sind bei jedem Profil gleich: das Rechteck schneiden, die Biegelinien auf einer Fläche anreißen, jede ab der linken Kante gemessen (dem freien Ende von Seite a, beim C mit Lippen von Seite c), sie rechtwinklig über die ganze Länge ziehen und der Tabelle folgen, wobei UP zur angerissenen Fläche hin biegt und DOWN von ihr weg. Wählen Sie die Biegefolge so, dass frühere Biegungen nicht mit dem Werkzeug kollidieren; da jede Linie von einer Kante aus gemessen wird, verschiebt die Reihenfolge keine Linie.</p>
+  <p>Die eigene Faltprüfung des Werkzeugs deckt Seitenlängen und sich kreuzende Seiten ab. Sie prüft keine Freigänge für Dicke, Oberwerkzeuge, Matrizen oder die Presse, vergleichen Sie also die Querschnittszeichnung mit Ihren Werkzeugen.</p>
+
+  <h2 id="multi">Der Mehrfachbiege-Rechner</h2>
+  <figure>
+    <img src="/blog/press-brake-profile-flat-length/assets/multi-bend-hat.jpg" alt="Mehrfachbiege-Rechner auf jsm-metalworks.com mit der Voreinstellung Hutkanal: Schenkel 30, 40, 60, 40 und 30 mm in 2 mm Baustahl, 100 mm breit, und die Abwicklung mit vier Biegelinien B1 bis B4 mit 90 Grad" width="1000" height="565" loading="lazy" decoding="async">
+    <figcaption>Der Mehrfachbiege-Rechner mit seiner Voreinstellung Hutkanal: Außenschenkel 30, 40, 60, 40, 30 in 2 mm Baustahl, R 3 an jeder Biegung.</figcaption>
+  </figure>
+  <p>Wenn ein Profil keines der sechs ist oder die Biegungen unterschiedliche Radien oder K-Faktoren brauchen, übernimmt der <a href="/de/blech-mit-mehreren-biegungen/">Mehrfachbiege-Rechner</a>. Sie wählen einen <strong>Werkstoff</strong> (Baustahl K 0.440, Edelstahl 304 0.460, Aluminium 5052-H32 0.415, 6061-T6 0.435 oder 6061-O 0.365, alle als Startwerte gekennzeichnet), eine <strong>Dicke</strong>, die <strong>Breite</strong> (Biegelänge) und eine Zeile pro Biegung mit Winkel, Up oder Down, Radius und K. Fünf Voreinstellungen füllen die Tabelle: einfache Biegung, U-Profil, Z, Hutkanal und Wanne. Die Schenkel können <strong>Außenschenkel</strong> oder <strong>Tangentenschenkel</strong> sein, und ein Umschalten rechnet sie um, ohne das Teil zu ändern.</p>
+  <p>Hier ist der Winkel in <strong>Grad aus der Ebene gedreht</strong> angegeben: 90° ist ein rechter Winkel, und der eingeschlossene Winkel ist 180° minus dieser Wert. Das ist die umgekehrte Lesart zum fertigen Winkel der Profilwerkzeuge, eine Stufe mit 135° dort sind also 45° hier.</p>
+  <figure>
+    <img src="/blog/press-brake-profile-flat-length/assets/multi-bend-results.jpg" alt="Ergebnisse des Mehrfachbiege-Rechners auf jsm-metalworks.com: Zuschnittlänge 184.4 mm, Zuschnitt 184.4 × 100 mm, 4 Biegungen in Baustahl, V-Matrizenöffnung 16.0 mm, Mindestflansch 11.2 mm, Luftbiegekraft 16.0 kN pro Biegung, Gesenkbiegen 63.9 kN, Prägen 79.9 kN" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>Die Ergebnisse desselben Auftrags: die Zuschnittlänge, dann die Pressenseite des Auftrags, von der V-Matrizenöffnung bis zur Prägekraft.</figcaption>
+  </figure>
+  <p>Mit der Voreinstellung Hut in 2 mm Baustahl hat jede Biegung eine Biegezugabe von 6.1 und eine Verkürzung von 3.9 mm, die Zuschnittlänge beträgt also <strong>184.4 mm</strong>, und beide Bemaßungswege stimmen darin überein. Die Biegelinien liegen bei 28.0, 64.1, 120.2 und 156.3 mm ab der linken Kante. Dann die Pressenseite, die die Profilwerkzeuge nicht zeigen:</p>
+  <ul>
+    <li><strong>V-Matrizenöffnung</strong> 16.0 mm (etwa 8 × T), Luftbiegeradius etwa V ÷ 6 = 2.7 mm, Mindestflansch 0.7 × V = 11.2 mm.</li>
+    <li><strong>Luftbiegekraft</strong> 16.0 kN pro Biegung, aus F = 1.42 × Rm × T² × L ÷ V mit Rm 450 MPa für Baustahl; Gesenkbiegen etwa 4× (63.9 kN), Prägen etwa 5× (79.9 kN).</li>
+  </ul>
+  <p>Setzen Sie bei einer Biegung das Häkchen <strong>Auto</strong> für die Schätzung nach DIN 6935 aus R ÷ T, begrenzt auf 0.50 mit einer kleinen Korrektur je Werkstoff, oder nutzen Sie das Feld <strong>Probestück</strong>: Biegen Sie ein Probestück auf 90°, geben Sie bis zu drei gemessene Flachmaße ein, und es rechnet K = [(BA ÷ (A × π ÷ 180)) − R] ÷ T zurück, um es für jede Biegung zu verwenden. Die Seite warnt, dass ein falsches K bei 2 mm Dicke etwa 0.03 mm pro Biegung je 0.01 K kostet und dass Biegen parallel zur Walzrichtung etwa das 1.5-Fache der Mindestradien braucht. Die Seitenadresse enthält die ganze Biegetabelle, und die Biegeliste lässt sich als CSV herunterladen.</p>
+  <p><a class="try" href="/de/gekantete-profile/hutprofil/">Werkzeug für Abkantprofile öffnen</a></p>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Warum ist die Zuschnittlänge kürzer als die Summe der Seiten?</h3>
+    <p>Die Seiten sind Außenmaße bis zu scharfen Ecken, und jede Biegung zieht ihre Verkürzung davon ab. Beim Hut ergeben 190.0 mm Seiten minus vier Verkürzungen zu 2.3 mm genau 180.8 mm.</p>
+    <h3>Welches K nutzt das Profilwerkzeug, wenn ich K auf 0 lasse?</h3>
+    <p>Sind K und Biegeverkürzung beide 0, schätzt es K nach DIN 6935 aus Innenradius und Dicke, und die Ergebnisse sagen „nach DIN 6935“.</p>
+    <h3>Bekomme ich V-Matrize und Presskraft für ein Profil?</h3>
+    <p>Nicht auf den sechs Profilseiten. Geben Sie dieselben Schenkel im Mehrfachbiege-Rechner ein, denken Sie daran, dass er die Winkel aus der Ebene zählt, und er liefert V-Matrizenöffnung, Mindestflansch und Biegekraft.</p>
+    <h3>Lassen sich die Abdeckleisten der Ummantelung mit diesen Werkzeugen machen?</h3>
+    <p>Ja. Abdeckleisten, Verwahrungen und Abdeckungen sind gekantete Profile, und es gelten derselbe Zuschnitt und dieselben Biegelinien.</p>
+  </div>
+
+
+  <p class="updated">Veröffentlicht am 25. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/gekantete-profile/">Alle gekanteten Profile</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Formel für die Kegelabwicklung — das Radiallinienverfahren, vollständig durchgerechnet | JSM Metal Works</title>
+<meta name="description" content="Die Abwicklung eines Kegelstumpfs nach dem Radiallinienverfahren: Finden Sie die Spitze, die Mantellinie, die beiden Sektorradien und den Sektorwinkel, mit den Bogenprüfungen — eine Reduzierung von Ø 500 auf Ø 250, 400 hoch, vollständig durchgerechnet.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/kegel-abwicklung-formel/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/formule-de-developpement-du-cone/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/kegel-abwicklung-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/formula-del-desarrollo-de-cono/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/koni-acinim-formulu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Formel für die Kegelabwicklung — Radiallinienverfahren">
+<meta property="og:description" content="Die Abwicklung eines Kegelstumpfs nach dem Radiallinienverfahren: die Spitze, die Mantellinie, die Sektorradien und der Winkel sowie die Bogenprüfungen — Ø 500 auf Ø 250, 400 hoch, vollständig durchgerechnet.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/kegel-abwicklung-formel/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Formel für die Kegelabwicklung — Radiallinienverfahren",
+  "description": "Die Abwicklung eines Kegelstumpfs nach dem Radiallinienverfahren: Finden Sie die Spitze, die Mantellinie, die beiden Sektorradien und den Sektorwinkel, mit den Bogenprüfungen — eine Reduzierung von Ø 500 auf Ø 250, 400 hoch, vollständig durchgerechnet.",
+  "image": "https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/kegel-abwicklung-formel/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Von der Werkbank · 18. Dezember 2026 · 6 Min. Lesezeit</p>
+  <h1>Formel für die Kegelabwicklung — Radiallinienverfahren</h1>
+  <p class="lede">Jeder Kegel, ganz oder abgestumpft, entwickelt sich zu einem Stück eines Kreises. Das ist das ganze Versprechen des Radiallinienverfahrens: Finden Sie die Spitze, aus der der Kegel kam, schlagen Sie zwei Bögen von ihr, und der Sektor dazwischen rollt sich ohne Dehnung und ohne Zwang zum Kegelstumpf auf. Dieser Artikel rechnet die Formel Schritt für Schritt und rechnet eine Reduzierung vollständig durch.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/cone-development-formula/cone-diagram.png?v=2" alt="Die Zeichnung des Rechners des durchgerechneten Kegelstumpfs: Vorderansicht vom Durchmesser 500 zum Durchmesser 250, 400 mm hoch, und die Draufsicht mit beiden Kreisen — Blechabwicklung" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Der durchgerechnete Auftrag, wie der Rechner selbst ihn zeichnet — Vorderansicht und Draufsicht: Ø 500 auf Ø 250, 400 mm hoch. Die Abwicklung unten ist der eigene Sektor des Rechners für denselben Auftrag.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#frustum">Der Kegelstumpf ist Teil eines vollen Kegels</a></li>
+    <li><a href="#formula">Die Formel, Schritt für Schritt</a></li>
+    <li><a href="#worked">Ein Kegel vollständig durchgerechnet</a></li>
+    <li><a href="#marking">Anreißen</a></li>
+    <li><a href="#watch">Worauf Sie achten sollten</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="frustum">Der Kegelstumpf ist Teil eines vollen Kegels</h2>
+  <p>Ein Kegelstumpf — ein Frustum — ist das, was übrig bleibt, wenn die Spitze eines vollen Kegels parallel zu seiner Basis abgeschnitten wird. Die Blechbearbeitung begegnet ihm ständig: Reduzierungen, Trichter, kegelige Hülsen, jedes Teil, das den Durchmesser wechselt und dabei rund und geradseitig bleibt. Der Schnitt entfernt die Spitze, aber er entfernt nicht die Geometrie. Verlängern Sie die schrägen Seiten, und sie treffen sich immer noch an der ursprünglichen Spitze, in einer bestimmten Höhe über dem großen Ende.</p>
+  <p>Diese Spitze ist der Schlüssel zur Abwicklung. Jede Linie an der Seite eines Kegels geht durch sie, und deshalb heißt das Anreißen von Kegeln das <strong>Radiallinienverfahren</strong>: In der Abwicklung strahlen all diese Seitenlinien vom Spitzenpunkt aus. Ein Punkt in festem Abstand die Schräge hinunter bleibt beim Abwickeln in festem Abstand von der Spitze, also wird jede kreisförmige Kante des Kegels ein Kreisbogen in der Abwicklung, zentriert auf der Spitze.</p>
+  <p>Ein voller Kegel entwickelt sich daher als einfacher Sektor — eine Scheibe eines Kreises. Ein Kegelstumpf entwickelt sich als derselbe Sektor, aus dessen Spitze ein kleinerer, ähnlicher Sektor entfernt wurde: ein Kreisringsektor, begrenzt durch zwei Bögen und zwei gerade Radialkanten. Alles in der Formel existiert, um diese eine Form zu bemessen.</p>
+
+  <h2 id="formula">Die Formel, Schritt für Schritt</h2>
+  <p>Nehmen Sie den großen Durchmesser als <strong>D1</strong>, den kleinen Durchmesser als <strong>D2</strong>, und die senkrechte Höhe als <strong>H</strong>. Vier Schritte erzeugen die ganze Abwicklung.</p>
+  <p><strong>1. Mantellinie.</strong> Die Seite fällt von D1 auf D2 über die Höhe H, also ist ihr radialer Einzug (D1 − D2) ÷ 2. Die Mantellinie — die wahre Länge der Seite — ist die Hypotenuse: s = √(H² + ((D1 − D2) ÷ 2)²). Diese, nicht die senkrechte Höhe, ist die Länge, die in der Abwicklung erscheint.</p>
+  <p><strong>2. Spitzenhöhe.</strong> Durch ähnliche Dreiecke steht die Spitze H × D1 ÷ (D1 − D2) über dem großen Ende. Dasselbe Verhältnis skaliert jede Länge, die entlang der Schräge gemessen wird.</p>
+  <p><strong>3. Die beiden Radien.</strong> Der Außenradius der Abwicklung ist der Schrägabstand von der Spitze zum großen Ende: R = s × D1 ÷ (D1 − D2). Der Innenradius ist der Schrägabstand von der Spitze zum kleinen Ende: r = s × D2 ÷ (D1 − D2). Als Prüfung muss R − r gleich der Mantellinie s sein — die Seite des Kegelstumpfs ist der Teil der Seite des vollen Kegels zwischen den beiden Bögen.</p>
+  <p><strong>4. Sektorwinkel.</strong> Der äußere Bogen der Abwicklung ist der große Umfang, π × D1, gewickelt um einen Kreis mit Radius R. Der Sektorwinkel ist daher 360° × D1 ÷ (2 × R) — oder, in Worten, der Umfang geteilt durch den Radius, in Grad umgerechnet. Kein anderer Winkel im Auftrag ist der Sektorwinkel; insbesondere ist er nicht der Spitzenwinkel des Kegels, und beide zu verwechseln ist der häufigste Fehler beim Anreißen von Kegeln überhaupt.</p>
+
+  <h2 id="worked">Ein Kegel vollständig durchgerechnet</h2>
+  <p>Der Auftrag: ein Kegelstumpf von <strong>Ø 500</strong> am großen Ende zu <strong>Ø 250</strong> am kleinen Ende, <strong>400 mm</strong> hoch, in <strong>0.8 mm</strong> Blech mit Maßen auf der <strong>Mittelfläche</strong>. Nach der Formel gerechnet:</p>
+  <div class="sum">
+    Mantellinie = √(400² + ((500 − 250) ÷ 2)²) = √(160,000 + 15,625) = <strong>419.1 mm</strong>.<br>
+    Spitzenhöhe = 400 × 500 ÷ (500 − 250) = <strong>800.0 mm</strong>.<br>
+    Außenradius R = 419.1 × 500 ÷ 250 = <strong>838.2 mm</strong>.<br>
+    Innenradius r = 419.1 × 250 ÷ 250 = <strong>419.1 mm</strong> — und 838.2 − 419.1 = 419.1, die Mantellinie, wie es sein muss.<br>
+    Sektorwinkel = 360 × 500 ÷ (2 × 838.2) = <strong>107.4°</strong>.
+  </div>
+  <p>Stellen Sie denselben Auftrag im <a href="/de/kegel-und-reduzierungen/kegelstumpf/">Kegelrechner</a> ein, und er gibt genau diese Zahlen zurück, zusammen mit den Prüfungen, die den Sektor beweisen, bevor irgendein Metall geschnitten wird: Der äußere Bogen misst <strong>1,570.8 mm = π × 500</strong>, der innere Bogen <strong>785.4 mm = π × 250</strong>, der halbe Winkel an der Spitze beträgt 17.4°, und die Netto-Mantelfläche beträgt <strong>0.4937 m²</strong>. Die Bogenprüfungen sind das eigene Urteil der Abwicklung — ein Sektor, dessen Bögen die beiden Umfänge sind, kann sich zu nichts anderem aufrollen als zu den beiden Durchmessern, für die er gemacht wurde.</p>
+  <p>Zum Anreißen von Punkten rund um den Sektor schreitet die Ordinatentabelle des Rechners die Bögen und den Winkel gemeinsam fort:</p>
+  <table class="mult">
+    <tr><th>Position</th><th>Äußerer Bogen</th><th>Innerer Bogen</th><th>Winkel</th></tr>
+    <tr><td>0%</td><td>0.0</td><td>0.0</td><td>0.0°</td></tr>
+    <tr><td>25%</td><td>392.7</td><td>196.3</td><td>26.8°</td></tr>
+    <tr><td>50%</td><td>785.4</td><td>392.7</td><td>53.7°</td></tr>
+    <tr><td>75%</td><td>1,178.1</td><td>589.0</td><td>80.5°</td></tr>
+    <tr><td>100%</td><td>1,570.8</td><td>785.4</td><td>107.4°</td></tr>
+  </table>
+  <p>Eine Unterscheidung zählt, bevor diese Nettowerte zu einem Zuschnitt werden. Der Rechnerlauf für diesen Auftrag trug seine standardmäßige <strong>5-mm-Überlappung</strong> an allen vier Seiten, und die Überlappung gehört außerhalb der Nettosektorlinien: Mit der Überlappung eingeschlossen beträgt die umschließende Größe des Zuschnitts <strong>1,358.9 × 599.0 mm</strong>, seine Fläche <strong>0.5097 m²</strong>, und seine Schnittlänge <strong>3,234.3 mm</strong>. Nennen Sie den Nettosektor, wenn Sie die Geometrie prüfen; nennen Sie den Zuschnitt mit Überlappung, wenn Sie Blech bestellen oder schneiden.</p>
+  <figure>
+    <img src="/blog/cone-development-formula/cone-pattern.png?v=2" alt="Die Abwicklung des Rechners für den durchgerechneten Kegel: ein Sektorzuschnitt von 1,358.9 mal 599.0 mm mit der 5-mm-Überlappung, gestrichelt um den Nettosektor gezeichnet" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Die Abwicklung des Rechners für diesen Auftrag, Überlappung eingeschlossen: Der Zuschnitt misst 1,358.9 × 599.0 mm, mit der 5-mm-Überlappung als gestrichelter Zugabe eingezeichnet. Innerhalb der Überlappung sitzt der oben durchgerechnete Nettosektor — R 838.2 mm, r 419.1 mm, 107.4° — dessen Bögen die beiden Umfänge sind, 1,570.8 und 785.4 mm.</figcaption>
+  </figure>
+  <p><a class="try" href="/de/kegel-und-reduzierungen/kegelstumpf/">Den Kegelrechner öffnen</a></p>
+
+  <h2 id="marking">Anreißen</h2>
+  <p>Markieren Sie den Spitzenpunkt und stellen Sie einen Stangenzirkel auf den Außenradius, 838.2 mm. Schlagen Sie den äußeren Bogen. Stellen Sie den Stangenzirkel, ohne die Spitze zu bewegen, auf den Innenradius, 419.1 mm, zurück und schlagen Sie den inneren Bogen. Zeichnen Sie die beiden Radialkanten mit dem Sektorwinkel, 107.4°, und der Nettokörper des Kegelstumpfs liegt auf dem Blech.</p>
+  <p>Wenn der Winkel unbequem einzustellen ist, arbeiten Sie stattdessen vom Bogen: Lassen Sie ein Maßband den äußeren Bogen entlanglaufen und schließen Sie den Sektor, wenn er 1,570.8 mm misst. Die Anreißhinweise des Rechners geben beide Wege und beide Prüfungen — vor dem Schneiden muss der innere Bogen 785.4 mm messen und die Radialkanten 419.1 mm, die Mantellinie. Ein Fehler an der Spitze oder in einem Radius zeigt sich in diesen Messungen, solange er noch Bleistift ist, nicht nachdem das Teil gerollt wurde.</p>
+  <p>Bei großer Arbeit kann die Spitze ganz vom Blech fallen. Der Geometrie ist das gleich: Verlängern Sie den Stangenzirkel, arbeiten Sie von einer Latte, die an der wahren Spitzenposition außerhalb der Blechkante befestigt ist, oder legen Sie den Sektor aus der Ordinatentabelle aus. Was nicht geht, ist, die Spitze der Bequemlichkeit halber zu verschieben — jeder Bogen und jede Radiallinie in der Abwicklung wird von diesem einen Punkt gemessen.</p>
+
+  <h2 id="watch">Worauf Sie achten sollten</h2>
+  <ul>
+    <li><strong>Die senkrechte Höhe als Mantellinie verwenden.</strong> Bei diesem Auftrag sind das 400 anstelle von 419.1 — jeder Radius schrumpft im Verhältnis, und das gerollte Teil kommt an beiden Enden zu klein heraus. Die Seite des Kegels ist die Hypotenuse, immer.</li>
+    <li><strong>Den Sektorwinkel mit dem Kegelwinkel verwechseln.</strong> Der halbe Winkel des Kegels beträgt hier 17.4°; der Sektorwinkel beträgt 107.4°. Legen Sie 17.4° Sektor aus, und Sie haben einen schmalen Keil gemacht, der sich zu einer Spitze aufrollt, nicht zu einer Reduzierung.</li>
+    <li><strong>Einen Kegelstumpf als einfachen Sektor behandeln.</strong> Vergessen Sie den inneren Bogen, und der Zuschnitt enthält die fehlende Spitze des Kegels — 419.1 mm zusätzlicher Radius rundum. Die Abwicklung eines Kegelstumpfs ist ein Sektor mit herausgenommener Mitte.</li>
+    <li><strong>Die Überlappung zweimal zählen — oder gar nicht.</strong> Der Nettosektor ist die fertige Oberfläche. Die Überlappung wird außerhalb seiner Linien hinzugefügt, einmal, dort, wo die Verbindung sie braucht. Die 5-mm-Überlappung des durchgerechneten Auftrags ist der Unterschied zwischen der Nettofläche von 0.4937 m² und dem Zuschnitt von 0.5097 m².</li>
+    <li><strong>Innen-, Außen- und Mitteldurchmesser mischen.</strong> Die Formel skaliert alles aus den beiden Durchmessern, also skaliert ein Basisfehler mit. Dieses Beispiel steht durchgehend auf der Mittelfläche; wählen Sie eine Basis für den Auftrag und behalten Sie sie.</li>
+  </ul>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Was ändert sich bei einem vollen Kegel ohne Abstumpfung?</h3>
+    <p>Der kleine Durchmesser wird null, der Innenradius wird null, und die Abwicklung ist ein einfacher Sektor: Radius gleich der vollen Mantellinie, Winkel 360° × D ÷ (2 × Mantellinie). Es ist dieselbe Formel mit dem inneren Bogen, der auf den Spitzenpunkt geschrumpft ist.</p>
+    <h3>Wird eine konzentrische Reduzierung auf dieselbe Weise entwickelt?</h3>
+    <p>Ja — eine konzentrische Reduzierung ist ein Kegelstumpf: zwei runde Enden auf einer Mittellinie, verbunden durch eine gerade Verjüngung. Das Radiallinienverfahren ist ihre Abwicklung, und dieselbe Rechnerfamilie deckt sie ab. Eine exzentrische Reduzierung, deren Enden versetzt sind, ist eine andere Oberfläche und ein anderes Anreißen.</p>
+    <h3>Warum muss der äußere Bogen genau gleich dem Umfang sein?</h3>
+    <p>Weil das Rollen die Kante weder dehnt noch staucht. Das große Ende des fertigen Kegels ist ein Kreis von Ø 500, dessen Kante π × 500 = 1,570.8 mm misst. Der flache Bogen, der dazu wird, muss dasselbe messen, sonst kann sich das gerollte Teil nicht auf Ø 500 schließen.</p>
+    <h3>Wie groß kann ein Kegel werden, bevor die Spitzenmethode aufhört zu funktionieren?</h3>
+    <p>Die Geometrie hat keine Größenbegrenzung; die Werkbank schon. Wenn die Spitze jenseits des Blechs oder der Reichweite des Stangenzirkels fällt, legen Sie den Sektor aus berechneten Ordinaten aus, statt ihn zu schlagen, und behalten Sie die Bogenprüfungen — sie hängen nicht davon ab, wie die Linien gezeichnet wurden.</p>
+  </div>
+
+  <p class="updated">Veröffentlicht am 18. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/kegel-und-reduzierungen/kegelstumpf/">Der Kegelrechner</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

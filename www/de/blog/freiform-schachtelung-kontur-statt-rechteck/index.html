@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Freiform-Schachtelung: warum die echte Kontur das Rechteck schlägt | JSM Metal Works</title>
+<meta name="description" content="Wie die Freiform-Schachtelung Teile nach ihrer echten Kontur statt nach dem umschließenden Rechteck legt: vier U-Teile auf einer Tafel statt auf zwei, Mondsicheln mit Ronden in der Wölbung, der Abstand erklärt und die drei Drehmodi, aus echten Plänen des kostenlosen Werkzeugs.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/freiform-schachtelung-kontur-statt-rechteck/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/freiform-schachtelung-kontur-statt-rechteck/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/anidado-formas-reales-contorno-o-rectangulo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Freiform-Schachtelung: warum die echte Kontur das Rechteck schlägt">
+<meta property="og:description" content="Wie die Freiform-Schachtelung Teile nach ihrer echten Kontur statt nach dem umschließenden Rechteck legt: vier U-Teile auf einer Tafel statt auf zwei, Mondsicheln mit Ronden in der Wölbung, der Abstand erklärt und die drei Drehmodi, aus echten Plänen des kostenlosen Werkzeugs.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/freiform-schachtelung-kontur-statt-rechteck/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Freiform-Schachtelung: warum die echte Kontur das Rechteck schlägt",
+  "description": "Wie die Freiform-Schachtelung Teile nach ihrer echten Kontur statt nach dem umschließenden Rechteck legt: vier U-Teile auf einer Tafel statt auf zwei, Mondsicheln mit Ronden in der Wölbung, der Abstand erklärt und die drei Drehmodi, aus echten Plänen des kostenlosen Werkzeugs.",
+  "image": "https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/freiform-schachtelung-kontur-statt-rechteck/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">So funktioniert's · 23. Dezember 2026 · 5 Min. Lesezeit</p>
+  <h1>Freiform-Schachtelung: warum die echte Kontur das Rechteck schlägt</h1>
+  <p class="lede">Die meisten Schachtelwerkzeuge packen jedes Teil in ein Rechteck und schachteln die Rechtecke. Für Platten ist das in Ordnung, für alles Runde, Ausgeklinkte oder Hohle ist es Verschwendung. Die Freiform-Schachtelung legt jedes Teil nach seiner echten Kontur. Jedes Bild unten ist ein echter Plan aus der kostenlosen <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a>, entstanden während der Tests, mit den eingegebenen Maßen.</p>
+
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/u-channels.png?v=2" alt="Vier U-Teile 600 × 400 mm, paarweise ineinander geschachtelt auf einer Tafel 1400 × 520 mm bei Abstand 0" width="648" height="334" fetchpriority="high">
+    <figcaption>Vier U-Teile 600 × 400 mm auf einer Tafel 1400 × 520 mm. Als Rechtecke passen nur zwei auf diese Tafel. Nach der echten Kontur greift jedes Paar ineinander, und alle vier passen, mit einem Streifen von 40 mm übrig.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#box">Das Problem mit Rechtecken</a></li>
+    <li><a href="#u">U-Teile: halb so viele Tafeln</a></li>
+    <li><a href="#crescent">Mondsicheln: gleiche Tafel, viel besseres Reststück</a></li>
+    <li><a href="#gap">Was der Abstand bedeutet</a></li>
+    <li><a href="#turning">Teile drehen: drei Modi</a></li>
+    <li><a href="#try">Mit eigenen Teilen ausprobieren</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="box">Das Problem mit Rechtecken</h2>
+  <p>Ein Rechteck-Schachtler sieht Ihr Teil nie. Er sieht das kleinste Rechteck, das das Teil umschließt, und schachtelt diese Rechtecke. Bei einer einfachen Platte ist das dasselbe. Bei einem Bogensegment, einem Kegelzuschnitt, einem U-Teil oder einem Ring ist das Rechteck vor allem Luft: Die Ecken jedes Rechtecks sind gutes Blech, das der Plan nicht nutzen kann.</p>
+  <p>Die Freiform-Schachtelung arbeitet mit der Kontur selbst. Eine Rundung kann sich an die nächste legen, eine Ausklinkung kann die Ecke des Nachbarteils aufnehmen, und ein Loch bleibt offen, damit ein kleineres Teil darin Platz findet. Das Werkzeug dieser Seite prüft jede Lage an den echten Konturen und schiebt dann jedes Teil entlang der Tafel, bis es den Randabstand oder ein anderes Teil im eingegebenen Abstand erreicht.</p>
+
+  <h2 id="u">U-Teile: halb so viele Tafeln</h2>
+  <p>Der Auftrag im Bild oben: <strong>4 U-Teile, je 600 × 400 mm über alles, auf einer Tafel 1400 × 520 mm, Abstand 0, jeder Winkel, Wenden erlaubt.</strong></p>
+  <div class="sum">Als Rechtecke: Ein Rechteck 600 × 400 passt zweimal in die 1400 mm Länge, aber nur einmal in die 520 mm Breite. Das sind <strong>2 Teile pro Tafel, also 2 Tafeln</strong> für den Auftrag.<br>
+  Nach der echten Kontur: ein U richtig herum, das nächste gewendet und hineingeschoben, sodass jedes einen Schenkel in der Öffnung des anderen hat. Zwei solche Paare nebeneinander: <strong>alle 4 Teile auf 1 Tafel</strong>, zu 54.5 % belegt, mit einem Streifen 1400 × 40 mm oben.</div>
+  <p>Daran ist nichts Kluges. Ein Klempner (in Österreich und der Schweiz: ein Spengler), der U-Teile von Hand anreißt, würde es genauso machen. Ein Rechteck-Schachtler kann es nicht, weil er nie weiß, dass das Innere des U leer ist.</p>
+
+  <h2 id="crescent">Mondsicheln: gleiche Tafel, viel besseres Reststück</h2>
+  <p>Die echte Kontur spart nicht immer Tafeln. Manchmal liegt der Gewinn im Rest. Der Auftrag: <strong>2 Mondsicheln, 474.5 × 600 mm über alles, und 2 Ronden zu 200 mm, auf einer Tafel 1200 × 700 mm, Abstand 10 mm.</strong></p>
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/crescents.png?v=2" alt="Zwei Mondsicheln einander zugewandt mit gekreuzten Spitzen, zwei Ronden zu 200 mm dazwischen und ein Reststück 474.2 × 700 mm rechts auf einer Tafel 1200 × 700 mm — Schachtelung von Blechteilen" width="648" height="470" loading="lazy" decoding="async">
+    <figcaption>Die beiden Mondsicheln sehen sich an, die Spitzen gekreuzt, und beide Ronden liegen im Raum zwischen ihren Wölbungen. Alles ist in den ersten 726 mm der Tafel erledigt.</figcaption>
+  </figure>
+  <p>Als Rechtecke passen diese Teile ebenfalls auf eine Tafel: zwei Sichel-Rechtecke nebeneinander und die gestapelten Ronden daneben brauchen 474.5 + 10 + 474.5 + 10 + 200 = 1169 mm der 1200 mm Länge. Übrig bleibt ein Streifen von etwa 30 mm, also Schrott. Nach der echten Form brauchen sie etwa 726 mm, und der Plan behält ein <strong>Reststück 474.2 × 700 mm</strong> für den nächsten Auftrag. Gleiche Tafel gekauft, aber ein Stück Blech, das sich zu behalten lohnt, statt eines schmalen Streifens.</p>
+
+  <h2 id="gap">Was der Abstand bedeutet</h2>
+  <p>Der Abstand ist die Schnittbreite plus jeder Steg, den Sie zwischen den Teilen stehen lassen wollen. Auf einem Plasmatisch sind das ein paar Millimeter; für Teile mit gemeinsamer Schnittlinie kann er 0 sein. Für jeden Plan gelten zwei Regeln:</p>
+  <ul>
+    <li><strong>Keine zwei Teile kommen sich näher als der Abstand.</strong> Er wird an den echten Konturen gemessen, Rundung zu Rundung, nicht zwischen Rechtecken.</li>
+    <li><strong>Teile, die sich treffen können, werden zusammengeschoben, bis sie genau im Abstand liegen.</strong> Bei Abstand 0 berühren sie sich. Die U-Teile oben teilen ihre Kanten, ohne etwas dazwischen.</li>
+  </ul>
+  <p>Der Randabstand ist etwas anderes: der Streifen, der an jeder Tafelkante verloren geht, für Spannpratzen oder eine raue Walzkante. „Reststücke behalten ab“ legt das kleinste Reststück fest, das sich zu behalten lohnt, damit der Plan nicht jeden Streifen anbietet.</p>
+
+  <h2 id="turning">Teile drehen: drei Modi</h2>
+  <p>Wie sich ein Teil drehen darf, verändert den Plan, darum fragt das Werkzeug:</p>
+  <ul>
+    <li><strong>Vierteldrehungen:</strong> 0°, 90°, 180° und 270°. Die übliche Wahl für Platten, Flachstahl und alles, was sich lückenlos legen lässt.</li>
+    <li><strong>Jeder Winkel:</strong> auch andere Winkel, damit sich runde und unregelmäßige Teile aneinanderlehnen, wie die Mondsicheln oben.</li>
+    <li><strong>Faserrichtung halten:</strong> nur 0° und 180°, für gebürstetes, gemustertes Blech oder Blech mit Walzrichtung, bei dem jedes Teil gleich ausgerichtet sein muss.</li>
+  </ul>
+  <p>Ein eigenes Kästchen erlaubt das Wenden eines Teils, für Blech mit zwei gleichen Seiten.</p>
+  <p>Ein Test zeigt, warum die Wahl zählt: <strong>6 Treppenwangen 2600 × 120 mm auf Tafeln 3000 × 1500 mm, Abstand 5 mm.</strong></p>
+  <div class="pair">
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-quarter-turns.png?v=2" alt="Vierteldrehungen: sechs Streifen 2600 × 120 mm gestapelt auf einer Tafel 3000 × 1500 mm, darüber ein Reststück 3000 × 750 mm — Schachtelung von Blechteilen" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Vierteldrehungen: alle sechs gerade gestapelt auf 1 Tafel, darüber ein Reststück 3000 × 750 mm.</figcaption>
+    </figure>
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-any-angle.png?v=2" alt="Jeder Winkel während der Tests: drei Streifen schräg auf jeder Tafel, zwei Tafeln insgesamt — Schachtelung von Blechteilen" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Jeder Winkel, zum Zeitpunkt der Tests: die Streifen schräg gelegt, drei pro Tafel, also 2 Tafeln. Seit dem Update vom 23. Dezember liefert auch Jeder Winkel den Plan mit 1 Tafel.</figcaption>
+    </figure>
+  </div>
+  <p>Mit Vierteldrehungen ist die Antwort genau: sechs Streifen zu 120 mm plus fünf Abstände zu 5 mm ergeben 745 mm, und der Rest der Tafel, 3000 × 750 mm, bleibt als Reststück. Bei diesen Tests suchte Jeder Winkel eine schräge Lage und landete bei zwei Tafeln. Dieses Ergebnis führte zu einem Update, online seit dem 23. Dezember 2026: Jeder Winkel probiert jetzt auch die gerade Lage, und dieselben sechs Treppenwangen kommen auf <strong>1 Tafel mit demselben Reststück 3000 × 750 mm</strong>. Der rechte Plan bleibt stehen, um zu zeigen, was der Test aufgedeckt hat.</p>
+
+  <h2 id="try">Mit eigenen Teilen ausprobieren</h2>
+  <p>Die <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a> ist kostenlos, braucht kein Konto und läuft im Browser, es wird also nichts hochgeladen. Teile kommen auf drei Wegen: aus jedem Abwicklungs-Werkzeug von Metalworks mit Exportieren und dann An Blech-Schachtelung senden; aus Ihrer eigenen DXF; oder als Rechtecke, Ronden und Ringe nach Maß. Die <a href="/de/freiform-schachtelung/anleitung/">Anleitung</a> rechnet einen Flansch-Auftrag komplett durch.</p>
+  <p>Sind alle Teile Rechtecke, ist die <a href="/de/zuschnittoptimierung-blech/">Schachtelung von Blechen und Platten</a> einfacher. Für Stangen, Rohre und Flachstahl auf Länge nehmen Sie die <a href="/de/zuschnittoptimierung-stangen-rohre/">Längenoptimierung für Stangen und Rohre</a>.</p>
+  <p><a class="try" href="/de/freiform-schachtelung/">Freiform-Schachtelung öffnen</a></p>
+  <p>Mehr aus diesen Tests: <a href="/de/blog/teile-in-loechern-schachteln/">Teile in Löchern schachteln</a>, <a href="/de/blog/grosse-platte-kleinteile-und-dxf/">eine große Platte mit 220 Kleinteilen und DXF-Konturen</a> und <a href="/de/blog/wie-die-freiform-schachtelung-getestet-wurde/">wie das Werkzeug getestet wurde</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Fragen</h2>
+  <h3>Spart die Freiform-Schachtelung immer Tafeln?</h3>
+  <p>Nein. Sind die Teile Rechtecke, gibt sie dieselbe Antwort wie ein Rechteck-Schachtler. Am meisten spart sie bei runden, ausgeklinkten und hohlen Teilen. Manchmal, wie bei den Mondsicheln, bleibt die Tafelzahl gleich, und der Gewinn ist ein größeres Reststück.</p>
+  <h3>Ist der Plan der bestmögliche?</h3>
+  <p>Er ist eine starke praktische Antwort, kein mathematischer Beweis des Besten. Die Seite probiert einige Sekunden lang andere Teilereihenfolgen und zeigt den Plan, der am wenigsten Blech kauft.</p>
+  <h3>Kann ich den Plan an meine Schneidmaschine schicken?</h3>
+  <p>DXF herunterladen liefert jede Tafel mit den Schnittkonturen, den Biegelinien und dem Reststück auf eigenen Layern. Prüfen Sie sie in Ihrer CAM-Software und setzen Sie dort die Anfahrfahnen, bevor Sie schneiden.</p>
+  </section>
+
+  <p class="updated">Veröffentlicht am 23. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/freiform-schachtelung/">Die Freiform-Schachtelung</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

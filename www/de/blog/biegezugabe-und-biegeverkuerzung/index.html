@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Biegezugabe — K-Faktor, Rücksprungmaß, Biegeverkürzung und die Länge des flachen Zuschnitts | JSM Metal Works</title>
+<meta name="description" content="Wie die Länge eines flachen Zuschnitts für eine Blechbiegung berechnet wird: Biegezugabe und die neutrale Faser, der K-Faktor in einfachen Worten, Rücksprungmaß und Biegeverkürzung, eine Biegung vollständig durchgerechnet und die Fehler, die Teile zu lang oder zu kurz ausfallen lassen.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/biegezugabe-und-biegeverkuerzung/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/valeur-de-pliage-et-perte-au-pli/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/biegezugabe-und-biegeverkuerzung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/bukum-payi-ve-bukum-dusumu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Biegezugabe, richtig gerechnet — K-Faktor, Rücksprungmaß, Biegeverkürzung und der flache Zuschnitt">
+<meta property="og:description" content="Warum der Zuschnitt nie einfach die beiden Schenkel addiert ist: die neutrale Faser, der K-Faktor, Rücksprungmaß und Biegeverkürzung, mit einer vollständig durchgerechneten Biegung — Schenkel 50 + 50 in 2 mm Baustahl.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/biegezugabe-und-biegeverkuerzung/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/96a972b1ff02.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Biegezugabe, richtig gerechnet — K-Faktor, Rücksprungmaß, Biegeverkürzung und der flache Zuschnitt",
+  "description": "Wie die Länge eines flachen Zuschnitts für eine Blechbiegung berechnet wird: Biegezugabe und die neutrale Faser, der K-Faktor in einfachen Worten, Rücksprungmaß und Biegeverkürzung, eine Biegung vollständig durchgerechnet und die Fehler, die Teile zu lang oder zu kurz ausfallen lassen.",
+  "image": "https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/biegezugabe-und-biegeverkuerzung/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Von der Werkbank · 17. Dezember 2026 · 8 Min. Lesezeit</p>
+  <h1>Biegezugabe, richtig gerechnet — K-Faktor, Rücksprungmaß, Biegeverkürzung und der flache Zuschnitt</h1>
+  <p class="lede">Jedes gebogene Teil beginnt als flacher Zuschnitt, und der Zuschnitt ist nie einfach die beiden fertigen Schenkel addiert. Die Biegung selbst verbraucht Länge — ein Teil wird gewonnen, ein Teil geht verloren — und drei Zahlen erfassen das: die Biegezugabe, das Rücksprungmaß und die Biegeverkürzung. Dieser Artikel rechnet sie vom Metall her, gibt dem K-Faktor einen Wert ohne Mystik, rechnet eine Biegung von Anfang bis Ende durch und endet mit den Fehlern, die Teile zu lang oder zu kurz von der Abkantpresse kommen lassen.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/bend-allowance-and-bend-deduction/bend-diagram.png?v=2" alt="Querschnitt einer 90-Grad-Biegung in 2 mm Baustahl: zwei äußere Schenkel von 50 mm, die sich an einem Formpunkt treffen, der Innenradius R3, die gestrichelte neutrale Faser durch die Biegung und das Rücksprungmaß von 5.0 mm, markiert ab dem Scheitelpunkt — Blechabwicklung" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Die Biegung, die dieser Artikel durchrechnet, im Querschnitt. Die beiden äußeren Schenkel werden bis zum Formpunkt gemessen — dem Scheitelpunkt, an dem sich ihre Außenflächen treffen würden, wäre die Ecke scharf. Innerhalb der Biegung ist die gestrichelte neutrale Faser die eine Linie, die sich weder dehnt noch staucht, und ihre Länge durch die Biegung ist die Biegezugabe.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#flat">Warum der Zuschnitt nicht die beiden addierten Schenkel ist</a></li>
+    <li><a href="#three">Die drei Zahlen: Zugabe, Rücksprungmaß, Verkürzung</a></li>
+    <li><a href="#k">Der K-Faktor, in einfachen Worten</a></li>
+    <li><a href="#worked">Eine Biegung vollständig durchgerechnet</a></li>
+    <li><a href="#tryit">Rechnen Sie es hier aus</a></li>
+    <li><a href="#metals">Gleiche Schenkel, anderes Metall</a></li>
+    <li><a href="#watch">Worauf Sie achten sollten</a></li>
+    <li><a href="#many">Eine Biegung oder viele</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="flat">Warum der Zuschnitt nicht die beiden addierten Schenkel ist</h2>
+  <p>Wenn sich Blech biegt, dehnt sich die Außenseite der Biegung und die Innenseite staucht sich. Irgendwo zwischen den beiden Flächen liegt eine Schicht, die keines von beiden tut — die <strong>neutrale Faser</strong>. Sie liegt nicht genau in der Mitte der Dicke; sie sitzt ein wenig zur Innenfläche hin, und genau wo sie sitzt, beschreibt der K-Faktor. Aber der praktische Punkt kommt zuerst: Die Länge des fertigen Teils, gemessen entlang dieser neutralen Schicht, bleibt erhalten. Der flache Zuschnitt ist dieselbe Schicht, abgewickelt. Also wird eine Zuschnittlänge immer entlang der neutralen Faser berechnet — gerade entlang der Schenkel, um den Bogen durch die Biegung.</p>
+  <p>Deshalb versagt die naive Summe. Addieren Sie die beiden äußeren Schenkel eines gebogenen Winkels, und Sie haben einen Weg gemessen, der an einer Außenfläche hinauf, um eine scharfe gedachte Ecke und auf der anderen Seite wieder hinunter läuft — ein längerer Weg als der, den die neutrale Schicht tatsächlich zurücklegt, weil die Außenseite einer Biegung gedehnt wird, nicht erhalten bleibt. Der Unterschied ist bei einer Biegung klein und bei einem Teil mit sechs davon entscheidend. Die ganze Arbeit mit der Biegezugabe besteht darin, einen exakten Wert auf diesen Unterschied zu setzen, Biegung für Biegung.</p>
+  <p>Eine Konvention beherrscht alles Folgende, und sie entspricht der Art, wie Teile gezeichnet und gemessen werden: <strong>Schenkel sind Außenmaße, gemessen bis zum Formpunkt</strong> — dem Scheitelpunkt, an dem sich die beiden Außenflächen treffen würden, käme die Ecke statt eines Radius zu einer scharfen Spitze. Das ist die Konvention, die der Rechner auf dieser Seite verwendet, und diejenige, auf der das durchgerechnete Beispiel unten beruht. (Wenn Ihre Schenkel stattdessen bis zu den Tangentenpunkten gemessen werden, geschieht dieselbe Arbeit durch Addieren der Zugabe statt Abziehen der Verkürzung — die beiden Wege werden im durchgerechneten Beispiel miteinander abgeglichen, und sie zu verwechseln ist einer der klassischen Fehler im letzten Abschnitt.)</p>
+
+  <h2 id="three">Die drei Zahlen: Zugabe, Rücksprungmaß, Verkürzung</h2>
+  <p><strong>Biegezugabe (BA).</strong> Die Länge der neutralen Faser durch die Biegung — der Bogen, abgewickelt. Sie ist der Winkel der Biegung in Radiant mal dem Radius der neutralen Faser: BA = Winkel × (R + K × t), wobei R der Innenradius, t die Dicke und K der K-Faktor ist. Bei 90° beträgt der Winkel in Radiant π/2, also ist die Zugabe ein Viertel des Umfangs des Kreises der neutralen Faser. Das ist die Länge, die die Biegung zum flachen Zuschnitt beiträgt.</p>
+  <p><strong>Rücksprungmaß — auch Außenrücksprungmaß (OSSB) genannt.</strong> Der Abstand vom Formpunkt zurück bis dorthin, wo die Biegung tatsächlich beginnt — der Tangentenpunkt, an dem der flache Schenkel endet und die Kurve beginnt. Er beträgt (R + t) × tan(Winkel ÷ 2): die Geometrie der beiden Außenflächen und des Bogens zwischen ihnen. Bei 90° ist der Tangens von 45° genau 1, also ist das Rücksprungmaß einfach R + t — die sauberste Rechnung im ganzen Thema. Das Rücksprungmaß ist auch eine Werkbankzahl, nicht nur eine Zuschnittzahl: Die Biegelinie wird ein Rücksprungmaß zurück vom Ende des Schenkels angerissen.</p>
+  <p><strong>Biegeverkürzung (BD).</strong> Der Betrag, um den die naive Summe den Zuschnitt überzeichnet: BD = 2 × Rücksprungmaß − Biegezugabe. Zwei Rücksprungmaße, weil die Messung zum Formpunkt den Eckbereich zweimal zählt, einmal von jedem Schenkel; die Zugabe ist das, was die Biegung wirklich verbraucht; die Differenz ist das, was abgeht. <strong>Flacher Zuschnitt = Schenkel A + Schenkel B − Biegeverkürzung.</strong> Diese einzige Zeile, mit einem ehrlichen K, ist die ganze Berechnung — alles andere in diesem Artikel handelt davon, ihr die richtigen Zahlen zu geben.</p>
+  <p>Beachten Sie, was der Winkel tut. Öffnen Sie die unten durchgerechnete Biegung auf 45°, und dieselben Schenkel brauchen einen Zuschnitt von 98.9 mm, nicht 96.1: Die Zugabe fällt auf 3.0 und die Verkürzung auf 1.1, weil eine flachere Biegung sowohl weniger Metall krümmt als auch die Ecke weniger abschneidet. Winkel, Radius, Dicke und K — ändern Sie eines davon, und der Zuschnitt bewegt sich. Es gibt kein universelles „4 mm pro Biegung abziehen“, das den Kontakt mit einem anderen Radius überlebt.</p>
+
+  <h2 id="k">Der K-Faktor, in einfachen Worten</h2>
+  <p>Der K-Faktor ist eine einzige Zahl: <strong>wo die neutrale Faser sitzt, als Bruchteil der Dicke, gemessen von der Innenfläche der Biegung.</strong> K = 0 würde sie auf die Innenfläche selbst legen; K = 1 auf die Außenfläche; K = 0.5 genau in die Mitte. Echte Biegungen legen sie zwischen etwa 0.3 und 0.5. Weiches, geglühtes Material lässt die Innenseite sich mehr stauchen, also sitzt die Faser näher an der Innenfläche und K ist niedrig; hartes Material widersteht, die Faser bleibt näher an der Mitte, und K ist höher. Das ist die ganze Idee — eine Position, ausgedrückt als Bruchteil.</p>
+  <p>Daraus folgt, dass K <strong>eine Schätzung ist, keine Materialkonstante</strong>. Er bewegt sich mit dem Verhältnis von Radius zu Dicke, mit dem Werkstoffzustand und damit, wie die Biegung geformt wird — Freibiegen, Prägebiegen und Gesenkbiegen lassen die Faser nicht an derselben Stelle. Die Werte, die der Rechner mitbringt, sind Ausgangspunkte, dieselben, mit denen das vollständige Mehrfachbiege-Werkzeug öffnet:</p>
+  <table class="mult">
+    <tr><th>Material</th><th>Start-K</th></tr>
+    <tr><td>Baustahl</td><td>0.440</td></tr>
+    <tr><td>Edelstahl 304</td><td>0.460</td></tr>
+    <tr><td>Aluminium 5052-H32</td><td>0.415</td></tr>
+    <tr><td>Aluminium 6061-T6</td><td>0.435</td></tr>
+    <tr><td>Aluminium 6061-O</td><td>0.365</td></tr>
+  </table>
+  <p>Lesen Sie die Spanne: Der weichste Zustand auf der Liste liegt bei 0.365 und Edelstahl bei 0.460 — es gibt kein einzelnes „Aluminium-K“, geschweige denn ein einzelnes K für Metall. Wie sehr zählt die Wahl? Bei 2 mm Dicke an einer 90°-Biegung bewegt jede 0.01 von K die Zugabe um etwa 0.03 mm. Das klingt nach nichts, bis es mit jeder Biegung am Teil multipliziert und mit einer Toleranz verglichen wird: Nehmen Sie K als 0.30 für das unten durchgerechnete Beispiel — ein Wert, der für weiches Blech manchmal genannt wird — und der Zuschnitt kommt auf 95.7 mm statt 96.1 heraus, vier Zehntel zu kurz an einer einzigen Biegung. Die professionelle Antwort ist ein Probestück: Biegen Sie einen Rest des tatsächlichen Materials mit dem tatsächlichen Radius an der tatsächlichen Abkantpresse, messen Sie die Schenkel und das Flache, und rechnen Sie K daraus zurück — K = [(BA ÷ Winkel in Radiant) − R] ÷ t. Das vollständige Werkzeug hat einen Probestück-Abschnitt, der diese Rechnung für Sie macht und mehrere Probestücke mittelt.</p>
+
+  <h2 id="worked">Eine Biegung vollständig durchgerechnet</h2>
+  <p>Der Auftrag: ein einfaches Paar Winkelschenkel — <strong>Außenschenkel 50 mm und 50 mm</strong>, in <strong>2 mm Baustahl</strong>, gebogen bei <strong>90°</strong> über einem <strong>Innenradius von 3 mm</strong>, mit dem Start-K für Baustahl von <strong>0.440</strong>. Hier ist das Ganze, in der Reihenfolge, in der der Rechner es rechnet:</p>
+  <div class="sum">
+    Biegezugabe = (π ÷ 2) × (R + K × t) = 1.5708 × (3 + 0.440 × 2) = 1.5708 × 3.88 = <strong>6.1 mm</strong>.<br>
+    Rücksprungmaß = (R + t) × tan(90° ÷ 2) = (3 + 2) × 1 = <strong>5.0 mm</strong>.<br>
+    Biegeverkürzung = 2 × Rücksprungmaß − Zugabe = 2 × 5.0 − 6.1 = <strong>3.9 mm</strong>.<br>
+    Flacher Zuschnitt = 50 + 50 − 3.9 = <strong>96.1 mm</strong>.
+  </div>
+  <p>Prüfen Sie es jetzt andersherum, entlang der neutralen Faser, denn eine Rechnung, die Sie nicht prüfen können, ist eine Rechnung, nach der Sie nicht schneiden sollten. Jeder Schenkel, bis zu seinem Tangentenpunkt gemessen, beträgt 50 − 5.0 = 45.0 mm; zwei Tangentenschenkel plus die Zugabe: 45.0 + 45.0 + 6.1 = <strong>96.1 mm</strong>. Die beiden Wege — Außenschenkel minus die Verkürzung, Tangentenschenkel plus die Zugabe — landen auf demselben Zuschnitt, wie sie müssen; sie sind derselbe Weg, von verschiedenen Enden gemessen. Und die Werkbankzahlen fallen aus derselben Arbeit heraus: Reißen Sie die Biegelinie 5.0 mm zurück von dort an, wo eine scharfe Ecke sitzen würde — ein Rücksprungmaß vom Formpunkt — und schneiden Sie den Zuschnitt bei 96.1.</p>
+  <p>Stellen Sie dieselben Zahlen im Rechner unten ein — Schenkel 50 und 50, Dicke 2, Radius 3, 90°, Baustahl — und er gibt genau diese Werte zurück, auf dieselbe Dezimale. Er öffnet mit genau diesem Auftrag, also dauert die Prüfung zehn Sekunden.</p>
+
+  <h2 id="tryit">Rechnen Sie es hier aus</h2>
+  <p>Dies ist der Rechner selbst, live auf dieser Seite — die Einfachbiege-Version des Mehrfachbiege-Werkzeugs der Website, mit derselben Maschine und denselben Materialvoreinstellungen. Ändern Sie irgendeinen Wert, und Zuschnitt, Zugabe und Verkürzung folgen. Er öffnet mit dem oben durchgerechneten Beispiel.</p>
+  <figure class="embed-fig">
+    <iframe src="https://jsm-metalworks.com/embed/bend-allowance/?units=mm&amp;theme=dark" width="100%" height="680" style="border:0;max-width:720px" loading="lazy" title="Bend allowance calculator by JSM Metal Works"></iframe>
+    <p><small>Sheet metal calculator by <a href="https://jsm-metalworks.com" target="_blank" rel="noopener">JSM Metal Works</a></small></p>
+  </figure>
+  <p>Betreiben Sie Ihre eigene Fertigungs-, HLK- oder Maker-Website? Derselbe Rechner kann auf dieselbe Weise auf Ihren Seiten sitzen — die <a href="/de/biege-rechner-zum-einbetten/">Einbettungsseite</a> hat den Code und die Optionen. Sie ist kostenlos, und die Credit-Zeile darunter ist der ganze Preis.</p>
+
+  <h2 id="metals">Gleiche Schenkel, anderes Metall</h2>
+  <p>Halten Sie den Auftrag fest — Schenkel 50 + 50, 2 mm dick, R3, 90° — und ändern Sie nur die Materialvoreinstellung. Das Rücksprungmaß bewegt sich nie (es ist reine Geometrie: Radius und Dicke), aber Zugabe, Verkürzung und Zuschnitt folgen alle K:</p>
+  <table class="mult">
+    <tr><th>Material</th><th>K</th><th>Zugabe</th><th>Verkürzung</th><th>Flacher Zuschnitt</th></tr>
+    <tr><td>Baustahl</td><td>0.440</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Edelstahl 304</td><td>0.460</td><td>6.2</td><td>3.8</td><td>96.2</td></tr>
+    <tr><td>Aluminium 5052-H32</td><td>0.415</td><td>6.0</td><td>4.0</td><td>96.0</td></tr>
+    <tr><td>Aluminium 6061-T6</td><td>0.435</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Aluminium 6061-O</td><td>0.365</td><td>5.9</td><td>4.1</td><td>95.9</td></tr>
+  </table>
+  <p>Drei Zehntel Millimeter trennen den längsten Zuschnitt vom kürzesten — an identischen Schenkeln, bei identischem Radius. An einem einzelnen Winkel wird es nie jemand erfahren. An einem Teil, das zu einem Gegenstück passen muss, oder an der vierten Biegung einer Wanne, wo sich die Fehler in derselben Richtung addiert haben, ist es der Unterschied zwischen einem Teil, das sich zusammenbaut, und einem Teil, das neu geschnitten wird. Das Metall ist eine Eingabe der Rechnung, kein Detail.</p>
+
+  <h2 id="watch">Worauf Sie achten sollten</h2>
+  <ul>
+    <li><strong>Die Schenkel addieren und das schneiden.</strong> Der häufigste Zuschnittfehler überhaupt. Schneiden Sie das durchgerechnete Beispiel mit 50 + 50 = 100 mm, und das Teil kommt 3.9 mm zu lang von der Abkantpresse — die ganze Biegeverkürzung noch im Metall. Die Verkürzung geht immer ab; das ist, was sie ist.</li>
+    <li><strong>Ein K, geborgt vom falschen Metall — oder vom falschen Zustand.</strong> „Aluminium“ ist kein K: Die Tabelle oben setzt 6061-O auf 0.365 und 6061-T6 auf 0.435, und ein generisches 0.30 macht den durchgerechneten Zuschnitt an einer Biegung 0.4 mm zu kurz. Fehler aus einem falschen K wiederholen sich identisch an jeder Biegung des Teils, also addieren sie sich, statt sich auszugleichen.</li>
+    <li><strong>Die Schenkel bis zum falschen Punkt messen.</strong> Der Weg über die Verkürzung braucht Außenschenkel bis zum Formpunkt; der Weg über die Zugabe braucht Schenkel bis zu den Tangentenpunkten. Geben Sie Tangentenschenkel in den Verkürzungsweg, und die Rücksprungmaße gehen zweimal ab — das Teil fällt pro Biegung um etwa zwei Rücksprungmaße zu kurz aus. Wählen Sie eine Konvention pro Auftrag und bleiben Sie dabei.</li>
+    <li><strong>Das Rücksprungmaß an der Werkbank vergessen.</strong> Der Zuschnitt kann richtig sein und das Teil trotzdem falsch: Die Biegelinie wird ein Rücksprungmaß zurück vom Formpunkt angerissen (5.0 mm im Beispiel), nicht bei der Schenkellänge. Reißen Sie sie bei 50 vom Ende an, und die Biegung beginnt spät, ein Schenkel lang und der andere kurz, an einem Zuschnitt von genau der richtigen Länge.</li>
+    <li><strong>Ein Tabellen-K für einen anderen Radius oder eine andere Methode.</strong> K driftet mit dem Verhältnis von Radius zu Dicke und mit der Umformmethode — ein Wert, der sich beim Freibiegen eines großzügigen Radius bewährt hat, hält nicht für eine enge Biegung im Gesenk. Wenn der Auftrag zählt, übertrifft das Probestück an Ihrer eigenen Presse jede Tabelle, diese eingeschlossen.</li>
+  </ul>
+
+  <h2 id="many">Eine Biegung oder viele</h2>
+  <p>Die Antwort mit einer Biegung ist die ganze Antwort öfter, als der Softwarekatalog vermuten lässt. Ein Winkel, ein einfacher Schenkel, eine Einfachbiege-Klammer oder -Abdeckung: eine Biegung, eine Verkürzung, schneiden Sie den Zuschnitt. Der Rechner oben genügt, und das durchgerechnete Beispiel ist die ganze Methode. Er ist auch das richtige Werkzeug zum Prüfen — einen Auftrag kalkulieren, die Zuschnittangabe einer Zeichnung gegenprüfen, einen Tabellenwert gegen Ihren eigenen Radius bestätigen.</p>
+  <p>Wo er aufhört zu genügen, ist die zweite Biegung. Ein U-Profil, eine Wanne, ein Kasten: Jede Biegung nimmt ihre eigene Verkürzung, Biegungen wirken über die Schenkel, die sie teilen, aufeinander, Richtungen wechseln sich ab, und Radien und K können von Biegung zu Biegung verschieden sein. Das ist die Arbeit des vollständigen Werkzeugs — es verkettet bis zu zwanzig Biegungen, hält pro Biegung einen Radius und ein K, kalibriert K aus Ihren Probestücken und erzeugt die druckbare Abwicklung und das DXF. Der Weg zwischen beiden ist ein einziger Tipp: Der Rechner oben trägt Ihre Biegung hinein, Zahlen und alles.</p>
+  <p><a class="try" href="/de/blech-mit-mehreren-biegungen/">Den vollständigen Mehrfachbiege-Rechner öffnen</a></p>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Was ist die Biegezugabe, in einem Satz?</h3>
+    <p>Die Länge der neutralen Faser durch die Biegung — der Metallbogen, den die Biegung tatsächlich verbraucht, gemessen entlang der einen Schicht, die sich weder dehnt noch staucht. Addieren Sie sie zu den Tangentenschenkeln, oder arbeiten Sie über die Verkürzung von den Außenschenkeln; beide beschreiben denselben Zuschnitt.</p>
+    <h3>Was ist der Unterschied zwischen Biegezugabe und Biegeverkürzung?</h3>
+    <p>Sie sind zwei Ansichten derselben Biegung. Die Zugabe wird zu den bis zu den Tangentenpunkten gemessenen Schenkeln addiert; die Verkürzung wird von den bis zum Formpunkt gemessenen Schenkeln abgezogen. Verkürzung = 2 × Rücksprungmaß − Zugabe, also stimmen die beiden Wege immer überein — im durchgerechneten Beispiel ergeben 45.0 + 45.0 + 6.1 und 50 + 50 − 3.9 beide 96.1 mm.</p>
+    <h3>Welchen K-Faktor sollte ich verwenden?</h3>
+    <p>Beginnen Sie mit der Voreinstellung für Ihr tatsächliches Material und Ihren tatsächlichen Zustand — 0.440 für Baustahl, 0.460 für Edelstahl 304, 0.415 für 5052-H32, 0.435 für 6061-T6, 0.365 für 6061-O — und kalibrieren Sie ihn dann für Arbeit, die passen muss: Biegen Sie ein Probestück des echten Materials mit dem echten Radius an Ihrer Presse, messen Sie es und rechnen Sie K aus der Messung zurück. Kein Tabellenwert, unserer eingeschlossen, kennt Ihre Werkzeuge.</p>
+    <h3>Warum ist mein Teil in der falschen Größe herausgekommen?</h3>
+    <p>Fast immer eines von dreien: Der Zuschnitt wurde mit der Summe der Schenkel geschnitten, ohne dass eine Verkürzung abgezogen wurde; die Schenkel wurden bis zu den Tangentenpunkten gemessen, aber als Formpunkt-Schenkel gerechnet (oder umgekehrt), sodass die Rücksprungmaße zweimal gezählt wurden oder gar nicht; oder das K stammte von einem anderen Material, Zustand oder Radius als der Auftrag. Die Beobachtungsliste oben nimmt sie der Reihe nach.</p>
+  </div>
+
+  <p class="updated">Veröffentlicht am 17. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/blech-mit-mehreren-biegungen/">Der Mehrfachbiege-Blechrechner</a> · <a href="/de/biege-rechner-zum-einbetten/">Diesen Rechner einbetten</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

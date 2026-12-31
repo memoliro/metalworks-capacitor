@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Abwicklung eines 90°-Bogens — Anreißen und Formel für einen zweiteiligen Gehrungsbogen | JSM Metal Works</title>
+<meta name="description" content="Wie ein zweiteiliger 90°-Gehrungsbogen nach dem Parallellinienverfahren entwickelt wird: der Umfangszuschnitt, die Formel für die Linienlängen, das Anreißen und ein Bogen vollständig durchgerechnet — Ø 300 mit 600-mm-Schenkeln.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Abwicklung eines 90°-Bogens — Anreißen und Formel">
+<meta property="og:description" content="Die Abwicklung eines zweiteiligen 90°-Bogens nach dem Parallellinienverfahren: warum die Gehrung zu einer Kurve wird, die Länge jeder Linie rund um das Rohr und ein Ø-300-Bogen mit 600-mm-Schenkeln, vollständig durchgerechnet.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Abwicklung eines 90°-Bogens — Anreißen und Formel",
+  "description": "Wie ein zweiteiliger 90°-Gehrungsbogen nach dem Parallellinienverfahren entwickelt wird: der Umfangszuschnitt, die Formel für die Linienlängen, das Anreißen und ein Bogen vollständig durchgerechnet — Ø 300 mit 600-mm-Schenkeln.",
+  "image": "https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Von der Werkbank · 18. Dezember 2026 · 6 Min. Lesezeit</p>
+  <h1>Abwicklung eines 90°-Bogens — Anreißen und Formel</h1>
+  <p class="lede">Ein zweiteiliger 90°-Gehrungsbogen sieht einfach aus, weil er nur zwei Rohrlängen sind, verbunden an einem einzigen Diagonalschnitt. Seine flache Abwicklung ist ebenso direkt, sobald man den richtigen Linien folgt: Wickeln Sie den Umfang ab, halten Sie jede Linie parallel und lassen Sie die Gehrung zu einer glatten Kurve werden. Dieser Artikel gibt die Auslegung, die Formel hinter jeder Linienlänge und einen vollständig durchgerechneten Bogen.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/elbow-development-marking-and-formula/elbow-diagram.png?v=2" alt="Die Zeichnung des Rechners des durchgerechneten 90-Grad-Gehrungsbogens: Vorderansicht mit Durchmesser 300 und zwei 600-mm-Schenkeln bei 90 Grad, und die Draufsicht — Blechabwicklung" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Der durchgerechnete Auftrag, wie der Rechner selbst ihn zeichnet — Vorderansicht und Draufsicht: Ø 300, beide Schenkel 600 mm, 90°. Die Teile und die Abwicklung unten sind die eigenen Ansichten des Rechners desselben Auftrags.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#shape">Zwei Teile und eine Gehrung</a></li>
+    <li><a href="#parallel">Die Auslegung nach dem Parallellinienverfahren</a></li>
+    <li><a href="#formula">Die Formel für die Linienlängen</a></li>
+    <li><a href="#worked">Ein 90°-Bogen vollständig durchgerechnet</a></li>
+    <li><a href="#marking">Anreißen auf dem Blech</a></li>
+    <li><a href="#watch">Worauf Sie achten sollten</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="shape">Zwei Teile und eine Gehrung</h2>
+  <p>Ein zweiteiliger 90°-Bogen wird aus zwei geraden Rohrlängen gemacht. Ein Ende jeder Länge bleibt rund und offen; das andere Ende wird auf einer Ebene geschnitten, die den fertigen Bogen halbiert. Legen Sie die beiden Schnittflächen zusammen, und die Richtung ändert sich um 90°. Es gibt keine zu verteilenden Segmente und keine zweite zu berechnende Verbindung: Die ganze Abwicklung dreht sich um die Form dieses einen Schnitts, wie er um das Rohr wandert.</p>
+  <p>Der Schnitt ist am kürzesten, wo er die Innenseite des Bogens kreuzt — den Hals — und am längsten, wo er die Außenseite kreuzt — die Ferse. Zwischen diesen Extremen ändert er sich stetig. Eine Linie, die entlang des Rohrs am Hals, an der Seite oder an der Ferse gezogen wird, hat daher in jeder Position eine andere Länge. Die Abwicklung muss all diese Längen bewahren, in der richtigen Reihenfolge, rund um den vollen Umfang.</p>
+  <p>Deshalb hat die fertige Abwicklung eine gerade Kante und eine gekrümmte Kante. Die gerade Kante ist das offene Ende des Rohrs. Die gekrümmte Kante ist keine künstlerische Annäherung an die Gehrung; sie ist die Gehrung selbst, abgewickelt. Jeder Punkt auf der Kurve ist durch zwei Messungen festgelegt: seinen Abstand rund um den Umfang von der Naht und die Länge der Rohr-Mantellinie an dieser Position.</p>
+  <figure>
+    <img src="/blog/elbow-development-marking-and-formula/elbow-pieces.png?v=2" alt="Die Teileansicht des Rechners für den durchgerechneten Bogen: Teil 1, Rohrschenkel 1, zwei identische Teile, jedes 942.5 mal 750.0 mm — Blechabwicklung" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Die Teileansicht des Rechners für diesen Auftrag: Teil 1 — Rohrschenkel 1 — ×2 identisch, 942.5 × 750.0 mm. Der Bogen ist zwei Kopien dieses einen Zuschnitts; die Blechauslegung stapelt sie ohne Lücke.</figcaption>
+  </figure>
+
+  <h2 id="parallel">Die Auslegung nach dem Parallellinienverfahren</h2>
+  <p>Die Rohrabwicklung verwendet das <strong>Parallellinienverfahren</strong> , weil die Oberfläche zylindrisch ist. Linien, die entlang eines Rohrs laufen — seine Mantellinien — sind im fertigen Teil parallel zueinander, und sie bleiben parallel, wenn die Oberfläche abgewickelt wird. Der Umfang wird eine gerade horizontale Linie, die Mantellinien werden eine Familie senkrechter Linien quer darüber, und die Abwicklung wird gebaut, indem man die wahre Länge auf jede Mantellinie setzt.</p>
+  <p>Die Auslegung an der Werkbank folgt derselben Reihenfolge:</p>
+  <ul>
+    <li>Teilen Sie den Rohrumfang in gleiche Teile. Mehr Teilungen geben mehr Punkte auf der Gehrungskurve und eine gleichmäßigere Linie durch sie.</li>
+    <li>Zeichnen Sie an jeder Teilung eine Mantellinie, rechtwinklig zur Kante des offenen Endes.</li>
+    <li>Setzen Sie die berechnete oder projizierte Länge auf jede Mantellinie.</li>
+    <li>Verbinden Sie die Enden mit einer glatten Kurve. Diese Kurve ist die Schnittlinie für die Gehrung.</li>
+  </ul>
+  <p>Das durchgerechnete Beispiel unten verwendet 24 Teilungen, also wird der Umfang in 15°-Schritten abgetragen. Die Tabelle des Rechners gibt eine Länge bei jedem Schritt. Für das Anreißen von Hand genügen die Punkte alle 30°, um die Form der Formel klar zu zeigen, und sie sind die Werte, die im durchgerechneten Beispiel tabelliert sind.</p>
+
+  <h2 id="formula">Die Formel für die Linienlängen</h2>
+  <p>Nennen Sie den Rohrradius <strong>r</strong>, die Schenkellänge <strong>L</strong>, und den Winkel rund um das Rohr von der Innenseite des Bogens <strong>θ</strong>. Bei einem zweiteiligen Bogen, dessen Schenkel sich bei 90° treffen, liegt die Gehrungsebene bei 45° — dem halben Bogenwinkel — zu jedem Schenkel. Eine Mantellinie, die von der Mittelebene zur Ferse hin versetzt ist, trifft diese Ebene weiter vom offenen Ende; eine Mantellinie, die zum Hals hin versetzt ist, trifft sie früher.</p>
+  <div class="sum">
+    Länge beim Winkel θ = L − r × tan(45°) × cos θ.<br>
+    Da tan 45° = 1, wird daraus <strong>Länge = L − r cos θ</strong> für einen zweiteiligen 90°-Bogen.
+  </div>
+  <p>Die drei Kennwerte fallen direkt daraus heraus. Am Hals ist θ = 0° und cos θ = 1, also ist die Länge L − r. Halb herum ist θ = 90° und cos θ = 0, also ist die Länge genau L. An der Ferse ist θ = 180° und cos θ = −1, also ist die Länge L + r. Die Kurve ist daher symmetrisch: Was die Gehrung auf der Halsseite wegnimmt, fügt sie auf der Fersenseite hinzu.</p>
+  <p>Für einen anderen zweiteiligen Bogenwinkel A gibt dieselbe Geometrie L − r × tan(A ÷ 2) × cos θ. Der 90°-Fall ist der vertraute, weil tan 45° genau 1 ist, weshalb sich sein Hals und seine Ferse von der Schenkellänge um genau je einen Radius unterscheiden — nicht um einen Durchmesser, eine Unterscheidung, die an der Säge zählt.</p>
+
+  <h2 id="worked">Ein 90°-Bogen vollständig durchgerechnet</h2>
+  <p>Der Auftrag ist ein zweiteiliger Bogen aus <strong>Ø 300</strong> Rohr, mit <strong>beide Schenkel 600 mm</strong>, <strong>0.8 mm</strong> Dicke, Maße genommen auf der <strong>Mittelfläche</strong>, a <strong>Stoßverbindung</strong> ohne Zugabe, <strong>24 Teilungen</strong>, und die Nähte zusammen auf der Innenseite des Bogens platziert. Eingegeben in den <a href="/de/gehrungsbogen/gehrungsbogen-90/">Gehrungsbogen-Rechner</a> genau wie angegeben, gibt er die folgende Abwicklung zurück:</p>
+  <div class="sum">
+    Umfang = π × 300 = <strong>942.5 mm</strong> — die Breite jedes Teils.<br>
+    Kürzeste Linie = 600 − 150 × tan 45° = <strong>450.0 mm</strong> am Hals.<br>
+    Linie an der Seite = <strong>600.0 mm</strong>.<br>
+    Längste Linie = 600 + 150 × tan 45° = <strong>750.0 mm</strong> an der Ferse.<br>
+    Zuschnitt jedes Teils = <strong>942.5 × 750.0 mm</strong>; die beiden Teile zusammen belegen <strong>942.5 × 1500.0 mm</strong>.
+  </div>
+  <p>Die Länge bei jedem 30° von der Naht ist:</p>
+  <table class="mult">
+    <tr><th>Winkel ab der Naht</th><th>Länge</th></tr>
+    <tr><td>0° — Hals</td><td>450.0</td></tr>
+    <tr><td>30°</td><td>470.1</td></tr>
+    <tr><td>60°</td><td>525.0</td></tr>
+    <tr><td>90° — side</td><td>600.0</td></tr>
+    <tr><td>120°</td><td>675.0</td></tr>
+    <tr><td>150°</td><td>729.9</td></tr>
+    <tr><td>180° — Ferse</td><td>750.0</td></tr>
+  </table>
+  <p>Die zweite Hälfte des Umfangs spiegelt die erste: 729.9, 675.0, 600.0 und zurück zu 450.0 an der Naht. Der Rechner gibt alle 24 Schritte, 46 Biegelinien über die beiden Teile, eine wahre Schnittfläche von <strong>1.1310 m²</strong>, und eine gesamte Schnittlänge von <strong>5,977.1 mm</strong>. Das sind keine separaten Schätzungen, die nachträglich hinzugefügt wurden; sie kommen alle aus derselben Abwicklungsgeometrie.</p>
+  <p><a class="try" href="/de/gehrungsbogen/gehrungsbogen-90/">Den Gehrungsbogen-Rechner öffnen</a></p>
+  <p>Weil die beiden Schenkel hier gleich sind, sind die beiden Teile identisch. Bei ungleichen Schenkeln behält die Gehrungskurve dasselbe Auf und Ab rund um den Umfang, aber jedes Teil wird von seiner eigenen Schenkellänge gemessen. Der Rechner hält die beiden Teile genau aus diesem Grund getrennt.</p>
+  <figure>
+    <img src="/blog/elbow-development-marking-and-formula/elbow-pattern.png?v=2" alt="Die Abwicklung des Rechners für den durchgerechneten Bogen: zwei identische Teile gestapelt, jedes 942.5 mal 750.0 mm mit 23 nummerierten Biegelinien" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Die Abwicklung des Rechners für diesen Auftrag: die beiden identischen Teile ohne Lücke gestapelt, jedes 942.5 × 750.0 mm — die Breite ist der Umfang von Ø 300 — mit 23 nummerierten Biegelinien pro Teil, 46 insgesamt. Die Kurve läuft von 450.0 mm an der Naht bis 750.0 mm an der Ferse.</figcaption>
+  </figure>
+
+  <h2 id="marking">Anreißen auf dem Blech</h2>
+  <p>Beginnen Sie mit dem offenen Ende, nicht mit der Kurve. Zeichnen Sie die gerade Kante, die das offene Ende des Teils werden wird, und markieren Sie die Teilungspositionen entlang ihr von der Naht aus. Im durchgerechneten Auftrag beträgt die volle Breite 942.5 mm und die 24 Teilungen sind etwa 39.3 mm auseinander. Zeichnen Sie an jeder Marke eine Linie rechtwinklig zur Kante und tragen Sie die Länge dieser Mantellinie ab. Verbinden Sie die Enden mit einer gleichmäßigen Kurve, dann zeichnen Sie die beiden Nahtkanten.</p>
+  <p>Die eigene Anreißanleitung des Rechners sagt dasselbe in Werkbankreihenfolge: Markieren Sie entlang der geraden unteren Kante jede Position aus der Tabelle; tragen Sie dort die Länge dieser Linie rechtwinklig zur Kante ab; zeichnen Sie die Seitenkanten und eine glatte Kurve durch die Linienenden. Beide Teile in diesem Auftrag sind symmetrisch zu ihren Mittellinien, also darf jede Fläche angerissen werden, mit der angerissenen Fläche nach innen gerollt.</p>
+  <p>Schneiden Sie beide Teile, rollen Sie sie auf Ø 300 und bringen Sie die Gehrungen mit beiden Längsnähten auf der Innenseite des Bogens zusammen, wie für diesen Auftrag festgelegt. Prüfen Sie den Winkel zwischen den Mittellinien, bevor die Verbindung geschlossen wird: Die Abwicklung kann perfekt sein und der Bogen trotzdem falsch, wenn die beiden Teile aus dem Winkel gerollt oder angesetzt werden.</p>
+
+  <h2 id="watch">Worauf Sie achten sollten</h2>
+  <ul>
+    <li><strong>Vom falschen Rand anreißen.</strong> Die Längen in der Tabelle laufen vom offenen Ende zur Gehrung. Tragen Sie sie von der gekrümmten Kante ab oder von einem beliebigen Zuschnittrand, und jede Mantellinie ist verschoben. Das gerade offene Ende ist der Bezug.</li>
+    <li><strong>Den Durchmesser verwenden, wo die Formel den Radius braucht.</strong> Bei diesem Auftrag würde dieser Fehler Hals und Ferse um je 150 mm verschieben — die Abwicklung würde von 300.0 bis 900.0 laufen statt von 450.0 bis 750.0. Die Prüfung ist einfach: An der Seite des Rohrs muss die Länge auf die Schenkellänge zurückkommen, 600.0.</li>
+    <li><strong>Zu wenige Teilungen.</strong> Eine Handvoll Punkte, verbunden durch gerade Sehnen, ergibt eine polygonale Gehrung, nicht den glatten Schnitt, den die beiden Flächen brauchen. Vierundzwanzig Teilungen geben eine gleichmäßige Kurve an einem Rohr dieser Größe; größere Arbeit verdient mehr.</li>
+    <li><strong>Die Nahtposition verlieren.</strong> Hier sind beide Nähte in einer Linie auf der Innenseite des Bogens festgelegt. Wird ein Teil mit seiner Naht anderswo gerollt, bildet die Abwicklung immer noch ein Rohr, aber die Naht landet dort, wo der Auftrag sie nicht hingesetzt hat.</li>
+    <li><strong>Maßbasen mischen.</strong> Dieses Beispiel ist auf der Mittelfläche bei 0.8 mm Dicke gerechnet. Innen-, Außen- und Mittelmaße liegen bei dünnem Blech nahe beieinander, aber sie sind nicht austauschbar, wenn die Abwicklung auf ein Zehntel geprüft wird.</li>
+  </ul>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Warum ist die Abwicklung breiter, als das Rohr rund ist?</h3>
+    <p>Sie ist nicht breiter als der Umfang des Rohrs — sie ist genau der Umfang, abgewickelt. Für Ø 300 sind das π × 300 = 942.5 mm. Das Rollen des flachen Teils bringt seine beiden 450.0-mm-Nahtkanten zusammen und stellt den runden Querschnitt wieder her.</p>
+    <h3>Warum ist die Gehrung eine Kurve, wenn der Schnitt selbst flach ist?</h3>
+    <p>Die Schnittebene ist flach, aber sie kreuzt eine zylindrische Oberfläche. Das Abwickeln dieses Zylinders verwandelt den Schnitt der Ebene in eine Kurve. Am fertigen Teil liegt der Schnitt wieder in einer Ebene; auf dem flachen Blech haben seine Mantellinien unterschiedliche Längen, also ist seine Kante gekrümmt.</p>
+    <h3>Funktioniert dieselbe Formel für einen anderen Bogenwinkel als 90°?</h3>
+    <p>Ja, für einen zweiteiligen Bogen: Verwenden Sie L − r × tan(A ÷ 2) × cos θ, wobei A der Winkel zwischen den Schenkeln ist. Bei 90° ist der Tangens-Term 1. Mehrteilige und segmentierte Bögen sind eine andere Auslegung, weil die Drehung zwischen mehreren Gehrungen geteilt wird.</p>
+    <h3>Wo soll die Naht hin?</h3>
+    <p>Dorthin, wo der Auftrag sie festlegt. Im durchgerechneten Beispiel liegen beide Nähte in einer Linie auf der Innenseite des Bogens. Die Abwicklung muss mit dieser Nahtposition gelesen werden, weil der Nullwinkel der Tabelle die Naht am Hals ist.</p>
+  </div>
+
+  <p class="updated">Veröffentlicht am 18. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/gehrungsbogen/gehrungsbogen-90/">Der Gehrungsbogen-Rechner</a> · <a href="/de/blog/gehrungsbogen-von-anfang-bis-ende/">Ein Gehrungsbogen, von Anfang bis Ende</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

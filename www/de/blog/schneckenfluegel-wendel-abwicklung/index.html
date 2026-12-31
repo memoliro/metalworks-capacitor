@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Abwicklung von Schneckenflügeln und Wendeln: Sektorzuschnitte, konische Gänge und Rampen | JSM Metal Works</title>
+<meta name="description" content="Wie die kostenlosen Wendel-Werkzeuge Gänge für Förderschnecken anlegen: der Sektorzuschnitt mit entferntem Keil, konische Gänge mit einem Zuschnitt pro Windung, abgewinkelte Gänge und Wendelrampen, mit den eigenen Zahlen des Live-Werkzeugs.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/schneckenfluegel-wendel-abwicklung/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/auger-flight-helix-development/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-spire-de-vis-helice/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/schneckenfluegel-wendel-abwicklung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-helice-sinfin/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/helezon-kanadi-ve-helis-acinimi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/auger-flight-helix-development/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Abwicklungen von Schneckenflügeln und Wendeln: der Sektorzuschnitt, konische und abgewinkelte Gänge und Wendelrampen">
+<meta property="og:description" content="Wie die kostenlosen Wendel-Werkzeuge Gänge für Förderschnecken anlegen: der Sektorzuschnitt mit entferntem Keil, konische Gänge mit einem Zuschnitt pro Windung, abgewinkelte Gänge und Wendelrampen, mit den eigenen Zahlen des Live-Werkzeugs.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/schneckenfluegel-wendel-abwicklung/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/auger-flight-helix-development/assets/auger-sector.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Abwicklungen von Schneckenflügeln und Wendeln: der Sektorzuschnitt, konische und abgewinkelte Gänge und Wendelrampen",
+  "description": "Wie die kostenlosen Wendel-Werkzeuge Gänge für Förderschnecken anlegen: der Sektorzuschnitt mit entferntem Keil, konische Gänge mit einem Zuschnitt pro Windung, abgewinkelte Gänge und Wendelrampen, mit den eigenen Zahlen des Live-Werkzeugs.",
+  "image": "https://jsm-metalworks.com/blog/auger-flight-helix-development/assets/auger-sector.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/schneckenfluegel-wendel-abwicklung/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">So funktioniert's · 25. Dezember 2026 · 7 Min. Lesezeit</p>
+  <h1>Abwicklungen von Schneckenflügeln und Wendeln: der Sektorzuschnitt, konische und abgewinkelte Gänge und Wendelrampen</h1>
+  <p class="lede">Ein Schneckengang ist eine verwundene Fläche, und kein flaches Blech lässt sich exakt in diese Form biegen. Die <a href="/de/wendeln-und-schnecken/">Werkzeuge für Wendeln und Schnecken</a> nennen jeweils ihr Verfahren: Der Schneckengang wird als ein Ringsektor pro Windung geschnitten und auf die Steigung gedehnt, während konische Gänge, abgewinkelte Gänge und Wendelrampen in ein flaches Blech pro Windung trianguliert werden. Jeder Wert unten wurde in den Live-Werkzeugen bei den Startmaßen abgelesen.</p>
+
+  <figure>
+    <img src="/blog/auger-flight-helix-development/assets/auger-sector.jpg" alt="Werkzeug für Schneckengänge auf jsm-metalworks.com: Vorderansicht einer Windung, Außendurchmesser 900 mm, Flügelbreite 80 mm, Steigung 1200 mm, daneben der flache Sektorzuschnitt mit Außendurchmesser 1079.33 mm, Innendurchmesser 919.33 mm und 33.9 Grad entfernt" width="978" height="760" fetchpriority="high">
+    <figcaption>Eine Windung eines Schneckengangs, Ø900 außen, 80 mm Flügelbreite, 1200 mm Steigung, Aluminium 0.8 mm. Links die Windung in Vorderansicht, rechts der zu schneidende Sektorzuschnitt mit markiertem entferntem Keil.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#tools">Vier Werkzeuge, zwei Verfahren</a></li>
+    <li><a href="#auger">Der Schneckengang: ein Sektor pro Windung</a></li>
+    <li><a href="#tapered">Konische Gänge: ein Zuschnitt pro Windung</a></li>
+    <li><a href="#thickness">Die Dickenregel beim konischen Gang</a></li>
+    <li><a href="#angled">Abgewinkelte Gänge und Wendelrampen</a></li>
+    <li><a href="#marking">Eine triangulierte Windung anreißen</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="tools">Vier Werkzeuge, zwei Verfahren</h2>
+  <p>Die Seite der Wendeln umfasst vier Formen in zwei Familien. Der <strong>Schneckengang</strong> ist ein um ein Rohr gewundener Gang, als Sektor geschnitten. Die Familie <strong>Wendelrampe</strong> umfasst die anderen drei: die <a href="/de/wendeln-und-schnecken/wendelrampe-trianguliert/">Wendelrampe als Band</a>, den <a href="/de/wendeln-und-schnecken/schraeger-schneckenfluegel/">abgewinkelten Schneckengang</a> und den <a href="/de/wendeln-und-schnecken/konischer-schneckenfluegel/">verjüngten (konischen) Schneckengang</a>. Alle vier teilen sich ein Maßraster; die Maße, die eine Form nicht nutzt, sind ausgegraut.</p>
+  <p>Einiges ist bei allen gleich:</p>
+  <ul>
+    <li><strong>Nur Mittel.</strong> Bei einer Dicke über 0 werden Innen und Außen abgelehnt: Die innere und die äußere Helix eines verwundenen Bandes sind keine einfachen Versätze voneinander.</li>
+    <li><strong>Stoßverbindung, keine Zugabe.</strong> Die Verbindungsknöpfe sind gesperrt, und keinem Zuschnitt wird eine Nahtzugabe hinzugefügt.</li>
+    <li><strong>Teilungen</strong> bestimmen die Biegelinien: 24 Teilungen ergeben 23 Biegelinien pro Windung. Die Liste bietet 12, 16, 24, 32 oder 48.</li>
+    <li><strong>Ausgabe:</strong> ein Druck im Maßstab 1:1, SVG, DXF und eine flache STEP-Abwicklung, mit einer Ansicht Abwicklung für das ganze Blech und einer Ansicht Teile für jeden Zuschnitt.</li>
+  </ul>
+
+  <h2 id="auger">Der Schneckengang: ein Sektor pro Windung</h2>
+  <p>Öffnen Sie das <a href="/de/wendeln-und-schnecken/schneckenfluegel-sektor/">Werkzeug für den Schneckengang</a>, und Sie geben drei Maße ein: den <strong>Außendurchmesser</strong>, die <strong>Flügelbreite</strong> und die <strong>Steigung</strong>. Der Wellendurchmesser folgt daraus, D minus zweimal die Breite. Der Startauftrag ist <strong>D 900, W 80, P 1200</strong>, der Gang sitzt also auf einer Welle von 740 mm.</p>
+  <p>Der Zuschnitt ist kein Ring, sondern ein Ring mit herausgeschnittenem Keil. Die Außenkante einer Windung ist die Helix mit Durchmesser D und Steigung P, hier <strong>3071.5 mm</strong> lang; die Innenkante ist die Helix auf der Welle, <strong>2616.2 mm</strong>. Das Werkzeug legt beide Kanten als konzentrische Bögen in ihrer wahren Länge flach, und das legt die Radien fest:</p>
+  <div class="sum">
+    Innenradius r = W × a ÷ (A − a) = 459.7 mm<br>
+    Außenradius R = r + W = 539.7 mm<br>
+    Bogen des Sektors = A ÷ R = 326.1°, der entfernte Keil beträgt also 33.9°
+  </div>
+  <p>Auf der Abwicklung steht das als <strong>Ø1079.33</strong> außen und <strong>Ø919.33</strong> innen, mit den entfernten 33.9° in der Lücke eingezeichnet. Der Zuschnittrahmen misst 1079.3 × 1079.3 mm, die wahre Fläche 0.2275 m², und in Aluminium 0.8 mm wiegt er 0.491 kg.</p>
+  <p>Die Anreißschritte sind kurz. Den Sektor von einem Mittelpunkt aus über 326.1° schneiden und den Keil von 33.9° weglassen. Die beiden Kanten der Lücke als radiale Linien zeichnen, dann die 23 Biegelinien alle 13.59°, jede 80.0 mm lang von Bogen zu Bogen. Dann die beiden geraden Kanten entlang der Steigung von 1200 mm auseinanderziehen, bis die Außenkante die Helix Ø900 ist. Bei diesem Werkzeug legen die Teilungen nur fest, wie viele Biegelinien gezeichnet werden; sie ändern den Sektor nicht.</p>
+  <p>Die Hinweise des Werkzeugs fügen eine Warnung hinzu, die man kennen sollte: Weil beide Kanten ihre wahre Länge behalten, <strong>fällt dieser Sektor größer aus als Abwicklungen nach der Ringmethode</strong> für denselben Gang, und der Unterschied wächst mit der Steigung. Ein flacher Ring erreicht die Helix nur, indem das Metall gedehnt wird.</p>
+
+  <h2 id="tapered">Konische Gänge: ein Zuschnitt pro Windung</h2>
+  <figure>
+    <img src="/blog/auger-flight-helix-development/assets/tapered-flight.jpg" alt="Werkzeug für konische Schneckengänge auf jsm-metalworks.com: Vorderansicht eines konischen Gangs von 1400 mm unterem Durchmesser auf 500 mm oberen Durchmesser über 900 mm Höhe bei 90 mm Steigung, daneben zehn flache Ringzuschnitte, die Windung für Windung kleiner werden" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>Ein konischer Gang von D1 1400 auf D2 500 über 900 mm bei 90 mm Steigung: zehn Windungen, zehn verschiedene Zuschnitte, auf einem Blech angeordnet.</figcaption>
+  </figure>
+  <p>Ein konischer Gang windet sich um einen Kegel, also hat jede Windung eine andere Größe. Das Werkzeug nimmt den <strong>unteren Durchmesser D1</strong>, den <strong>oberen Durchmesser D2</strong>, die <strong>Flügelbreite</strong>, die <strong>Steigung</strong> und die <strong>Gesamthöhe</strong>; die Verjüngung zwischen den beiden Durchmessern ist gleichmäßig. Der Startauftrag ist D1 1400, D2 500, W 70, P 90, H 900, also <strong>10 Windungen</strong> (H ÷ P).</p>
+  <p>Jede Windung wird einzeln trianguliert, als Streifen aus Dreiecken zwischen ihrer inneren und äußeren Helixkante, sodass jede Biegelinie ihre wahre Länge hat. Die Ergebnisse listen einen Zuschnitt für jedes Teil: <strong>Teil 1 misst 1377.7 × 1355.3 mm</strong>, Teil 2 1287.8 × 1265.4 mm und so weiter bis <strong>Teil 10 mit 569.2 × 546.8 mm</strong>. Das sind 23 Biegelinien auf jedem der 10 Teile, 1.9139 m² wahre Fläche und 4.134 kg in Aluminium 0.8 mm.</p>
+
+  <h2 id="thickness">Die Dickenregel beim konischen Gang</h2>
+  <p>Bei dieser einen Form ändert die Blechdicke die Abwicklung, und das Werkzeug sagt in seinen Hinweisen genau, wie: <em>„Bei Mittel verengt eine Dicke über 0 den Kegel nur an seinem Boden: der verwendete untere Durchmesser ist D1 − (D1 − D2) × t ÷ (2 × H); der obere Durchmesser, die Flügelbreite, die Steigung und die Höhe sind wie eingegeben (an einem Zylinder ändert sich nichts). Dies ist eine empirische Regel, keine veröffentlichte Formel. Es wird keine Verbindungs- oder Nahtzugabe hinzugefügt.“</em></p>
+  <div class="sum">
+    Startauftrag: 1400 − (1400 − 500) × 0.8 ÷ (2 × 900) = 1400 − 0.4 = 1399.6 mm als unterer Durchmesser verwendet
+  </div>
+  <p>Bei einem Zylinder, wo D1 gleich D2 ist, ist die Korrektur null. Bei den anderen drei Formen ändert die Dicke das Gewicht, aber nicht die Abwicklung.</p>
+
+  <h2 id="angled">Abgewinkelte Gänge und Wendelrampen</h2>
+  <figure>
+    <img src="/blog/auger-flight-helix-development/assets/angled-flight.jpg" alt="Werkzeug für abgewinkelte Schneckengänge auf jsm-metalworks.com: ein Gang auf einem Rohr 70 mm mit 50 mm Flügelbreite, Kantenanstieg 90 mm, Steigung 150 mm und Höhe 600 mm, daneben vier gleiche triangulierte Zuschnitte mit je 23 nummerierten Biegelinien" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>Der abgewinkelte Gang: Die Außenkante steht 90 mm über der inneren, die Fläche neigt sich also wie ein Kegel. Vier Windungen, vier Zuschnitte.</figcaption>
+  </figure>
+  <p>Der <strong>abgewinkelte Gang</strong> ist ein Gang auf einem Rohr, dessen Außenkante um den <strong>Kantenanstieg R</strong> über die Innenkante angehoben ist. Sie geben den <strong>Rohrdurchmesser d</strong>, die Flügelbreite, R, die Steigung und die Gesamthöhe ein. R 0 wäre ein gerader Gang. Die Neigung hebt den Trick des Sektors auf, also wird jede Windung trianguliert. Der Startauftrag, d 70, W 50, R 90, P 150, H 600, ergibt 4 Windungen und vier gleiche Zuschnitte von 356.7 × 229.8 mm mit je 23 Biegelinien.</p>
+  <figure>
+    <img src="/blog/auger-flight-helix-development/assets/ramp-turns.jpg" alt="Werkzeug für Wendelrampen auf jsm-metalworks.com: Vorderansicht einer Rampe mit 1500 mm Außendurchmesser, 250 mm Flügelbreite, 300 mm Steigung und 1800 mm Höhe, daneben sechs ringförmige Windungszuschnitte zu je 1507.60 × 1507.55 mm" width="978" height="760" loading="lazy" decoding="async">
+    <figcaption>Die Wendelrampe mit 1500 außen, 250 breit, 300 Steigung und 1800 hoch: sechs Windungen, jeder Zuschnitt 1507.60 × 1507.55 mm.</figcaption>
+  </figure>
+  <p>Die <strong>Wendelrampe</strong> ist das Band zwischen zwei Helices gleicher Steigung, eine freistehende Rutsche oder Spirale statt eines auf ein Rohr geschweißten Gangs. Sie nimmt den <strong>Außendurchmesser</strong>, die Flügelbreite, die Steigung und die Gesamthöhe, und die Flügelbreite muss kleiner sein als der halbe Durchmesser, damit die Rampe ein Loch in der Mitte behält. Bei D 1500, W 250, P 300, H 1800 sind das <strong>6 Windungen</strong>, jeder Zuschnitt 1507.6 mm im Quadrat, 5.8415 m² insgesamt und 12.618 kg in Aluminium 0.8 mm.</p>
+  <p>Die triangulierten Formen lehnen einen Auftrag mit mehr als 40 Windungen ab. Bei einem Auftrag kürzer als eine Windung ist die Abwicklung die wahre Teilwindung, und bei einem längeren Auftrag ist das oberste Teil ein wahrer Rest.</p>
+
+  <h2 id="marking">Eine triangulierte Windung anreißen</h2>
+  <p>Die drei triangulierten Formen teilen sich eine Reihe von Arbeitsschritten, und die Ergebnisse enthalten für jedes Teil eine Tabelle mit den beiden Enden jeder Biegelinie:</p>
+  <ol class="steps">
+    <li>Für jede Windung ein Teil schneiden. In der Blechanordnung liegt Teil 1, die unterste Windung, unten, und die anderen stapeln sich ohne Abstand darüber.</li>
+    <li>Für jedes Teil beide Enden jeder Zeile seiner Tabelle (Innen x, y und Außen x, y) ab der unteren linken Ecke seines Rahmens auftragen. Eine Kurve durch die inneren Punkte und eine durch die äußeren Punkte zeichnen, dazu die geraden Schlitzkanten an beiden Enden. Der Schlitz ist die erste Linie, rechts am Teil.</li>
+    <li>Die Biegelinien ab dem Schlitz gegen den Uhrzeigersinn von 1 bis 23 nummerieren. Die Nummerierung beginnt auf jedem Teil von Neuem.</li>
+  </ol>
+  <p>Der Schnittumriss verbindet die Teilungspunkte mit den Kreisbögen, die er tatsächlich ist. Große Aufträge drucken aufgeteilt im Maßstab 1:1, oder die DXF geht an die Schneidanlage.</p>
+  <p><a class="try" href="/de/wendeln-und-schnecken/schneckenfluegel-sektor/">Werkzeug für den Schneckengang öffnen</a></p>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Warum sind die Durchmesser des Sektors nicht die Durchmesser des Gangs?</h3>
+    <p>Es sind die eigenen Maße des Zuschnitts. Das Dehnen des Sektors auf die Steigung verschiebt beide Kanten, die Ø1079.33 und Ø919.33 auf der Abwicklung sind also die Schnittmaße, und der Gang Ø900 auf einer Welle von 740 mm ist das, was daraus entsteht.</p>
+    <h3>Kann ich die Windungen des konischen Gangs aus einer Schablone schneiden?</h3>
+    <p>Nein. Jede Windung eines konischen Gangs hat ihre eigenen Durchmesser, also ist jeder Zuschnitt anders. Das Werkzeug nummeriert sie von unten als Teil 1 bis Teil 10.</p>
+    <h3>Warum wird nur Mittel angeboten?</h3>
+    <p>Die Helixgeometrie wird auf der Mittelfläche berechnet, in halber Blechdicke. Das Werkzeug lehnt Innen und Außen ab, sobald die Dicke über 0 liegt.</p>
+    <h3>Wird eine Nahtzugabe hinzugefügt?</h3>
+    <p>Nein. Jeder Zuschnitt ist eine Stoßverbindung ohne Zugabe. Geben Sie dazu, was Ihr Schweißen oder Falzen bei der Arbeit braucht.</p>
+  </div>
+
+
+  <p class="updated">Veröffentlicht am 25. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/wendeln-und-schnecken/">Alle Werkzeuge für Wendeln und Schnecken</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

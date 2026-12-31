@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Steigung und Lauf einer Stahltreppe — Gesamthöhe, gleiche Steigungen, Auftritte und die Wange | JSM Metal Works</title>
+<meta name="description" content="Wie eine Stahltreppe berechnet wird, bevor irgendein Metall geschnitten wird: die Gesamthöhe, gemessen von fertigem Boden zu fertigem Boden, ihre Teilung in gleiche Steigungen, Auftritte und Gesamtlauf, die Komfort-Faustregeln, die Wangenlänge von der Neigungslinie und die Messfehler, die eine Wange verschrotten — mit einer Treppe von 2,740 mm, vollständig durchgerechnet.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/stahltreppe-steigung-und-auftritt/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/hauteur-et-giron-escalier-en-acier/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/stahltreppe-steigung-und-auftritt/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/escalera-de-acero-contrahuella-y-huella/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/celik-merdiven-riht-ve-basamak/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Eine Stahltreppe berechnen, bevor Sie sie schneiden — Steigung, Lauf und die Wange">
+<meta property="og:description" content="Gesamthöhe, gleiche Steigungen, Auftritte und der Lauf, die Komfort-Faustregeln und die Wangenlänge — eine Stahltreppe von 2,740 mm, vollständig durchgerechnet, mit dem Steigungs- und Laufrechner live auf der Seite.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/stahltreppe-steigung-und-auftritt/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/stair-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/a0ca7057e5ef.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Eine Stahltreppe berechnen, bevor Sie sie schneiden — Steigung, Lauf und die Wange",
+  "description": "Wie eine Stahltreppe berechnet wird, bevor irgendein Metall geschnitten wird: die Gesamthöhe, gemessen von fertigem Boden zu fertigem Boden, ihre Teilung in gleiche Steigungen, Auftritte und Gesamtlauf, die Komfort-Faustregeln, die Wangenlänge von der Neigungslinie und die Messfehler, die eine Wange verschrotten — mit einer Treppe von 2,740 mm, vollständig durchgerechnet.",
+  "image": "https://jsm-metalworks.com/blog/steel-stair-rise-and-run/stair-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/stahltreppe-steigung-und-auftritt/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Von der Werkbank · 17. Dezember 2026 · 8 Min. Lesezeit</p>
+  <h1>Eine Stahltreppe berechnen, bevor Sie sie schneiden — Steigung, Lauf und die Wange</h1>
+  <p class="lede">Eine Stahltreppe wird zweimal berechnet: einmal in Zahlen und einmal in Metall, und das zweite Mal kostet eine Wange, wenn das erste falsch war. Treppen sind das Handwerk unserer Schwesterseite — <a href="https://jsm-staircase.com/">JSM Staircase</a> berechnet sie den ganzen Tag — aber das Schneiden landet auf Werkbänken wie dieser: Wangen, Stufenplatten, Balustraden. Dieser Artikel rechnet die Zahlen so, wie ein Hersteller sie braucht, von der einen Messung, an der alles hängt, bis zur Länge des zu bestellenden Stahls, und endet mit den Messfehlern, die Wangen verschrotten.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/steel-stair-rise-and-run/stair-diagram.png?v=2" alt="Seitenprofil einer Stahltreppe: 15 Steigungen von 182.7 mm, die eine Gesamthöhe von 2740 mm erklimmen, 14 Auftritte von 265 mm, die einen Gesamtlauf von 3710 mm ergeben, die Wange unter den Stufen und die gestrichelte Neigungslinie bei 34.6 Grad — Blechabwicklung" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Die Treppe, die dieser Artikel durchrechnet, im Profil. Fünfzehn gleiche Steigungen erklimmen die Gesamthöhe von 2,740 mm; vierzehn Auftritte ergeben den Gesamtlauf von 3,710 mm; die gestrichelte Neigungslinie durch die Stufenkanten setzt die Wange unter den Stufen bei 34.6°.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#first">Die eine Messung, an der alles hängt</a></li>
+    <li><a href="#divide">Die Höhe teilen: gleiche Steigungen, ein Auftritt weniger</a></li>
+    <li><a href="#comfort">Die Komfortregeln, als Faustregeln ausgesprochen</a></li>
+    <li><a href="#worked">Eine Treppe vollständig durchgerechnet</a></li>
+    <li><a href="#tryit">Rechnen Sie es hier aus</a></li>
+    <li><a href="#stringer">Von den Zahlen zur Wange</a></li>
+    <li><a href="#watch">Worauf Sie achten sollten</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="first">Die eine Messung, an der alles hängt</h2>
+  <p>Die <strong>Gesamthöhe</strong> ist der senkrechte Abstand, den die Treppe erklimmen muss: von der Oberfläche des fertigen Bodens unten zur Oberfläche des fertigen Bodens oben. Jede andere Zahl im Auftrag — die Steigungshöhe, die Stufenpositionen, die Wange — ist diese eine Zahl, geteilt, multipliziert oder projiziert, also ist ein Fehler in ihr nicht ein Fehler: Er ist derselbe Fehler, wiederholt auf jeder Stufe.</p>
+  <p>Zwei Wörter in der Definition leisten die schwere Arbeit: <strong>fertiger Boden</strong>, an beiden Enden. Wenn der untere Boden 15 mm Bodenbelag über dem Beton bekommt, von dem Sie gemessen haben, und der obere Boden bereits 10 mm Holz über der Ebene trägt, bis zu der Sie gemessen haben, muss die Treppe den Unterschied zwischen den beiden fertigen Oberflächen erklimmen — nicht den Abstand zwischen den beiden strukturellen. Messen Sie an beiden Enden zur Struktur, und die Beläge landen, wenn sie ankommen, ganz in der ersten und letzten Steigung: eine Stufe flach, eine Stufe hoch, an einer Treppe, an der jede andere Stufe perfekt ist.</p>
+  <p>Messen Sie sie dort, wo die Treppe stehen wird, und mehr als einmal. Böden neigen sich, Platten wandern, und eine Gesamthöhe, genommen an der Wand, kann sich von der an der tatsächlichen Position der Treppe um genug unterscheiden, um zu zählen — eine Steigung beträgt nur etwa 180 mm, und 10 mm Fehler sind ein Zwanzigstel jeder Stufe, wenn er hineingeteilt wird, oder ein ganzer sichtbarer Buckel, wenn nicht. Eine lange Wasserwaage, ein Laser oder eine Schlauchwaage und ein Maßband: Die Methode zählt weniger, als die echte Lücke zu messen, fertige Fläche zu fertiger Fläche, an der echten Stelle.</p>
+
+  <h2 id="divide">Die Höhe teilen: gleiche Steigungen, ein Auftritt weniger</h2>
+  <p>Alles nach der Gesamthöhe ist Teilung. Wählen Sie eine Anzahl von Steigungen, und die <strong>Steigungshöhe</strong> ist die Gesamthöhe geteilt durch diese Anzahl — dieselbe für jede Stufe, ohne dass eine Stufe einen Rest nimmt. Das ist das erste Gesetz der Treppen, und es lässt keine Ausnahmen zu: <strong>jede Steigung in einem Lauf hat dieselbe Höhe.</strong> Ihre Beine lernen eine Treppe in zwei Stufen und vertrauen darauf, dass die dritte passt; die eine Steigung, die abweicht — höher, kürzer, es ist gleich — ist die, über die Menschen stolpern, und Bauvorschriften halten Steigungen aus genau diesem Grund an enge Gleichmäßigkeit.</p>
+  <p>Die <strong>Auftritte</strong> — die horizontalen Flächen, auf denen Sie stehen, auch Lauflängen genannt — sind einer weniger als die Steigungen, weil der obere Boden selbst der letzte Auftritt ist. Fünfzehn Steigungen bedeuten vierzehn Auftritte, und die letzte Steigung steigt vom vierzehnten Auftritt auf das Podest. Der <strong>Gesamtlauf</strong> ist die addierten Auftritte: Auftritte × Auftrittstiefe, der horizontale Raum, den der Lauf von der Fläche der ersten Steigung zur Fläche der letzten einnimmt.</p>
+  <p>Also ist die Entwurfsentscheidung die Anzahl der Steigungen, und sie zieht in zwei Richtungen. Zu wenige Steigungen, und jede ist hoch — eine steile, mühsame Treppe, die gegen die maximale Steigung verstoßen kann, die Ihre Vorschrift erlaubt. Zu viele, und jede Steigung ist flach, die Anzahl der Auftritte steigt mit, und der Gesamtlauf frisst Bodenfläche auf beiden Ebenen. Die Anzahl wird nach der Steigung gewählt, die sie erzeugt, und dem Lauf, den sie kostet, und der nächste Abschnitt handelt davon, beides zu beurteilen.</p>
+
+  <h2 id="comfort">Die Komfortregeln, als Faustregeln ausgesprochen</h2>
+  <p>Die Treppengeometrie wurde über Jahrhunderte von Beinen festgelegt, und die festgelegte Weisheit verdichtet sich zu ein paar Faustregeln. Sie werden hier als genau das ausgesprochen — <strong>Faustregeln, keine Vorschrift</strong>. Sie sagen Ihnen, ob sich eine Treppe richtig anfühlen wird; ob sie erlaubt ist, ist eine separate Frage, die die Bauvorschrift bei Ihnen beantwortet.</p>
+  <p>Die bekannteste ist die <strong>2R + G rule</strong>: Zweimal die Steigungshöhe plus die Auftrittstiefe sollte etwa <strong>630 mm</strong> ergeben (ein bequemes Band ist ungefähr 600–650). Sie funktioniert, weil sie einen Schritt verfolgt: Ein kürzerer Auftritt will eine niedrigere Steigung, ein tieferer Auftritt kann eine höhere tragen, und die Summe bleibt nahe der Länge eines natürlichen Schritts auf der Neigung. Um sie herum sitzen die üblichen Proportionen für eine Haupttreppe: eine Steigung irgendwo im Bereich <strong>150–200 mm</strong>, ein Auftritt von <strong>250–300 mm oder mehr</strong>, und eine Neigung — der Winkel des Laufs — um <strong>30–37°</strong>. Unterhalb dieses Bandes fühlen sich Treppen großzügig an und fressen Raum; oberhalb beginnen sie, sich wie Leitern mit Ansprüchen anzufühlen.</p>
+  <p>Vorschriften ziehen dann ihre eigenen harten Linien um dasselbe Gebiet — maximale Steigung, minimaler Auftritt, und sie unterscheiden sich zwischen Ländern und zwischen einem Haus und einem öffentlichen Gebäude. Der Rechner unten prüft die Anzahlen gegen die Vorschrift, die Sie wählen (die US-IRC, Kanadas NBC für Häuser oder für andere Gebäude, Québec und die UK-Regeln sind in seiner Liste) und markiert jeden Kandidaten, der durchfällt. Behandeln Sie die Faustregeln als das Entwurfswerkzeug und die Vorschriftsprüfung als das Tor: Entwerfen Sie mit dem ersten, liefern Sie nie ohne das zweite, und denken Sie daran, dass der örtliche Inspektor so oder so das letzte Wort hat.</p>
+
+  <h2 id="worked">Eine Treppe vollständig durchgerechnet</h2>
+  <p>Der Auftrag: ein gerader Stahltreppenlauf zwischen zwei fertigen Böden, <strong>2,740 mm</strong> auseinander — ein Haar unter neun Fuß, ungefähr die häufigste Geschosshöhe, die es gibt. Hier ist das Ganze, in der Reihenfolge, in der die Arbeit gerechnet wird:</p>
+  <div class="sum">
+    Gesamthöhe = <strong>2,740 mm</strong>, von fertigem Boden zu fertigem Boden.<br>
+    Steigungen: versuchen Sie 15 → Steigungshöhe = 2,740 ÷ 15 = <strong>182.7 mm</strong> jede (der Rechner rundet sie auf 183).<br>
+    Auftritte: 15 − 1 = <strong>14 Auftritte</strong>, bei 265 mm → Gesamtlauf = 14 × 265 = <strong>3,710 mm</strong>.<br>
+    Winkel = der Winkel, dessen Tangens 182.7 ÷ 265 = <strong>34.6°</strong>.<br>
+    Komfortprüfung: 2 × 182.7 + 265 = <strong>630.3</strong> — auf der 630 der Faustregel.
+  </div>
+  <p>Und hier ist der ehrliche Teil: 15 ist eine Wahl, nicht die einzige Antwort. Lassen Sie dieselbe Gesamthöhe am Rechner vorbeilaufen, und er legt die benachbarten Anzahlen aus, jede gegen die Vorschrift geprüft — dies sind seine Zahlen, genau wie er sie für diese Höhe unter der IRC zurückgibt:</p>
+  <table class="mult">
+    <tr><th>Steigungen</th><th>Steigungshöhe</th><th>Auftritt</th><th>Gesamtlauf</th><th>Winkel</th><th>2R + G</th></tr>
+    <tr><td>14</td><td>196</td><td>255</td><td>3,315</td><td>37.5°</td><td>646</td></tr>
+    <tr><td>15</td><td>183</td><td>265</td><td>3,710</td><td>34.6°</td><td>630</td></tr>
+    <tr><td>16</td><td>171</td><td>290</td><td>4,350</td><td>30.6°</td><td>633</td></tr>
+    <tr><td>17</td><td>161</td><td>310</td><td>4,960</td><td>27.5°</td><td>632</td></tr>
+  </table>
+  <p>Lesen Sie die Tabelle als Tausch, denn das ist sie. Alle vier Anzahlen bestehen die Steigungs- und Auftrittsgrenzen der IRC für diese Höhe — aber 14 Steigungen steht am steilen Ende, seine 196-mm-Steigung ein Haar unter der 7¾-Zoll-Decke, und kauft seinen kurzen Lauf mit Ihren Waden. Sechzehn und siebzehn sind sanfter und landen ihr 2R + G fast ebenso gut, aber sie zahlen dafür im Lauf: 4,350 mm und 4,960 mm Treppenhaus gegen 3,710. Der Rechner markiert 15 <em>empfohlen</em> , weil sein 2R + G — 630 — dem Ziel der Faustregel am nächsten sitzt. Ob der Raum zustimmt, ist die Frage vor Ort: Die sanfteste Treppe der Welt nützt nichts, wenn ihr Lauf in der Türöffnung landet.</p>
+  <p>Eine weitere Prüfung, die sich lohnt, weil sie Menschen überrascht: Stellen Sie dieselbe Frage in Zoll. Derselbe Boden bei 9′ 0″ kommt zurück mit <strong>16 risers of 6¾″, 15 treads of 11¼″, a run of 14′ ¾″ and an angle of 31°</strong> — eine andere Anzahl für dasselbe Loch im Gebäude. Nichts ist falsch: Der Rechner rundet Auftritte auf die Schritte, in denen jedes System arbeitet — 5-mm-Schritte metrisch, Viertelzoll imperial — und die Rundung verschiebt die Empfehlung. Die Schritte, in denen Sie arbeiten, sind Teil der Antwort, was sich zu wissen lohnt, bevor Sie einen fertigen metrischen Entwurf umrechnen, indem Sie durch 25.4 teilen und nach dem Ergebnis schneiden.</p>
+
+  <h2 id="tryit">Rechnen Sie es hier aus</h2>
+  <p>Dies ist der Steigungs- und Laufrechner der Schwesterseite, live auf dieser Seite. Er öffnet mit dem durchgerechneten Beispiel oben — die 2,740 mm stehen bereits im Feld. Geben Sie Ihre eigene Geschosshöhe ein, wählen Sie die Vorschrift und, wenn das Treppenhaus eng ist, den Raum, den Sie für den Lauf haben. Er empfiehlt eine Steigungsanzahl und zeichnet diese Treppe maßstabsgetreu, mit der Steigung und dem Auftritt, dem Gesamtlauf, dem Winkel, der Wangen-Neigungslinie, der 2R + G-Komfortprüfung und den Vorschriftsgrenzen, die sie erfüllt. Die anderen Anzahlen sind im Dropdown, jede markiert, ob sie die Vorschrift erfüllt und in den Raum passt. Der Button unter der Zeichnung öffnet die gewählte Treppe im vollständigen Rechner auf ihrer Website, in einem neuen Tab, mit Ihren Zahlen bereits ausgefüllt.</p>
+  <figure class="embed-fig">
+    <iframe id="stairCalc" src="https://jsm-staircase.com/embed/rise-run?u=mm&amp;theme=dark" title="Treppenrechner für Steigung und Lauf" width="100%" height="760" style="max-width:720px;border:0" loading="lazy"></iframe>
+    <script>(function(){var f=document.getElementById("stairCalc");if(!f)return;var th=function(){var t=document.documentElement.dataset.theme==="light"?"light":"dark",s=f.getAttribute("src").replace(/theme=(light|dark)/,"theme="+t);if(s!==f.getAttribute("src"))f.setAttribute("src",s)};th();new MutationObserver(th).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});addEventListener("message",function(e){if(e.origin==="https://jsm-staircase.com"&&e.data&&e.data.type==="jsm-embed-height"&&e.source===f.contentWindow)f.style.height=e.data.h+"px"})})();</script>
+    <p><small>Treppenrechner von <a href="https://jsm-staircase.com/stair-rise-and-run-calculator" target="_blank" rel="noopener">JSM Staircase</a></small></p>
+  </figure>
+  <p>Die vollständigen Rechner gehen von dort weiter — gerade, L-förmige, U-förmige, gewendelte und Wendeltreppen, mit Wangen- und Auftrittszahlen für die Werkbank. Betreiben Sie Ihre eigene Treppen- oder Baustellen-Website? Derselbe Rechner kann auf Ihren Seiten sitzen, auf dieselbe Weise, wie er hier sitzt — ihre <a href="https://jsm-staircase.com/embed-stair-calculator">Einbettungsseite</a> hat den Code. Er ist kostenlos, und die Credit-Zeile darunter ist der ganze Preis.</p>
+  <p><a class="try" href="https://jsm-staircase.com/stair-rise-and-run-calculator">Die vollständigen Treppenrechner bei JSM Staircase öffnen</a></p>
+
+  <h2 id="stringer">Von den Zahlen zur Wange</h2>
+  <p>Die Wange — das geneigte Bauteil, das die Auftritte trägt, ein Flachstab, ein U-Profil oder ein gefaltetes Blech in Stahl — wird ausgelegt von der <strong>Neigungslinie</strong>: die Linie durch die Stufenkanten, die vorderen oberen Ecken der Auftritte, laufend im Winkel der Treppe. Ihre Länge ist nicht der Gesamtlauf, und der Unterschied erwischt Menschen unvorbereitet, weil die Neigung immer länger ist als die Draufsicht. Ein Schritt der Neigungslinie ist die Diagonale einer Steigung und eines Auftritts: √(182.7² + 265²) = <strong>321.9 mm</strong>. Vierzehn Auftritte davon: 14 × 321.9 = <strong>4,506 mm</strong> Neigungslinie — gegen einen Gesamtlauf von 3,710. Bestellen oder schneiden Sie Wangenmaterial vom Lauf, und Ihnen fehlt der beste Teil eines Meters, bevor die Endschnitte überhaupt bedacht sind; die Neigungslinie, plus das, was die oberen und unteren Verbindungen nehmen, ist die Länge, von der man arbeitet.</p>
+  <p>Das Anreißen folgt aus derselben Linie. Teilen Sie die Neigungslinie in ihre vierzehn gleichen Teile und setzen Sie jede Auftrittsposition von den Teilungen — jede Auftrittshalterung, Leiste oder Faltung sitzt dann auf einer geteilten Linie, und jede Position ist unabhängig. Die Alternative, das Verketten — einen Auftritt vom letzten messen, vierzehnmal die Stange hinunter — stapelt jeden kleinen Anreißfehler in den nächsten, sodass der letzte Auftritt alle vierzehn Fehler trägt. Auf einer Holztreppe ist das ein Quietschen; auf einer geschweißten Stahltreppe ist es ein Auftritt, der nicht flach sitzt, entdeckt bei der Installation.</p>
+  <p>Zuletzt die <strong>Auftrittstärke</strong> — die stille. Steigungen werden zu fertigen Auftrittsoberflächen gemessen, also hat alles, was auf der Wange sitzt — eine gefaltete Auftrittswanne, eine Gitterrosttafel, ein Holzauftritt auf Stahlleisten — eine Dicke, die in die Rechnung gehört. Sie zählt am meisten oben: Die letzte Steigung wird von der fertigen Oberfläche des obersten Auftritts zum fertigen Podest gemessen, und wenn der Auftrittsaufbau nie berücksichtigt wurde, kommt diese Steigung allein um die Dicke des Auftritts falsch heraus — die ungerade Steigung, eingebaut durch das Maßband. Die Auftrittswannen selbst sind übrigens Werkbankarbeit: gefaltetes Blech, gerechnet mit denselben Biegesummen wie jedes andere Teil — der <a href="/de/blog/biegezugabe-und-biegeverkuerzung/">Artikel zur Biegezugabe</a> rechnet diese Seite vollständig.</p>
+
+  <h2 id="watch">Worauf Sie achten sollten</h2>
+  <ul>
+    <li><strong>Bis zum unfertigen Boden messen.</strong> Der häufigste Treppenfehler überhaupt, an einem der beiden Enden. Gesamthöhe genommen zum Beton oder Unterboden, Beläge später hinzugefügt — und die ganze Belagdicke landet in einer Steigung, der ersten oder letzten, an einer sonst perfekten Treppe. Fertige Fläche zu fertiger Fläche, oder addieren Sie die Beläge zum Maßband, bevor Sie teilen.</li>
+    <li><strong>Die ungerade Steigung.</strong> Die Gesamthöhe faul teilen — eine Steigung runden, den Rest in der letzten Stufe „verlieren“ — bricht das erste Gesetz. In Stahl richtet sie doppelten Schaden an: Jede Auftrittsbefestigung, geschweißt von dieser Steigung, erbt den Fehler, und die Stolpergefahr wird zur selben Zeit eingebaut.</li>
+    <li><strong>Die Auftrittstärke vergessen.</strong> Die Steigung wird zur fertigen Auftrittsoberfläche gemessen. Rechnen Sie die Wange und ihre Leisten, als hätte der Auftritt keine Dicke, und die oberste Steigung — die, die jeder bemerkt, wenn er auf das Podest steigt — ist um genau diese Dicke falsch.</li>
+    <li><strong>Schneiden, bevor der Lauf gegen den Raum geprüft ist.</strong> Die durchgerechnete Treppe braucht 3,710 mm Lauf plus ihre Podeste; die sanfteren Anzahlen brauchen bis zu 4,960. Eine Treppe, wunderschön gerechnet und geschnitten, bevor irgendjemand sie gegen die Treppenhausöffnung geprüft hat, ist eine Skulptur. Lauf zuerst, gegen die tatsächliche Öffnung, dann Stahl.</li>
+    <li><strong>Die Auftrittspositionen verketten.</strong> Jeden Auftritt vom vorherigen messen stapelt jeden Anreißfehler in die letzte Stufe. Teilen Sie die ganze Neigungslinie in gleiche Teile und reißen Sie von den Teilungen an — jede Position trägt dann nur ihren eigenen Fehler, das heißt fast keinen.</li>
+    <li><strong>Annehmen, der Boden sei eben.</strong> Eine Gesamthöhe, gemessen auf der hohen Seite eines geneigten Bodens, ist eine andere Zahl als die auf der tiefen Seite, und die Treppe steht auf beiden. Messen Sie dort, wo die Treppe landet, an beiden Wangen, wenn sie auseinanderstehen, und lassen Sie die untere Verbindung aufnehmen, was der Boden tut.</li>
+  </ul>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Warum muss jede Steigung dieselbe Höhe haben?</h3>
+    <p>Weil Menschen Treppen im Rhythmus steigen, nicht durch Schauen: Ihre Beine lernen die Stufenhöhe in zwei Auftritten und vertrauen ihr für den Rest des Laufs. Die eine Steigung, die abweicht, ist die Stelle, an der das Stolpern geschieht, weshalb Vorschriften die Steigungsabweichung so eng begrenzen. In der Fertigung gibt es einen zweiten Grund — gleiche Steigungen bedeuten, dass sich jede Auftrittsposition wiederholt, sodass die Wange gleichmäßig geteilt werden kann, statt Stufe für Stufe gerechnet zu werden.</p>
+    <h3>Warum gibt es einen Auftritt weniger als Steigungen?</h3>
+    <p>Weil der obere Boden der letzte Auftritt ist. Die letzte Steigung steigt vom obersten Auftritt auf das Podest, also braucht ein Lauf von fünfzehn Steigungen nur vierzehn eigene Auftrittsflächen. Das zu vergessen ist ein leichter Weg, einen Auftritt zu viel zu kaufen — oder den Lauf einen Auftritt zu lang auszulegen.</p>
+    <h3>Welchen Winkel sollte eine Treppe haben?</h3>
+    <p>Als Faustregel etwa 30–37° für eine Haupttreppe — das durchgerechnete Beispiel sitzt bei 34.6°, genau im Band. Sanfter gehört zu großen und Außentreppen, steiler zu Nebentreppen, Schiffsleitern und Dachbodenzugängen. Ihre Bauvorschrift setzt die Grenzen, die tatsächlich für Ihr Gebäude gelten; der Rechner prüft den Winkel nicht allein; er prüft die Steigung und den Auftritt, aus denen der Winkel kommt, gegen die Vorschrift, die Sie auswählen.</p>
+    <h3>Prüft der Rechner Bauvorschriften?</h3>
+    <p>Er prüft die Steigung und den Auftritt jeder Kandidatenanzahl gegen die Grenzen der Vorschrift, die Sie wählen — die US-IRC, Kanadas NBC für Häuser oder für andere Gebäude, Québec und die UK-Regeln — und markiert die, die durchfallen, was eine echte Prüfung der Zahlen ist. Es ist keine Genehmigung: Vorschriften enthalten mehr als zwei Maße, und die örtliche Behörde hat bei jeder echten Treppe das letzte Wort.</p>
+  </div>
+
+  <p class="updated">Veröffentlicht am 17. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="https://jsm-staircase.com/stair-rise-and-run-calculator">Die vollständigen Treppenrechner bei JSM Staircase</a> · <a href="/de/blog/biegezugabe-und-biegeverkuerzung/">Biegezugabe, richtig gerechnet</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

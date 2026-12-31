@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de" class="jsm-frame" style="--stageh:475px">
+  <head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Bogen Rohr zu Kegel, jeder Winkel, 100 % kostenlos — erweiterter Rohrbogen | JSM Metalworks</title>
+    <meta name="description" content="Abwicklung für Gehrungsbogen, Rohr zu Kegel, beliebiger Winkel — 100 % kostenloser Online-Rechner für Gehrungsbögen. Vorlage kostenlos zum Ausdrucken." />
+    <link rel="canonical" href="https://jsm-metalworks.com/de/gehrungsbogen/gehrungsbogen-rohr-kegel-winkel/" />
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/elbows/mitred-elbow-pipe-cone-angle/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/coudes-a-onglets/coude-a-onglets-tube-cone-angle/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/gehrungsbogen/gehrungsbogen-rohr-kegel-winkel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/codos-a-inglete/codo-a-inglete-tubo-cono-angulo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/gonyeli-dirsekler/gonyeli-dirsek-boru-koni-aci/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/elbows/mitred-elbow-pipe-cone-angle/" />
+    <!-- WORKING SHELL (Dec 10): the frame + the complete shared layer
+         (shell-layer.js) and NO tool — no tool fields, no compute, no
+         drawing. The form column's shared zone is the shell's own:
+         the Layout selector + the Sheet section (Dec 11), held by
+         JSM_SHEET. The drawer catalogue index rides in the layer; its
+         thumbnails (thumbs.js) load lazily on first drawer open,
+         never at boot. -->
+    <link rel="icon" type="image/png" href="/favicon.png?v=1" />
+    <script>
+      /* Theme choice (Dark / Light) — applied before first paint so a saved
+         choice never flashes the other theme. Default: Dark. Stored values
+         migrate once, idempotently: "black" and "system" both become "dark"
+         ; "light", "dark" and "auto" (follows the device, chosen in Settings) stay. */
+      try {
+        var __ptTheme = window.localStorage.getItem("pt-theme-app-v1");
+        if (__ptTheme === "black" || __ptTheme === "system") {
+          __ptTheme = "dark";
+          try { window.localStorage.setItem("pt-theme-app-v1", "dark"); } catch (e2) {}
+        }
+        if (__ptTheme === "auto") __ptTheme = (window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");   /* Automatic: the device decides */
+        if (__ptTheme !== "light" && __ptTheme !== "dark") __ptTheme = "dark";
+        document.documentElement.setAttribute("data-theme", __ptTheme);
+        var __ptMeta = document.querySelector('meta[name="color-scheme"]');
+        if (__ptMeta) __ptMeta.setAttribute("content", __ptTheme);
+      } catch (e) {}
+    </script>
+    <script>
+      /* SHELL BOOT COVER (2026-12-11): see boot-cover-snippets.py. The
+         timer is only a safety net — a failed boot can never leave the
+         page covered. */
+      try {
+        document.documentElement.classList.add("jsm-shell-boot");
+        setTimeout(function(){ document.documentElement.classList.remove("jsm-shell-boot"); }, 8000);
+      } catch (e) {}
+    </script>
+    <style>
+      #jsmBoot{display:none}
+      html.jsm-shell-boot{background:#0a0d10}
+      html[data-theme="light"].jsm-shell-boot{background:#e9edf0}
+      html.jsm-shell-boot #viewTool{visibility:hidden}
+      html.jsm-shell-boot #jsmBoot{display:block;position:fixed;inset:0;z-index:999999;margin:0;background:#0a0d10}
+      html[data-theme="light"].jsm-shell-boot #jsmBoot{background:#e9edf0}
+    </style>
+    <link rel="preload" as="script" href="/assets/shell-layer.de.js" />
+    <link rel="preload" as="script" href="/app/s/e18edf42dc2e.js" />
+    <link rel="preload" as="script" href="/app/s/3d7a47a5f94c.js" />
+    <link rel="preload" as="script" href="/app/s/a042a9986774.js" />
+    <link rel="preload" as="script" href="/app/s/114c71054187.js" />
+                <style id="pageStyle"></style>
+    <link rel="stylesheet" href="/app/s/919586abad83.css">
+  <script>window.__jsmNames = { own: "Gehrungsbogen — Rohr zu Kegel, beliebiger Winkel", map: { "mitred-elbow-90": "Zweiteiliger Gehrungsbogen — 90°", "mitred-elbow-angle": "Zweiteiliger Gehrungsbogen — beliebiger Winkel", "mitred-elbow-radius": "Zweiteiliger Gehrungsbogen — aus Radius & Winkel", "mitred-elbow-pipe-cone-90": "Gehrungsbogen — Rohr zu Kegel, 90°", "mitred-elbow-pipe-cone-angle": "Gehrungsbogen — Rohr zu Kegel, beliebiger Winkel", "mitred-elbow-cone-cone-90": "Gehrungsbogen — Kegel zu Kegel, 90°", "mitred-elbow-cone-cone-angle": "Gehrungsbogen — Kegel zu Kegel, beliebiger Winkel", "mitred-elbow-cone-pipe-90": "Gehrungsbogen — Kegel zu Rohr, 90°", "mitred-elbow-cone-pipe-angle": "Gehrungsbogen — Kegel zu Rohr, beliebiger Winkel", "mitred-elbow-double": "Doppelter Gehrungsbogen — Rohrversatz, Maße auf der Mittellinie", "mitred-elbow-double-outside": "Doppelter Gehrungsbogen — Rohrversatz, Außenmaße", "mitred-elbow-double-rolled": "Doppelter Gehrungsbogen — gerollter Versatz" } }; window.JSM_PAGE = { slug: "mitred-elbow-pipe-cone-angle", path: "elbows/mitred-elbow-pipe-cone-angle" };</script>
+<link rel="stylesheet" href="/assets/tools-blue.css?v=16">
+</head>
+  <body class="tool-active">
+    <div class="screen-wrap">
+    <nav class="rail" id="rail" aria-label="Werkzeugfamilien">
+      <a class="rail-btn rail-brand" id="railHome" href="/" aria-label="JSM Metalworks — Startseite">
+        <img src="/assets/logo-rail.webp?v=1" alt="JSM Metalworks logo" width="44" height="23" decoding="async">
+        <span class="tip" aria-hidden="true">Pipe Tools — Startseite</span>
+      </a>
+      <button type="button" class="rail-btn" data-rail="search" aria-label="Suchen — ein Formstück finden">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <span class="tip" aria-hidden="true">Suchen</span>
+      </button>
+      <button type="button" class="rail-btn" data-rail="all" aria-label="Alle Werkzeuge, nach Familie">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+        <span class="tip" aria-hidden="true">Alle</span>
+      </button>
+      <span class="rail-sep" aria-hidden="true"></span>
+      <a class="rail-btn" href="/de/gehrungsbogen/" aria-label="Bögen">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3.5 V13 M12 13 v7.5 M12 13 H4.5 M12 13 h7.5"/></svg>
+        <span class="tip" aria-hidden="true">Bögen</span>
+      </a>
+      <span class="rail-spacer"></span>
+      <button type="button" class="rail-btn" data-rail="jobs" aria-label="Aufträge — Projektkorb">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-2 11a2 2 0 0 1-2 1.6H7A2 2 0 0 1 5 19L3 8"/><path d="M3 8h18l-1.5-5h-15L3 8z"/><path d="M9.5 12.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <span class="rail-count tnum" id="railProjectCount">0</span>
+        <span class="tip" aria-hidden="true">Aufträge</span>
+      </button>
+      <button type="button" class="rail-btn" data-rail="settings" aria-label="Einstellungen">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        <span class="tip" aria-hidden="true">Einstellungen</span>
+      </button>
+      <span class="rail-sep" aria-hidden="true"></span>
+      <div class="rail-unit" role="group" aria-label="Einheiten">
+        <button type="button" id="unitMm" aria-pressed="true">mm</button>
+        <button type="button" id="unitIn" aria-pressed="false">inch</button>
+      </div>
+      <button type="button" class="rail-btn rail-theme" id="railThemeBtn" aria-label="Design wechseln" title="Design wechseln">
+        <span aria-hidden="true">◐</span>
+        <span class="tip" aria-hidden="true">Design</span>
+      </button>
+    </nav>
+
+    <div id="jsmBoot" aria-hidden="true"></div>
+    <main class="wrap tee-compact" id="viewTool">
+      <div class="tool-title">
+        <h1 id="toolH1">Gehrungsbogen — Rohr zu Kegel, beliebiger Winkel</h1>
+      </div>
+
+      <div class="tool-grid" id="toolGrid">
+        
+        <section class="col-thumb" aria-label="Miniatur der Abwicklung">
+          <div class="t-cap">Abwicklung — live</div>
+          <div class="draw-wrap"><svg id="thumbSvg" viewBox="0 0 680 480" aria-hidden="true"><g id="thumbGeom"></g></svg><img id="thumbImg" alt="Gehrungsbogen — Rohr zu Kegel, beliebiger Winkel — Blechabwicklung" aria-hidden="true" hidden></div>
+        </section>
+
+        
+        <section class="panel col-inputs" id="secSize" aria-label="Maße">
+          <button type="button" class="sizes-bar" id="sizesBar">Maße — tippen zum Aufklappen</button>
+          <div class="inputs-body"><div class="tool-inputs" data-tp="new" id="inputs-new"><div id="dynFields"></div></div></div>
+        </section>
+
+        
+        <div class="tool-divider" id="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ziehen, um die Eingaben zu vergrößern oder zu verkleinern" aria-valuemin="280" aria-valuemax="460" aria-valuenow="380" title="Ziehen, um die Eingaben zu vergrößern oder zu verkleinern"><span class="grip" aria-hidden="true"></span><span class="tool-divider-tip" aria-hidden="true">Ziehen, um die Eingaben zu vergrößern oder zu verkleinern</span></div>
+        <button type="button" class="dock-btn" id="dockInputsBtn" aria-label="Das Eingabefeld andocken" title="Das Eingabefeld andocken">‹</button>
+
+        
+        <div class="col-right">
+          
+          
+          <button type="button" class="undock-btn" id="undockInputsBtn" aria-label="Das Eingabefeld anzeigen" title="Das Eingabefeld anzeigen">›</button>
+          
+          <div class="draw-pair has-part" id="drawPair">
+          <div class="draw-card">
+          <div class="draw-left" id="drawLeft">
+          
+          <div id="leftPanelHead" data-shell="JSM_SHELL/2"><div class="pattern-tabs left-view-switch" role="tablist" aria-label="Ansicht des linken Felds"><button type="button" role="tab" id="leftViewDrawingBtn" aria-selected="true">Zeichnung</button><button type="button" role="tab" id="leftView3dBtn" aria-selected="false">3D</button></div><button type="button" id="finViewBtn" class="dim-fin-btn fin-view-btn" hidden="" title="Camera view: Perspective — tap for Front" aria-label="Camera view: Perspective — tap for Front view" aria-pressed="false">Persp.</button></div>
+          <section class="panel" id="partPanel" aria-label="Teil, Vorderansicht und Draufsicht">
+            <div class="dim-drawing" id="partDrawing"><div id="partViews"><svg id="partSvg" viewBox="0 0 320 195" role="img" aria-label="Bemaßte Zeichnung des fertigen Teils"></svg></div></div>
+          </section>
+          
+          <section class="panel" id="finPanel" aria-label="Finished part — 3D" hidden="">
+            <div id="dim3dWrap" role="img" aria-label="Finished part — live 3D" hidden=""></div>
+          </section>
+          </div>
+          <section class="panel col-draw" id="secPattern" aria-label="Zeichnung der Abwicklung">
+            <div class="pattern-head">
+              <h2>Abwicklung</h2>
+              <div class="pattern-head-side">
+                
+                <div class="pattern-tabs" role="tablist" aria-label="Ansicht der Abwicklung" data-shell="JSM_SHELL/2"><button type="button" role="tab" id="tabBtnPattern" aria-selected="true" aria-controls="tabPattern">Abwicklung</button><button type="button" role="tab" id="tabBtnPieces" aria-selected="false" aria-controls="tabPieces" class="" aria-disabled="false">Teile</button><button type="button" role="tab" id="tabBtn3d" aria-selected="false" aria-controls="tab3d" hidden="">3D</button></div>
+              </div>
+            </div>
+            
+
+            
+
+            
+          <div id="patBody"><div id="tabPattern" role="tabpanel" aria-labelledby="tabBtnPattern" class="new-tool"><div class="tool-pattern" data-tp="new"><div class="err-box" id="patternGateMsg" role="alert" hidden></div><div class="draw-wrap"><svg id="patternSvg" viewBox="0 0 680 480" role="img" aria-label="Zeichnung der Abwicklung"><g id="patternGeom"></g></svg><div id="patternGrid" class="pgrid" hidden=""></div></div></div><div class="legend-row" id="legendRow"><div class="legend" id="patternLegend" aria-label="Linienlegende"><span class="li"><span class="sw"></span> Schnittlinie</span><span class="li"><span class="sw bend"></span> Biegelinie</span><span class="li"><span class="sw seam"></span> Naht / Überlappung</span></div><span class="chip" id="capCompany" hidden=""></span></div></div><div id="tabPieces" role="tabpanel" aria-labelledby="tabBtnPieces" hidden=""><div class="tool-pieces" data-tp="new"><div class="draw-wrap"><svg id="piecesSvg" viewBox="0 0 680 480" role="img" aria-label="Die Abwicklung, in ihre einzelnen Teile aufgeteilt"><g id="piecesGeom"></g></svg></div><p class="pieces-note" id="piecesNote"></p></div></div><div id="tab3d" role="tabpanel" aria-labelledby="tabBtn3d" hidden=""></div><section class="panel col-results" id="secResults" aria-label="Ergebnisse"><h2>Ergebnisse</h2><div class="tool-results" data-tp="new"><div id="toolMessages"></div><div class="pattern-tabs" id="teeDetailTabs" role="tablist" aria-label="Detailansichten" hidden><button type="button" role="tab" id="teeTabSummary" aria-selected="true" aria-controls="statsGrid">Zusammenfassung</button><button type="button" role="tab" id="teeTabWeight" aria-selected="false" aria-controls="weightPanel">Gewicht</button><button type="button" role="tab" id="teeTabLengths" aria-selected="false" aria-controls="ordContainer">Wahre Längen</button></div><div class="stats" id="statsGrid"></div><div class="stats" id="weightPanel" hidden></div><div id="ordContainer"></div></div></section><section class="panel markout" id="markoutPanel" hidden><h2>Anreißen</h2><p class="hint" style="margin-bottom:2px">Auf dem Blech, mit den eigenen Zahlen dieses Auftrags — kein Taschenrechner an der Werkbank nötig.</p><ol id="markoutList"></ol></section><section class="panel" id="notesPanel" hidden><h2>Hinweise zu dieser Form</h2><div id="notesBody" style="margin-top:12px"></div></section><!-- JSM-SEO-CLOSE -->
+    <section class="seo-close" style="max-width:860px;margin:32px auto;padding:0 16px;color:var(--muted,#8b98a5);line-height:1.55">
+      <h2 style="font-size:18px;color:var(--text,#e6edf3)">Über den Gehrungsbogen von Rohr zu Kegel, beliebiger Winkel</h2>
+      <p>Ein Rohr dreht in einem von Ihnen eingestellten Winkel in einen Kegel — der Reduzierbogen für Verläufe, die Richtung und Größe zusammen ändern, sich aber weigern, einen sauberen rechten Winkel zu drehen. Ein Schenkel ist ein gerades Rohr; der andere ist ein Kegel, der sich zu seinem kleinen Ende verengt; ein flacher Schnitt, der den Winkel zwischen ihnen halbiert, verbindet die beiden. Trichter, die in abgewinkelte Rutschen speisen, Rauchrohre, die beim Drehen kleiner werden, und Kanalabgänge verlangen alle diese Form.</p>
+      <p>Das Rohrteil wird mit Parallellinien entwickelt und das Kegelteil mit Radiallinien von seiner Spitze, und die beiden Abwicklungen werden von derselben Gehrungsebene geschnitten, sodass die Abwicklungen sich wie gezeichnet treffen. Biegelinien, wahre Längen und die Schritte zum Anreißen kommen mit beiden Teilen, bereit zum Drucken in 1:1 oder Exportieren als SVG, DXF oder flaches STEP — und das fertige Formstück lädt als 3D-Modell (STEP) herunter.</p>
+      <h3 style="font-size:15px;color:var(--text,#e6edf3)">Häufige Fragen</h3>
+      <p><b>Wie ändert der Winkel die beiden Abwicklungen?</b> Die Gehrungsebene halbiert jeden eingegebenen Winkel, sodass eine flache Wendung einen langen, trägen Schnitt an beiden Teilen macht und eine steile Wendung einen kurzen, tiefen. Die Schnittkante des Rohrs bleibt eine Kurve wahrer Längen und die des Kegels bleibt ein Schnitt quer über seinen Ringsektor — nur die Neigung der Ebene bewegt sich.</p>
+      <p><b>Welches Ende des Kegels trifft auf das Rohr?</b> Das große Ende des Kegels trifft auf der Gehrung auf das Rohr; der Kegel verengt sich von der Verbindung weg zu dem kleinen Ende, das Sie eingeben. Höhe bis zum Kegel und Reichweite des Kegels legen fest, wo dieses große Ende sitzt, sodass Verjüngung und Wendung miteinander übereinstimmen.</p>
+      <p><b>Kann der Winkel mehr als 90° betragen?</b> Der Winkel ist der zwischen den beiden Mittellinien, und die Seite berechnet ihn für den von Ihnen angegebenen Winkel — eine stumpfe Wendung schneidet beide Teile einfach auf einer offeneren Ebene. Stellen Sie ihn nach der Zeichnung ein; die Abwicklungen, die 3D-Ansicht und die Ergebnisse folgen alle derselben Zahl.</p>
+      <p><b>Was sind die Biegelinien am Kegelteil?</b> Die Mantellinien des Kegels — gerade Linien von der Spitze durch das große Ende, auf der Abwicklung als radiale Biegelinien gezeichnet. Es sind die Linien, auf denen gefaltet oder gerollt wird, und ihr Abstand ist die Teilungszahl, die mit den Teilungen des Rohrteils geteilt wird.</p>
+      <p><b>Gibt es einen Ummantelungs-Modus für diesen Bogen?</b> Ja. Der Ummantelungs-Modus nimmt die eingegebenen Maße als die Außenmaße des blanken Formstücks und lässt jeden Durchmesser vor dem Entwickeln um das Doppelte der Dämmdicke wachsen, sodass die Blechmantel-Teile auf den gedämmten Bogen passen; das 3D-Modell enthält die Endringe der Dämmung an den beiden offenen Enden.</p>
+    </section>
+    <!-- /JSM-SEO-CLOSE -->
+      <div data-jsm-footer=""></div></div><div id="patFoot"><div class="summary-strip at-bottom" id="summaryStrip" data-shell="JSM_SHELL/2"><div class="cell"><div class="k">Abwicklung</div><div class="v tnum" id="ssPattern"></div></div><div class="cell" id="ssFitsCell"><div class="k">Fits</div><div class="v tnum" id="ssFits"></div></div><div class="cell" id="ssPressCell"><div class="k">Biegelinien</div><div class="v tnum" id="ssPress"></div></div><div class="cell"><div class="k" id="ssAreaK">Wahre Fläche (beide Teile)</div><div class="v tnum" id="ssArea"></div></div><div class="cell" id="ssBboxCell"><div class="k">Fläche des Begrenzungsrahmens</div><div class="v tnum" id="ssBbox"></div></div><div class="cell"><div class="k" id="ssWeightK">Gewicht</div><div class="v tnum" id="ssWeight"></div></div><div class="cell" id="ssCutCell"><div class="k" id="ssCutK">Schnittlänge (beide Umrisse)</div><div class="v tnum" id="ssCut"></div></div></div><div class="export-bar" id="exportBar" data-shell="JSM_SHELL/2"><div class="exp-wrap"><button type="button" class="btn btn-line exp-main" id="expMenuBtn" aria-haspopup="menu" aria-expanded="false">Exportieren <span aria-hidden="true">▴</span></button><div class="exp-menu" id="expMenu" role="menu" hidden=""><div class="exp-group"><button type="button" class="exp-item" role="menuitem" id="expSaveBtn" title="Save this job as a JSON file (sizes + pattern numbers), and a copy on this device">Auftrag speichern</button><button type="button" class="exp-item" role="menuitem" id="expOpenBtn" title="Open a job file saved earlier — restores its tool and sizes">Auftrag öffnen</button><input type="file" id="jobFileInput" accept=".json,application/json" hidden=""><button type="button" class="exp-item" role="menuitem" id="copyOrdBtn">Alles kopieren</button></div><div class="exp-group"><button type="button" class="exp-item" role="menuitem" id="expPrintBtn">Drucken</button></div><div class="exp-group"><button type="button" class="exp-item" role="menuitem" id="expSvgBtn">SVG</button><button type="button" class="exp-item" role="menuitem" id="expDxfBtn">DXF</button><button type="button" class="exp-item" role="menuitem" id="expStepBtn" title="Flat pattern as a STEP (.stp) file, in millimetres">STEP</button></div></div></div><span class="qty-wrap" style="margin-left:auto"><label for="qtyInput">Menge</label><input id="qtyInput" type="number" value="1" min="1" max="99" step="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><button type="button" class="btn btn-accent" id="addToProjectBtn">Zum Projekt hinzufügen</button></div></div></section>
+          </div>
+
+          
+          
+
+          
+          
+          </div>
+
+
+        </div>
+
+      </div>
+
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+      
+      
+    
+</main>
+    </div>
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" hidden aria-label="Formstück finden">
+      <div class="drawer-head">
+        <h2>Formstück finden</h2>
+        <button type="button" class="icon-btn" id="drawerClose" aria-label="Formstücksuche schließen">×</button>
+      </div>
+      <div class="searchbox" role="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c8894" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input id="drawerSearch" type="search" autocomplete="off" placeholder="Formstücke suchen…" aria-label="Formstücke suchen" />
+      </div>
+      <p class="drawer-count" id="drawerCount" aria-live="polite"></p>
+      <div class="drawer-list" id="drawerList"></div>
+    </aside>
+    <aside class="settings-panel" id="settingsPanel" hidden aria-label="Einstellungen">
+      <div class="drawer-head">
+        <h2>Einstellungen</h2>
+        <button type="button" class="icon-btn" id="settingsClose" aria-label="Einstellungen schließen">×</button>
+      </div>
+      <p class="set-note">Standardwerte, die für jedes Werkzeug gelten. Die Überlappung aktualisiert das offene Werkzeug, wenn Sie den Wert bestätigen (Eingabetaste drücken oder anderswo tippen), es sei denn, das Werkzeug hat bereits seine eigene Überlappung — ein Werkzeug, dem Sie eine eigene Überlappung gegeben haben, behält sie. Die Ordinatenanzahl aktualisiert das offene Werkzeug sofort.</p>
+      <div class="set-field">
+        <label for="setLap">Standard-Überlappungszugabe (mm)</label>
+        <input type="number" id="setLap" value="10" min="0" step="any" />
+      </div>
+      <div class="set-field">
+        <label for="setOrd">Ordinaten — Teilungen der exzentrischen Reduzierung</label>
+        <select id="setOrd">
+          <option value="12">12 Teilungen</option>
+          <option value="16" selected>16 Teilungen</option>
+          <option value="24">24 Teilungen</option>
+          <option value="32">32 Teilungen</option>
+        </select>
+      </div>
+      <p class="set-note">Diese Anzahl gilt nur für die exzentrische Reduzierung. Die anderen Werkzeuge haben ihr eigenes Feld Teilungen.</p>
+      <div class="set-field">
+        <label for="paperSel">Papierformat für 1:1-Drucke</label>
+        <select id="paperSel">
+          <option value="a4" selected>A4 · 210 × 297</option>
+          <option value="letter">Letter · 216 × 279</option>
+          <option value="a3">A3 · 297 × 420</option>
+        </select>
+      </div>
+      <div class="set-field">
+        <label id="themeLabel">Design</label>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Design wechseln" title="Design wechseln">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+      <p class="set-note">Der Druck bleibt auf weißem Papier.</p>
+      <div class="set-field">
+        <label for="setCompany">Firmenname auf Schablonen</label>
+        <input type="text" id="setCompany" placeholder="e.g. Algan Sheet Metal" autocomplete="off" />
+      </div>
+      <p class="set-note">Der Firmenname wird auf jede Schablone gedruckt; die Überlappungs- und Papierwahl wird auf diesem Gerät gespeichert.</p>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div id="printView" aria-hidden="true">
+      <div class="pv-bar">
+        <p><b>Blätter im Maßstab 1:1 aufgeteilt.</b> Verwenden Sie den Druckbefehl Ihres Browsers oder Geräts für diese Ansicht, bei <b>Originalgröße / 100%</b>, auf Seite einpassen <b>aus</b>. Messen Sie den 100&nbsp;mm-Balken auf dem ersten Blatt — wenn er nicht genau 100&nbsp;mm misst, korrigieren Sie die Druckereinstellung vor dem Schneiden. Kleben Sie die Blätter entlang der gestrichelten Überlappungslinien zusammen.</p>
+        <div class="pv-controls">
+          <div class="actions" style="margin:0;">
+            <button type="button" id="pvPrint" class="primary">Drucken</button>
+            <button type="button" id="pvClose">Schließen</button>
+          </div>
+        </div>
+      </div>
+      <div id="sheets"></div>
+    </div>
+
+    <div class="phonebar" role="toolbar" aria-label="Quick actions">
+      <div class="phonebar-nav">
+        <button type="button" class="pb-nav-btn" id="phoneHomeBtn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="pb-t">Werkzeuge</span></button>
+        <button type="button" class="pb-nav-btn pb-nav-icon" id="phoneSearchBtn" aria-label="Suchen — ein Formstück finden">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        </button>
+        <span class="seg pb-unit" role="group" aria-label="Einheiten">
+          <button type="button" data-uset="mm" aria-pressed="true">mm</button>
+          <button type="button" data-uset="in" aria-pressed="false">inch</button>
+        </span>
+        <button type="button" class="pb-nav-btn" id="phoneProjectBtn"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-2 11a2 2 0 0 1-2 1.6H7A2 2 0 0 1 5 19L3 8"/><path d="M3 8h18l-1.5-5h-15L3 8z"/><path d="M9.5 12.5a2.5 2.5 0 0 0 5 0"/></svg><span class="pb-t">Projekt</span> <span class="pb-count tnum" id="phoneProjectCount">0</span></button>
+        <button type="button" class="pb-nav-btn pb-nav-icon" id="phoneSettingsBtn" aria-label="Einstellungen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="seam-pop" id="saveJobPop" hidden role="dialog" aria-modal="true" aria-labelledby="saveJobPopTitle">
+      <div class="seam-pop-card">
+        <div class="seam-pop-head">
+          <h3 id="saveJobPopTitle">Auftrag speichern</h3>
+          <button type="button" class="seam-pop-x" id="saveJobPopX" aria-label="Cancel saving">&times;</button>
+        </div>
+        <p class="seam-pop-note" style="text-align:left">Benennen Sie die Auftragsdatei. In Chrome und Edge wählen Sie als Nächstes den Ordner im Speicherdialog des Systems. Öffnen Sie die Datei jederzeit wieder mit <b>Auftrag öffnen</b>.</p>
+        <label class="save-job-label" for="saveJobName">DATEINAME</label>
+        <input class="save-job-name" id="saveJobName" type="text" autocomplete="off" spellcheck="false" />
+        <div class="seam-pop-actions save-job-actions">
+          <button type="button" class="btn btn-line" id="saveJobCancel">Abbrechen</button>
+          <button type="button" class="btn btn-primary" id="saveJobConfirm">Speichern</button>
+        </div>
+      </div>
+    </div>
+    <input id="cl-gauge" type="hidden" value="0.8" />
+    <script src="/app/s/2387e6dc73cb.js"></script>
+    <script src="/assets/shell-layer.de.js"></script><script src="/assets/shell-app.js"></script>
+<script src="/assets/app-share.js"></script>
+    <script src="/app/s/e18edf42dc2e.js"></script>
+    <script src="/app/s/3d7a47a5f94c.js"></script>
+    <script src="/app/s/a042a9986774.js"></script>
+    <script src="/app/s/114c71054187.js"></script>
+    <script>
+      /* SHELL BOOT REVEAL (2026-12-11): the shell layer's own
+         DOMContentLoaded boot runs before this handler (listener
+         registration order). The reveal first runs the deferred sizing
+         and linework-normalisation passes itself, then WAITS FOR
+         QUIESCENCE — the layer's own refit timers (+120/+450 ms, and
+         the 220/350 ms mutation-observer debounce) still fire after
+         DOMContentLoaded, and the fit they drive is a convergent
+         feedback loop over the RENDERED sizes (lwScaleOf reads
+         getBoundingClientRect; lwNormalise rewrites text sizes from
+         the scale; the fit re-measures). Timer-spaced passes let the
+         layout settle between steps; a synchronous pump to a DOM
+         fixed point was tried the same evening and REJECTED on
+         evidence: on tapered-rain-head a timer-fired refit ~300 ms
+         after the pump's fixed point still moved the fitted viewBox
+         (285.7px -> 285.5px), i.e. a visible post-swap shift — the
+         exact failure this reveal exists to prevent. So the cover
+         lifts only once the Drawing and Pattern serialisations have
+         stopped changing across two 120 ms samples, with a 3 s cap
+         guaranteeing the cover always lifts. The wait this imposes
+         (~0.5-0.75 s after DOMContentLoaded on a throttled profile)
+         is the measured price of the no-motion-after-the-swap
+         standard; the load-speed wins live elsewhere (minified
+         layer, preloads, homepage cache warm-up). */
+      (function(){
+        function snap(){
+          var a = document.getElementById("partSvg"), b = document.getElementById("patternSvg");
+          return (a ? a.outerHTML : "") + "\n" + (b ? b.outerHTML : "");
+        }
+        function lift(){
+          void document.documentElement.offsetWidth;
+          document.documentElement.classList.remove("jsm-shell-boot");
+        }
+        function settle(){
+          try { if (typeof sizeViews === "function") sizeViews(); } catch (e) {}
+          try { if (typeof lwRefit === "function") lwRefit(); } catch (e) {}
+          var last = snap(), quiet = 0, waited = 0;
+          var iv = setInterval(function(){
+            waited += 120;
+            var cur = snap();
+            if (cur === last) quiet++; else { quiet = 0; last = cur; }
+            if (quiet >= 2 || waited >= 3000) { clearInterval(iv); lift(); }
+          }, 120);
+        }
+        function arm(){ requestAnimationFrame(function(){ requestAnimationFrame(settle); }); }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arm);
+        else arm();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Wie die Freiform-Schachtelung getestet wurde: 1276 Platzierungen, null Überlappungen | JSM Metal Works</title>
+<meta name="description" content="Was geprüft wurde, bevor die kostenlose Freiform-Schachtelung öffentlich wurde: 1276 geprüfte Platzierungen ohne Überlappung, ohne unterschrittenen Abstand und ohne Teil außerhalb der Tafel, die Testfälle und was jeder prüfte, und die zwei Pläne, die durch die Tests besser wurden.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/wie-die-freiform-schachtelung-getestet-wurde/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/wie-die-freiform-schachtelung-getestet-wurde/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/como-se-probo-el-anidado-de-formas-reales/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Wie die Freiform-Schachtelung getestet wurde: 1276 Platzierungen, null Überlappungen">
+<meta property="og:description" content="Was geprüft wurde, bevor die kostenlose Freiform-Schachtelung öffentlich wurde: 1276 geprüfte Platzierungen ohne Überlappung, ohne unterschrittenen Abstand und ohne Teil außerhalb der Tafel, die Testfälle und was jeder prüfte, und die zwei Pläne, die durch die Tests besser wurden.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/wie-die-freiform-schachtelung-getestet-wurde/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Wie die Freiform-Schachtelung getestet wurde: 1276 Platzierungen, null Überlappungen",
+  "description": "Was geprüft wurde, bevor die kostenlose Freiform-Schachtelung öffentlich wurde: 1276 geprüfte Platzierungen ohne Überlappung, ohne unterschrittenen Abstand und ohne Teil außerhalb der Tafel, die Testfälle und was jeder prüfte, und die zwei Pläne, die durch die Tests besser wurden.",
+  "image": "https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/wie-die-freiform-schachtelung-getestet-wurde/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Aus den Tests · 23. Dezember 2026 · 4 Min. Lesezeit</p>
+  <h1>Wie die Freiform-Schachtelung getestet wurde: 1276 Platzierungen, null Überlappungen</h1>
+  <p class="lede">Ein Schachtelplan nützt nur, wenn man danach schneiden kann, ohne jedes Teil von Hand nachzuprüfen. Bevor die kostenlose <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a> öffentlich wurde, lief sie darum durch Belastungstests, getrennt vom Code, der die Pläne macht, und jede Platzierung wurde geprüft. Hier steht, was geprüft wurde, was herauskam und was die Tests verändert haben.</p>
+
+  <figure>
+    <img src="/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png?v=2" alt="Tafel 1 des gemischten Testauftrags: zwei lange Treppenwangen schräg, Ringe, Zahnräder, Segmente, T-Stücke, Kreuze, Trapeze und viele kleine Ronden auf einer Tafel 3000 × 1500 mm — Schachtelung von Blechteilen" width="640" height="423" fetchpriority="high">
+    <figcaption>Tafel 1 des gemischten Testauftrags: 16 seiner 19 Teilearten zusammen auf einer Tafel 3000 × 1500 mm, zu 71 % genutzt. Ein Zahnrad (5) liegt in einem großen Ring (2), mit einer kleinen Ronde (19) in seiner Bohrung.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#checks">Was an jedem Teil geprüft wurde</a></li>
+    <li><a href="#results">Die Ergebnisse</a></li>
+    <li><a href="#cases">Die Testfälle</a></li>
+    <li><a href="#short">Was die Tests verändert haben</a></li>
+    <li><a href="#exact">Was „genau“ hier bedeutet</a></li>
+    <li><a href="#tools">Die drei Schachtelwerkzeuge</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="checks">Was an jedem Teil geprüft wurde</h2>
+  <p>Jeder Testauftrag lief durch das Werkzeug, und der Plan, der zurückkam, wurde Platzierung für Platzierung geprüft. Für jedes Teil auf jeder Tafel wurden drei Dinge geprüft:</p>
+  <ul>
+    <li><strong>Keine Überlappung.</strong> Kein Teil darf ein anderes bedecken, an keiner Stelle seiner Kontur.</li>
+    <li><strong>Kein unterschrittener Abstand.</strong> Keine zwei Teile dürfen sich näher kommen als der eingegebene Abstand, gemessen an den echten Konturen.</li>
+    <li><strong>Auf der Tafel.</strong> Jedes Teil muss ganz auf der Tafel liegen, innerhalb des Randabstands.</li>
+  </ul>
+  <p>Die Testaufträge waren absichtlich schwer: Teile, die nur ineinandergreifend passen, Teile, die nur in Löchern passen, riesige und winzige Teile in einem Auftrag, Konturen mit Hunderten von Punkten und Mengen verschiedenster Formen.</p>
+
+  <h2 id="results">Die Ergebnisse</h2>
+  <div class="sum">Über alle Belastungsreihen hinweg: <strong>1276 Platzierungen geprüft</strong>.<br>
+  <strong>0 Überlappungen. 0 unterschrittene Abstände. 0 Teile außerhalb der Tafel.</strong><br>
+  Teile, die sich treffen konnten, wurden genau auf den eingestellten Abstand zusammengeschoben, Löcher dienten als echter Schachtelplatz, und freie DXF-Konturen kamen Punkt für Punkt durch.</div>
+
+  <h2 id="cases">Die Testfälle</h2>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>Test</th><th>Was er prüfte</th><th>Was herauskam</th></tr></thead>
+    <tbody>
+      <tr><td>U-Teile</td><td>Teile, die nur ineinandergreifend passen</td><td>4 auf 1 Tafel statt auf 2 (<a href="/de/blog/freiform-schachtelung-kontur-statt-rechteck/#u">Plan ansehen</a>)</td></tr>
+      <tr><td>Mondsicheln und Ronden</td><td>Rundungen in Rundungen, im Abstand</td><td>Ronden in den Wölbungen, genau im Abstand; ein Reststück 474.2 mm behalten (<a href="/de/blog/freiform-schachtelung-kontur-statt-rechteck/#crescent">ansehen</a>)</td></tr>
+      <tr><td>Ring im Ring</td><td>Löcher als Schachtelplatz</td><td>Der Ring 650 mm im Loch des Rings 900 mm, im Abstand (<a href="/de/blog/teile-in-loechern-schachteln/#ring">ansehen</a>)</td></tr>
+      <tr><td>Größenmischung</td><td>Ein riesiges Teil und 220 kleine</td><td>Alles auf 1 Tafel, zu 91.3 % belegt (<a href="/de/blog/grosse-platte-kleinteile-und-dxf/#scale">ansehen</a>)</td></tr>
+      <tr><td>DXF-Zahnrad</td><td>Eine freie Kontur mit 240 Punkten</td><td>Sechsfach geschachtelt, jeder Punkt erhalten (<a href="/de/blog/grosse-platte-kleinteile-und-dxf/#dxf">ansehen</a>)</td></tr>
+      <tr><td>Treppenwangen</td><td>Lange, gerade Teile und die Drehmodi</td><td>1 Tafel, der genaue Stapel; seit dem Update vom 23. Dezember auch mit Jeder Winkel (<a href="/de/blog/freiform-schachtelung-kontur-statt-rechteck/#turning">ansehen</a>)</td></tr>
+      <tr><td>Gemischte Menge</td><td>19 Teilearten auf einmal, dann verdoppelt</td><td>71 % und 73 % auf den ersten Tafeln genutzt, Teile drei Ebenen tief in Löchern (<a href="/de/blog/teile-in-loechern-schachteln/#deep">ansehen</a>)</td></tr>
+      <tr><td>Vorführauftrag</td><td>Segmente, Flansche, Ronden und Platten auf Tafeln 10 × 4 Fuß</td><td>Ronden fahren kostenlos in Segmentwölbungen und Flanschlöchern mit (<a href="/de/blog/teile-in-loechern-schachteln/#job">ansehen</a>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="short">Was die Tests verändert haben</h2>
+  <p>Sicher ist nicht dasselbe wie am besten, und die Tests haben beides angesehen. Jeder Plan war sicher zu schneiden, aber zwei Arten von Aufträgen brauchten mehr Tafeln als nötig:</p>
+  <ul>
+    <li><strong>Lange Streifen bei Jeder Winkel.</strong> Sechs Treppenwangen 2600 × 120 mm passten mit Vierteldrehungen auf 1 Tafel, mit Jeder Winkel aber auf 2, weil die Streifen schräg gelegt wurden (<a href="/de/blog/freiform-schachtelung-kontur-statt-rechteck/#turning">beide Pläne sind hier zu sehen</a>).</li>
+    <li><strong>Trapeze, die paarweise gehören.</strong> Trapeze, die gegenläufig paarweise ineinanderpassen, wurden nicht immer gepaart.</li>
+  </ul>
+  <p>Beides führte zu einem Update des Rechenkerns, online seit dem 23. Dezember 2026. Die sechs Treppenwangen passen jetzt auch mit Jeder Winkel auf 1 Tafel, geprüft im Online-Werkzeug.</p>
+
+  <h2 id="exact">Was „genau“ hier bedeutet</h2>
+  <p>Genau heißt hier: Der eingegebene Abstand ist der Abstand, den Sie bekommen. Nie weniger, gemessen an den echten Konturen, und Teile, die sich treffen können, treffen sich in diesem Abstand. Bei Abstand 0 füllen Teile, die eine Tafel lückenlos belegen, sie ohne Verschnitt.</p>
+  <p>Es heißt nicht, dass der Plan als bestmöglicher bewiesen ist. Für das Schachteln gibt es keine schnelle perfekte Antwort. Die Seite probiert einige Sekunden lang viele Teilereihenfolgen und zeigt den Plan, der am wenigsten Blech kauft. Und wie bei jedem Werkzeug gilt: Maße mit der Zeichnung vergleichen und die DXF vor dem Schneiden in der CAM-Software prüfen.</p>
+
+  <h2 id="tools">Die drei Schachtelwerkzeuge</h2>
+  <p>Alle drei sind kostenlos, brauchen kein Konto und laufen im Browser:</p>
+  <ul>
+    <li><strong><a href="/de/zuschnittoptimierung-stangen-rohre/">Längenoptimierung für Stangen und Rohre</a></strong> für Stangen, Rohre und Flachstahl auf Länge (<a href="/de/zuschnittoptimierung-stangen-rohre/anleitung/">Anleitung</a>).</li>
+    <li><strong><a href="/de/zuschnittoptimierung-blech/">Schachtelung von Blechen und Platten</a></strong> für Rechtecke auf Tafeln (<a href="/de/zuschnittoptimierung-blech/anleitung/">Anleitung</a>).</li>
+    <li><strong><a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a></strong> für echte Konturen, Löcher und DXF-Teile (<a href="/de/freiform-schachtelung/anleitung/">Anleitung</a>).</li>
+  </ul>
+  <p><a class="try" href="/de/freiform-schachtelung/">Freiform-Schachtelung öffnen</a></p>
+
+  <section class="faq">
+  <h2 id="faq">Fragen</h2>
+  <h3>Wurden die Bilder für diesen Artikel gemacht?</h3>
+  <p>Nein. Jeder Plan in diesem Blog ist ein echtes Ergebnis des Online-Werkzeugs während der Tests, mit den im Text genannten Maßen.</p>
+  <h3>Kann ich dieselben Tests machen?</h3>
+  <p>Ja. Geben Sie die Maße aus einem dieser Artikel in die <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a> ein, oder nutzen Sie Link zu diesem Auftrag kopieren bei einem eigenen Plan, um ihn zu behalten und zu teilen.</p>
+  <h3>Was, wenn mir ein Plan falsch vorkommt?</h3>
+  <p>Nutzen Sie Link zu diesem Auftrag kopieren und schicken Sie ihn über die <a href="/de/kontakt/">Kontaktseite</a>. Der Link enthält den ganzen Auftrag, so lässt er sich genau so öffnen und prüfen, wie Sie ihn gesehen haben.</p>
+  </section>
+
+  <p class="updated">Veröffentlicht am 23. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/freiform-schachtelung/">Die Freiform-Schachtelung</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

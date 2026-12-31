@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Rohrabzweig-Rechnung — wahrer Versatz, Laufstrecke, Lauf und Schnittlänge, vollständig durchgerechnet | JSM Metal Works</title>
+<meta name="description" content="Wie ein Rohrabzweig berechnet wird: der wahre Versatz aus Versatz und Rollung, Laufstrecke und Lauf für 45°-, 60°-, 30°- und 22.5°-Bögen, ein rollender Versatz von Ende zu Ende durchgerechnet und wie die Mitte-zu-Mitte-Laufstrecke zur Schnittlänge wird.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/rohrversatz-berechnen/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/calculs-de-deport-de-tube/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/rohrversatz-berechnen/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/calculo-del-desvio-de-tubo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/boru-ofset-hesabi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Rohrabzweige, richtig gerechnet — wahrer Versatz, Laufstrecke, Lauf und die Schnittlänge">
+<meta property="og:description" content="Die drei Längen, um die sich jeder Versatz dreht, die Multiplikatoren für die Standardbögen und ein rollender Versatz vollständig durchgerechnet — 450 seitwärts, 200 nach oben, an 45°-Bögen.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/rohrversatz-berechnen/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Rohrabzweige, richtig gerechnet — wahrer Versatz, Laufstrecke, Lauf und die Schnittlänge",
+  "description": "Wie ein Rohrabzweig berechnet wird: der wahre Versatz aus Versatz und Rollung, Laufstrecke und Lauf für die Standard-Bogenwinkel, ein rollender Versatz von Ende zu Ende durchgerechnet und wie die Mitte-zu-Mitte-Laufstrecke zur Schnittlänge wird.",
+  "image": "https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/rohrversatz-berechnen/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Von der Werkbank · 17. Dezember 2026 · 6 Min. Lesezeit</p>
+  <h1>Rohrabzweige, richtig gerechnet — wahrer Versatz, Laufstrecke, Lauf und die Schnittlänge</h1>
+  <p class="lede">Früher oder später trifft jeder Verlauf auf etwas, um das er herumtreten muss — einen Balken, eine Wand, ein anderes Rohr — und muss auf der anderen Seite parallel zurückkommen. Dieser Schritt ist ein Versatz, und er steht oder fällt mit drei Längen. Dieser Artikel rechnet sie von den Definitionen herauf, rechnet einen rollenden Versatz von Ende zu Ende durch und endet dort, wo die Werkbankarbeit endet: bei der Schnittlänge.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/pipe-offset-travel-and-run/offset-diagram.png?v=2" alt="Ein flacher Rohrabzweig: zwei parallele Läufe, verbunden durch ein diagonales Laufstück bei 45 Grad, mit Lauf und Versatz als gestrichelte Linien markiert — Blechabwicklung" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Die ganze Geometrie in einem Bild. Zwei parallele Läufe, das diagonale Laufstück zwischen den beiden Bogenzentren (die Punkte), der Lauf entlang der ursprünglichen Richtung und der Versatz zwischen den Mittellinien. Alles unten sind diese vier Linien und ein Winkel.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#what">Was ein Versatz ist</a></li>
+    <li><a href="#lengths">Die drei Längen, um die sich der Auftrag dreht</a></li>
+    <li><a href="#multipliers">Die Standardbögen und ihre Multiplikatoren</a></li>
+    <li><a href="#worked">Ein rollender Versatz, vollständig durchgerechnet</a></li>
+    <li><a href="#cut">Von der Laufstrecke zur Schnittlänge</a></li>
+    <li><a href="#clad">Versätze unter Dämmung und Ummantelung</a></li>
+    <li><a href="#watch">Worauf Sie achten sollten</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="what">Was ein Versatz ist</h2>
+  <p>Ein Versatz bewegt einen Rohrverlauf seitwärts — oder seitwärts und nach oben zugleich — während er die beiden Läufe parallel hält. Zwei Bögen und ein gerades Stück leisten die Arbeit: Der erste Bogen dreht den Verlauf auf eine Diagonale, das diagonale Stück überquert die Lücke, und der zweite Bogen dreht ihn auf seine ursprüngliche Richtung zurück, verschoben um genau den Betrag, den Sie brauchten.</p>
+  <p>Sie beschreiben den Auftrag mit drei Eingaben. Der <strong>Versatz</strong> ist die seitliche Verschiebung zwischen den beiden Läufen. Die <strong>Rollung</strong> ist die Verschiebung nach oben oder unten — null für einen flachen Versatz, bei dem der ganze Schritt in einer Ebene geschieht. Und der <strong>Bogenwinkel</strong> ist der Winkel der beiden Formstücke, der festlegt, wie steil die Diagonale überquert. Ein flacher Versatz ist der einfache Fall; sobald die Verschiebung sowohl einen seitlichen als auch einen Auf-/Ab-Teil hat, ist der Versatz ein <strong>rollender Versatz</strong>, und ein zusätzlicher Rechenschritt erscheint — das Thema des durchgerechneten Beispiels unten.</p>
+  <p>Eine Konvention beherrscht alles Folgende, und es lohnt sich, sie vor allen Zahlen auszusprechen: <strong>jede Länge in einem Versatz wird auf den Mittellinien gemessen</strong> — Zentrum des ersten Bogens zu Zentrum des zweiten, Mittellinie des einen Laufs zu Mittellinie des anderen. Nicht Wand zu Wand, nicht Fläche zu Fläche. Mitte zu Mitte ist die feste Geometrie der Auslegung; die Formstücke in Ihrer Hand werden einmal behandelt, am Ende, wenn die Laufstrecke zu einer Schnittlänge wird.</p>
+
+  <h2 id="lengths">Die drei Längen, um die sich der Auftrag dreht</h2>
+  <p><strong>Wahrer Versatz.</strong> Der geradlinige Abstand zwischen den beiden Laufmittellinien. Bei einem flachen Versatz ist er einfach der Versatz, den Sie verlangt haben. Bei einem rollenden Versatz sind die seitliche Verschiebung und die Rollung die beiden Seiten eines rechtwinkligen Dreiecks, und der wahre Versatz ist seine Hypotenuse: die Quadratwurzel aus (Versatz² + Rollung²). Das ist die Länge, die die Diagonale tatsächlich überqueren muss, also ist sie — nie die seitliche Zahl allein — das, worauf der Rest der Rechnungen gebaut ist.</p>
+  <p><strong>Laufstrecke.</strong> Die Länge des diagonalen Stücks, gemessen von Mitte zu Mitte zwischen den beiden Bögen. Der wahre Versatz und die Laufstrecke bilden ein rechtwinkliges Dreieck mit dem Bogenwinkel an seiner Ecke, und die Laufstrecke ist der wahre Versatz geteilt durch den Sinus dieses Winkels. Sie ist immer die längste der drei Längen.</p>
+  <p><strong>Lauf — auch Vorlauf genannt.</strong> Wie weit das Rohr entlang seiner ursprünglichen Richtung vorankommt, während es die Diagonale macht: der wahre Versatz geteilt durch den Tangens des Bogenwinkels. Der Lauf ist die Länge, die entscheidet, ob der Versatz in den Raum passt, den Sie haben — er ist die Menge an geradlinigem Raum, die der Schritt verbraucht, bevor der Verlauf wieder auf seiner neuen Linie ist.</p>
+  <p>Ein rollender Versatz gibt eine weitere Zahl zurück: die <strong>Versatzrichtung</strong>, der Winkel der Diagonale des wahren Versatzes zur Flachen — der Winkel, dessen Tangens die Rollung geteilt durch den Versatz ist. Sie sagt Ihnen, wie weit das Formstück aus der flachen Ebene gerollt werden muss, damit die Diagonale dorthin zeigt, wo die Verschiebung tatsächlich hingeht. Bei einem flachen Versatz beträgt sie 0°, und sie ist die Zahl, die einen rollenden Versatz von Ratespiel zu einer Einstellung macht.</p>
+  <p>Das sind die ganzen Definitionen. Alles andere — die Tabelle, das Beispiel, die Schnittlänge — ist Rechnen damit. Sie sind auch genau die Zahlen, die die Rohrabzweig-Rechnung zurückgibt, in denselben Worten: wahrer Versatz, Laufstrecke (Mitte–Mitte), Lauf / Vorlauf und Versatzrichtung.</p>
+
+  <h2 id="multipliers">Die Standardbögen und ihre Multiplikatoren</h2>
+  <p>Weil die Laufstrecke und der Lauf beide in direktem Verhältnis zum wahren Versatz skalieren, hat jeder Standard-Bogenwinkel zwei Multiplikatoren, die zu kennen sich lohnt: Multiplizieren Sie den wahren Versatz mit dem ersten, um die Laufstrecke zu erhalten, mit dem zweiten für den Lauf.</p>
+  <table class="mult">
+    <tr><th>Bogenwinkel</th><th>Laufstrecke = wahrer Versatz ×</th><th>Lauf = wahrer Versatz ×</th></tr>
+    <tr><td>60°</td><td>1.1547</td><td>0.5774</td></tr>
+    <tr><td>45°</td><td>1.4142</td><td>1.0000</td></tr>
+    <tr><td>30°</td><td>2.0000</td><td>1.7321</td></tr>
+    <tr><td>22.5°</td><td>2.6131</td><td>2.4142</td></tr>
+  </table>
+  <p>Jeder andere Winkel funktioniert auf dieselbe Weise — teilen Sie durch seinen Sinus für die Laufstrecke, durch seinen Tangens für den Lauf.</p>
+  <p>Lesen Sie die Tabelle als Kompromiss, denn das ist sie. Ein steiler Winkel überquert die Verschiebung schnell und frisst wenig Raum entlang des Laufs — bei 60° beträgt der Lauf kaum über die Hälfte des wahren Versatzes — aber die Diagonale ändert die Richtung scharf. Ein flacher Winkel ist sanft und frisst Raum in einem erstaunlichen Tempo: Bei 22.5° beträgt die Laufstrecke mehr als das Zweieinhalbfache des wahren Versatzes, und der Lauf fast noch einmal so viel. Der 45° sitzt, wo er sitzt, aus einem Grund: Der Lauf gleicht dem wahren Versatz genau, und die Laufstrecke ist der wahre Versatz mal √2 — der leichteste Versatz im ganzen Buch, um ihn im Kopf zu prüfen.</p>
+
+  <h2 id="worked">Ein rollender Versatz, vollständig durchgerechnet</h2>
+  <p>Der Auftrag: Ein Verlauf muss <strong>450 mm seitwärts</strong> und <strong>200 mm up</strong> treten, um freizumachen, was ihm im Weg steht, und die Formstücke auf dem Regal sind <strong>45°-Bögen</strong>. Beide Verschiebungen zugleich, also ist dies ein rollender Versatz. Hier ist das Ganze, in der Reihenfolge, in der die Rechnung es arbeitet:</p>
+  <div class="sum">
+    Wahrer Versatz = √(450² + 200²) = √(202,500 + 40,000) = √242,500 = <strong>492.4 mm</strong>.<br>
+    Laufstrecke = wahrer Versatz ÷ sin 45° = 492.4 ÷ 0.7071 = <strong>696.4 mm</strong> (492.4 × 1.4142, der Multiplikator der Tabelle).<br>
+    Lauf = wahrer Versatz ÷ tan 45° = 492.4 ÷ 1 = <strong>492.4 mm</strong>.<br>
+    Versatzrichtung = der Winkel, dessen Tangens 200 ÷ 450 = <strong>24.0° von der Flachen</strong>.
+  </div>
+  <p>Lesen Sie diese gegen den Auftrag zurück. Das diagonale Stück spannt 696.4 mm von Mitte zu Mitte; während es überquert, rückt der Verlauf 492.4 mm entlang seiner ursprünglichen Richtung vor — das ist der Raum, den der Schritt braucht, gemessen, bevor irgendetwas geschnitten wird; und das Bogenpaar ist 24.0° aus der Flachen gerollt, sodass die Diagonale entlang der wahren Verschiebung zeigt statt entlang der seitlichen. Rechnen Sie dieselben Zahlen von Hand durch — Versatz 450, Rollung 200, 45°-Bögen — und Sie landen auf genau diesen vier Werten, auf dieselbe Dezimale.</p>
+  <p>Ändern Sie jetzt eine Sache. Dieselben Verschiebungen, aber 22.5°-Bögen, weil die Diagonale sanft bleiben muss: Der wahre Versatz bewegt sich nicht — er ist eine Eigenschaft der Verschiebung, nicht der Formstücke — aber die Laufstrecke streckt sich auf <strong>1,286.8 mm</strong> und der Lauf auf <strong>1,188.9 mm</strong>. An 60°-Bögen kommt derselbe Auftrag andersherum zurück: Laufstrecke <strong>568.6 mm</strong>, Lauf <strong>284.3 mm</strong>. Ein Auftrag, drei sehr unterschiedliche Mengen an Raum — weshalb der Winkel eine Entscheidung ist, kein Standard.</p>
+  
+
+  <h2 id="cut">Von der Laufstrecke zur Schnittlänge</h2>
+  <p>Die Laufstrecke ist eine Mitte-zu-Mitte-Länge, und keine Säge schneidet ein Zentrum. Das Stück, das zwischen die beiden Bögen geht, ist kürzer als die Laufstrecke um den Raum, den die Bögen selbst einnehmen, und länger um die Spalte, über die Sie schweißen. Die ganze Regel, Wort für Wort, ist eine Zeile: <strong>um die Schnittlänge des Laufstücks zu erhalten, ziehen Sie die Mitte-zu-Ende-Auszüge der beiden Bögen von der Laufstrecke ab und addieren Sie Ihre Schweißspalte.</strong></p>
+  <p>Für das durchgerechnete Beispiel liest sich das: Schnittlänge = 696.4 − Auszug − Auszug + Spalt + Spalt, mit den Auszügen abgelesen an den tatsächlichen Bögen in Ihrer Hand. Warum der Auftrag so gerechnet wird — Mitte zu Mitte zuerst, Formstücke danach — ist, dass Auszüge zwischen Bogenmarken, Größen und Druckklassen verschieden sind, während die Mitte-zu-Mitte-Laufstrecke die feste Geometrie der Auslegung ist. Rechnen Sie die Geometrie einmal, in Zahlen, die sich nicht ändern können; dann ziehen Sie die Formstücke ab, die Sie tatsächlich halten. Dieselbe Auslegung dient jeder Bogenmarke, weil nur der letzte Schritt weiß, welche Marke es ist.</p>
+
+  <h2 id="clad">Versätze unter Dämmung und Ummantelung</h2>
+  <p>Dieselbe Mitte-zu-Mitte-Laufstreckenrechnung ist die, die Sie verwenden, wenn der Verlauf gedämmt und ummantelt ist. Der Versatz wird zuerst auf der Rohrmittellinie ausgelegt, genau wie oben, und die Ummantelungsbögen werden dann auf den Manteldurchmesser über der Dämmung geschnitten. Die Verschiebung, der Winkel und die drei Längen ändern sich nicht, weil das Rohr einen Mantel bekommen hat — die Mittellinie ist die Mittellinie, und der Versatz wird auf ihr gerechnet, bevor die Ummantelungsmaße von ihr genommen werden.</p>
+
+  <h2 id="watch">Worauf Sie achten sollten</h2>
+  <ul>
+    <li><strong>Die Laufstrecke als Schnittlänge schneiden.</strong> Der häufigste Versatzfehler überhaupt. Die Laufstrecke ist Mitte zu Mitte; schneiden Sie sie, wie sie steht, und das Stück kommt lang um beide Auszüge heraus, abzüglich Ihrer Spalte — und der zweite Verlauf landet jenseits seiner Linie.</li>
+    <li><strong>Einen rollenden Versatz als flachen arbeiten.</strong> Rechnen Sie das durchgerechnete Beispiel auf seiner seitlichen Verschiebung allein — 450 statt der wahren 492.4 — und die Laufstrecke kommt mit 636.4 mm heraus: 60 mm zu kurz, wobei der Lauf ebenso tief wie kurz landet. Wenn es eine Rollung gibt, kommt der wahre Versatz zuerst, jedes Mal.</li>
+    <li><strong>Die Verschiebung ab der Rohrwand messen.</strong> Der Versatz geht von Mittellinie zu Mittellinie. Eine Verschiebung, abgemessen von der Außenseite des Rohrs, ist um den eigenen Durchmesser des Rohrs zu kurz, bevor irgendein Formstück erreicht wird, und keine Anpassung an den Bögen wird sie zurückkaufen.</li>
+    <li><strong>Ein flacher Winkel ohne den Raum dafür.</strong> Ein Versatz von 22.5° verbraucht fast das Zweieinhalbfache seines wahren Versatzes an Lauf. Prüfen Sie den Lauf gegen den Raum, bevor die Bögen gewählt werden, nicht nachdem das Stück geschnitten ist.</li>
+    <li><strong>Das Formstück nach Augenmaß rollen.</strong> Die Versatzrichtung ist eine Zahl, kein Urteil — 24.0° von der Flachen im durchgerechneten Beispiel. Stellen Sie die Rollung auf die Zahl, und die Diagonale zeigt entlang der Verschiebung; raten Sie sie, und der Verlauf verlässt die Ebene, in der Sie gemessen haben.</li>
+  </ul>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Was ist der Unterschied zwischen Laufstrecke und Lauf?</h3>
+    <p>Die Laufstrecke ist die Diagonale selbst, gemessen von Mitte zu Mitte zwischen den beiden Bögen; der Lauf (oder Vorlauf) ist, wie weit das Rohr entlang seiner ursprünglichen Richtung vorankommt, während es diese Diagonale macht. Die Laufstrecke ist immer die längere der beiden — bei 45° ist die Laufstrecke der wahre Versatz mal √2, während der Lauf dem wahren Versatz gleicht.</p>
+    <h3>Was macht einen Versatz „rollend“?</h3>
+    <p>Ein flacher Versatz verschiebt den Verlauf nur in einer Ebene. Sobald die Verschiebung sowohl eine seitliche als auch eine Auf-/Ab-Komponente hat, rollt der Versatz: Der wahre Versatz ist die Diagonale der beiden Verschiebungen, und die Versatzrichtung sagt Ihnen den Winkel dieser Diagonale zur Flachen, sodass das Formstück passend gerollt werden kann.</p>
+    <h3>Warum Mitte zu Mitte?</h3>
+    <p>Weil Auszüge zwischen Bogenmarken, Größen und Druckklassen verschieden sind. Die Mitte-zu-Mitte-Laufstrecke ist die feste Geometrie der Auslegung; das Abziehen der Auszüge der tatsächlichen Bögen in Ihrer Hand ergibt die Schnittlänge für diese Formstücke, welche Marke sie auch sind.</p>
+    <h3>Für welche Winkel funktioniert es?</h3>
+    <p>Die Standardbögen — 45°, 22.5°, 30° und 60° — und jeden anderen Winkel, den Sie brauchen, von knapp über 0° bis 90°. Dieselben drei Längen kommen für jeden Winkel zurück.</p>
+    
+  </div>
+
+  <p class="updated">Veröffentlicht am 17. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

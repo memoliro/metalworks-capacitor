@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Abwicklung im Maßstab 1:1 drucken oder als DXF, SVG und STEP exportieren | JSM Metal Works</title>
+<meta name="description" content="Alle Wege, auf denen eine Abwicklung die kostenlosen Werkzeuge verlässt: aufgeteilte 1:1-Drucke mit 100-mm-Prüfbalken, das große Blatt A3 mit Zuschnittliste, DXF, SVG und flache STEP-Dateien, gespeicherte Aufträge, Menge und Projektkorb.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/abwicklung-drucken-1-zu-1-dxf-svg-step/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/imprimer-1-1-dxf-svg-step-fichiers-travail/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abwicklung-drucken-1-zu-1-dxf-svg-step/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/imprimir-1-a-1-dxf-svg-step-archivos-de-trabajo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/1-1-baski-dxf-svg-step-is-dosyalari/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Die Abwicklung vom Bildschirm holen: 1:1-Drucke, DXF, SVG, STEP und Auftragsdateien">
+<meta property="og:description" content="Alle Wege, auf denen eine Abwicklung die kostenlosen Werkzeuge verlässt: aufgeteilte 1:1-Drucke mit 100-mm-Prüfbalken, das große Blatt A3 mit Zuschnittliste, DXF, SVG und flache STEP-Dateien, gespeicherte Aufträge, Menge und Projektkorb.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/abwicklung-drucken-1-zu-1-dxf-svg-step/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/assets/export-hero.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Die Abwicklung vom Bildschirm holen: 1:1-Drucke, DXF, SVG, STEP und Auftragsdateien",
+  "description": "Alle Wege, auf denen eine Abwicklung die kostenlosen Werkzeuge verlässt: aufgeteilte 1:1-Drucke mit 100-mm-Prüfbalken, das große Blatt A3 mit Zuschnittliste, DXF, SVG und flache STEP-Dateien, gespeicherte Aufträge, Menge und Projektkorb.",
+  "image": "https://jsm-metalworks.com/blog/print-1-to-1-dxf-svg-step-job-files/assets/export-hero.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/abwicklung-drucken-1-zu-1-dxf-svg-step/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">So funktioniert's · 25. Dezember 2026 · 7 Min. Lesezeit</p>
+  <h1>Die Abwicklung vom Bildschirm holen: 1:1-Drucke, DXF, SVG, STEP und Auftragsdateien</h1>
+  <p class="lede">Eine Abwicklung nützt erst etwas, wenn sie auf Papier oder in der Schneidanlage ist. Jede Werkzeugseite der Website hat dieselbe Leiste unter der Abwicklung: ein Menü <strong>Exportieren</strong>, ein Feld <strong>Menge</strong> und <strong>Zum Projekt hinzufügen</strong>. Dieser Leitfaden geht jedes davon an einem Auftrag durch, dem <a href="/de/gehrungsbogen/gehrungsbogen-90/">zweiteiligen 90°-Gehrungsbogen</a> bei seinen Startmaßen im Blechmodus, mit jedem Wert von der Live-Seite abgelesen.</p>
+
+  <figure>
+    <img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/export-hero.jpg" alt="Werkzeug für den zweiteiligen 90°-Gehrungsbogen auf jsm-metalworks.com mit geöffnetem Menü Exportieren: Auftrag speichern, Auftrag öffnen, Alles kopieren, Drucken, Großes Blatt (A3), SVG, DXF, STEP, 3D-Modell, 3D-Modell Netz, An Blech-Schachtelung senden und Ganzes Projekt an Blech-Schachtelung senden, über Abwicklungen 785.40 × 1,025.00 und 785.40 × 925.00 mm" width="978" height="760" fetchpriority="high">
+    <figcaption>Das Menü Exportieren auf der Seite des Gehrungsbogens. Die Gruppen sind bei jedem Werkzeug gleich: Auftragsdateien, Drucke, flache Dateien, 3D-Dateien, wo die Form sie hat, und die Schachtelung.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#job">Der Beispielauftrag</a></li>
+    <li><a href="#results">Ergebnisse, wahre Längen und Anreißen</a></li>
+    <li><a href="#print">Im Maßstab 1:1 auf aufgeteilten Blättern drucken</a></li>
+    <li><a href="#wide">Das große Blatt für A3</a></li>
+    <li><a href="#files">DXF-, SVG- und STEP-Dateien</a></li>
+    <li><a href="#save">Auftrag speichern, Auftrag öffnen und Alles kopieren</a></li>
+    <li><a href="#project">Menge, Zum Projekt hinzufügen und das Feld Aufträge</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="job">Der Beispielauftrag</h2>
+  <p>Die Seite des Bogens öffnet mit einem <strong>Rohr Ø250, Länge 1 800 mm und Länge 2 900 mm</strong>, Aluminium 0.8 mm, 24 Teilungen, Maße auf der Mittellinie gemessen und Stoßverbindung ohne Zugabe. Das ergibt zwei Teile, jedes <strong>785.4 mm</strong> breit, der Umfang des Rohrs 250 mm: Rohrschenkel 1 misst 785.4 × 925.0 mm und Rohrschenkel 2 785.4 × 1025.0 mm. In der Blechanordnung liegen sie übereinander, die ganze Abwicklung misst also <strong>785.4 × 1950.0 mm</strong>.</p>
+
+  <h2 id="results">Ergebnisse, wahre Längen und Anreißen</h2>
+  <p>Unter der Abwicklung hat das Feld <strong>Ergebnisse</strong> drei Registerkarten:</p>
+  <ul>
+    <li><strong>Zusammenfassung:</strong> Maße der Abwicklung, Zuschnitt und kürzeste und längste Linie jedes Teils (hier 675.0 / 925.0 mm und 775.0 / 1025.0 mm), <strong>46 Biegelinien</strong> (23 + 23), die wahre Schnittfläche von 1.3352 m², eine Schnittlänge von <strong>6380.9 mm</strong> für beide Umrisse, das Gewicht von <strong>2.884 kg</strong> und eine Zeile <strong>Druckeinpassung</strong>. Die Druckeinpassung lautet Passt auf A3 in 1:1, Passt auf A3 in 1:2 oder, wie hier, Auf Blätter in 1:1 aufteilen.</li>
+    <li><strong>Gewicht:</strong> Gewicht, Werkstoff, Blechfläche, Dicke und Maßbasis.</li>
+    <li><strong>Wahre Längen (25):</strong> die Ordinatentabelle, eine Zeile pro Biegelinie plus die Nahtkanten. Tippen Sie auf eine Zeile, und diese Linie leuchtet in der Abwicklung auf.</li>
+  </ul>
+  <p>Darunter gibt <strong>Anreißen</strong> den Auftrag als Arbeitsschritte für die Werkbank, mit seinen eigenen Zahlen. Bei diesem Bogen beginnt es so: 2 Teile schneiden, Teil 1 unten in der Blechanordnung und Teil 2 ohne Abstand darüber; entlang der geraden Unterkante jedes Ende x aus der Tabelle anreißen und die Länge dieser Linie rechtwinklig zur Kante absetzen; die beiden Seitenkanten und eine glatte Kurve durch die Linienenden zeichnen. Es endet mit der Lage der Nähte: beide auf der Innenseite des Bogens.</p>
+  <p>Die Registerkarte <strong>Teile</strong> neben Abwicklung zeigt jedes Teil für sich. Sie ist nur aktiv, wenn der Auftrag mehr als ein Teil hat.</p>
+
+  <h2 id="print">Im Maßstab 1:1 auf aufgeteilten Blättern drucken</h2>
+  <figure>
+    <img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/print-tiles.jpg" alt="Druckansicht 1:1 mit aufgeteilten Blättern auf jsm-metalworks.com: Blatt 1,1 von 3×11 für einen zweiteiligen 90°-Gehrungsbogen, mit gestrichelten Überlappungslinien, Biegelinien und einem 100-mm-Maßstabsbalken mit dem Vermerk, dass er genau messen muss" width="1000" height="786" loading="lazy" decoding="async">
+    <figcaption>Exportieren, dann Drucken: Blatt 1,1 von 3 × 11 auf A4. Die gestrichelten Linien zeigen, wo die nächsten Blätter überlappen, und der Balken unten muss genau 100 mm messen.</figcaption>
+  </figure>
+  <p><strong>Drucken</strong> öffnet die 1:1-Ansicht: die Abwicklung in wahrer Größe, in Blätter aufgeteilt, passend zu dem in den Einstellungen gewählten Papier, A4, Letter oder A3. Die Blechanordnung 785.4 × 1950.0 mm ergibt <strong>33 A4-Blätter, 3 nebeneinander und 11 untereinander</strong>. Jedes Blatt trägt den Auftragsnamen und seine Position, etwa Blatt 2,5 von 3×11, sodass sie in der richtigen Reihenfolge wieder zusammenkommen.</p>
+  <p>Die Anweisung oben in der Ansicht ist die eine Regel, die zählt: Verwenden Sie den Druckbefehl Ihres Browsers oder Geräts mit <strong>Originalgröße / 100%</strong>, mit „auf Seite einpassen“ <strong>aus</strong>. Messen Sie den 100-mm-Balken auf dem ersten Blatt, und wenn er nicht genau 100 mm misst, korrigieren Sie die Druckereinstellung, bevor Sie irgendetwas schneiden. Dann kleben Sie die Blätter entlang der gestrichelten Überlappungslinien zusammen.</p>
+  <p>Der Druck umfasst mehr als die eine Anordnung. Nach der Blechanordnung folgt die <strong>Anreißtabelle</strong> für jedes Teil (Winkel, Ende x, Ende y und Länge jeder Linie, gemessen ab der unteren linken Ecke des Rahmens dieses Teils), dann jedes Teil einzeln aufgeteilt: hier Teil 1 und Teil 2 mit je 3 × 6 Blättern. Der Druck bleibt auf weißem Papier, egal in welchem Design die Seite angezeigt wird.</p>
+
+  <h2 id="wide">Das große Blatt für A3</h2>
+  <figure>
+    <img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/wide-sheet.jpg" alt="Großes Blatt A3 für einen zweiteiligen 90°-Gehrungsbogen auf jsm-metalworks.com: beide Abwicklungsteile im Maßstab 1:8, Vorderansicht und Draufsicht im Maßstab 1:12.5, eine Zuschnittliste mit 785.4 × 925.0 und 785.4 × 1025.0 mm, die Ergebnisse und ein Schriftfeld" width="1000" height="708" loading="lazy" decoding="async">
+    <figcaption>Großes Blatt (A3): Teile im Maßstab 1:8, das fertige Teil im Maßstab 1:12.5, Zuschnittliste, Ergebnisse und Schriftfeld, mit eigenem 100-mm-Prüfbalken für den Druck.</figcaption>
+  </figure>
+  <p><strong>Großes Blatt (A3)</strong> bringt den ganzen Auftrag auf eine Seite, fürs Büro oder die Auftragsmappe. Es ist eine Zeichnung, keine Schablone: Hier sind die Abwicklungsteile im Maßstab 1:8 dargestellt und das fertige Teil im Maßstab 1:12.5. Es enthält eine Auftragszeile mit jeder Eingabe, die Abwicklungsteile mit ihren Maßen, Vorderansicht und Draufsicht mit dem Gesamtmaß (1025.0 × 925.0 × 250.0 mm), eine <strong>Zuschnittliste</strong> (Teil, Menge, Maß, mit Werkstoff und Dicke), die vollständigen Ergebnisse und ein Schriftfeld mit Feldern für Firma, Teilenummer, Revision, Datum, Werkstoff, Maßstab und Freigaben.</p>
+  <p>Zoomen Sie mit + und −, drücken Sie dann <strong>Drucken oder PDF</strong> und wählen Sie A3, Querformat, mit 100%; der Druckdialog des Browsers speichert es auch als PDF. Firmenname, Adresse, Telefon und E-Mail, die Sie in den Einstellungen eingeben, füllen das Feld Firma; lassen Sie sie leer, bleiben dort leere Zeilen zum Beschriften. Der <a href="/de/blog/werkstatthelfer-suche-und-einstellungen/">Artikel über die Einstellungen</a> behandelt diese Felder.</p>
+
+  <h2 id="files">DXF-, SVG- und STEP-Dateien</h2>
+  <p>Die mittlere Gruppe des Menüs schreibt Dateien direkt aus der Abwicklung auf dem Bildschirm:</p>
+  <ul>
+    <li><strong>DXF:</strong> in Millimetern ($INSUNITS 4), bereit für die Schneidanlage. Überlassen Sie die Schnittbreite der Schneidsoftware: Die Abwicklung ist die wahre Form des Teils, und der Leitfaden zur Abwicklung der Website sagt, dass die Schnittbreite auf die Maschinenseite gehört.</li>
+    <li><strong>SVG:</strong> in wahrer Größe, mit einem 100-mm-Maßstabsbalken, für einen Plotter, einen Folienschneider oder ein Zeichenprogramm.</li>
+    <li><strong>STEP:</strong> die Abwicklung als STEP-Datei (.stp), in Millimetern, für CAD und CAM, die STEP lesen.</li>
+  </ul>
+  <p>Bei Formen, die ein fertiges 3D-Modell haben, erscheinen zwei weitere Einträge. <strong>3D-Modell</strong> lädt das fertige Teil als echten CAD-Volumenkörper mit Wanddicke herunter, behandelt in <a href="/de/blog/3d-modell-step-gehrungsbogen/">3D-Modell (STEP) für Gehrungsbögen herunterladen</a>. <strong>3D-Modell, Netz</strong> bietet DXF für SketchUp und AutoCAD, GLB für Blender und Rhino oder OBJ. Haben die Maße einen Fehler, wird nichts exportiert, und die Seite fordert Sie auf, zuerst die Maße zu prüfen.</p>
+
+  <h2 id="save">Auftrag speichern, Auftrag öffnen und Alles kopieren</h2>
+  <p><strong>Auftrag speichern</strong> fragt nach einem Dateinamen. In Chrome und Edge wählen Sie danach den Ordner im Speicherdialog des Systems; anderswo wird die Datei unter diesem Namen heruntergeladen. Brechen Sie einen der Schritte ab, wird nichts gespeichert. Eine Kopie bleibt außerdem auf dem Gerät.</p>
+  <p><strong>Auftrag öffnen</strong> liest eine dieser Dateien wieder ein und öffnet ihr Werkzeug mit den gespeicherten Maßen. Jede andere Datei wird mit einer Meldung abgelehnt.</p>
+  <p><strong>Alles kopieren</strong> kopiert die Ergebnisse als Text, bereit zum Einfügen in eine Notiz, eine Nachricht oder ein Angebot. Blockiert der Browser die Zwischenablage, sagt die Seite das, und die Ergebnisse bleiben zum Ablesen auf dem Bildschirm.</p>
+
+  <h2 id="project">Menge, Zum Projekt hinzufügen und das Feld Aufträge</h2>
+  <figure>
+    <img src="/blog/print-1-to-1-dxf-svg-step-job-files/assets/project-panel.jpg" alt="Projektfeld auf jsm-metalworks.com mit der Zeile 1 × zweiteiliger Gehrungsbogen 90°, Blech, Al 0.8 mm, und den Knöpfen Ganzes Projekt an Blech-Schachtelung senden und Projekt leeren" width="366" height="330" loading="lazy" decoding="async">
+    <figcaption>Das Feld Aufträge nach einem Zum Projekt hinzufügen: Jede Zeile behält ihre Menge, ihren Modus und ihren Werkstoff.</figcaption>
+  </figure>
+  <p>Ein echter Auftrag besteht selten aus einem Formstück. Stellen Sie die <strong>Menge</strong> ein (1 bis 99) und drücken Sie <strong>Zum Projekt hinzufügen</strong>; die Seite bestätigt, was hinzugefügt wurde und wie viele Teile das Projekt jetzt enthält, und die Zahl am Knopf <strong>Aufträge</strong> in der Seitenleiste steigt.</p>
+  <p>Öffnen Sie <strong>Aufträge</strong>, um das Projekt zu sehen. Jedes Teil bleibt so, wie es beim Hinzufügen war, Blech oder Ummantelung, mit Werkstoff und Dicke, und das Projekt bleibt in diesem Browser. Entfernen Sie eine Zeile mit ihrem ×, oder drücken Sie zweimal <strong>Projekt leeren</strong>, um es zu leeren.</p>
+  <p><strong>Ganzes Projekt an Blech-Schachtelung senden</strong> übergibt jedes Teil mit seiner Menge in einem Zug an die <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a>. Im Menü Exportieren sendet <strong>An Blech-Schachtelung senden</strong> nur den Auftrag auf dem Bildschirm, Teil für Teil, mit der Menge neben Zum Projekt hinzufügen. Beide öffnen die Schachtelung in einem neuen Tab oder fügen die Teile einem bereits geöffneten Schachtelungs-Tab hinzu. Die Schachtelung legt die echten Umrisse auf Ihren Blechtafeln an und liefert ihre eigene DXF.</p>
+  <p><a class="try" href="/de/gehrungsbogen/gehrungsbogen-90/">Werkzeug für den Gehrungsbogen öffnen und das Menü Exportieren ausprobieren</a></p>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Mein Ausdruck ist etwas zu klein geworden. Was ist schiefgegangen?</h3>
+    <p>Der Drucker hat skaliert. Drucken Sie erneut mit Originalgröße / 100% und ausgeschaltetem „auf Seite einpassen“, und prüfen Sie den 100-mm-Balken auf dem ersten Blatt mit einem Maßstab, bevor Sie schneiden. Das Werkzeug fordert Sie auf, die Druckereinstellung zu korrigieren, bis dieser Balken genau 100 mm misst.</p>
+    <h3>Welche Datei schicke ich an einen Laser- oder Plasmatisch?</h3>
+    <p>Die DXF, in Millimetern. Lassen Sie die Software der Maschine die Schnittbreite hinzufügen, denn die Abwicklung ist in der wahren Größe des Teils gezeichnet.</p>
+    <h3>Ist das große Blatt in voller Größe?</h3>
+    <p>Nein. Es ist eine Auftragszeichnung, passend für A3 skaliert, und sagt das auch: Hier sind die Teile im Maßstab 1:8. Für die 1:1-Schablonen nehmen Sie Drucken.</p>
+    <h3>Ist mein Projekt morgen noch da?</h3>
+    <p>Ja, im selben Browser auf demselben Gerät. Um einen Auftrag auf einen anderen Rechner zu bringen, nutzen Sie Auftrag speichern und öffnen die Datei dort.</p>
+  </div>
+
+
+  <p class="updated">Veröffentlicht am 25. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/blech-abwicklung-rechner/">Leitfaden zur Abwicklung</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Zuschnittoptimierung für Stangen und Rohre: weniger Stangen, weniger Verschnitt | JSM Metal Works</title>
+<meta name="description" content="Wie die kostenlose Zuschnittoptimierung für Stangen und Rohre aus einer Zuschnittliste eine Einkaufsliste und einen Schnittplan macht: Schnittbreite, Endbeschnitt und behaltene Reststücke, zwei echte Aufträge, gemischte Stangen 6 m und 7.5 m, Profile, Exporte.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/stangen-und-rohre-zuschnittliste-optimieren/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/optimiser-liste-de-coupe-barres-et-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/stangen-und-rohre-zuschnittliste-optimieren/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/optimizador-lista-de-corte-barras-y-tubos/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/cubuk-ve-boru-kesim-listesi-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Zuschnittoptimierung für Stangen und Rohre: wie der Stangen-Schachtler jeden Schnitt plant">
+<meta property="og:description" content="Wie die kostenlose Zuschnittoptimierung für Stangen und Rohre aus einer Zuschnittliste eine Einkaufsliste und einen Schnittplan macht: Schnittbreite, Endbeschnitt und behaltene Reststücke, zwei echte Aufträge, gemischte Stangen 6 m und 7.5 m, Profile, Exporte.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/stangen-und-rohre-zuschnittliste-optimieren/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/ef6ea08d7126.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Zuschnittoptimierung für Stangen und Rohre: wie der Stangen-Schachtler jeden Schnitt plant",
+  "description": "Wie die kostenlose Zuschnittoptimierung für Stangen und Rohre aus einer Zuschnittliste eine Einkaufsliste und einen Schnittplan macht: Schnittbreite, Endbeschnitt und behaltene Reststücke, zwei echte Aufträge, gemischte Stangen 6 m und 7.5 m, Profile, Exporte.",
+  "image": "https://jsm-metalworks.com/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/stangen-und-rohre-zuschnittliste-optimieren/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body>
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">So funktioniert's · 25. Dezember 2026 · 7 Min. Lesezeit</p>
+  <h1>Zuschnittoptimierung für Stangen und Rohre: wie der Stangen-Schachtler jeden Schnitt plant</h1>
+  <p class="lede">Eine Zuschnittliste sagt, was geschnitten wird. Sie sagt nicht, wie viele Stangen zu kaufen sind und welche Längen sich eine Stange teilen. Die <a href="/de/zuschnittoptimierung-stangen-rohre/">Zuschnittoptimierung für Stangen und Rohre</a> rechnet das für Stangen, Rohre und Profile aus, auf Ihrem Gerät, ohne Upload. Beide Aufträge unten liefen im Live-Werkzeug, und jede Zahl ist die, die es ausgegeben hat.</p>
+
+  <figure>
+    <img src="/blog/bar-and-tube-cut-list-nesting/assets/gate-frame-plan.jpg" alt="Zuschnittoptimierung für Stangen und Rohre auf jsm-metalworks.com mit einem Torrahmen-Auftrag in Quadratrohr 40x40x3: Schnittbreite 3 mm, Stangen 6000 mm, Schnittplan mit 4 neuen Stangen, 24 m Material, 1.3 % Verschnitt, mit Pfosten zu 1450 mm, Riegeln zu 980 mm und Streben zu 620 mm auf jeder Stange" width="1000" height="488" fetchpriority="high">
+    <figcaption>Der Torrahmen aus der Anleitung des Werkzeugs: 8 Pfosten, 6 Riegel und 10 Streben in Quadratrohr 40x40x3 aus Stangen zu 6 m. Vier Stangen, 1.3 % Verschnitt, und die Seite sagt, dass weniger Stangen nicht möglich sind.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#why">Warum die Reihenfolge der Schnitte zählt</a></li>
+    <li><a href="#inputs">Was Sie eingeben</a></li>
+    <li><a href="#gate">Ein Torrahmen im Live-Werkzeug</a></li>
+    <li><a href="#mixed">Zwei Profile, zwei Stangenlängen, Endbeschnitt</a></li>
+    <li><a href="#read">Den Plan lesen</a></li>
+    <li><a href="#out">Reststücke, Exporte und Übergaben</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="why">Warum die Reihenfolge der Schnitte zählt</h2>
+  <p>Die meisten Werkstätten schneiden eine Liste so ab, wie sie geschrieben ist: alle Pfosten, dann alle Riegel, dann die Streben. Jede Stange nimmt eine Länge auf, bis die nächste nicht mehr passt, und das Ende landet auf dem Schrotthaufen. Wie viele Stangen Sie kaufen, hängt davon ab, wie gut sich die Längen auf jeder Stange <em>mischen</em>, nicht von der Gesamtlänge.</p>
+  <p>Das Werkzeug lässt bei jeder Änderung zwei Verfahren laufen. Eines füllt jede neue Stange so voll, wie die übrigen Teile es erlauben; das andere legt die längsten Teile zuerst. Es zeigt den Plan, der weniger Material braucht, und bei gleichem Verbrauch den, der den Verschnitt in weniger, längeren Reststücken lässt.</p>
+
+  <h2 id="inputs">Was Sie eingeben</h2>
+  <p>Drei Blöcke links, der Schnittplan rechts.</p>
+  <ul>
+    <li><strong>Einstellungen:</strong> Einheiten (mm oder in), <strong>Schnittbreite</strong>, die bei jedem Schnitt verlorene Blattbreite, <strong>Endbeschnitt</strong>, der zuerst an jeder Stange für ein gerades oder sauberes Ende abgeschnitten wird, und <strong>Reststücke behalten ab</strong>, das kürzeste Ende, das sich zurück ins Regal zu legen lohnt.</li>
+    <li><strong>Stangen:</strong> Profil, Länge und Anzahl. Schnellknöpfe fügen Stangen zu 6 m, 6.1 m oder 12 m hinzu. Lassen Sie Wie viele leer für keine Grenze; füllen Sie es aus, wenn nur wenige einer Länge im Regal liegen.</li>
+    <li><strong>Zuzuschneidende Teile:</strong> Name, Profil, Länge und Menge. <strong>Liste einfügen</strong> nimmt ein Teil pro Zeile (Name, Länge, Menge, Profil), und aus einer Tabellenkalkulation kopierte Zeilen funktionieren auch.</li>
+  </ul>
+  <p>Das <strong>Profil</strong> hält die Querschnitte auseinander. Ein Teil kommt nur auf eine Stange seines eigenen Profils, etwa C150 oder Quadratrohr 50x50x3, oder auf eine Stange, deren Profil leer gelassen ist. Jedes Teil braucht seine Länge plus einen Sägeschnitt, außer dem letzten Stück einer Stange, wenn es genau am Stangenende endet, und die nutzbare Länge einer Stange ist ihre Länge minus Endbeschnitt.</p>
+  <p>In Zoll lassen sich Längen als 148 1/2, 12' 4-1/2", 20' oder 3.5 m eingeben, und der Plan folgt der gewählten Einheit.</p>
+
+  <h2 id="gate">Ein Torrahmen im Live-Werkzeug</h2>
+  <p>Der Auftrag aus der <a href="/de/zuschnittoptimierung-stangen-rohre/anleitung/">Anleitung zur Optimierung</a>: Torrahmen in <strong>Quadratrohr 40x40x3</strong>, gekauft in Längen zu <strong>6 m</strong>, gesägt mit <strong>3 mm</strong> Schnittbreite, ohne Endbeschnitt, Reststücke ab 500 mm behalten.</p>
+  <ul>
+    <li>8 Pfosten zu 1450 mm</li>
+    <li>6 Riegel zu 980 mm</li>
+    <li>10 Streben zu 620 mm</li>
+  </ul>
+  <p>Die Teile ergeben zusammen 23.68 m, kein Plan kommt also mit weniger als vier Stangen zu 6 m aus. Schneidet man eine Länge nach der anderen, braucht man fünf: zwei Stangen Pfosten, eine Riegel, zwei Streben. Die Antwort des Werkzeugs, wie es sie ausgegeben hat:</p>
+  <div class="sum">4 neue Stangen kaufen, 24 m Material, 1.3 % Verschnitt, Schnittbreite inbegriffen, 0 Reststücke behalten. „4 × 6 m. Teile 23.68 m, Schnitte 72 mm. Weniger Stangen sind nicht möglich.“</div>
+  <ul>
+    <li><strong>2 × Stange 6 m:</strong> 3 Pfosten, ein Riegel und eine Strebe, Abfall 35 mm.</li>
+    <li><strong>1 × Stange 6 m:</strong> ein Riegel und 8 Streben, Abfall 33 mm.</li>
+    <li><strong>1 × Stange 6 m:</strong> 2 Pfosten und 3 Riegel, Abfall 145 mm.</li>
+  </ul>
+  <p>Die erste Stange können Sie von Hand prüfen: 3 × 1450 + 980 + 620 ergibt 5950 mm Teile, fünf Schnitte zu 3 mm ergeben 15 mm, und 6000 minus 5965 lässt die angezeigten 35 mm. 248 mm Abfall plus 72 mm Sägeschnitte von 24 000 mm sind die 1.3 %. Jedes Ende liegt unter der Behaltelänge von 500 mm, also wird nichts fürs Regal aufgeführt, und die Zeile „Weniger Stangen sind nicht möglich“ erscheint, weil eine Stangenlänge ohne Grenze es der Seite erlaubt, das zu beweisen.</p>
+
+  <h2 id="mixed">Zwei Profile, zwei Stangenlängen, Endbeschnitt</h2>
+  <figure>
+    <img src="/blog/bar-and-tube-cut-list-nesting/assets/two-sections-plan.jpg" alt="Schnittplan der Stangen-Zuschnittoptimierung für einen gemischten Auftrag: 5 neue Stangen, 33 m Material, 14.2 % Verschnitt, 3 Reststücke behalten; zwei Stangen C150 zu je 6 m mit einer Wange 4200 mm und einem Reststück 1788 mm, und Quadratrohr 50x50x3 aus zwei Stangen 7500 mm und einer Stange 6 m" width="763" height="778" loading="lazy" decoding="async">
+    <figcaption>Ein Auftrag wie bei einer Treppe, in zwei Profilen. Die Wangen in C150 und die Pfosten, Riegel und Streben in Quadratrohr werden getrennt geplant, jeweils aus eigenem Material, und die schraffierten Enden sind die Reststücke.</figcaption>
+  </figure>
+  <p>Ein schwierigerer Auftrag, auf der Live-Seite gerechnet: <strong>2 mm</strong> Schnittbreite, <strong>10 mm</strong> Endbeschnitt, Reststücke ab <strong>400 mm</strong> behalten. Material ist U-Profil C150 zu 6 m und Quadratrohr 50x50x3 zu 6 m und zu 7.5 m. Teile: 2 Wangen zu 4200 mm in C150; 7 Pfosten zu 1100 mm, 3 Riegel zu 2350 mm und 6 Streben zu 860 mm in Quadratrohr.</p>
+  <p>Der Plan: <strong>5 neue Stangen, 33 m Material, 14.2 % Verschnitt, 3 Reststücke behalten</strong>, Profil für Profil angeordnet.</p>
+  <ul>
+    <li><strong>C150:</strong> 2 × 6 m, Teile 8.4 m, Schnitte 4 mm, weniger Stangen sind nicht möglich. Jede Stange ergibt eine Wange und ein <strong>Reststück 1788 mm zum Behalten</strong>: 6000 minus 10 mm Endbeschnitt, die Wange 4200 mm und ein Schnitt von 2 mm.</li>
+    <li><strong>Quadratrohr 50x50x3:</strong> 2 × 7500 mm + 1 × 6 m, Teile 19.91 m, Schnitte 32 mm. Eine Stange 7.5 m nimmt 6 Pfosten und eine Strebe auf (Abfall 16 mm), die andere 2 Riegel und 3 Streben (Abfall 200 mm), und die Stange 6 m einen Riegel, einen Pfosten und 2 Streben, mit einem <strong>Reststück 812 mm zum Behalten</strong>.</li>
+  </ul>
+  <p>Werden zwei Längen angeboten, nimmt jede neue Stange die, die die übrigen Teile am besten füllen. Hier ist das eine Mischung, zwei lange Stangen und eine kurze, statt drei von einer Sorte.</p>
+  <p>Die 14.2 % wirken hoch, aber der Verschnittwert zählt alles, was kein Teil ist, Endbeschnitte und behaltene Reststücke eingeschlossen. Das meiste davon, 1788 + 1788 + 812 mm, geht als Material für den nächsten Auftrag zurück ins Regal.</p>
+
+  <h2 id="read">Den Plan lesen</h2>
+  <p>Oben stehen vier Kacheln: neue Stangen zu kaufen, Stangenlänge gesamt, Verschnitt mit Schnittbreite und Reststücke zum Behalten. Darunter hat jedes Profil seine eigene Überschrift und Zusammenfassung. Gleiche Stangen werden gruppiert, „2 × Stange 6 m“ mit einer Zeichnung, Sie schneiden dieses Muster also zweimal. Jede Stange ist maßstäblich gezeichnet, mit ihren Teilen in Reihenfolge von links, dem Endbeschnitt als dünne Scheibe am Anfang und dem schraffierten Ende, beschriftet mit <em>Reststück behalten</em>, <em>Abfall</em> oder <em>kein Rest</em>.</p>
+  <p>Die Seite warnt außerdem in klaren Worten, wenn ein Teil länger ist als jede nutzbare Stange (dann braucht es eine längere Stange oder einen Stoß), wenn für ein Profil keine Stange eingetragen ist oder wenn eine begrenzte Anzahl unter Wie viele aufgebraucht ist.</p>
+
+  <h2 id="out">Reststücke, Exporte und Übergaben</h2>
+  <p>Hat ein Plan Reststücke zum Behalten, erscheint neben Exportieren ein Knopf <strong>Diese Reststücke speichern</strong>. Gespeicherte Reststücke bleiben auf diesem Gerät; wählen Sie beim nächsten Mal <strong>Zuerst als Material verwenden</strong>, und sie werden vor jeder neuen Stange geschnitten. <strong>Meine Teile und Einstellungen auf diesem Gerät merken</strong> ist aus, solange Sie es nicht ankreuzen.</p>
+  <p>Das Menü <strong>Exportieren</strong> enthält <strong>Zuschnittliste kopieren</strong> (eine Textliste, Stange für Stange), <strong>Link zu diesem Auftrag kopieren</strong>, <strong>Drucken</strong>, <strong>PDF herunterladen</strong> und <strong>CSV herunterladen</strong>. Das PDF, mit jeder Stange als Streifen gezeichnet, wird in <a href="/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/">PDF- und G-Code-Export für die Schachtelung</a> behandelt; Stangen bekommen keinen G-Code, weil sie auf einer Säge abgelängt werden.</p>
+  <p>Teile können auch von einer anderen Seite kommen. Ein Link zum Werkzeug trägt den Auftrag in der Adresse, und die Seite zeigt über den Einstellungen „Teile aus einem Link geladen“. Bei JSM Staircase hat das Menü Export der Rechner den Eintrag <strong>Send to bar nester</strong>, der die Zuschnittliste der Treppe mit benannten Profilen hierher bringt; die Seite vermerkt dann, woher die Teile kommen, und bittet Sie, Stangen und Schnittbreite zu prüfen, bevor Sie den Plan lesen. Abwicklungen aus den Metal-Works-Werkzeugen gehen stattdessen an die <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a>, und rechteckige Platten werden in der <a href="/de/zuschnittoptimierung-blech/">Zuschnittoptimierung für Bleche</a> geschachtelt.</p>
+  <p><a class="try" href="/de/zuschnittoptimierung-stangen-rohre/">Zuschnittoptimierung für Stangen und Rohre öffnen</a></p>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Ist der Plan der bestmögliche?</h3>
+    <p>Er ist eine starke praktische Antwort, kein Beweis. Bei einer einzigen Stangenlänge ohne Grenze sagt Ihnen die Seite, wenn der Plan bereits mit so wenigen Stangen auskommt, wie die Gesamtlänge zulässt, wie beim Torrahmen und beim C150 oben.</p>
+    <h3>Welche Schnittbreite soll ich eingeben?</h3>
+    <p>Die Anleitung des Werkzeugs nennt 1.5 bis 2 mm für eine Bandsäge, 2 bis 3 mm für eine Trennscheibe und etwa 3 mm für eine Kaltkreissäge. Zehn Schnitte zu 3 mm ergeben 30 mm, genug, um zu entscheiden, ob ein Stück passt.</p>
+    <h3>Kann ich Stangen zu 6 m und 12 m mischen?</h3>
+    <p>Ja. Tragen Sie beide unter Stangen ein, und jede neue Stange nimmt die Länge, die die übrigen Teile am besten füllen. Füllen Sie Wie viele aus, wenn Sie nur wenige einer Länge haben.</p>
+  </div>
+
+
+  <p class="updated">Veröffentlicht am 25. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/zuschnittoptimierung-stangen-rohre/anleitung/">Anleitung zur Stangenoptimierung</a> · <a href="/de/zuschnittoptimierung-blech/">Zuschnittoptimierung für Bleche</a> · <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

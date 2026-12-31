@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Contact | JSM Metalworks</title>
+<meta name="description" content="Kontakt zu JSM Metalworks: eine Frage zu einer Form, ein Ergebnis, das falsch aussieht, eine Form, die Sie gerne sehen würden, oder eine Zeichnung zum Teilen.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/kontakt/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/contact/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/contact/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/kontakt/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/contacto/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/iletisim/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/contact/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc wide">
+<h1>Contact</h1>
+<p class="lede">Eine Frage zu einer Form, ein Ergebnis, das falsch aussieht, eine Form, die Sie gerne sehen würden, oder eine Zeichnung, die Sie gerne teilen würden? Schreiben Sie hier und wir antworten per E-Mail.</p>
+<div class="cgrid">
+<form class="cform" id="cform" novalidate>
+  <div class="row">
+    <div><label for="cName">Ihr Name (optional)</label><input id="cName" name="name" type="text" autocomplete="name" maxlength="120"></div>
+    <div><label for="cEmail">Ihre E-Mail (nur wenn Sie eine Antwort möchten)</label><input id="cEmail" name="email" type="email" autocomplete="email" maxlength="200"></div>
+  </div>
+  <div class="row">
+    <div><label for="cTopic">Über uns</label><select id="cTopic" name="topic"><option value="general">Eine allgemeine Frage</option><option value="wrong">Ein falsches Ergebnis melden</option><option value="shape">Eine Form oder eine Berechnung</option><option value="request">Eine Form, die ich gerne sehen würde</option><option value="bug">Etwas auf der Website funktioniert nicht</option><option value="other">Etwas anderes</option></select></div>
+    <div><label for="cSubject">Betreff (optional)</label><input id="cSubject" name="subject" type="text" maxlength="160"></div>
+  </div>
+  <div id="wrongFields" hidden>
+    <div><label for="cTool">Welches Werkzeug?</label><input id="cTool" name="tool" type="text" maxlength="160" placeholder="Zum Beispiel: Zwei Rohre, nach Versätzen"></div>
+    <div><label for="cInputs">Die Eingaben, genau wie eingegeben, mit Einheiten</label><textarea id="cInputs" name="inputs" maxlength="2000" rows="4" placeholder="D 150 mm, X1 500 mm, H1 800 mm, T 25 Grad, 24 Teilungen, Mittelfläche"></textarea></div>
+    <div class="row">
+      <div><label for="cBad">Welche Zahl sieht falsch aus?</label><input id="cBad" name="badNumber" type="text" maxlength="600" placeholder="Zum Beispiel: die Höhe der Abwicklung"></div>
+      <div><label for="cExp">Was hatten Sie erwartet?</label><input id="cExp" name="expected" type="text" maxlength="600" placeholder="Der Wert und woher er kommt"></div>
+    </div>
+  </div>
+  <div><label for="cMsg" id="cMsgLabel">Message</label><textarea id="cMsg" name="message" maxlength="5000" required></textarea></div>
+  <div>
+    <label for="cFiles">Eine Datei anhängen (optional)</label>
+    <input id="cFiles" name="files" type="file" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.dxf,image/png,image/jpeg,image/gif,image/webp,application/pdf">
+    <p class="note">Ein Screenshot, ein Foto einer Zeichnung, ein PDF oder ein DXF. Bis zu 3 Dateien, je 4 MB. <span id="fNote"></span></p>
+  </div>
+  <div class="hp" aria-hidden="true"><label for="cWeb">Lassen Sie dieses Feld leer</label><input id="cWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <p class="note"><b>Zu Ihren Dateien.</b> Dateien, die Sie anhängen, werden nur zur Prüfung Ihrer Anfrage verwendet. Sie kommen als E-Mail-Anhänge in unserem Kontaktpostfach an, werden nie veröffentlicht oder geteilt, und Sie können uns jederzeit bitten, Ihre zu löschen. Wir verwenden Ihren Namen und Ihre E-Mail nur zum Antworten; siehe die <a href="/de/datenschutz/">Datenschutzerklärung</a>.</p>
+  <div class="cstatus" id="cStatus" role="status" aria-live="polite"></div>
+  <button type="submit" id="cSend">Nachricht senden</button>
+</form>
+<aside class="caside" id="caside" aria-label="Ein falsches Ergebnis melden">
+  <h2>Ein falsches Ergebnis melden</h2>
+  <p>Ein Ergebnis, das falsch aussieht, ist die nützlichste Nachricht, die wir bekommen können. Damit wir es schnell prüfen können, sagen Sie uns bitte:</p>
+  <ol>
+    <li><b>Das Werkzeug</b> &mdash; sein Name, wie oben auf der Seite angezeigt.</li>
+    <li><b>Die Eingaben, genau wie eingegeben</b> &mdash; jedes Feld, mit seiner Einheit (Millimeter oder Zoll, Grad), und die Einstellungen für Dicke, Material und Verbindung.</li>
+    <li><b>Welche Zahl falsch aussieht</b> &mdash; die Breite oder Höhe der Abwicklung, eine Biegelinie, eine Fläche, ein Gewicht.</li>
+    <li><b>Was Sie erwartet haben</b> &mdash; der Wert, den Sie gesucht haben, und woher er kam (Ihre Zeichnung, eine Handberechnung, eine andere Quelle).</li>
+  </ol>
+  <p>Ein Screenshot der Seite oder ein Foto Ihrer Zeichnung hilft sehr; hängen Sie es mit dem Formular an. Wählen Sie <b>Ein falsches Ergebnis melden</b> unter „Über uns“ und das Formular fragt nach diesen vier Dingen.</p>
+</aside>
+</div>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+<script>
+(function(){
+  var f=document.getElementById("cform"), st=document.getElementById("cStatus"), btn=document.getElementById("cSend"), opened=Date.now();
+  var topic=document.getElementById("cTopic"), wf=document.getElementById("wrongFields"), ml=document.getElementById("cMsgLabel"), fl=document.getElementById("cFiles"), fn=document.getElementById("fNote");
+  var OKX=/\.(png|jpe?g|gif|webp|pdf|dxf)$/i, MAXF=4*1024*1024, MAXN=3;
+  function show(kind,msg){st.className="cstatus "+kind;st.textContent=(kind==="ok"?"✓  ":"")+msg;}
+  function sync(){var w=topic.value==="wrong";wf.hidden=!w;ml.textContent=w?"Sonst noch etwas, das wir wissen sollten (optional)":"Message";}
+  topic.addEventListener("change",sync);
+  try{var q=new URLSearchParams(location.search).get("topic");if(q&&topic.querySelector("option[value=\""+q+'"]'))topic.value=q;}catch(e){}
+  sync();
+  function filesErr(){
+    var list=fl.files;if(!list||!list.length)return "";
+    if(list.length>MAXN)return "Bitte hängen Sie höchstens 3 Dateien an.";
+    for(var i=0;i<list.length;i++){if(!OKX.test(list[i].name))return "Dateien können Bilder (PNG, JPG, GIF, WebP), PDF oder DXF sein.";if(list[i].size>MAXF)return "Jede Datei darf höchstens 4 MB groß sein.";}
+    return "";
+  }
+  fl.addEventListener("change",function(){fn.textContent=filesErr();});
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var w=topic.value==="wrong";
+    var mail=f.email.value.trim();
+    if(mail&&!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(mail)){show("err","Bitte geben Sie eine gültige E-Mail-Adresse ein, damit wir antworten können.");f.email.focus();return;}
+    if(w){
+      if(!f.tool.value.trim()){show("err","Bitte nennen Sie das Werkzeug.");f.tool.focus();return;}
+      if(!f.inputs.value.trim()){show("err","Bitte geben Sie die Eingaben genau so an, wie Sie sie eingegeben haben, mit ihren Einheiten.");f.inputs.focus();return;}
+      if(!f.badNumber.value.trim()){show("err","Bitte sagen Sie, welche Zahl falsch aussieht.");f.badNumber.focus();return;}
+    } else if(f.message.value.trim().length<5){show("err","Bitte schreiben Sie eine Nachricht.");f.message.focus();return;}
+    var fe=filesErr();if(fe){show("err",fe);return;}
+    var fd=new FormData(f);fd.set("opened",String(opened));fd.set("page",document.referrer||"");
+    btn.disabled=true;btn.textContent="Senden…";st.className="cstatus";
+    fetch("/api/contact",{method:"POST",body:fd})
+      .then(function(r){return r.json().catch(function(){return {ok:false};});})
+      .then(function(j){
+        if(j&&j.ok){f.reset();sync();fn.textContent="";var M="Vielen Dank — Ihre Nachricht wurde gesendet. Wir antworten per E-Mail.";show("ok",mail?M:M.split(". ")[0].replace(/\.?$/,"."));opened=Date.now();}
+        else show("err",(j&&j.error)||"Gerade nicht sendbar. Bitte versuchen Sie es in ein paar Minuten erneut.");
+      })
+      .catch(function(){show("err","Gerade nicht sendbar. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.");})
+      .then(function(){btn.disabled=false;btn.textContent="Nachricht senden";});
+  });
+})();
+</script>
+</body>
+</html>

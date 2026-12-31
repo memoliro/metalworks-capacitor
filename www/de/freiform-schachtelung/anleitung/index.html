@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Abwicklungen auf einer Tafel schachteln: Anleitung zur Freiform-Schachtelung | JSM Metal Works</title>
+<meta name="description" content="So schachteln Sie Bogensegmente, Kegel, Flansche und Isolierbleche nach ihrer echten Kontur: Löcher für kleine Teile genutzt, Abstand und Rand, Drehen, DXF hinein und hinaus, mit durchgerechneten Flanschen.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/freiform-schachtelung/anleitung/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/shapes/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-formes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/freiform-schachtelung/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/anidado-formas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/shapes/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Abwicklungen nach ihrer echten Form schachteln">
+<meta property="og:description" content="So schachteln Sie Bogensegmente, Kegel, Flansche und Isolierbleche nach ihrer echten Kontur: Löcher für kleine Teile genutzt, Abstand und Rand, Drehen, DXF hinein und hinaus, mit durchgerechneten Flanschen.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/freiform-schachtelung/anleitung/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Abwicklungen nach ihrer echten Form schachteln",
+  "description": "So schachteln Sie Bogensegmente, Kegel, Flansche und Isolierbleche nach ihrer echten Kontur: Löcher für kleine Teile genutzt, Abstand und Rand, Drehen, DXF hinein und hinaus, mit durchgerechneten Flanschen.",
+  "inLanguage": "de",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/freiform-schachtelung/anleitung/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Kommen die Biegelinien mit?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ja. Biege- und Kantlinien wandern mit jedem Teil, erscheinen gestrichelt im Plan und kommen in der DXF auf einen eigenen PRESS-Layer."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kann ich direkt aus der DXF schneiden?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "DXF herunterladen liefert jede Tafel mit Schnittkonturen, Biegelinien und Reststück auf eigenen Layern. Prüfen Sie sie in Ihrer CAM-Software und setzen Sie dort vor dem Schneiden die Anschnitte."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Wird etwas hochgeladen?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nein. Die Schachtelung läuft auf Ihrem Gerät; Teile und Reststücke werden nur auf Ihrem Gerät gespeichert, wenn Sie „Meine Teile und Einstellungen auf diesem Gerät merken“ ankreuzen."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Startseite",
+    "item": "https://jsm-metalworks.com/de/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Freiform-Schachtelung",
+    "item": "https://jsm-metalworks.com/de/freiform-schachtelung/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Anleitung",
+    "item": "https://jsm-metalworks.com/de/freiform-schachtelung/anleitung/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a> › Anleitung</nav>
+  <h1>Abwicklungen nach ihrer echten Form schachteln</h1>
+  <p class="lede">Bogensegmente, Kegelzuschnitte, Flansche und Isolierbleche verschwenden Blech, wenn jedes in ein Rechteck gepackt wird. Die Freiform-Schachtelung legt sie nach ihrer echten Kontur: Bögen greifen ineinander, und kleine Teile fallen in Löcher.</p>
+<h2 id="why">Warum Rechtecke bei runden Teilen Blech verschwenden</h2>
+<p>Ein Segment eines Segmentbogens, ein Kegelzuschnitt oder ein Ringflansch füllt nur einen Teil des Rechtecks um ihn herum. Packen Sie sie in Rechtecke und schachteln diese, dann werden die Ecken jedes Rechtecks umsonst aus gutem Blech geschnitten. Schachteln Sie die echten Konturen, dann legt sich der gebogene Rand eines Segments an das nächste, und das Loch eines Flansches wird Platz für ein anderes Teil.</p>
+<h2 id="worked">Ein Flansch-Auftrag, durchgerechnet</h2>
+<p>Der Auftrag: 6 Ringflansche, 400 mm Durchmesser mit 240-mm-Loch, und 14 volle Ronden zu 200 mm, aus Tafeln 2000 × 1000 mm mit 5 mm Abstand und 10 mm Rand.</p>
+<div class="sum">Als Rechtecke (400 × 400 für einen Flansch, 200 × 200 für eine Ronde) in der Blech-Schachtelung: <strong>2 Tafeln</strong>, die zweite nur mit den letzten 2 Ronden.<br>
+Nach ihrer echten Form: alle 20 Teile auf <strong>1 Tafel</strong>. <strong>6 Ronden liegen in den Flanschlöchern</strong>, rundum mit mindestens 5 mm Abstand, und am Tafelende bleibt ein Streifen von mehr als einem halben Meter als Reststück.</div>
+<p>Die Ronden passen, weil das Loch 240 mm misst und eine Ronde 200 mm: 20 mm Luft auf jeder Seite, mehr als der Abstand. Die Seite prüft jeden Abstand an den echten Konturen, also kommt nichts näher als der eingegebene Abstand.</p>
+<p><a class="try" href="/de/freiform-schachtelung/#nest=eyJraW5kIjoic2hhcGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6InF1YXJ0ZXIiLCJmbGlwIjpmYWxzZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjAwMCwiaCI6MTAwMCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IkZsYW5zY2giLCJtYXRlcmlhbCI6IiIsInF0eSI6NiwibyI6InV2NCxmZmssLTE3LDEwYywtM2ssMTA3LC01eCx6diwtODksemUsLWFrLHl0LC1jdCx5MSwtZjAseDQsLWg1LHcyLC1qOCx1diwtbDYsdGssLW4yLHM0LC1vdixxaiwtcWosb3YsLXM0LG4yLC10ayxsNiwtdXYsajgsLXcyLGg1LC14NCxmMCwteTEsY3QsLXl0LGFrLC16ZSw4OSwtenYsNXgsLTEwNywzaywtMTBjLDE3LC0xMGMsLTE3LC0xMDYsLTNrLC16dywtNXgsLXplLC04OSwteXQsLWFrLC15MSwtY3QsLXg0LC1mMCwtdzIsLWg1LC11diwtajgsLXRrLC1sNiwtczQsLW4yLC1xaiwtb3YsLW92LC1xaiwtbjIsLXM0LC1sNiwtdGssLWo3LC11diwtaDUsLXcyLC1mMSwteDQsLWN0LC15MSwtYWosLXl0LC04YSwtemUsLTV4LC16diwtM2ssLTEwNywtMTcsLTEwYywxNywtMTBjLDNrLC0xMDYsNXgsLXp3LDhhLC16ZSxhaiwteXQsY3QsLXkxLGYxLC14NCxoNSwtdzIsajcsLXV2LGw2LC10ayxuMiwtczQsb3YsLXFqLHFqLC1vdixzNCwtbjIsdGssLWw2LHV2LC1qNyx3MiwtaDUseDQsLWYxLHkxLC1jdCx5dCwtYWosemUsLThhLHp3LC01eCwxMDYsLTNrLDEwYywtMTcsMTBjLDE3LDEwNywzayx6diw1eCx6ZSw4YSx5dCxhaix5MSxjdCx4NCxmMSx3MixoNSx1dixqNyx0ayxsNixzNCxuMixxaixvdixvdixxaixuMixzNCxsNix0ayxqOCx1dixoNSx3MixmMCx4NCxjdCx5MSxhayx5dCw4OSx6ZSw1eCx6dywzaywxMDYiLCJoIjpbIm9ubSxlbWksLTNzLC1zdSwtNmIsLXNlLC04ciwtcnEsLWI0LC1xdiwtZGcsLXB0LC1mbSwtb2osLWhwLC1uMiwtam8sLWxnLC1sZiwtam4sLW4zLC1ocSwtb2osLWZtLC1wdCwtZGcsLXF2LC1iNCwtcnEsLThyLC1zZSwtNmIsLXN1LC0zcywtdDIsLTFhLC10MiwxYSwtc3UsM3MsLXNlLDZiLC1ycSw4ciwtcXYsYjQsLXB0LGRnLC1vaixmbSwtbjIsaHEsLWxnLGpuLC1qbixsZywtaHEsbjIsLWZtLG9qLC1kZyxwdCwtYjQscXYsLThyLHJxLC02YixzZSwtM3Msc3UsLTFhLHQyLDFhLHQyLDNzLHN1LDZiLHNlLDhyLHJxLGI0LHF2LGRnLHB0LGZtLG9qLGhxLG4zLGpuLGxmLGxnLGpvLG4yLGhwLG9qLGZtLHB0LGRnLHF2LGI0LHJxLDhyLHNlLDZiLHN1LDNzLHQyLDFhLHQyLC0xYSxzdSwtM3Msc2UsLTZiLHJxLC04cixxdiwtYjQscHQsLWRnLG9qLC1mbSxuMywtaHAsbGYsLWpvLGpvLC1sZixocCwtbjMsZm0sLW9qLGRnLC1wdCxiNCwtcXYsOHIsLXJxLDZiLC1zZSwzcywtc3UsMWEsLXQyIl19LHsibGFiZWwiOiJSb25kZSIsIm1hdGVyaWFsIjoiIiwicXR5IjoxNCwibyI6ImZmayw3cHMsLTFjLHI4LC00MCxxeiwtNm4scWcsLTk2LHBvLC1ibyxvbiwtZTAsbmUsLWc5LGx3LC1pYixrNywtazcsaWIsLWx3LGc5LC1uZSxlMCwtb24sYm8sLXBvLDk2LC1xZyw2biwtcXosNDAsLXI4LDFjLC1yOCwtMWMsLXF6LC00MCwtcWcsLTZuLC1wbywtOTYsLW9uLC1ibywtbmUsLWUwLC1sdywtZzksLWs3LC1pYiwtaWIsLWs3LC1nOSwtbHcsLWUwLC1uZSwtYm8sLW9uLC05NiwtcG8sLTZuLC1xZywtNDAsLXF6LC0xYywtcjgsMWMsLXI4LDQwLC1xeiw2biwtcWcsOTYsLXBvLGJvLC1vbixlMCwtbmUsZzksLWx3LGliLC1rNyxrNywtaWIsbHcsLWc5LG5lLC1lMCxvbiwtYm8scG8sLTk2LHFnLC02bixxeiwtNDAscjgsLTFjLHI4LDFjLHF6LDQwLHFnLDZuLHBvLDk2LG9uLGJvLG5lLGUwLGx3LGc5LGs3LGliLGliLGs3LGc5LGx3LGUwLG5lLGJvLG9uLDk2LHBvLDZuLHFnLDQwLHF6In1dfQ">Diesen Auftrag in der Freiform-Schachtelung öffnen</a></p>
+<h2 id="parts">Woher die Teile kommen</h2>
+<ul>
+<li><strong>Aus einem Metalworks-Werkzeug:</strong> Wählen Sie auf jedem Abwicklungs-Werkzeug (Bögen, Kegel, Übergänge, Abzweige, Trichter und die übrigen) Exportieren und dann An Blech-Schachtelung senden. Die Teile kommen mit ihren Biegelinien an.</li>
+<li><strong>Aus eigenen Zeichnungen:</strong> Öffnen Sie eine DXF. Geschlossene Konturen werden Teile; Löcher bleiben Löcher.</li>
+<li><strong>Nach Maß:</strong> Rechtecke, Ronden und Ringe direkt auf der Seite hinzufügen.</li>
+</ul>
+<h2 id="settings">Einstellungen, die den Plan ändern</h2>
+<p><strong>Teile drehen:</strong> Vierteldrehungen passen für die meisten Arbeiten; Jeder Winkel legt schwierige Formen enger; Faserrichtung halten erlaubt nur 0° und 180°, für gebürstetes oder gemustertes Blech. Der <strong>Abstand</strong> ist die Schnittbreite plus jeder Steg, und der <strong>Randabstand</strong> der Streifen, der an jeder Kante verloren geht, wie bei der Blech-Schachtelung.</p>
+  <section class="faq">
+  <h2 id="faq">Fragen</h2>
+  <h3>Kommen die Biegelinien mit?</h3>
+  <p>Ja. Biege- und Kantlinien wandern mit jedem Teil, erscheinen gestrichelt im Plan und kommen in der DXF auf einen eigenen PRESS-Layer.</p>
+  <h3>Kann ich direkt aus der DXF schneiden?</h3>
+  <p>DXF herunterladen liefert jede Tafel mit Schnittkonturen, Biegelinien und Reststück auf eigenen Layern. Prüfen Sie sie in Ihrer CAM-Software und setzen Sie dort vor dem Schneiden die Anschnitte.</p>
+  <h3>Wird etwas hochgeladen?</h3>
+  <p>Nein. Die Schachtelung läuft auf Ihrem Gerät; Teile und Reststücke werden nur auf Ihrem Gerät gespeichert, wenn Sie „Meine Teile und Einstellungen auf diesem Gerät merken“ ankreuzen.</p>
+  </section>
+  <p><a class="try" href="/de/freiform-schachtelung/">Freiform-Schachtelung öffnen</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

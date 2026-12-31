@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>PDF- und G-Code-Export der Schachtelung: Werkstattblatt und Schneiddatei | JSM Metal Works</title>
+<meta name="description" content="So laden Sie einen Schachtelplan als druckbares PDF (Übersicht, Schnittliste, ein maßstäblicher Plan pro Tafel) und als G-Code für die Schneidmaschine (G21 oder G20, G90, eine Datei pro Tafel, Löcher zuerst), und was Version 1 weglässt.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/export-pdf-et-g-code-de-l-imbrication/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/exportar-pdf-y-codigo-g-del-anidado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="PDF- und G-Code-Export: das Blatt für die Werkstatt, die Datei für die Maschine">
+<meta property="og:description" content="So laden Sie einen Schachtelplan als druckbares PDF (Übersicht, Schnittliste, ein maßstäblicher Plan pro Tafel) und als G-Code für die Schneidmaschine (G21 oder G20, G90, eine Datei pro Tafel, Löcher zuerst), und was Version 1 weglässt.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/c31cdb4cf3ec.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PDF- und G-Code-Export: das Blatt für die Werkstatt, die Datei für die Maschine",
+  "description": "So laden Sie einen Schachtelplan als druckbares PDF (Übersicht, Schnittliste, ein maßstäblicher Plan pro Tafel) und als G-Code für die Schneidmaschine (G21 oder G20, G90, eine Datei pro Tafel, Löcher zuerst), und was Version 1 weglässt.",
+  "image": "https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Schritt für Schritt · 23. Dezember 2026 · 8 Min. Lesezeit</p>
+  <h1>PDF- und G-Code-Export: das Blatt für die Werkstatt, die Datei für die Maschine</h1>
+  <p class="lede">Alle drei Schachtel-Werkzeuge auf dieser Seite geben Ihnen jetzt zwei weitere Dateien. Das PDF ist das Werkstattblatt: eine Übersichtsseite, die Schnittliste und eine maßstäbliche Zeichnung pro Tafel, fertig zum Drucken. Der G-Code ist ein einfaches Schneidprogramm, eine Datei pro Tafelplan, für die Blech-Schachtelung und die Freiform-Schachtelung. Beide entstehen auf Ihrem Gerät aus dem angezeigten Plan, und es wird nichts hochgeladen.</p>
+
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png?v=2" alt="Planseite aus dem PDF der Freiform-Schachtelung: sechs Flansche mit je einer Ronde im Loch und acht freie Ronden auf einer Tafel 2000 mal 1000 mm, rechts ein Reststück 558.1 mal 1000 mm, Maßstab 1:8 auf A4 mit 250-mm-Maßstabsbalken" width="960" height="596" fetchpriority="high">
+    <figcaption>Seite 2 des PDF für den Flansch-Auftrag aus der Anleitung der Freiform-Schachtelung: die Tafel im Maßstab 1:8 auf A4, Teilenummern wie am Bildschirm, das Reststück zum Aufheben und ein 250-mm-Maßstabsbalken zum Messen. Die Bilder in diesem Artikel stammen von der englischen Seite; auf der deutschen Seite ist das PDF deutsch.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#what">Zwei Dateien, zwei Leser</a></li>
+    <li><a href="#steps">Schritt für Schritt</a></li>
+    <li><a href="#pdf">Was im PDF steht</a></li>
+    <li><a href="#gcode">Was im G-Code steht</a></li>
+    <li><a href="#leftout">Was Version 1 bewusst weglässt</a></li>
+    <li><a href="#tested">Wie die Exporte geprüft wurden</a></li>
+    <li><a href="#try">Mit eigenem Auftrag ausprobieren</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="what">Zwei Dateien, zwei Leser</h2>
+  <p>Ein Schachtelplan wird zweimal gelesen: von der Person, die die Tafeln kauft und die Teile sortiert, und von der Maschine, die sie schneidet. Die beiden Exporte sind für diese beiden Leser gemacht.</p>
+  <ul>
+    <li><strong>Das PDF ist für Menschen.</strong> Es ist das Blatt, das man druckt und neben die Säge oder den Schneidtisch hängt: wie viele Tafeln oder Stangen zu kaufen sind, wie viel Verschnitt anfällt, welche Teile auf welche Tafel kommen, und eine Zeichnung jedes Plans. Es gibt es in allen drei Werkzeugen: <a href="/de/zuschnittoptimierung-stangen-rohre/">Stangen und Rohre</a>, <a href="/de/zuschnittoptimierung-blech/">Bleche und Platten</a> und <a href="/de/freiform-schachtelung/">Freiformen</a>.</li>
+    <li><strong>Der G-Code ist für die Maschine.</strong> Er ist ein einfaches RS274-Programm, als .nc-Datei gespeichert, das alle Teilekonturen eines Tafelplans abfährt. Es gibt ihn in der Blech- und der Freiform-Schachtelung, eine Datei pro Tafelplan. Die Längenoptimierung für Stangen hat keinen G-Code, denn Stangen werden auf Länge gesägt.</li>
+  </ul>
+  <p>Beide Dateien kommen aus dem Plan, den Sie auf der Seite sehen. Nichts wird auf anderem Weg neu gerechnet, also sagen PDF und G-Code dasselbe wie der Bildschirm.</p>
+
+  <h2 id="steps">Schritt für Schritt</h2>
+  <ol>
+    <li><strong>Auftrag anlegen.</strong> Geben Sie in einem der drei Werkzeuge Ihr Material und Ihre Teile ein, senden Sie Teile aus einem Abwicklungs-Werkzeug von Metalworks, oder öffnen Sie eine DXF.</li>
+    <li><strong>Plan lesen.</strong> Prüfen Sie die Tafeln oder Stangen zum Kaufen, den Verschnitt, die Reststücke und jeden Plan. Die Seite probiert ein paar Sekunden lang weitere Pläne aus, warten Sie also, bis sie zur Ruhe kommt: Die Dateien enthalten immer den Plan, der beim Exportieren angezeigt wird.</li>
+    <li><strong>PDF herunterladen.</strong> Öffnen Sie unter dem Plan das Menü Exportieren und wählen Sie PDF herunterladen. Die Datei ist sofort fertig.</li>
+    <li><strong>G-Code herunterladen</strong> (Bleche und Freiformen). Wählen Sie im selben Menü Exportieren den Punkt G-Code herunterladen. Unter dem Plan öffnet sich ein kleines Feld mit einem Eingabefeld für den Vorschub und einem Knopf pro Tafelplan. Geben Sie Ihren Vorschub ein und drücken Sie dann den Knopf der gewünschten Tafel. Ein Plan, der für mehrere Tafeln gilt, hat eine Datei, und sein Knopf sagt, wie oft sie zu schneiden ist, zum Beispiel Tafel 2, 3× schneiden.</li>
+  </ol>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/export-menu.png?v=2" alt="Das Export-Menü unter einem Plan der Freiform-Schachtelung, auf der englischen Seite, geöffnet mit Schnittliste und Link kopieren, Drucken, PDF, DXF, G-Code und CSV, daneben das G-Code-Feld: Vorschub (mm/min) auf 1000 und ein Knopf, Sheet 1 (Tafel 1 auf der deutschen Seite)" width="922" height="398" loading="lazy" decoding="async">
+    <figcaption>In der Freiform-Schachtelung im Netz, hier auf der englischen Seite: das Export-Menü unter dem Plan und das G-Code-Feld, das es öffnet, mit dem Vorschubfeld, einem Knopf pro Tafelplan und einem Hinweis, was die Datei enthält und was nicht.</figcaption>
+  </figure>
+  <p>Der Vorschub beginnt bei 1000 mm/min für einen Auftrag in Millimetern und bei 40 in/min für einen Auftrag in Zoll. Wechseln Sie die Einheit des Auftrags, wird der Vorschub mit umgerechnet. Ein Vorschub von null oder darunter wird abgelehnt, es geht also keine Datei ohne Vorschub hinaus.</p>
+
+  <h2 id="pdf">Was im PDF steht</h2>
+  <p>Die erste Seite ist die Übersicht. Sie nennt das Werkzeug, das Datum und die Seitenadresse, den verwendeten Abstand und Randabstand, und dieselben vier Zahlen wie der Bildschirm: Tafeln zu kaufen, Tafelfläche, Verschnitt mit Abständen, und Reststücke zum Aufheben. Darunter stehen die Zeile zur Belegung und die Schnittliste.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-summary.png?v=2" alt="Übersichtsseite des PDF: 1 neue Tafel zu kaufen, 2.00 m² Tafelfläche, 53.9 % Verschnitt mit Abständen, 1 Reststück, Teile belegen 46.1 % der Tafel, und eine Zeile der Schnittliste: 1× Tafel 2000 mal 1000 mm, 6 Flansche und 14 Ronden, Reststück 558.1 mal 1000 mm aufheben — Schachtelung von Blechteilen" width="960" height="297" loading="lazy" decoding="async">
+    <figcaption>Seite 1 für den Flansch-Auftrag: 1 Tafel 2000 × 1000 mm, 53.9 % Verschnitt mit den Abständen, Teile auf 46.1 % der Fläche, und eine Zeile der Schnittliste mit dem Reststück 558.1 × 1000 mm zum Aufheben.</figcaption>
+  </figure>
+  <p>Die Schnittliste hat eine Zeile pro Tafelplan: seine Nummer, wie viele Tafeln ihn nutzen, das Tafelmaß und wie viel davon belegt ist, die Teile mit ihren Nummern, und das Reststück, das sich aufzuheben lohnt. Dann bekommt jeder Plan eine eigene Seite, wie die oben in diesem Artikel:</p>
+  <ul>
+    <li><strong>Die Zeichnung, genau wie geplant.</strong> Die Teile liegen dort, wo sie am Bildschirm liegen, Löcher offen, mit denselben Nummern und Farben, der Randabstand gestrichelt und das Reststück grau mit Maß.</li>
+    <li><strong>Ein echter Maßstab.</strong> Die Zeichnung wird in einem runden Maßstab gedruckt, etwa 1:8, der dabeisteht, mit einem Maßstabsbalken daneben: So können Sie auf dem Papier mit dem Maßstab nachmessen. Aufträge in Millimetern kommen auf A4 quer, Aufträge in Zoll auf Letter quer.</li>
+    <li><strong>Teilenummern und Biegelinien.</strong> Jedes Teil trägt seine Nummer aus der Teileliste. Biegelinien, die mit einer Abwicklung gekommen sind, werden gestrichelt gezeichnet.</li>
+  </ul>
+  <p>Das PDF ist in der Sprache der verwendeten Seite geschrieben, das deutsche Werkzeug liefert also ein deutsches Blatt. Jede Seite endet mit einem schlichten Hinweis: alle Maße vor dem Schneiden prüfen.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-bars.png?v=2" alt="Seite Stabpläne aus dem PDF für Vierkantrohr 40x40x3: 2 Stangen zu 6 m mit drei Pfosten 1450 mm, einem Riegel 980 mm und einer Strebe 620 mm, Abfall 35 mm; 1 Stange mit einem Riegel und acht Streben, Abfall 33 mm; 1 Stange mit zwei Pfosten und drei Riegeln, Abfall 145 mm — Schachtelung von Blechteilen" width="960" height="316" loading="lazy" decoding="async">
+    <figcaption>Das PDF der Längenoptimierung zeichnet jede Stange als Streifen, Stück für Stück, mit dem Abfall am Ende: hier das Beispiel aus der Stangen-Anleitung, vier Stangen zu 6 m Vierkantrohr 40x40x3.</figcaption>
+  </figure>
+  <p>Bei Stangen und Rohren heißen die Planseiten Stabpläne, und mehrere Stangen teilen sich eine Seite. Jede Stange zeigt ihre Stücke der Reihe nach entlang der Stange, die Zahl der so geschnittenen Stangen und den Abfall.</p>
+
+  <h2 id="gcode">Was im G-Code steht</h2>
+  <p>Jede .nc-Datei ist ein Tafelplan. Hier Anfang und Ende der ersten Datei für das Beispiel aus der Anleitung der Blech-Schachtelung:</p>
+<pre><code>%
+(Plate and sheet nesting - JSM Metalworks)
+(jsm-metalworks.com/nesting/plates/ - 2026-12-23)
+(Layout 1 of 2: sheet 2500 x 1250 mm)
+(This layout is used on 1 sheet: run this program once per sheet)
+(Units mm, absolute. X0 Y0 = bottom-left corner of the sheet, Y up, as in the DXF)
+(Outlines only: no kerf compensation, no lead-ins. Holes are cut before their part's outline)
+(Feed F1000 mm/min. 22 parts on this sheet)
+G21
+G90
+M5
+(Part 1 of 22: Cap plate 800 x 500 turned)
+(Part 1 outline)
+G0 X10 Y440
+M3
+G1 X510 Y440 F1000
+G1 X510 Y1240
+G1 X10 Y1240
+G1 X10 Y440
+M5
+(Part 2 of 22: Cap plate 800 x 500 turned)
+...
+G0 X0 Y0
+M30
+%</code></pre>
+  <p>Was die einzelnen Teile tun:</p>
+  <ul>
+    <li><strong>Der Kopf</strong> ist eine Reihe von Kommentaren in Klammern: der Auftrag, das Datum, welcher Plan es ist und für wie viele Tafeln er gilt, wo der Nullpunkt liegt, was die Datei weglässt, der Vorschub und die Teilezahl. Die Kommentare sind in jeder Sprache englisch, nur in einfachen Buchstaben.</li>
+    <li><strong>Einheiten und Positionen.</strong> <code>G21</code> für einen Auftrag in Millimetern, <code>G20</code> für einen Auftrag in Zoll, nie beides in einer Datei. <code>G90</code> setzt absolute Positionen. X0 Y0 ist die linke untere Ecke der Tafel, Y nach oben, genau wie in der DXF aus demselben Plan, sodass beide Dateien übereinanderpassen. Koordinaten haben 3 Nachkommastellen in Millimetern und 4 in Zoll.</li>
+    <li><strong>Eine Kontur nach der anderen.</strong> Für jede Kontur: eine Eilbewegung <code>G0</code> zum Startpunkt, <code>M3</code> zum Einschalten des Schneidwerkzeugs, <code>G1</code>-Bewegungen einmal herum bis zum Start, dann <code>M5</code> zum Ausschalten. Der eingegebene Vorschub steht auf der ersten Schneidbewegung. Bögen werden als viele kurze gerade Bewegungen geschnitten.</li>
+    <li><strong>Löcher zuerst.</strong> Die Löcher eines Teils werden vor seiner Außenkontur geschnitten, damit das Teil noch in der Tafel hängt, während sein Inneres geschnitten wird. Ein Teil, das im Loch eines anderen Teils liegt, wird vor diesem Teil geschnitten.</li>
+    <li><strong>Das Ende.</strong> <code>G0 X0 Y0</code> zurück in die Ecke, <code>M30</code> beendet das Programm.</li>
+  </ul>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/gcode-plot.png?v=2" alt="Der G-Code des Flansch-Auftrags zurückgezeichnet auf einer Tafel 2000 mal 1000 mm: goldene Schnittwege für 20 Teile und 6 Löcher, gestrichelte Eilbewegungen und nummerierte Startpunkte von 1 bis 26 — Schachtelung von Blechteilen" width="960" height="509" loading="lazy" decoding="async">
+    <figcaption>Der G-Code des Flansch-Auftrags, aus der Datei selbst zurückgezeichnet: 26 Konturen für 20 Teile, golden wo geschnitten und gestrichelt wo verfahren wird. Die Konturen 1 bis 6 sind die Ronden in den Flanschlöchern, danach kommt bei jedem Flansch das Loch vor der Außenkontur.</figcaption>
+  </figure>
+  <p>Diese Reihenfolge zählt beim Flansch-Auftrag. Sechs Ronden liegen in den sechs Flanschlöchern. Würde das Loch eines Flansches zuerst geschnitten, verlöre die Ronde darin das Blech um sich herum und könnte fallen oder kippen, bevor sie geschnitten ist. Also kommen erst die Ronden, dann jedes Flanschloch, dann jede Flansch-Außenkontur.</p>
+
+  <h2 id="leftout">Was Version 1 bewusst weglässt</h2>
+  <p>Diese erste Version schneidet die Konturen genau wie geplant und sonst nichts. Drei Dinge fehlen bewusst, und der Dateikopf sagt es:</p>
+  <ul>
+    <li><strong>Keine Schnittspaltkorrektur.</strong> Der Schnitt läuft auf der Kontur selbst. Ein Teil fällt also auf jeder Seite um die halbe Schnittbreite kleiner aus, ein Loch um dasselbe größer. Stellen Sie den Versatz in Ihrer Steuerung ein oder nehmen Sie die DXF in Ihre CAM-Software, wenn es darauf ankommt.</li>
+    <li><strong>Keine An- und Abschnitte.</strong> Jede Kontur beginnt und endet auf sich selbst. Viele Werkstätten stechen lieber neben dem Teil ein und fahren dann an, das ergänzen Sie in Steuerung oder CAM-Software.</li>
+    <li><strong>Keine maschinenspezifischen Befehle.</strong> Keine Brennerhöhe, keine Einstechzeiten, keine Z-Bewegungen und kein Steuerungsdialekt. <code>M3</code> und <code>M5</code> sind das übliche Ein und Aus, aber Maschinen erwarten nicht alle dasselbe.</li>
+  </ul>
+  <p>Sehen Sie die Datei also als sauberen Ausgangspunkt: erst trocken oder auf Restblech laufen lassen und an Ihrer eigenen Maschine prüfen, bevor Sie eine ganze Tafel schneiden.</p>
+
+  <h2 id="tested">Wie die Exporte geprüft wurden</h2>
+  <p>Vor diesem Artikel durchliefen die Exporte auf der Live-Seite einen Rücklese-Test: Die Dateien wurden heruntergeladen, geöffnet und an den Plänen gemessen, aus denen sie stammen.</p>
+  <ul>
+    <li>Jede im PDF gedruckte Zahl stimmte genau mit dem angezeigten Plan überein.</li>
+    <li>Die Planzeichnungen im PDF, aus der Datei neu gezeichnet, lagen innerhalb von 0.07 mm am angezeigten Plan.</li>
+    <li>Die Bahnen im G-Code, neu gezeichnet, lagen innerhalb von 0.07 mm an den Teilepositionen auf der Seite.</li>
+    <li>Löcher wurden jedes Mal vor der Außenkontur ihres Teils geschnitten.</li>
+    <li>Einheiten wurden nie gemischt: Aufträge in Millimetern gaben Dateien in Millimetern, Aufträge in Zoll Dateien in Zoll.</li>
+  </ul>
+  <p>Auch die Bilder in diesem Artikel sind solche Dateien: Die PDF-Seiten und die G-Code-Zeichnung kommen aus demselben Flansch-Plan, vom Werkzeug selbst exportiert.</p>
+
+  <h2 id="try">Mit eigenem Auftrag ausprobieren</h2>
+  <p>Alle drei Schachtel-Werkzeuge sind kostenlos, brauchen kein Konto und laufen im Browser. Jedes hat eine Anleitung mit einem durchgerechneten Beispiel, das sich mit einem Klick öffnen und gleich exportieren lässt: <a href="/de/zuschnittoptimierung-stangen-rohre/anleitung/">Stangen</a>, <a href="/de/zuschnittoptimierung-blech/anleitung/">Bleche</a> und <a href="/de/freiform-schachtelung/anleitung/">Freiformen</a>.</p>
+  <p><a class="try" href="/de/zuschnittoptimierung-blech/">Blech-Schachtelung öffnen</a></p>
+  <p>Mehr zur Schachtelung: <a href="/de/blog/freiform-schachtelung-kontur-statt-rechteck/">warum die echte Kontur das Rechteck schlägt</a>, <a href="/de/blog/teile-in-loechern-schachteln/">Teile in Löchern schachteln</a>, <a href="/de/blog/grosse-platte-kleinteile-und-dxf/">eine große Platte mit 220 Kleinteilen und DXF-Konturen</a> und <a href="/de/blog/wie-die-freiform-schachtelung-getestet-wurde/">wie die Freiform-Schachtelung getestet wurde</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Fragen</h2>
+  <h3>Wird beim Export etwas hochgeladen?</h3>
+  <p>Nein. PDF und G-Code entstehen auf Ihrem Gerät aus dem Plan auf der Seite, wie der Plan selbst.</p>
+  <h3>Kann ich den G-Code direkt an meine Maschine schicken?</h3>
+  <p>Er ist ein einfaches Programm ohne Schnittspaltkorrektur und ohne Anschnitte, prüfen Sie ihn also zuerst: trocken oder auf Restblech laufen lassen, und den Schnittversatz in der Steuerung einstellen, wenn das Teilemaß wichtig ist. Für fertige CAM-Arbeit nehmen Sie die DXF in Ihre CAM-Software.</p>
+  <h3>Warum hat die Längenoptimierung für Stangen keinen G-Code?</h3>
+  <p>Stangen und Rohre werden auf der Säge auf Länge geschnitten, der Plan ist also die Schnittliste. Das PDF der Längenoptimierung zeichnet jede Stange mit ihren Stücken der Reihe nach und dem Abfall am Ende.</p>
+  <h3>Was ist der Unterschied zwischen dem PDF und Drucken?</h3>
+  <p>Drucken schickt die Seite so an den Drucker, wie sie im Browser aussieht. Das PDF ist ein richtiges Werkstattblatt mit Übersichtsseite, Schnittliste und einer maßstäblichen Zeichnung pro Tafel, das Sie aufheben, verschicken oder später drucken können.</p>
+  </section>
+
+  <p class="updated">Veröffentlicht am 23. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/zuschnittoptimierung-blech/">Schachtelung von Blechen und Platten</a> · <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Abwicklung eckig auf rund — das Triangulationsverfahren, vollständig durchgerechnet | JSM Metal Works</title>
+<meta name="description" content="Wie ein Übergangsstück eckig auf rund durch Triangulation entwickelt wird: wahre Längen aus der Draufsicht und der Höhe, die Element- und Diagonaltabelle und ein Teil vollständig durchgerechnet — Basis 600 × 400 auf eine Oberseite von Ø 300, 350 hoch.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/abwicklung-eckig-auf-rund/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-du-carre-rond/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abwicklung-eckig-auf-rund/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-cuadrado-a-redondo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kareden-yuvarlaga-acinim/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Abwicklung Übergang eckig auf rund — Triangulationsverfahren">
+<meta property="og:description" content="Die Entwicklung eines Übergangsstücks durch Triangulation: flache Dreiecke, schiefkegelige Ecken, wahre Längen aus Draufsicht und Höhe und ein Teil von 600 × 400 auf Ø 300, vollständig durchgerechnet.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/abwicklung-eckig-auf-rund/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Abwicklung Übergang eckig auf rund — Triangulationsverfahren",
+  "description": "Wie ein Übergangsstück eckig auf rund durch Triangulation entwickelt wird: wahre Längen aus der Draufsicht und der Höhe, die Element- und Diagonaltabelle und ein Teil vollständig durchgerechnet — Basis 600 × 400 auf eine Oberseite von Ø 300, 350 hoch.",
+  "image": "https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/abwicklung-eckig-auf-rund/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Von der Werkbank · 18. Dezember 2026 · 6 Min. Lesezeit</p>
+  <h1>Abwicklung Übergang eckig auf rund — Triangulationsverfahren</h1>
+  <p class="lede">Ein Übergang eckig auf rund verbindet zwei Formen, die sich nicht auf dieselbe Weise abwickeln: ein Rechteck an einem Ende, ein Kreis am anderen, und eine Oberfläche dazwischen, gemacht aus flachen Dreiecken und gekrümmten Eckteilen. Triangulation ist die Methode, die ihn ehrlich behandelt — teilen Sie die Oberfläche in Dreiecke, finden Sie jede Seite in ihrer wahren Länge und tragen Sie die Abwicklung ein Dreieck nach dem anderen ab.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/square-to-round-development/transition-diagram.png?v=2" alt="Die Zeichnung des Rechners des durchgerechneten Eckig-auf-rund-Auftrags: Vorderansicht mit der Oberseite von Durchmesser 300, 350 mm Höhe und 400-mm-Fläche, und Draufsicht mit der Basis von 600 mal 400, Oberseite von Durchmesser 300 und 30-mm-Eckradius — Blechabwicklung" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Der durchgerechnete Auftrag, wie der Rechner selbst ihn zeichnet — Vorderansicht und Draufsicht. Die vier Seiten sind flache Dreiecke; jede Ecke ist Teil eines schiefen Kegels, dessen Spitze auf der Basisecke sitzt. Jede Abbildung in diesem Artikel ist die eigene Zeichnung, die Teile oder die Abwicklung des Rechners für diesen Auftrag.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#surface">Woraus die Oberfläche gemacht ist</a></li>
+    <li><a href="#triangulation">Warum Triangulation funktioniert</a></li>
+    <li><a href="#true">Wahre Länge: die eine Rechnung</a></li>
+    <li><a href="#worked">Ein Eckig-auf-rund vollständig durchgerechnet</a></li>
+    <li><a href="#marking">Anreißen</a></li>
+    <li><a href="#watch">Worauf Sie achten sollten</a></li>
+    <li><a href="#faq">Fragen</a></li>
+  </ol></nav>
+
+  <h2 id="surface">Woraus die Oberfläche gemacht ist</h2>
+  <p>Betrachten Sie ein zentriertes Rechteck-auf-rund von der Seite, und es liest sich als einfache Verjüngung. Schauen Sie näher hin, und die Oberfläche wechselt ihren Charakter, während sie herumwandert. Entlang der Mitte jeder geraden Seite kann der Übergang als flache dreieckige Tafel geformt werden. An jeder Ecke muss die Oberfläche von einer rechteckigen Ecke zu einem runden Bogen drehen; dieser Eckbereich ist Teil eines schiefen Kegels. Ein vollständiger Übergang ist daher ein Ring aus flachen Dreiecken im Wechsel mit vier gekrümmten Eckteilen.</p>
+  <p>Diese Mischung ist der Grund, warum keine der einfacheren Abwicklungsmethoden auf das ganze Teil passt. Parallellinien gehören zu Oberflächen, deren Mantellinien parallel bleiben, wie ein Rohr. Radiallinien gehören zu einem Kegel mit einer Spitze. Ein Übergang hat viele schräge Linien, die zwischen zwei verschiedenen Umrissen laufen, und die meisten von ihnen sind weder parallel noch strahlen sie von einem einzigen Punkt. Er braucht eine Methode, die jede schräge Linie zu ihren eigenen Bedingungen nehmen kann.</p>
+  <figure>
+    <img src="/blog/square-to-round-development/transition-pieces.png?v=2" alt="Die Teileansicht des Rechners für den durchgerechneten Auftrag in seiner achtteiligen Auslegung: zwei flache Dreiecksteile von 353.6 mm Höhe, zwei flache Dreiecke von 380.8 mm Höhe und vier Ecksegmentteile — Blechabwicklung" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Derselbe Auftrag in der achtteiligen Auslegung des Rechners. A und B sind die flachen Seitendreiecke — A trägt die Naht, und seine Höhe ist die Nahtschräge selbst, 353.6 mm; B, auf den kurzen Seiten stehend, ist 380.8 mm hoch. C und D sind die Eckteile: Teile schiefer Kegel, keine Dreiecke.</figcaption>
+  </figure>
+
+  <h2 id="triangulation">Warum Triangulation funktioniert</h2>
+  <p><strong>Triangulation</strong> teilt die Oberfläche in einen Fächer schmaler Dreiecke. Jedes Dreieck ist durch drei Punkte festgelegt: zwei auf einem Umriss und einer auf dem anderen, oder umgekehrt. Wenn alle drei Seitenlängen in ihrer wahren Größe bekannt sind, kann das Dreieck ohne Verzerrung flach gezeichnet werden. Verbinden Sie genug dieser Dreiecke Kante an Kante, und die Abwicklung reproduziert die Oberfläche — annähernd über die gekrümmten Eckteile und näher, je feiner die Teilungen werden.</p>
+  <p>Die Tabelle des Rechners nennt die beiden Längen, die die Arbeit leisten. Ein <strong>Element</strong> ist eine Linie in wahrer Länge von einem Punkt auf dem Basisumriss zum entsprechenden Punkt auf dem oberen Kreis. Eine <strong>Diagonale</strong> verbindet diesen oberen Punkt mit dem nächsten Basispunkt und schließt das Dreieck. Tragen Sie Element ab, dann Diagonale, dann Element, und der Fächer baut sich selbst: Jedes neue Dreieck teilt eine Seite mit dem davor, sodass die Abwicklung auf halbem Weg nicht in eine andere Form driften kann.</p>
+  <p>Die Eckteile sind die Stelle, an der die Annäherung lebt. Ein schmales Dreieck ist flach; die echte Eckoberfläche ist sanft gekrümmt. Mit genug Teilungen wird der Unterschied klein genug, um sich ohne Zwang zu formen, und die obere Kante schließt sich auf den Kreis, den sie treffen muss. Dieser Tausch — mehr Linien für eine gleichmäßigere Kurve — ist derselbe, den jede Abwicklungsmethode macht; die Triangulation macht ihn nur sichtbar, ein Dreieck nach dem anderen.</p>
+
+  <h2 id="true">Wahre Länge: die eine Rechnung</h2>
+  <p>Fast jede schräge Linie in einem Übergang wird in der Draufsicht verkürzt gesehen. Die Draufsicht zeigt ihren horizontalen Weg korrekt, aber die Linie steigt auch die Höhe des Teils, und dieser Anstieg ist nicht in der Draufsicht. Die wahre Länge ist die Hypotenuse dieser beiden:</p>
+  <div class="sum">
+    Wahre Länge = √(Draufsichtlänge² + Höhe²).
+  </div>
+  <p>Die Naht des durchgerechneten Auftrags gibt die sauberste Prüfung. Quer über die Mitte einer 600-mm-Seite ist die Basiskante 200 mm vom Zentrum und die Oberseite von Ø 300 ist 150 mm davon, also beträgt der Abstand in der Draufsicht 50 mm. Das Teil ist 350 mm hoch. Die wahre Schräglänge der Naht ist daher √(50² + 350²) = √125,000 = <strong>353.6 mm</strong> — genau die Zahl, die der Rechner zurückgibt. Jedes Element und jede Diagonale in der Tabelle ist dieselbe Rechnung, angewendet auf ihre eigene Draufsichtlänge.</p>
+  <p>Dies ist der Schritt, der nicht ausgelassen oder geschätzt werden kann. Eine Linie, deren Draufsichtlänge in einem 350 mm hohen Übergang 200 mm beträgt, ist keine 200-mm-Linie; sie ist eine 403.1-mm-Linie. Reißen Sie die Abwicklung mit Draufsichtlängen an, und das fertige Teil kommt in jeder Richtung zugleich zu kurz heraus, ohne eine einzige Naht, die man beschuldigen könnte.</p>
+
+  <h2 id="worked">Ein Eckig-auf-rund vollständig durchgerechnet</h2>
+  <p>Der Auftrag: ein zentrierter Übergang von einer <strong>600 × 400 mm</strong> rechteckigen Basis mit <strong>30 mm Eckradius</strong> zu einem <strong>Ø 300 mm</strong> runder Oberseite, <strong>350 mm</strong> hoch, in <strong>0.8 mm</strong> Blatt auf der <strong>Mittelfläche</strong>, mit <strong>ohne Überlappung</strong>. Eingestellt im <a href="/de/uebergaenge/uebergang-eckig-auf-rund/">Rechteck-auf-rund-Rechner</a> genau wie angegeben, gibt er eine Abwicklung von <strong>1,371.3 × 613.9 mm</strong>, eine wahre Abwicklungsfläche von <strong>0.5390 m²</strong>, <strong>28 Biegelinien</strong>, und eine Schnittlänge von <strong>3,597.3 mm</strong>.</p>
+  <p>Die ersten Zeilen seiner Element- und Diagonaltabelle lesen sich:</p>
+  <table class="mult">
+    <tr><th>Linie</th><th>Element L</th><th>Diagonale D</th></tr>
+    <tr><td>1</td><td>444.9</td><td>449.5</td></tr>
+    <tr><td>2</td><td>427.2</td><td>430.9</td></tr>
+    <tr><td>3</td><td>413.5</td><td>415.9</td></tr>
+    <tr><td>4</td><td>405.0</td><td>406.0</td></tr>
+    <tr><td>5</td><td>402.7</td><td>402.1</td></tr>
+    <tr><td>6</td><td>406.9</td><td>404.7</td></tr>
+    <tr><td>7</td><td>417.0</td><td>417.0</td></tr>
+    <tr><td>14</td><td>444.9</td><td>444.9</td></tr>
+    <tr><td>28</td><td>444.9</td><td>—</td></tr>
+  </table>
+  <p>Lesen Sie die Form in diesen Zahlen. Die Elemente verkürzen sich, während der Fächer einen Eckbereich überquert, erreichen ihr Minimum nahe der Mitte einer Seite und verlängern sich wieder zur nächsten Ecke. Bei Linie 7 sind Element und Diagonale gleich — der Fächer passiert einen symmetrischen Punkt — und bei Linie 14 ist das Element zurück bei seinem Startwert, 444.9. Das letzte Element schließt die Abwicklung an der Naht, weshalb es keine folgende Diagonale trägt.</p>
+  <p>Zwei Prüfungen gehören zur Tabelle. Der Rechner gibt die Sehne des oberen Kreises als <strong>39.3 mm</strong>, und die Nahtschräge als <strong>353.6 mm bei 16.0826°</strong>. Vor allem muss die Kurve durch die oberen Punkte den oberen Umfang messen, wenn das Teil geformt ist: π × 300 = <strong>942.5 mm</strong>. Wenn die entwickelte obere Kante sich nicht auf diese Länge schließt, wurde ein Element oder eine Diagonale falsch gelesen, wie auch immer der Rest der Abwicklung aussieht.</p>
+  <figure>
+    <img src="/blog/square-to-round-development/transition-pattern.png?v=2" alt="Die Abwicklung des Rechners für den durchgerechneten Eckig-auf-rund-Auftrag: 1,371.3 mal 613.9 mm mit 28 nummerierten Biegelinien und einem Fächer von Triangulationslinien an jeder Ecke" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Die Abwicklung des Rechners für diesen Auftrag: 1,371.3 × 613.9 mm mit seinen 28 nummerierten Biegelinien. Der Fächer an jeder Ecke ist ein Eckkegel, der sich öffnet; die breiten flachen Bereiche zwischen den Fächern sind die Seitendreiecke.</figcaption>
+  </figure>
+  <p><a class="try" href="/de/uebergaenge/uebergang-eckig-auf-rund/">Den Rechteck-auf-rund-Rechner öffnen</a></p>
+
+  <h2 id="marking">Anreißen</h2>
+  <p>Triangulation ist eine Stechzirkel-Methode. Beginnen Sie an der Naht — in dieser Abwicklung die Höhenlinie des mittleren flachen Dreiecks. Stellen Sie den Stechzirkel auf das erste Element und schlagen Sie den ersten oberen Punkt. Stellen Sie ihn auf die erste Diagonale zurück und schlagen Sie von diesem Punkt, um den nächsten Basispunkt festzulegen. Dann das nächste Element, dann die nächste Diagonale, die Tabelle Zeile für Zeile lesend. Jeder Schlag schließt ein Dreieck gegen die bereits angerissene Arbeit, sodass Fehler sofort auftauchen, statt sich still bis zur letzten Linie anzusammeln.</p>
+  <p>Entlang der geraden Läufe der Basis haben die flachen Dreiecke keine Biegelinie zwischen ihren Enden — die Biegelinien auf beiden Seiten sind ihre Kanten — also ist der Fächer keine Reihe identischer Schritte. Folgen Sie der Reihenfolge der Tabelle statt einem Rhythmus. Wenn der Fächer vollständig ist, verbinden Sie die oberen Punkte mit einer glatten Kurve und prüfen Sie ihre Länge gegen 942.5 mm, bevor Sie schneiden. Die Anreißhinweise des Rechners stellen dieselbe Forderung: Die Länge der oberen Kurve muss sich gegen π × D prüfen.</p>
+  <p>Formen Sie die flachen Dreiecke an ihren Biegelinien und lassen Sie die Eckbereiche ihre Kurve allmählich annehmen. Der Eckradius an der Basis — 30 mm in diesem Auftrag — ist Teil der Eingabe, kein Detail, das an der Presse improvisiert wird: Er legt fest, wo die Eckteile beginnen und wie ihre Elemente laufen.</p>
+
+  <h2 id="watch">Worauf Sie achten sollten</h2>
+  <ul>
+    <li><strong>Mit Draufsichtlängen anreißen.</strong> Der klassische Triangulationsfehler. Jede schräge Seite steigt die volle Höhe des Teils; bis √(Draufsicht² + H²) angewendet wurde, ist die Zahl ein Schatten der Linie, nicht die Linie.</li>
+    <li><strong>Die falsche Diagonale abtragen.</strong> Jedes Dreieck hat zwei Diagonalen; nur eine gehört zur Laufrichtung des Fächers. Wechseln Sie zur anderen, und die Abwicklung faltet sich in der Draufsicht über sich selbst, lange bevor sie es an der Werkbank tut.</li>
+    <li><strong>Zu wenige Teilungen am runden Ende.</strong> Die obere Kante ist eine Kurve, gebaut aus Sehnen. Zu wenige Punkte, und die geformte Oberseite wird polygonal — sie wird nicht ohne Zwang auf einem Flansch oder Rohr von Ø 300 sitzen, und die Umfangsprüfung hätte es Ihnen schon gesagt.</li>
+    <li><strong>Den Eckradius vergessen.</strong> Eine Annahme einer scharfen Ecke bewegt jedes Eckelement. Bei diesem Auftrag sind die Basisecken mit 30 mm gerundet, und die Eckteile sind Viertel schiefer Kegel, keine flachen Dreiecke mit einem Knick.</li>
+    <li><strong>Annehmen, die Oberseite sei zentriert, wenn sie es nicht ist.</strong> Dieses durchgerechnete Beispiel ist zentriert, also wiederholt sich seine Tabelle symmetrisch. Versetzen Sie die runde Oberseite, und jedes Element ändert sich; keine Hälfte der Tabelle kann von der anderen geborgt werden.</li>
+  </ul>
+
+  <h2 id="faq">Fragen</h2>
+  <div class="faq">
+    <h3>Warum einen Übergang nicht mit Parallellinien oder Radiallinien entwickeln?</h3>
+    <p>Weil seine Oberfläche weder ein Zylinder noch ein einzelner Kegel ist. Die flachen Seitentafeln, die schiefkegeligen Ecken und die Linien dazwischen verhalten sich alle anders. Die Triangulation macht keine Annahme über die ganze Oberfläche — sie braucht nur die drei wahren Längen jedes Dreiecks — also behandelt sie die Mischung.</p>
+    <h3>Was ist der Unterschied zwischen einem Element und einer Diagonale?</h3>
+    <p>Ein Element verbindet entsprechende Punkte auf den beiden Umrissen — Basispunkt zu oberem Punkt. Eine Diagonale verbindet einen oberen Punkt mit dem nächsten Basispunkt. Zusammen mit dem Umrisssegment zwischen den Basispunkten bilden sie ein Dreieck des Fächers.</p>
+    <h3>Funktioniert Eckig-auf-rund umgekehrt — rund unten, eckig oben?</h3>
+    <p>Ja. Dieselbe Triangulation beschreibt dieselbe Oberfläche, gelesen vom anderen Ende. Geben Sie die beiden Umrisse und die Höhe ein, und die Abwicklung ist die Abwicklung des Übergangs, wie herum er auch eingebaut wird.</p>
+    <h3>Wie genau ist eine triangulierte Ecke?</h3>
+    <p>So genau wie ihre Teilungen. Jedes flache Dreieck ist exakt; die Kurve der Ecke wird durch die Dreiecke quer darüber angenähert, und die Annäherung wird enger, je mehr Teilungen sich vervielfachen. Die Umfangsprüfung an der oberen Kante ist das praktische Urteil.</p>
+  </div>
+
+  <p class="updated">Veröffentlicht am 18. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/uebergaenge/uebergang-eckig-auf-rund/">Der Rechteck-auf-rund-Rechner</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

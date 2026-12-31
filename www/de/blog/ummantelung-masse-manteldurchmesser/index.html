@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Ummantelungsmaße: Wie der Manteldurchmesser berechnet wird | JSM Metal Works</title>
+<meta name="description" content="Der Manteldurchmesser ist der Rohrdurchmesser plus zweimal die Dämmdicke. Die Regel, ein Beispiel vollständig durchgerechnet (Ø350 + 25 mm → Ø400 Mantel, 1,276.6 mm Schnittbreite), Endringe und die Maße, die nicht wachsen.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/ummantelung-masse-manteldurchmesser/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/cotes-de-calorifugeage-diametre-de-tole/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/ummantelung-masse-manteldurchmesser/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/medidas-de-revestimiento-y-diametro-de-chaqueta/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kaplama-olculeri-ve-ceket-capi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Ummantelungsmaße: Wie der Manteldurchmesser berechnet wird">
+<meta property="og:description" content="Manteldurchmesser = Rohrdurchmesser + 2 × Dämmdicke. Eine Regel, ein Beispiel vollständig durchgerechnet und die Liste dessen, was nicht wächst: Längen, Positionen, Radien und Winkel.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/ummantelung-masse-manteldurchmesser/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png">
+<meta property="article:published_time" content="2026-12-19">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Ummantelungsmaße: Wie der Manteldurchmesser berechnet wird",
+  "description": "Der Manteldurchmesser ist der Rohrdurchmesser plus zweimal die Dämmdicke. Die Regel, ein Beispiel vollständig durchgerechnet (Ø350 + 25 mm → Ø400 Mantel, 1,276.6 mm Schnittbreite), Endringe und die Maße, die nicht wachsen.",
+  "image": "https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+
+  <p class="post-meta">Von der Werkbank · 19. Dezember 2026 · 4 Min. Lesezeit</p>
+  <h1>Ummantelungsmaße: Wie der Manteldurchmesser berechnet wird</h1>
+  <p class="lede">Jeder Ummantelungsfehler, den ich gesehen habe — meine eingeschlossen — war derselbe Fehler: ein Mantel, geschnitten auf die Rohrgröße, oder gewachsen um die Dämmdicke einmal statt zweimal. Der Mantel sitzt nicht auf dem Rohr. Er sitzt auf der <em>Außenseite der Dämmung</em>, und jedes Maß im Auftrag folgt aus dieser einen Tatsache. Dieser Artikel gibt die Regel, rechnet ein Beispiel vollständig durch und listet dann die Maße auf, die <strong>nicht</strong> wachsen — denn zu wissen, welche welche sind, ist der größte Teil des Handwerks.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png?v=2" alt="Der Zylinderrechner im Modus Ummantelung: die Abwicklung für ein 350-mm-Rohr mit 25 mm Dämmung und 700 mm Länge, entwickelt am gewachsenen Durchmesser von 400 mm als Rechteck von 1256.6 mal 700 mm mit nummerierten Biegelinien" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Das durchgerechnete Beispiel als Abwicklung: &Oslash;350 Rohr, 25&nbsp;mm Dämmung, 700&nbsp;mm lang. Im Modus Ummantelung entwickelt das Zylinder-Werkzeug den Mantel am gewachsenen &Oslash;400 — einem Umfang von 1,256.6&nbsp;mm — und die Überlappung wird hinzugefügt, wenn der Mantel geschnitten wird, für eine Schnittbreite von 1,276.6&nbsp;mm.</figcaption>
+  </figure>
+
+  <nav class="post-toc"><b>Inhalt</b><ol>
+    <li><a href="#one-rule">Die eine Regel</a></li>
+    <li><a href="#worked">Das durchgerechnete Beispiel, vollständig</a></li>
+    <li><a href="#rings">Endringe und Abdeckungen</a></li>
+    <li><a href="#not-grow">Was nicht wächst</a></li>
+    <li><a href="#laps">Überlappungen, Sicken und Schrauben</a></li>
+    <li><a href="#both-ways">Auf beide Arten gerechnet — die Werkzeuge</a></li>
+  </ol></nav>
+
+  <h2 id="one-rule">Die eine Regel</h2>
+  <p>Die Dämmung umschließt das Rohr auf <strong>allen Seiten</strong>. Ein Rohr mit Durchmesser <strong>D</strong> mit Dämmung <strong>t</strong> Dicke ergibt eine zylindrische Oberfläche mit dem Durchmesser <strong>D + 2t</strong> — der Durchmesser des Rohrs plus die Dämmdicke auf der nahen Seite und auf der fernen Seite. Dieser gewachsene Durchmesser ist der <strong>Manteldurchmesser</strong>, und es ist der Durchmesser, auf dem die Ummantelung entwickelt wird:</p>
+  <div class="sum">
+    Manteldurchmesser = Rohrdurchmesser + 2 &times; Dämmdicke.
+  </div>
+  <p>Das &ldquo;zweimal&rdquo; ist die Stelle, an der Aufträge schiefgehen. Einmal um die Dicke wachsen — D + t — ist der natürliche Ausrutscher, und er erzeugt einen Mantel, der rundum eine Dicke zu klein ist: Er wird sich nicht schließen, und die Naht wird nicht zusammenkommen. Wenn Sie einen Satz aus diesem Artikel mitnehmen, dann diesen: <strong>die Dämmung liegt auf beiden Seiten des Rohrs, also geht sie zweimal in die Rechnung ein</strong>.</p>
+  <p>Alles Runde im Auftrag gehorcht derselben Regel, weil alles Runde auf demselben Aufbau sitzt:</p>
+  <ul>
+    <li>Ein Abzweig von &Oslash;200 an demselben Auftrag wird bei &Oslash;250 ummantelt.</li>
+    <li>Eine Reduzierung von &Oslash;350 auf &Oslash;200 wird von &Oslash;400 auf &Oslash;250 ummantelt — beide Enden gewachsen, um denselben Betrag.</li>
+    <li>Ein Bogen in &Oslash;350 wird als Bogen in &Oslash;400 ummantelt, auf dem <strong>gleichen Mittellinienradius</strong> — der Radius wird bis zur Mitte des Rohrs gemessen, und die Mitte bewegt sich nicht. Nur das Rohr wird dicker.</li>
+  </ul>
+
+  <h2 id="worked">Das durchgerechnete Beispiel, vollständig</h2>
+  <p>Der einfachste Auftrag überhaupt: ein gerader Verlauf aus <strong>&Oslash;350 Rohr</strong>, <strong>700 mm</strong> davon zu bedecken, mit <strong>25 mm</strong> Dämmung.</p>
+  <div class="sum">
+    Manteldurchmesser = 350 + 2 &times; 25 = <strong>400&nbsp;mm</strong>.<br>
+    Umfang am Mantel = &pi; &times; 400 = <strong>1,256.6&nbsp;mm</strong>.<br>
+    Fügen Sie die Nahtüberlappung hinzu — eine Überlappungsverbindung von 20&nbsp;mm: Schnittbreite = 1,256.6 + 20 = <strong>1,276.6&nbsp;mm</strong>.<br>
+    Schnittlänge = <strong>700 mm</strong> — Längen wachsen nicht (siehe unten).
+  </div>
+  <p>Also ist der Mantelzuschnitt ein Rechteck <strong>1,276.6 &times; 700&nbsp;mm</strong>, gerollt auf &Oslash;400 und an der Überlappung geschlossen. Das ist genau das, was die Werkzeuge auf dieser Website im Modus Ummantelung tun: Sie geben die Rohrgröße und die Dämmdicke ein, und jedes Maß im Auftrag wird nach der Regel gewachsen, bevor die Abwicklung entwickelt wird. Probieren Sie es am einfachen <a href="/de/zylinder/gerader-zylinder/">Zylinder-Werkzeug</a>: Geben Sie &Oslash;350 ein, stellen Sie den Modus auf Ummantelung, setzen Sie Dämmung auf 25, und die Abwicklung kommt mit dem Umfang von &Oslash;400 heraus — die Rechnung oben, gezeichnet.</p>
+
+  <h2 id="rings">Endringe und Abdeckungen</h2>
+  <p>Wo ein Verlauf endet — an einem Flansch, einem Ventil, dem Ende der Dämmung — wird die Endfläche der Dämmung durch einen flachen Ring (einen Kreisring) aus Ummantelung geschlossen, oder bei größeren Größen durch eine gewölbte Abdeckung. Die Maße des Rings kommen aus demselben Aufbau, abgelesen an den beiden Flächen, die er überspannt:</p>
+  <div class="sum">
+    Außendurchmesser des Rings = der Manteldurchmesser (D + 2t).<br>
+    Innendurchmesser des Rings = der Rohrdurchmesser (D).
+  </div>
+  <p>Für das durchgerechnete Beispiel: ein Ring von <strong>&Oslash;400 außen, &Oslash;350 innen</strong> — ein 25&nbsp;mm breiter Kreisring, genau die Dämmdicke, wie es sein muss: Der Ring bedeckt die Endfläche der Dämmung und nichts sonst. Die Werkzeuge zeichnen und schneiden diese Ringe im Modus Ummantelung als Teil des Auftrags; ein Ring, der an beiden Kanten aus dem Manteldurchmesser oder an beiden Kanten aus dem Rohrdurchmesser gerechnet wird, ist derselbe Einschicht-Fehler im Kleinen.</p>
+
+  <h2 id="not-grow">Was nicht wächst</h2>
+  <p>Die Regel lässt <strong>Durchmesser</strong> wachsen — Maße, die quer zum Aufbau gemessen werden. Maße, die <em>entlang</em> des Rohrs gemessen werden, und Maße, die zur eigenen Geometrie des Rohrs gehören, bleiben genau wie eingegeben:</p>
+  <ul>
+    <li><strong>Längen entlang des Rohrs.</strong> Ein Verlauf von 700&nbsp;mm braucht einen Mantel von 700&nbsp;mm (plus die Endzugabe, die das Detail verlangt). Die Dämmung fügt entlang der Achse nichts hinzu.</li>
+    <li><strong>Höhen und Positionen.</strong> Die Höhe eines Abzweigs über dem Hauptrohr, die Position eines Lochs entlang des Verlaufs — unverändert. Das Loch wird <em>breiter</em> (es wird für den gewachsenen Abzweig geöffnet), aber es wird nicht <em>länger</em>, und es bewegt sich nicht.</li>
+    <li><strong>Mittellinienradius eines Bogens.</strong> Der Bogen dreht sich um dasselbe Zentrum; das Rohr darauf ist dicker, der Weg ist derselbe.</li>
+    <li><strong>Winkel.</strong> Ein 90&deg;-Abzweig ist ein 90&deg;-Abzweig bei jeder Dämmdicke. Winkel wachsen nie.</li>
+  </ul>
+
+  <figure>
+    <img src="/blog/cladding-sizes-jacket-diameter/trunk-pattern.png?v=2" alt="Der Rohr-an-Rohr-Rechner, Variante Hauptrohr im Modus Ummantelung: die Abwicklung des Hauptrohr-Mantels 1256.6 mal 700 mm für ein 350-mm-Hauptrohr mit 25 mm Dämmung, mit dem Loch für den gewachsenen 250-mm-Abzweig darin geöffnet und Biegelinien, die am Loch enden" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Quer gewachsen, längs unverändert: Der Hauptrohr-Mantel für ein Hauptrohr von &Oslash;350 mit 25&nbsp;mm Dämmung wird am gewachsenen &Oslash;400 entwickelt — 1,256.6&nbsp;mm breit — und bleibt 700&nbsp;mm lang. Das Abzweigloch wird am gewachsenen &Oslash;250 geöffnet, in derselben Position, die es am nackten Rohr hat.</figcaption>
+  </figure>
+
+  <h2 id="laps">Überlappungen, Sicken und Schrauben</h2>
+  <p>Die Zugaben, die den Mantel schließen und versteifen, sind <strong>nicht</strong> auch nicht gewachsen — sie gehören zum Blech, nicht zum Aufbau. Eine Nahtüberlappung von 20&nbsp;mm ist 20&nbsp;mm an einem Mantel von &Oslash;100 und an einem von &Oslash;1000; die Überlappung im durchgerechneten Beispiel oben wird nach dem Wachstum hinzugefügt, mit ihrem vollen Wert, nicht mit dem Durchmesser gewachsen. Dasselbe gilt für die gesickten Sicken, die in die Kanten eines geraden Stücks gerollt werden, um es zu versteifen, und für den Schraubenabstand entlang einer Naht: Blechdetails, festgelegt durch das Blech und die Praxis der Werkstatt, in beiden Modi identisch.</p>
+  <p>In den Werkzeugen wird die Verbindung am Auftrag im Modus Blech eingestellt: Wählen Sie die Verbindungsart und die Überlappungszugabe, und die Blechmaße tragen sie. Im Modus Ummantelung bleibt die Abwicklung der Nettomantel an den gewachsenen Maßen, und die Überlappung wird hinzugefügt, wenn der Mantel geschnitten wird, wie im durchgerechneten Beispiel — das Wachstum ändert die Maße, nie die Verbindungslogik.</p>
+
+  <figure>
+    <img src="/blog/cladding-sizes-jacket-diameter/reducer-3d.png?v=2" alt="Der Rechner für die konzentrische Reduzierung im Modus Ummantelung, 3D-Ansicht: eine Reduzierung von 350 auf 200 mm mit 25 mm Dämmung und 300 mm Höhe, der goldene Mantel über dem gelben Dämmring am offenen Ende" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Beide Enden wachsen nach derselben Regel: Der Mantel der Reduzierung läuft von &Oslash;400 am großen Ende zu &Oslash;250 am kleinen Ende — &Oslash;350&nbsp;&rarr;&nbsp;&Oslash;400, &Oslash;200&nbsp;&rarr;&nbsp;&Oslash;250 — über 25&nbsp;mm Dämmung.</figcaption>
+  </figure>
+
+  <h2 id="both-ways">Auf beide Arten gerechnet — die Werkzeuge</h2>
+  <p>Jeder Rechner auf dieser Website, der den Modus <strong>Ummantelung</strong> trägt, macht diese Rechnung für Sie: Geben Sie die Rohrgrößen und die Dämmdicke einmal ein, und die Zeichnung, die 3D-Ansicht und die Abwicklung kommen alle in den Mantelmaßen heraus — das Wachstum angewendet auf jeden Durchmesser, auf Löcher, Segmente und Ringe, und auf nichts sonst. Der <a href="/de/segmentbogen/segmentbogen-rund/">Segmentbogen</a>, das <a href="/de/gehrungsbogen/gehrungsbogen-90/">Gehrungsbogen</a>, das <a href="/de/rohr-auf-rohr/">Rohr-T-Stück</a> und das <a href="/de/kegel-und-reduzierungen/konzentrische-reduzierung/">Reduzierungen</a> funktionieren alle so. Wenn Sie unvorbereitet dazu kommen, <a href="/de/blog/was-ist-ummantelung/">Was ist Ummantelung?</a> trennt die Schichten selbst; und <a href="/de/blog/ummantelung-schneiden-bogen-t-stuecke-reduzierungen/">Ummantelung schneiden</a> trägt die gewachsenen Maße in die Formen — Segmentsätze, T-Stück-Löcher und Mäntel von Reduzierungen.</p>
+
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

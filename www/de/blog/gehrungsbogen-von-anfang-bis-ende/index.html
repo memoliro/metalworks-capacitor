@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Ein Gehrungsbogen aus Radius und Winkel — Abwicklung, Werkbankblatt und eine von Hand geprüfte 3D-Datei | JSM Metal Works</title>
+<meta name="description" content="Ein gewöhnlicher Werkstattauftrag, vollständig durchlaufen: ein zweiteiliger Gehrungsbogen (Ø250, R 900, 50°) von den Maßen zur Abwicklung, zum Werkbankblatt, zum DXF und zu einem STEP-Modell — und die Handrechnung, die die exportierte Datei beweist, bevor irgendein Metall geschnitten wird.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/blog/gehrungsbogen-von-anfang-bis-ende/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/coude-a-onglets-de-bout-en-bout/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/gehrungsbogen-von-anfang-bis-ende/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/codo-a-inglete-de-principio-a-fin/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gonyeli-dirsek-bastan-sona/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Ein Gehrungsbogen, von Anfang bis Ende — und wie ich die Datei prüfe, bevor ich ihr vertraue">
+<meta property="og:description" content="Maße hinein, Abwicklung gelesen, Zeichnung geprüft, Blatt gedruckt, Dateien heraus — dann eine Messung und eine Handrechnung, um das exportierte 3D-Modell zu beweisen. Ein Bogen von Ø250, R 900, 50°, vollständig durchgerechnet.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/blog/gehrungsbogen-von-anfang-bis-ende/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png">
+<meta property="article:published_time" content="2026-12-16">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/858b8b326052.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Ein Gehrungsbogen, von Anfang bis Ende — und wie ich die Datei prüfe, bevor ich ihr vertraue",
+  "description": "Ein gewöhnlicher Werkstattauftrag, vollständig durchlaufen: ein zweiteiliger Gehrungsbogen (Ø250, R 900, 50°) von den Maßen zur Abwicklung, zum Werkbankblatt, zum DXF und zu einem STEP-Modell — und die Handrechnung, die die exportierte Datei beweist, bevor irgendein Metall geschnitten wird.",
+  "image": "https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/blog/gehrungsbogen-von-anfang-bis-ende/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></nav>
+  <p class="post-meta">Von der Werkbank · 16. Dezember 2026 · 6 Min. Lesezeit</p>
+  <h1>Ein Gehrungsbogen, von Anfang bis Ende — und wie ich die Datei prüfe, bevor ich ihr vertraue</h1>
+  <p class="lede">Die meisten Wochen in einer Blechwerkstatt sind dieselben wenigen Formen, die durch die Tür zurückkommen. Dies ist eine davon — ein zweiteiliger Gehrungsbogen — geführt von den Maßen auf einem Zettel zur Abwicklung, zu einem Werkbankblatt und zu einer 3D-Datei, mit der Prüfung, die ich mache, bevor ich irgendetwas davon vertraue.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png?v=2" alt="Das exportierte 3D-Modell des Bogens in diesem Artikel, gerendert aus der tatsächlich heruntergeladenen STEP-Datei — Blechabwicklung" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Das Ende des Weges: der fertige Bogen als Volumenkörperdatei, gerendert aus dem tatsächlichen Export des Auftrags unten — Gehrung, Wand und Nahtlinie, alles darin. Wie er dorthin kam und wie ich ihn bewiesen habe, ist der Rest dieses Artikels.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="In diesem Artikel"><b>In diesem Artikel</b><ol>
+    <li><a href="#shapes">Die Formen, die jede Woche zurückkommen</a></li>
+    <li><a href="#job">Der Auftrag: die Maße einstellen</a></li>
+    <li><a href="#pattern">Die Abwicklung lesen</a></li>
+    <li><a href="#drawing">Die Zeichnung des fertigen Teils</a></li>
+    <li><a href="#sheet">Das Blatt, das an die Werkbank geht</a></li>
+    <li><a href="#files">Dateien heraus: DXF, dann das 3D-Modell</a></li>
+    <li><a href="#check">Die Prüfung: eine Messung, eine Rechnung</a></li>
+    <li><a href="#watch">Worauf Sie achten sollten</a></li>
+  </ol></nav>
+
+  <h2 id="shapes">Die Formen, die jede Woche zurückkommen</h2>
+  <p>Fragen Sie irgendjemanden, der vom Anreißen von Blech lebt, was er tatsächlich macht, Woche für Woche, und die Liste ist kurz. Fünf Formen decken den größten Teil der Arbeit ab:</p>
+  <ul>
+    <li><strong>Übergang eckig auf rund</strong> — verbindet einen rechteckigen Luftkanal oder einen Trichter mit einem runden Rohr. Achten Sie auf die Ecken: Sie werden durch Triangulation entwickelt, und eine schlampige Ecklinie kommt als Verdrehung zurück, die Sie nicht herausrichten können.</li>
+    <li><strong>Gehrungsbogen</strong> — dreht einen Verlauf durch einen Winkel, gebaut aus geraden Teilen, die auf Gehrung geschnitten sind. Achten Sie auf die Nahtposition und darauf, ob Ihre Maße innen, außen oder mittel sind — der Zuschnitt bewegt sich um die Dicke.</li>
+    <li><strong>Kegel / konzentrische Reduzierung</strong> — führt einen runden Kanal eine Größe hinunter oder hinauf, zentriert bleibend. Achten Sie auf die Spitze: Jede Länge auf der Abwicklung hängt an diesem einen Punkt, also wächst ein kleiner Fehler dort das ganze Teil hinunter.</li>
+    <li><strong>Rohrabzweig — T-Stück oder Y-Stück</strong> — ein Rohr, das sich mit einem anderen verbindet. Achten Sie auf die Sattelkurve, wo der Abzweig auf das Hauptrohr trifft; diese Linie entscheidet, ob er dicht sitzt oder klafft.</li>
+    <li><strong>Der Versatz</strong> — bewegt einen Verlauf seitwärts und bringt ihn parallel zurück. Achten Sie auf die Mittellinienrechnung: zwei Bögen, die sich genau aufheben müssen, sonst läuft der Verlauf aus der Linie.</li>
+  </ul>
+  <p>Der Bogen ist der, den ich durchlaufen werde, weil sein Weg der ganze Weg ist — Abwicklung, Zeichnung, Blatt, Schneiddatei und ein Volumenmodell am Ende davon.</p>
+
+  <h2 id="job">Der Auftrag: die Maße einstellen</h2>
+  <p>Der Auftrag ist ein zweiteiliger Gehrungsbogen, ausgelegt aus Radius und Winkel: <strong>Rohr Ø250 mm, Mittellinienradius 900 mm, Bogen 50°, Aluminium 0.8 mm, Maße auf der Mittelfläche gemessen, Nähte in einer Linie — beide auf der Innenseite des Bogens</strong>. Zwei Teile, eine Gehrung zwischen ihnen, eine Stoßverbindung ohne Zugabe.</p>
+  <p>Das Werkzeug, das ich für die Auslegung verwende, ist <a href="/de/gehrungsbogen/gehrungsbogen-nach-radius/">dieser kostenlose Online-Rechner für Abwicklungen</a> — aber das Werkzeug ist nicht der Punkt dieses Artikels. Die Schritte sind es, und es sind dieselben Schritte, was auch immer die Abwicklung auslegt, einschließlich eines Bleistifts und eines Stangenzirkels.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/tool-job.png?v=2" alt="Das Bogen-Werkzeug mit eingestelltem Auftrag: Rohr Ø250, Bogenradius 900, Bogenwinkel 50 Grad, Nähte auf derselben Seite innerhalb des Bogens — Blechabwicklung" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>Der Auftrag, wie er auf dem Bildschirm steht: Durchmesser 250, Radius 900, Winkel 50, Modus Blech und die Schnittart eingestellt auf „Nähte auf derselben Seite, innerhalb des Bogens“. Alles Nachfolgende — Abwicklung, Blatt und beide Dateien — liest diesen einen Satz von Entscheidungen.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/step-strip.png?v=2" alt="Die sechs Schritte des Auftrags in Reihenfolge: den Auftrag einstellen, die Abwicklung lesen, die Zeichnung prüfen, das Blatt drucken, die Dateien exportieren, den Volumenkörper prüfen" width="1188" height="660" loading="lazy" decoding="async">
+    <figcaption>Der Weg in sechs Bildern, alle von diesem einen Auftrag. Der Rest des Artikels durchläuft sie der Reihe nach.</figcaption>
+  </figure>
+
+  <h2 id="pattern">Die Abwicklung lesen</h2>
+  <p>Ein zweiteiliger Bogen aus Radius und Winkel gibt Ihnen <strong>zwei identische Zuschnitte</strong> — schneiden Sie zweimal dasselbe Teil. Jeder Zuschnitt ist <strong>785.4 mm breit</strong>, was kein Geheimnis ist: Es ist der Umfang des Rohrs am mittleren Durchmesser, π × 250. Seine lange Kante — die Ferse, die Außenseite des Bogens — läuft <strong>478.0 mm</strong>; seine kurze Kante, der Hals, <strong>361.4 mm</strong>; und jeder Schenkel misst <strong>419.7 mm</strong> von seinem offenen Ende bis zum Treffpunkt an der Gehrung. Behalten Sie diese drei Zahlen; die letzte ist der Schlüssel zur Prüfung am Ende.</p>
+  <p>An jedem Zuschnitt entlang laufen <strong>23 nummerierte Biegelinien</strong>. Der Umfang ist in Stationen geteilt, die Gehrungskurve wird durch die Länge an jeder Station geplottet, und die Linien sind die Stellen, an denen Sie das Metall bearbeiten, wenn Sie den Zuschnitt rund rollen oder pressen — ein paar Millimeter auf einmal, Station für Station, sodass die Kurve gleichmäßig statt geknickt hochkommt. Die Nummern halten die Stationen in Ordnung und sagen Ihnen, welches Ende des Zuschnitts welches ist, wenn die beiden Teile zusammenkommen.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/flat-pattern-full.png?v=2" alt="Die Abwicklung für den Auftrag: zwei identische Zuschnitte, jeder 785.40 mm breit und 477.97 mm an der Ferse, mit nummerierten Biegelinien" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>Beide Zuschnitte, Vollbild. Die wellige obere Kante ist die Gehrung, abgewickelt: am längsten an der Ferse, am kürzesten am Hals, und die nummerierten Linien sind die Stationen, durch die sie geplottet wurde.</figcaption>
+  </figure>
+
+  <h2 id="drawing">Die Zeichnung des fertigen Teils</h2>
+  <p>Bevor irgendetwas geschnitten wird, verdient die Zeichnung eine Minute. Die Vorderansicht trägt die Geometrie, die zählt: Der <strong>50°</strong> ist der Bogen, gemessen ab der Achse des ersten Schenkels, also beträgt der Winkel zwischen den beiden Mittellinien <strong>130°</strong> — die Zahl, die Sie brauchen, wenn der Bogen zwischen zwei festen Läufen landen muss. Der <strong>R 900</strong> läuft zum Mittelpunkt, von dem beide Schenkel schwingen, und die Draufsicht zeigt die runde Öffnung, die das nächste Teil treffen muss. Insgesamt steht das fertige Teil <strong>526.8 × 785.2 × 250.0 mm</strong> — die Größe des Raums, in den es passen muss, geprüft jetzt, solange es noch billig ist.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/drawing.png?v=2" alt="Die Zeichnung des fertigen Teils: Vorderansicht mit dem 50-Grad-Winkel, R 900 Radius und D 250 markiert, und die Draufsicht darunter — Blechabwicklung" width="858" height="1728" loading="lazy" decoding="async">
+    <figcaption>Vorderansicht und Draufsicht. Die gestrichelte Kurve innerhalb der Vorderansicht ist die Innenseite des Bogens — die Halslinie, aus der die kurze Kante der Abwicklung kommt.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/elbow-3d-view.png?v=2" alt="Derselbe Bogen in der 3D-Ansicht des Werkzeugs, mit der Nahtlinie, die den inneren Schenkel hinunterläuft — Blechabwicklung" width="858" height="1676" loading="lazy" decoding="async">
+    <figcaption>Dasselbe Teil, in der Hand gedreht, in der eigenen 3D-Ansicht des Werkzeugs. Die dünne Linie den Schenkel hinunter ist die Naht — auf der Innenseite des Bogens, wo dieser Auftrag sie hinsetzt.</figcaption>
+  </figure>
+
+  <h2 id="sheet">Das Blatt, das an die Werkbank geht</h2>
+  <p>Das Große Blatt bringt den ganzen Auftrag auf eine A3-Seite: beide Zuschnitte, die Zeichnung, die Ergebnisse und ein Schriftfeld. Die Teile sind gezeichnet bei <strong>1:8</strong> und die Ansichten bei <strong>1:12.5</strong>, und beide Maßstäbe sind auf dem Blatt gedruckt, sodass niemand aus Versehen vom Papier abskaliert. Wenn ich stattdessen einen Zuschnitt in voller Größe brauche, druckt derselbe Auftrag gekachelt bei 1:1 über mehrere Blätter.</p>
+  <p>Am Fuß des Blatts befindet sich ein schwarzer Balken, der <strong>100 mm messen muss</strong> auf dem Ausdruck. Messen Sie ihn, bevor Sie irgendetwas anderem auf der Seite vertrauen — Drucker skalieren still um, und ein Blatt, das 2% zu klein ist, lässt Sie einem Passungsproblem nachjagen, das nicht existiert.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/wide-sheet.png?v=2" alt="Das Große Blatt (A3) für den Auftrag: beide Zuschnitte, die Zeichnung des fertigen Teils, die Ergebnisse und das Schriftfeld auf einer Seite, mit dem 100-mm-Prüfbalken für den Druck am Fuß — Blechabwicklung" width="1304" height="903" loading="lazy" decoding="async">
+    <figcaption>Das Werkbankblatt für diesen Auftrag. Alles darauf — der 419.7-mm-Schenkel, die 130° zwischen den Mittellinien, die 1.424 kg Aluminium — kommt aus demselben Satz von Maßen wie die Abwicklung und die Dateien.</figcaption>
+  </figure>
+
+  <h2 id="files">Dateien heraus: DXF, dann das 3D-Modell</h2>
+  <p>Zwei Dateien verlassen den Auftrag. Das <strong>DXF</strong> bringt die Abwicklung zum Schneidtisch — den Umriss und die Biegelinien, in voller Größe. Das <strong>3D-Modell</strong> ist eine STEP-Datei des fertigen Teils: der Volumenkörper, mit seiner 0.8-Wand, seiner Gehrung und seiner Naht dort, wo die Abwicklung sie hinsetzt — gebaut aus dem Auftrag genau so, wie er auf dem Bildschirm steht, Schnittart eingeschlossen.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/export-menu.png?v=2" alt="Das Menü Export: Drucken, SVG, DXF, STEP, 3D-Modell und Großes Blatt (A3) — Blechabwicklung" width="436" height="826" loading="lazy" decoding="async">
+    <figcaption>Ein Menü, ein Auftrag. DXF ist die Abwicklung zum Schneiden; „3D-Modell“ ist das fertige Teil als Volumenkörper.</figcaption>
+  </figure>
+
+  <h2 id="check">Die Prüfung: eine Messung, eine Rechnung</h2>
+  <p>Hier ist der Teil des Weges, den ich nicht auslassen werde. Eine exportierte Datei kann richtig aussehen und trotzdem still falsch sein — gebaut auf der falschen Fläche, eine Dicke daneben — und Sie finden es beim Zusammenbau heraus, der teuerste Ort, um es herauszufinden. Bevor das STEP also in die Nähe eines echten Auftrags kommt, öffne ich es in meinem CAD-Programm und messe etwas, das die Datei nicht vortäuschen kann: <strong>die Außenhaut eines Schenkels</strong>.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/cad-measure.png?v=2" alt="Der exportierte Volumenkörper mit der gemessenen Außenhaut eines Schenkels: 330,668.22 Quadratmillimeter — Blechabwicklung" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Die exportierte Datei, geöffnet und gemessen: Die Außenhaut des blauen Schenkels liest 330,668.22 mm². (Gerendert aus der tatsächlich heruntergeladenen Datei, mit der gemessenen Fläche hervorgehoben — dieselbe Fläche, dieselbe Zahl.)</figcaption>
+  </figure>
+
+  <p>Das CAD-Programm sagt <strong>330,668.22 mm²</strong>. Jetzt die Rechnung, von Hand, so, wie Sie sie auf der Rückseite des Blatts machen würden:</p>
+  <div class="sum">
+    Ein Gehrungsschenkel ist ein Stück Zylinder, also ist seine Außenhaut der Außenumfang mal der Mittellänge des Schenkels.<br>
+    Außendurchmesser: 250 mittel + die 0.8-Wand = <strong>250.8 mm</strong>.<br>
+    Mittellänge: Der Schenkel läuft von seinem offenen Ende zum Treffpunkt entlang der Mittellinie — Radius × tan(halber Bogen) = 900 × tan 25° = <strong>419.68 mm</strong> (die 419.7 auf dem Blatt).<br>
+    Haut = π × 250.8 × 419.68 = <strong>330,668 mm²</strong>.
+  </div>
+  <p>Die Datei stimmt mit der Rechnung überein, auf die Einheit. Das ist keine Kleinigkeit: Es bedeutet, der Volumenkörper wurde auf der richtigen Fläche gebaut, mit dem richtigen Radius, mit der Gehrung an der richtigen Stelle.</p>
+  <p>Noch eine Sache, die die Zahlen erklären. Die eigene Fläche der Abwicklung für ein Teil beträgt 329,613 mm² — etwa <strong>0.3% weniger</strong> als die CAD-Fläche. Das ist in keinem von beiden ein Fehler. Die Abwicklung wird auf der <em>Mittelfläche</em> entwickelt, Ø250; die Fläche, die ich gemessen habe, ist die <em>Außenhaut</em>, Ø250.8 — und 250.8 ÷ 250 = 1.0032, genau die 0.3%. Der Unterschied ist die Wand, die genau dort auftaucht, wo sie soll, und nirgendwo sonst. Wäre der Export auf der falschen Fläche gebaut worden, hätten die beiden Zahlen um so viel abgewichen, und ich hätte es gewusst, bevor irgendein Metall geschnitten wurde.</p>
+  <p><strong>Vertrauen Sie keinem Export, den Sie nicht geprüft haben.</strong> Eine Messung und eine Rechnung ist alles, was es braucht.</p>
+
+  <h2 id="watch">Worauf Sie achten sollten</h2>
+  <ul>
+    <li><strong>Nahtplatzierung ist eine Wahl, kein Detail.</strong> In einer Linie — beide Nähte auf der Innenseite des Bogens — oder abwechselnd, eine hinein und eine hinaus. Die Abwicklung und beide Dateien folgen der Wahl auf dem Bildschirm. Ändern Sie Ihre Meinung nach dem Exportieren, und Sie exportieren erneut.</li>
+    <li><strong>Mittel, innen oder außen.</strong> Derselbe Bogen, ausgelegt auf Innenmaßen statt auf Mittel, kommt auf seinen Längen eine Dicke anders heraus. Wissen Sie, womit Ihre Werkstatt arbeitet, bevor Sie beginnen, und behalten Sie es von der Abwicklung bis zur Datei gleich.</li>
+    <li><strong>Der Prüfbalken, bei jedem Druck.</strong> 100 mm, mit einem Lineal gemessen, bevor ein einziges Maß vom Papier genommen wird.</li>
+  </ul>
+  <p>Das ist der ganze Weg: Maße hinein, Abwicklung gelesen, Zeichnung geprüft, Blatt gedruckt, Dateien heraus — und die Datei selbst geprüft, bevor man ihr vertraut. Die anderen Formen auf der Liste reisen denselben Weg. Nur die Eingaben ändern sich.</p>
+
+  <p class="updated">Veröffentlicht am 16. Dezember 2026 · <a href="/de/blog/">Mehr aus dem Blog</a> · <a href="/de/gehrungsbogen/">Die Bogen-Familie</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

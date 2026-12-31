@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>
+/* Theme choice (Dark / Light) — applied before first paint so a saved
+   choice never flashes the other theme. Default: Dark. Stored values
+   migrate once, idempotently: "black" and "system" both become "dark"
+   ; "light", "dark" and "auto" (follows the device, chosen in Settings) stay.
+   Key "pt-theme-v1" is the landing's own: since round 35 the app uses
+   its own key ("pt-theme-app-v1"), so the two themes are independent. */
+try{
+ var __ptTheme=window.localStorage.getItem("pt-theme-v1");
+ if(__ptTheme==="black"||__ptTheme==="system"){__ptTheme="dark";try{window.localStorage.setItem("pt-theme-v1","dark");}catch(e2){}}
+ if(__ptTheme==="auto")__ptTheme=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+ if(__ptTheme!=="light"&&__ptTheme!=="dark")__ptTheme="dark";
+ document.documentElement.setAttribute("data-theme",__ptTheme);
+ var __ptMeta=document.querySelector('meta[name="color-scheme"]');
+ if(__ptMeta)__ptMeta.setAttribute("content",__ptTheme);
+}catch(e){}
+</script>
+<title>Cone &amp; Reducer Flat Pattern Calculator — concentric, eccentric, oblique cones and cladding | JSM Metalworks</title>
+<meta name="description" content="Free flat pattern calculator for truncated cones and reducers, no sign-up: concentric and eccentric reducers, cut cones and oblique cones developed with true arcs, true 1:1, with DXF, SVG and PDF export. Also to clad cones and reducers.">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/app/s/35151d5f13bc.css">
+<link rel="canonical" href="https://jsm-metalworks.com/cones-and-reducers/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/cones-and-reducers/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/cones-et-reductions/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/kegel-und-reduzierungen/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/conos-y-reducciones/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/koniler-ve-reduksiyonlar/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/cones-and-reducers/" />
+<link rel="stylesheet" href="/app/s/c6cf2ed4a5a8.css">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body class="blue cat">
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="/"><svg viewBox="112 87 1084 998" aria-hidden="true"><mask id="jsmcut" maskUnits="userSpaceOnUse" x="100" y="80" width="1110" height="1020"><rect x="100" y="80" width="1110" height="1020" fill="#fff"/><path d="M134 101L305 405M1174 101L1000 415M651 657L552 849" stroke="#000" stroke-width="17" fill="none"/></mask><path fill="#ccae6e" mask="url(#jsmcut)" d="M122 128Q122 108 134 101L305 405V1070Q305 1075 300 1075H127Q122 1075 122 1070ZM134 101Q139 97 150 97H346Q353 97 357 103L651 657L566 835L552 855Q547 854 543 847L305 405ZM958 103Q962 97 969 97H1158Q1168 97 1174 101L1000 415L762 851Q759 856 752 856H562Q551 856 552 848ZM1174 101Q1186 108 1186 128V1070Q1186 1075 1181 1075H1005Q1000 1075 1000 1070V415Z"/></svg><span class="brand-text"><span class="brand-name">JSM METALWORKS</span><span class="brand-tag">Engineering Tools for Metal Fabrication</span></span></a>
+  <nav id="mainNav" aria-label="Main">
+   <div class="drop">
+    <button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Tools</button>
+    <div class="menu" id="toolsMenu" hidden>
+     <a data-link="branches" href="/#all-shapes">Branches &amp; tees</a>
+    </div>
+   </div>
+   <a href="/#how">How it works</a>
+   <a href="/contact/">Contact</a>
+  </nav>
+  <button type="button" id="themeBtn" class="theme-btn" aria-label="Toggle theme" title="Toggle theme"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+ </div>
+</header>
+
+<!-- ROUND 30: floating hamburger, bottom-right (same corner as the app's
+     settings gear). Shown ≤1000px only; header shows brand + theme icon there.
+     ROUND 34: the theme toggle lives in the header now, not in this menu. -->
+<button type="button" id="navFab" class="fab" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="mobileMenu" class="mobile-menu" aria-label="Menu" hidden>
+ <a data-link="branches" href="/#all-shapes">Branches &amp; tees</a>
+ <a href="/#how">How it works</a>
+</nav>
+
+<main id="top">
+<section class="hsec cat-hero"><div class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/#all-shapes">All shapes</a> <span>/</span> Cones &amp; reducers</nav>
+ <h1 id="headline">Cones &amp; reducers</h1>
+ <p class="sub">Cones, reducers, cones cut by a plane and oblique cones. There is no sign-up, so you go straight to your sizes.</p>
+ <p class="cat-meta"><b>16</b> shapes live &middot; <b>4</b> families &middot; true 1:1 &middot; SVG, DXF, PDF and STEP</p>
+</div></section>
+<section class="hsec" style="border-top:0;padding-top:6px"><div class="wrap">
+ <div class="com-grid">
+   <a class="com-card" href="/cones-and-reducers/cone/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone.webp?v=3" alt="Truncated cone — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Truncated cone</span>
+    <span class="cat-words">A straight frustum developed as one annular sector.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone/?variant=cone-full">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-full.webp?v=3" alt="Full cone — to the apex — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Full cone — to the apex</span>
+    <span class="cat-words">A full cone developed as sector parts — one identical sector blank per part.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone/?variant=cone-apex-height">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-apex-height.webp?v=3" alt="Truncated cone — sized by apex height — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Truncated cone — sized by apex height</span>
+    <span class="cat-words">A frustum set by its apex height — the height falls out of Ha and the two diameters.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone/?variant=cone-angle">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-angle.webp?v=3" alt="Truncated cone — sized by included angle — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Truncated cone — sized by included angle</span>
+    <span class="cat-words">A frustum set by its cone angle — the height falls out of the angle and the two diameters.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone/?variant=cone-levels">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-levels.webp?v=3" alt="Truncated cone — built in levels — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Truncated cone — built in levels</span>
+    <span class="cat-words">A frustum sliced into levels — each level its own sector piece, cut where the levels meet.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/concentric-reducer/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/concentric-reducer.webp?v=3" alt="Concentric reducer — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Concentric reducer</span>
+    <span class="cat-words">Round-to-round reduction, centred — one clean cone pattern.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/eccentric-reducer/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/eccentric-reducer.webp?v=3" alt="Eccentric reducer — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Eccentric reducer</span>
+    <span class="cat-words">Round-to-round reduction with the small end offset, developed by triangulation — there is no single radius for this shape.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone-cut-by-a-plane/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-cut-top.webp?v=3" alt="Cone cut by a plane — slanted top — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Cone cut by a plane — slanted top</span>
+    <span class="cat-words">A cone with its top sliced off by one angled plane — developed by radial lines from the apex.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone-cut-by-a-plane/?variant=cone-cut-top-base">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-cut-top-base.webp?v=3" alt="Cone cut by a plane — slanted top & base — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Cone cut by a plane — slanted top & base</span>
+    <span class="cat-words">A cone cut by an angled plane at the top and another at the base — developed by radial lines from the apex.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone-cut-by-a-plane/?variant=cone-cut-two-planes">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-cut-two-planes.webp?v=3" alt="Cone cut by a plane — two-plane top — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Cone cut by a plane — two-plane top</span>
+    <span class="cat-words">A cone whose top is cut by two planes meeting in a ridge — developed by radial lines from the apex.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone-cut-by-a-plane/?variant=cone-cut-base-two-planes">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-cut-base-two-planes.webp?v=3" alt="Cone cut by a plane — two-plane base — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Cone cut by a plane — two-plane base</span>
+    <span class="cat-words">A frustum whose base is cut by two planes meeting in a valley — developed by radial lines from the virtual apex.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/cone-cut-by-a-plane/?variant=cone-cut-base">
+    <img width="480" height="348" class="cat-render" src="/assets/part/cone-cut-base.webp?v=3" alt="Cone cut by a plane — slanted base — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Cone cut by a plane — slanted base</span>
+    <span class="cat-words">A frustum with its base sliced by one angled plane — developed by radial lines from the virtual apex.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/oblique-cone/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/oblique-cone-upright.webp?v=3" alt="Oblique cone — one upright side — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Oblique cone — one upright side</span>
+    <span class="cat-words">An oblique cone with one side standing upright — the top pushed over until one generator is vertical, developed by triangulation.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/oblique-cone/?variant=oblique-cone-offset">
+    <img width="480" height="348" class="cat-render" src="/assets/part/oblique-cone-offset.webp?v=3" alt="Oblique cone — by single offset — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Oblique cone — by single offset</span>
+    <span class="cat-words">An oblique cone with its top pushed across by an offset — developed by triangulation, there is no single radius for this shape.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/oblique-cone/?variant=oblique-cone-offset-xy">
+    <img width="480" height="348" class="cat-render" src="/assets/part/oblique-cone-offset-xy.webp?v=3" alt="Oblique cone — by two-way offset — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Oblique cone — by two-way offset</span>
+    <span class="cat-words">An oblique cone with its top pushed across and back — developed by triangulation, there is no single radius for this shape.</span>
+   </a>
+   <a class="com-card" href="/cones-and-reducers/oblique-cone/?variant=oblique-cone-levels">
+    <img width="480" height="348" class="cat-render" src="/assets/part/oblique-cone-levels.webp?v=3" alt="Oblique cone — built in levels — flat pattern calculator, 3D view" width="640" height="640" loading="lazy">
+    <span class="cat-name">Oblique cone — built in levels</span>
+    <span class="cat-words">An oblique cone sliced into levels — each level developed on its own by triangulation, the pieces stack into the one cone.</span>
+   </a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <div class="seo-close" style="max-width:860px;color:var(--dim);line-height:1.55">
+  <h2 style="font-size:18px;color:var(--text)">About cones and reducers</h2>
+  <p>A cone rolls out to a sector of a ring, so its pattern is an arc pair between two radii. Concentric and eccentric reducers, cut cones and oblique cones are all developed from the exact surface, at true size. They are also the shapes cladding covers are cut from where pipe size steps down.</p>
+  <h3 style="font-size:15px;color:var(--text)">Common questions</h3>
+  <p><b>What is the difference between concentric and eccentric?</b> A concentric reducer keeps both ends on one centre line; an eccentric one keeps one side straight.</p>
+   <p><b>Can I cut a cone at an angle?</b> Yes. The cone cut by a plane shapes cover level and angled cuts.</p>
+   <p><b>Can I use it for cladding?</b> A cladding cone is the same development, entered at the finished size and thickness.</p>
+ </div>
+</div></section>
+</main>
+
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+
+<script>
+/* Old tool links keep working: #tool=<slug> lands on the shape's own page
+   (the /app/ monolith was retired when the pour completed). */
+var JSM_PUBLIC_PATHS = { "cylinder": "cylinders/cylinder", "cylinder-top-angle": "cylinders/cylinder", "cylinder-top-angle-side": "cylinders/cylinder", "cylinder-angled-top": "cylinders/cylinder", "cylinder-cut-both-ends": "cylinders/cylinder", "cylinder-ridge-top": "cylinders/cylinder", "cylinder-ridge-top-offset": "cylinders/cylinder", "cylinder-round-top": "cylinders/cylinder", "oblique-cylinder": "cylinders/oblique-cylinder", "oblique-cylinder-angle": "cylinders/oblique-cylinder", "oval-cylinder": "cylinders/oval-cylinder", "oval-cylinder-top-cut": "cylinders/oval-cylinder", "oval-cylinder-top-cut-along": "cylinders/oval-cylinder", "oval-cylinder-top-base-cut": "cylinders/oval-cylinder", "oval-cylinder-top-base-cut-along": "cylinders/oval-cylinder", "oval-cylinder-top-base-cut-turned": "cylinders/oval-cylinder", "pipe-cut-by-plane": "cylinders/pipe-cut-by-plane", "pipe-cut-by-plane-angle": "cylinders/pipe-cut-by-plane", "plate-cut-by-pipe": "cylinders/pipe-cut-by-plane", "plate-cut-by-pipe-angle": "cylinders/pipe-cut-by-plane", "two-pipes-cut-by-plate": "cylinders/pipe-cut-by-plane", "two-pipes-cut-by-plate-angle": "cylinders/pipe-cut-by-plane", "segmented-bend-90": "segmented-bends/segmented-bend-round", "segmented-bend-angle": "segmented-bends/segmented-bend-round", "segmented-bend-extended": "segmented-bends/segmented-bend-round", "segmented-bend-oval-90": "segmented-bends/segmented-bend-oval", "segmented-bend-oval-angle": "segmented-bends/segmented-bend-oval", "segmented-bend-oval-extended": "segmented-bends/segmented-bend-oval", "segmented-bend-tapered-90": "segmented-bends/segmented-bend-tapered", "segmented-bend-tapered-angle": "segmented-bends/segmented-bend-tapered", "segmented-bend-oval-opposite-90": "segmented-bends/segmented-bend-oval-opposite", "segmented-bend-oval-opposite-angle": "segmented-bends/segmented-bend-oval-opposite", "segmented-bend-oval-opposite-extended": "segmented-bends/segmented-bend-oval-opposite", "pyramid": "hoppers/pyramid", "pyramid-frustum": "hoppers/pyramid", "pyramid-frustum-apex-height": "hoppers/pyramid", "pyramid-top-cut": "hoppers/pyramid", "rectangular-tube": "hoppers/rectangular-tube", "rectangular-tube-top-cut": "hoppers/rectangular-tube", "rectangular-tube-top-base-cut": "hoppers/rectangular-tube", "rectangular-duct-straight": "ducting/straight-duct", "rectangular-duct-reducer": "ducting/duct-reducer", "rectangular-duct-reducer-straight-side": "ducting/duct-reducer", "rectangular-duct-reducer-offset": "ducting/duct-reducer", "rectangular-duct-elbow": "ducting/duct-elbow", "rectangular-duct-bend": "ducting/duct-elbow", "rectangular-duct-elbow-square-heel": "ducting/duct-elbow", "rectangular-duct-bend-reducing": "ducting/duct-elbow", "rectangular-duct-offset": "ducting/duct-offset", "rectangular-duct-offset-radius": "ducting/duct-offset", "rectangular-duct-branch": "ducting/duct-branch", "rectangular-duct-branch-radius": "ducting/duct-branch", "rectangular-duct-branch-angle": "ducting/duct-branch", "rectangular-duct-branch-angle-radius": "ducting/duct-branch", "rectangular-duct-y": "ducting/duct-y", "rectangular-duct-y-180": "ducting/duct-y", "rectangular-duct-y-asymmetric": "ducting/duct-y", "rectangular-duct-splitter": "ducting/duct-splitter", "rectangular-duct-takeoff": "ducting/duct-takeoff", "plenum-box-side-spigot": "ducting/plenum-box", "plenum-box-top-spigot": "ducting/plenum-box", "prism": "hoppers/prism", "prism-top-cut": "hoppers/prism", "prism-top-base-cut": "hoppers/prism", "pipe-to-pipe-two-branches": "pipe-to-pipe/pipe-to-pipe-two-branches", "pipe-to-pipe-two-branches-angled": "pipe-to-pipe/pipe-to-pipe-two-branches-angled", "pipe-to-pipe-two-branches-along": "pipe-to-pipe/pipe-to-pipe-two-branches-along", "pipe-to-pipe-four-branches": "pipe-to-pipe/pipe-to-pipe-four-branches", "pipe-to-cone-horizontal-branch":"pipe-to-cone/pipe-to-cone-horizontal-branch", "pipe-to-cone-horizontal-trunk":"pipe-to-cone/pipe-to-cone-horizontal-trunk", "pipe-to-cone-vertical-branch":"pipe-to-cone/pipe-to-cone-vertical-branch", "pipe-to-cone-vertical-trunk":"pipe-to-cone/pipe-to-cone-vertical-trunk", "breeches-4-pipes":"breeches/breeches-4-pipes", "breeches-5-pipes":"breeches/breeches-5-pipes", "pipe-to-pipe-double-y":"breeches/breeches-3-pipes", "pipe-to-pipe-reducing-y":"breeches/reducing-breech-angled-top", "pipe-to-pipe-reducing-double-y":"breeches/reducing-breech-3-symmetric", "reducing-breech-parallel-top":"breeches/reducing-breech-parallel-top", "reducing-breech-3-equal":"breeches/reducing-breech-3-equal", "reducing-breech-3-unequal":"breeches/reducing-breech-3-unequal", "concentric-reducer":"cones-and-reducers/concentric-reducer", "eccentric-reducer":"cones-and-reducers/eccentric-reducer", "cone-cut-top":"cones-and-reducers/cone-cut-by-a-plane", "cone-cut-top-base":"cones-and-reducers/cone-cut-by-a-plane", "cone-cut-two-planes":"cones-and-reducers/cone-cut-by-a-plane", "cone-cut-base-two-planes":"cones-and-reducers/cone-cut-by-a-plane", "cone-cut-base":"cones-and-reducers/cone-cut-by-a-plane", "oblique-cone-upright":"cones-and-reducers/oblique-cone", "oblique-cone-offset":"cones-and-reducers/oblique-cone", "oblique-cone-offset-xy":"cones-and-reducers/oblique-cone", "oblique-cone-levels":"cones-and-reducers/oblique-cone", "cone":"cones-and-reducers/cone", "cone-full":"cones-and-reducers/cone", "cone-apex-height":"cones-and-reducers/cone", "cone-angle":"cones-and-reducers/cone", "cone-levels":"cones-and-reducers/cone", "rectangle-to-rectangle-centred":"transitions/rectangle-to-rectangle", "rectangle-to-rectangle-offset":"transitions/rectangle-to-rectangle", "rectangle-to-rectangle-angled-top":"transitions/rectangle-to-rectangle", "rectangle-to-rectangle-angled-top-base":"transitions/rectangle-to-rectangle", "rectangle-to-round-centred":"transitions/rectangle-to-round", "rectangle-to-round-square-base":"transitions/rectangle-to-round", "rectangle-to-round-offset":"transitions/rectangle-to-round", "rectangle-to-round-angled-top":"transitions/rectangle-to-round", "rectangle-to-round-angled-base":"transitions/rectangle-to-round", "rectangle-to-round-one-angled-side":"transitions/rectangle-to-round", "rectangle-to-round-two-angled-sides":"transitions/rectangle-to-round", "rectangle-to-round-in-levels":"transitions/rectangle-to-round", "saddle":"pipe-to-pipe/pipe-to-pipe-angle-branch", "pipe-branch-tee":"pipe-to-pipe/pipe-to-pipe-90-branch", "pipe-tee-header":"pipe-to-pipe/pipe-to-pipe-90-trunk",  "pipe-sizes":"pipe-sizes", "multi-bend":"multi-bend-sheet-metal", "vessel-end-cap-hemispherical":"dished-ends/vessel-end-cap-hemispherical", "vessel-end-cap-elliptical":"dished-ends/vessel-end-cap-elliptical", "vessel-end-cap-torispherical":"dished-ends/vessel-end-cap-torispherical", "press-profile-l":"folded-profiles/press-profile-l", "press-profile-u":"folded-profiles/press-profile-u", "press-profile-z":"folded-profiles/press-profile-z", "press-profile-step":"folded-profiles/press-profile-step", "press-profile-hat":"folded-profiles/press-profile-hat", "press-profile-c":"folded-profiles/press-profile-c", "rain-head-conical":"cones-and-reducers/rain-head-conical", "post-cap":"rain-heads-and-caps/post-cap", "tapered-rain-head":"rain-heads-and-caps/tapered-rain-head", "hopper-head":"rain-heads-and-caps/hopper-head", "round-rain-head":"rain-heads-and-caps/round-rain-head", "roof-flashing":"rain-heads-and-caps/roof-flashing", "helix-tapered":"helicals-and-augers/helix-tapered", "cone-to-cone-horizontal-branch":"cone-to-cone/cone-to-cone-horizontal-branch", "cone-to-cone-horizontal-trunk":"cone-to-cone/cone-to-cone-horizontal-trunk", "cone-to-cone-vertical-branch":"cone-to-cone/cone-to-cone-vertical-branch", "cone-to-cone-vertical-trunk":"cone-to-cone/cone-to-cone-vertical-trunk", "cone-to-cone-angle-branch":"cone-to-cone/cone-to-cone-angle-branch", "cone-to-cone-angle-trunk":"cone-to-cone/cone-to-cone-angle-trunk", "cone-to-pipe-90-branch":"cone-to-pipe/cone-to-pipe-90-branch", "cone-to-pipe-90-trunk":"cone-to-pipe/cone-to-pipe-90-trunk", "cone-to-pipe-angle-branch":"cone-to-pipe/cone-to-pipe-angle-branch", "cone-to-pipe-angle-trunk":"cone-to-pipe/cone-to-pipe-angle-trunk","pipe-to-oblique-cone-horizontal-branch":"pipe-to-oblique-cone/pipe-to-oblique-cone-horizontal-branch","pipe-to-oblique-cone-horizontal-trunk":"pipe-to-oblique-cone/pipe-to-oblique-cone-horizontal-trunk","pipe-to-oblique-cone-vertical-branch":"pipe-to-oblique-cone/pipe-to-oblique-cone-vertical-branch","pipe-to-oblique-cone-vertical-trunk":"pipe-to-oblique-cone/pipe-to-oblique-cone-vertical-trunk","pipe-to-oblique-cone-angle-branch":"pipe-to-oblique-cone/pipe-to-oblique-cone-angle-branch","pipe-to-oblique-cone-angle-trunk":"pipe-to-oblique-cone/pipe-to-oblique-cone-angle-trunk","cone-to-oblique-cone-horizontal-branch":"cone-to-oblique-cone/cone-to-oblique-cone-horizontal-branch","cone-to-oblique-cone-horizontal-trunk":"cone-to-oblique-cone/cone-to-oblique-cone-horizontal-trunk","cone-to-oblique-cone-vertical-branch":"cone-to-oblique-cone/cone-to-oblique-cone-vertical-branch","cone-to-oblique-cone-vertical-trunk":"cone-to-oblique-cone/cone-to-oblique-cone-vertical-trunk","cone-to-oblique-cone-angle-branch":"cone-to-oblique-cone/cone-to-oblique-cone-angle-branch","cone-to-oblique-cone-angle-trunk":"cone-to-oblique-cone/cone-to-oblique-cone-angle-trunk","rectangle-to-pipe-90-branch":"rectangle-to-pipe/rectangle-to-pipe-90-branch","rectangle-to-pipe-90-trunk":"rectangle-to-pipe/rectangle-to-pipe-90-trunk","rectangle-to-pipe-angle-branch":"rectangle-to-pipe/rectangle-to-pipe-angle-branch","rectangle-to-pipe-angle-trunk":"rectangle-to-pipe/rectangle-to-pipe-angle-trunk","rectangle-to-pipe-tangent-90-branch":"rectangle-to-pipe/rectangle-to-pipe-tangent-90-branch","rectangle-to-pipe-tangent-90-trunk":"rectangle-to-pipe/rectangle-to-pipe-tangent-90-trunk","rectangle-to-pipe-tangent-angle-branch":"rectangle-to-pipe/rectangle-to-pipe-tangent-angle-branch","rectangle-to-pipe-tangent-angle-trunk":"rectangle-to-pipe/rectangle-to-pipe-tangent-angle-trunk","rectangle-to-cone-horizontal-branch":"rectangle-to-cone/rectangle-to-cone-horizontal-branch","rectangle-to-cone-horizontal-trunk":"rectangle-to-cone/rectangle-to-cone-horizontal-trunk","rectangle-to-cone-vertical-branch":"rectangle-to-cone/rectangle-to-cone-vertical-branch","rectangle-to-cone-vertical-trunk":"rectangle-to-cone/rectangle-to-cone-vertical-trunk","rectangle-to-cone-angle-branch":"rectangle-to-cone/rectangle-to-cone-angle-branch","rectangle-to-cone-angle-trunk":"rectangle-to-cone/rectangle-to-cone-angle-trunk","rectangle-to-oblique-cone-horizontal-branch":"rectangle-to-oblique-cone/rectangle-to-oblique-cone-horizontal-branch","rectangle-to-oblique-cone-horizontal-trunk":"rectangle-to-oblique-cone/rectangle-to-oblique-cone-horizontal-trunk","rectangle-to-oblique-cone-vertical-branch":"rectangle-to-oblique-cone/rectangle-to-oblique-cone-vertical-branch","rectangle-to-oblique-cone-vertical-trunk":"rectangle-to-oblique-cone/rectangle-to-oblique-cone-vertical-trunk","rectangle-to-oblique-cone-angle-branch":"rectangle-to-oblique-cone/rectangle-to-oblique-cone-angle-branch","rectangle-to-oblique-cone-angle-trunk":"rectangle-to-oblique-cone/rectangle-to-oblique-cone-angle-trunk","pipe-to-bend-concentric":"pipe-to-bend/pipe-to-bend-concentric","pipe-to-bend-offset":"pipe-to-bend/pipe-to-bend-offset","pipe-to-bend-angled":"pipe-to-bend/pipe-to-bend-angled", "round-to-round-angled-top":"transitions/round-to-round", "round-to-round-axis-angled":"transitions/round-to-round", "round-to-round-top-90":"transitions/round-to-round", "oval-to-round-centred":"transitions/oval-to-round", "oval-to-round-offset":"transitions/oval-to-round", "oval-to-round-angled-top":"transitions/oval-to-round", "oval-to-oval-centred":"transitions/oval-to-oval", "oval-to-oval-offset":"transitions/oval-to-oval", "oval-to-oval-angled-top":"transitions/oval-to-oval", "oval-to-rectangle-centred":"transitions/oval-to-rectangle", "oval-to-rectangle-offset":"transitions/oval-to-rectangle", "oval-to-rectangle-angled-top":"transitions/oval-to-rectangle", "ellipse-to-round-centred":"transitions/ellipse-to-round", "ellipse-to-round-offset":"transitions/ellipse-to-round", "ellipse-to-round-angled-top":"transitions/ellipse-to-round", "ellipse-to-ellipse-centred":"transitions/ellipse-to-ellipse", "ellipse-to-ellipse-offset":"transitions/ellipse-to-ellipse", "ellipse-to-ellipse-angled-top":"transitions/ellipse-to-ellipse", "ellipse-to-rectangle-centred":"transitions/ellipse-to-rectangle", "ellipse-to-rectangle-offset":"transitions/ellipse-to-rectangle", "ellipse-to-rectangle-angled-top":"transitions/ellipse-to-rectangle", "hexagon-to-round-centred":"transitions/hexagon-to-round", "hexagon-to-round-offset":"transitions/hexagon-to-round", "octagon-to-round-centred":"transitions/octagon-to-round", "octagon-to-round-offset":"transitions/octagon-to-round", "register-boot-straight":"transitions/register-boot", "register-boot-offset":"transitions/register-boot", "register-boot-end":"transitions/register-boot", "register-boot-side":"transitions/register-boot" };
+if (/^#tool=[a-z0-9-]+$/.test(location.hash)) { var _tp = JSM_PUBLIC_PATHS[location.hash.slice(6)]; if (_tp) location.replace("/" + _tp + "/" + location.search); }
+
+/* ---- LINKS: real URLs, verified against the live catalogue ----
+   The tool app lives under /app/; this landing page is the root. */
+const LINKS = {
+  bends: "https://jsm-metalworks.com/segmented-bends/segmented-bend-round/",
+  reducers: "https://jsm-metalworks.com/cones-and-reducers/concentric-reducer/",
+  transitions: "https://jsm-metalworks.com/transitions/rectangle-to-round/",
+  branches: "https://jsm-metalworks.com/pipe-to-pipe/",
+  caps: "https://jsm-metalworks.com/dished-ends/vessel-end-cap-hemispherical/",
+  pipedata: "https://jsm-metalworks.com/pipe-sizes/",
+  sheet: "https://jsm-metalworks.com/multi-bend-sheet-metal/"
+};
+document.querySelectorAll("[data-link]").forEach(a=>{a.href=LINKS[a.dataset.link]||(a.dataset.link==="kofi"?"#":"https://jsm-metalworks.com/");});
+
+/* Review helper: open with ?h=2 or ?h=3 to compare headlines */
+const HEADLINES={"2":"Key in the sizes. Cut the pattern.","3":"From D, R and A to a 1:1 template."};
+const h=new URLSearchParams(location.search).get("h");
+if(HEADLINES[h]) document.getElementById("headline").textContent=HEADLINES[h];
+
+/* Tools dropdown */
+const btn=document.getElementById("toolsBtn"), menu=document.getElementById("toolsMenu");
+const setMenu=o=>{menu.hidden=!o;btn.setAttribute("aria-expanded",o)};
+btn.addEventListener("click",()=>setMenu(menu.hidden));
+document.addEventListener("click",e=>{if(!e.target.closest(".drop")||e.target.closest(".menu a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){setMenu(false);btn.focus()}});
+
+/* ---- THEME (pt-theme-v1, landing only; the app has its own key, pt-theme-app-v1) ---- */
+var THEME_KEY="pt-theme-v1";
+var themeMeta=document.querySelector('meta[name="color-scheme"]');
+function migrateTheme(t){if(t==="black"||t==="system")return "dark";if(t==="light"||t==="dark"||t==="auto")return t;return "dark";}
+function readTheme(){try{return migrateTheme(window.localStorage.getItem(THEME_KEY));}catch(e){}return "dark";}
+function applyTheme(choice){choice=migrateTheme(choice);var shown=choice==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):choice;document.documentElement.setAttribute("data-theme",shown);if(themeMeta)themeMeta.setAttribute("content",shown);try{window.localStorage.setItem(THEME_KEY,choice);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");}
+document.getElementById("themeBtn").addEventListener("click",toggleTheme);
+applyTheme(readTheme());
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").addEventListener)matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){if(readTheme()==="auto")applyTheme("auto")});
+/* ---- /THEME ---- */
+
+/* ---- MOBILE MENU (floating bottom-right hamburger, ≤1000px) ---- */
+var fab=document.getElementById("navFab"), mMenu=document.getElementById("mobileMenu");
+function setMobileMenu(o){mMenu.hidden=!o;fab.setAttribute("aria-expanded",String(o));}
+fab.addEventListener("click",function(){setMobileMenu(mMenu.hidden);});
+mMenu.addEventListener("click",function(e){if(e.target.closest("a"))setMobileMenu(false);});
+document.addEventListener("click",function(e){if(!mMenu.hidden&&!e.target.closest("#navFab,#mobileMenu"))setMobileMenu(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mMenu.hidden){setMobileMenu(false);fab.focus();}});
+window.addEventListener("resize",function(){if(window.innerWidth>1000&&!mMenu.hidden)setMobileMenu(false);});
+/* ---- /MOBILE MENU ---- */
+
+</script>
+<!-- SHELL PREFETCH (2026-12-11): idle cache warm-up for the shared shell; URLs generated by apply-shell-prefetch.py from the tool pages' own script tags — do not hand-edit. -->
+<script>
+(function(){
+  var URLS = ["/assets/shell-layer.js?v=115", "/footer.js?v=31"];
+  function warm(){
+    for (var i = 0; i < URLS.length; i++){
+      try { fetch(URLS[i], { credentials: "same-origin" }).catch(function(){}); } catch (e) {}
+    }
+  }
+  function arm(){
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 });
+    else setTimeout(warm, 1200);
+  }
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm);
+})();
+</script>
+<!-- /SHELL PREFETCH -->
+</body>
+</html>

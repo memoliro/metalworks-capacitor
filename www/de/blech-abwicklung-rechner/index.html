@@ -53,8 +53,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
 <div class="wrap">
 <section id="cone-lab">
   <h2><span class="no">Labor 01 — Radiallinien</span>Abwicklung für Kegel &amp; Reduzierung</h2>
-  <p class="sub">A concentric reducer ist a truncated cone, und unrolled it ist a slice von a ring. Drag das Maße und
-  watch das sector redraw — this ist das exact geometry das ganzes Rechner develops.</p>
+  <p class="sub">Eine konzentrische Reduzierung ist ein Kegelstumpf, und abgerollt ist sie ein Stück eines Rings. Ziehen Sie an den Maßen und sehen Sie zu, wie sich der Sektor neu zeichnet: Genau diese Geometrie wickelt der vollständige Rechner ab.</p>
   <div class="lab">
     <div>
       <div class="ctrl"><label>Großer Durchmesser D <output id="oD">400 mm</output></label>
@@ -74,9 +73,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
     <div class="stage"><div class="viewbtns"><button type="button" data-vb="coneSvg">Abwicklung</button><button type="button" class="on" data-vb="coneFold">Gefaltet<span class="lg"> — das fertige Teil</span></button></div><svg id="coneSvg" viewBox="0 0 340 300" role="img" aria-label="Sektor der Kegelabwicklung" style="display:none"></svg><canvas id="coneFold" width="640" height="300"></canvas></div>
   </div>
   <div class="formula">s = √(H² + ((D − d) / 2)²) &nbsp;·&nbsp; R = s × D / (D − d) &nbsp;·&nbsp; r = R − s &nbsp;·&nbsp; θ = 180° × D / R</div>
-  <p class="sub" style="margin-bottom:0">Check it das shop way: das äußerer Bogen must equal π × D. If a layout fails that
-  check, something ist wrong before any plate ist cut. A shallow cone puts das sector centre far off das sheet —
-  das ganzes Rechner splits das Abwicklung in as many Teile as your sheet needs.</p>
+  <p class="sub" style="margin-bottom:0">So prüft man es in der Werkstatt: Der äußere Bogen muss π × D lang sein. Stimmt das nicht, steckt ein Fehler im Aufriss, bevor ein Blech geschnitten ist. Bei einem flachen Kegel liegt der Mittelpunkt des Sektors weit außerhalb der Tafel; der vollständige Rechner teilt die Abwicklung in so viele Teile, wie Ihre Tafel es verlangt.</p>
   <div class="tryrow">
     <a class="try" href="/de/kegel-und-reduzierungen/konischer-regenkasten/">Konischer Regenkopf →</a>
     <a class="try" href="/de/kegel-auf-kegel/">Kegel auf Kegel →</a>
@@ -86,8 +83,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
 
 <section id="elbow-lab">
   <h2><span class="no">Labor 02 — Parallellinien</span>Abwicklung Gehrungsbogen (Segmentbogen)</h2>
-  <p class="sub">A Segmentbogen ist built von gerade Rohr cut bei angles — das answer for ducting, flues und
-  big-bore Rohr where a pressed elbow isn't an option. Segmente are counted as Teile, mit das two Ende Teile as Hälften.</p>
+  <p class="sub">Ein Segmentbogen wird aus geraden, schräg geschnittenen Rohrstücken gebaut: die Lösung für Lüftungskanäle, Abgasrohre und große Rohre, für die es keinen gepressten Bogen gibt. Gezählt werden die Segmente, die beiden Endstücke als Hälften.</p>
   <div class="lab">
     <div>
       <div class="ctrl"><label>Bogenwinkel A <output id="oA">90°</output></label>
@@ -100,8 +96,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
         <div class="ro"><div class="k">Jede Verbindung geschnitten auf</div><div class="v" id="rCut">–</div></div>
         <div class="ro"><div class="k">Geschweißte Verbindungen</div><div class="v" id="rJ">–</div></div>
       </div>
-      <p class="note" style="margin-top:14px">Each segment's Abwicklung ist a wave entlang das stretched-nach außen circumference —
-      one wrong ordinate um hand leaves a gap bei das Stoß you'll fill with weld. Der Rechner draws it von das exact curve.</p>
+      <p class="note" style="margin-top:14px">Die Abwicklung jedes Segments ist eine Welle über dem gestreckten Umfang. Eine einzige von Hand falsch abgetragene Ordinate hinterlässt am Stoß einen Spalt, den man mit Schweißgut füllen muss. Der Rechner zeichnet sie nach der exakten Kurve.</p>
     </div>
     <div class="stage"><div class="viewbtns"><button type="button" data-vb="elbowFlat">Abwicklung</button><button type="button" class="on" data-vb="elbowSvg">Gefaltet<span class="lg"> — das fertige Teil</span></button></div><canvas id="elbowSvg" width="640" height="300"></canvas><svg id="elbowFlat" viewBox="0 0 340 300" role="img" aria-label="Ein Bogensegment, abgewickelt" style="display:none"></svg></div>
   </div>
@@ -115,8 +110,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
 
 <section id="tee-lab">
   <h2><span class="no">Labor 03 — Der Sattel</span>Abwicklung für Rohr-T-Stück &amp; Abzweig</h2>
-  <p class="sub">A Abzweig ist developed um parallel lines: das Abzweig Rohr unwraps round its circumference, und each line
-  runs bis where it first meets das main — that draws das saddle curve. Der main gets das matching hole, unwrapped das same way.</p>
+  <p class="sub">Ein Abzweig wird mit parallelen Mantellinien abgewickelt: Das Abzweigrohr wird über seinen Umfang ausgerollt, und jede Linie reicht bis zu dem Punkt, an dem sie zuerst auf das Hauptrohr trifft. So entsteht die Sattelkurve. Das Hauptrohr erhält das passende Loch, auf dieselbe Weise abgewickelt.</p>
   <div class="lab">
     <div>
       <div class="ctrl"><label>Durchmesser des Abzweigs <output id="oDb">200 mm</output></label>
@@ -127,9 +121,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
         <div class="ro"><div class="k">Abwicklungsbreite — immer</div><div class="v" id="rW">–</div></div>
         <div class="ro"><div class="k">Biegelinien</div><div class="v">23 <em>+ Naht</em></div></div>
       </div>
-      <p class="note" style="margin-top:14px">Die width never changes: eine Abzweig always unwraps bis π × its diameter.
-      Der saddle's depth ist what das Maße decide — deeper as das Abzweig approaches das main's size. Der ganzes Rechner
-      draws das true curve for both Teile, Abzweig und holed main.</p>
+      <p class="note" style="margin-top:14px">Die Breite ändert sich nie: Ein Abzweig ergibt abgewickelt immer π × seinen Durchmesser. Die Tiefe des Sattels bestimmen die Maße; er wird tiefer, je näher der Abzweig an die Größe des Hauptrohrs kommt. Der vollständige Rechner zeichnet die wahre Kurve für beide Teile, den Abzweig und das Hauptrohr mit Loch.</p>
     </div>
     <div class="stage"><div class="viewbtns"><button type="button" data-vb="teeSvg">Abwicklung</button><button type="button" class="on" data-vb="teeFold">Gefaltet<span class="lg"> — das fertige Teil</span></button></div><svg id="teeSvg" viewBox="0 0 340 300" role="img" aria-label="Abwicklung des Abzweigs mit Sattelkurve" style="display:none"></svg><canvas id="teeFold" width="640" height="300"></canvas></div>
   </div>
@@ -143,9 +135,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
 
 <section id="helix-lab">
   <h2><span class="no">Labor 04 — Die Wendel</span>Konischer Spiralflügel</h2>
-  <p class="sub">A tapered flight ist a ribbon wound round a cone — das heart von screw conveyors und augers on a
-  conical core. Every turn ist one annular Zuschnitt: eine ring mit einem gap, seine size shrinking as das cone narrows.
-  Drag das folded Ansicht bis turn it.</p>
+  <p class="sub">Ein konischer Schneckenflügel ist ein Band, das um einen Kegel gewunden ist: das Herzstück von Förderschnecken mit konischem Kern. Jede Windung ist ein ringförmiger Zuschnitt mit einem Spalt, der kleiner wird, je schmaler der Kegel ist. Ziehen Sie an der gebogenen Ansicht, um sie zu drehen.</p>
   <div class="lab">
     <div>
       <div class="ctrl"><label>Steigung P <output id="oHP">180 mm</output></label>
@@ -156,9 +146,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
         <div class="ro"><div class="k">Unterer Flügel, Außen-Ø</div><div class="v" id="rHOut">–</div></div>
         <div class="ro"><div class="k">Umdrehungen in 900 mm</div><div class="v" id="rHTop">–</div></div>
       </div>
-      <p class="note" style="margin-top:14px">A 900 mm length ist drawn — tighter pitch winds more turns in it. Der Rechner takes any pitch, rise und
-      number von turns, und works nach außen every turn's Zuschnitt — das tapered case has an empirical thickness correction
-      das tool states openly in its notes.</p>
+      <p class="note" style="margin-top:14px">Gezeichnet ist eine Länge von 900 mm; bei kleinerer Steigung passen mehr Windungen hinein. Der Rechner nimmt jede Steigung, Höhe und Zahl von Windungen und berechnet den Zuschnitt jeder Windung. Für die konische Form gibt es eine empirische Dickenkorrektur, die das Werkzeug in seinen Hinweisen offen nennt.</p>
     </div>
     <div class="stage"><div class="viewbtns"><button type="button" data-vb="helixSvg">Abwicklung</button><button type="button" class="on" data-vb="helixFold">Gefaltet<span class="lg"> — das fertige Teil</span></button></div><svg id="helixSvg" viewBox="0 0 340 300" role="img" aria-label="Abwicklungen für Spiralflügel, ein Satz Ringe" style="display:none"></svg><canvas id="helixFold" width="640" height="300"></canvas></div>
   </div>
@@ -171,16 +159,13 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
 
 <section id="mean">
   <h2><span class="no">Der 9-mm-Fehler</span>Innen, außen oder Mitte?</h2>
-  <p class="sub">When plate ist rolled, das inside face ist squeezed und das Außenfläche stretched. Roughly das middle von
-  das thickness keeps its length, so a Abwicklung should be developed on das <b>Mittelfläche</b> line. Develop a shell von its outside
-  diameter as if it were das Mittelfläche, und das circumference comes nach außen π × t too long:</p>
+  <p class="sub">Beim Rollen wird die Innenseite des Blechs gestaucht und die Außenseite gestreckt. Ungefähr die Mitte der Dicke behält ihre Länge, deshalb wird eine Abwicklung auf der <b>Mittelfläche</b> gerechnet. Nimmt man bei einem Mantel den Außendurchmesser, als wäre er die Mittelfläche, wird der Umfang um π × t zu lang:</p>
   <div class="lab mean">
     <div>
       <div class="ctrl"><label>Blechdicke t <output id="oT">3 mm</output></label>
         <input type="range" id="inT" min="0.5" max="12" step="0.5" value="3"></div>
       <p class="note">Auf 3 mm Blech sind das 9.4 mm, die kein Ziehen sauber schließen wird. Auf 10 mm Blech sind es 31.4 mm.</p>
-      <p class="note">Every Rechner here asks which surface your Maße are on — inside, Mittelfläche oder outside — und converts
-      for das thickness you enter, so you type das Maße exactly as das drawing gives them.</p>
+      <p class="note">Jeder Rechner hier fragt, auf welche Fläche sich Ihre Maße beziehen, innen, Mittelfläche oder außen, und rechnet sie für die eingegebene Blechdicke um. Sie tippen die Maße genau so ein, wie sie auf der Zeichnung stehen.</p>
     </div>
     <div class="stage" style="flex-direction:column;gap:8px">
       <div class="bignum" id="errNum">9.4 mm</div>
@@ -191,37 +176,29 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
 
 <section id="methods">
   <h2><span class="no">Kennen Sie Ihre Methode</span>Die drei Wege, wie eine Abwicklung entwickelt wird</h2>
-  <p class="sub">Every layout comes down bis one von three methods — worth knowing even when a Rechner does das work.
-  They're how you check a Abwicklung that looks wrong.</p>
+  <p class="sub">Jede Abwicklung geht auf eines von drei Verfahren zurück. Sie zu kennen lohnt sich, auch wenn ein Rechner die Arbeit macht: Damit prüfen Sie eine Abwicklung, die falsch aussieht.</p>
   <div class="methods">
     <div class="method">
       <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2"><line x1="6" y1="4" x2="6" y2="36"/><line x1="18" y1="4" x2="18" y2="36"/><line x1="30" y1="4" x2="30" y2="36"/><line x1="42" y1="4" x2="42" y2="36"/></g><path d="M2 20 Q 14 8, 26 20 T 50 20" fill="none" stroke="#ccae6e" stroke-width="2.5"/></svg>
       <h3>Parallellinien</h3>
-      <p>Cylinders und anything cut von them: Rohr ends, mitred elbows, tees between two pipes. Der surface lines run
-      parallel, so das Abwicklung ist a stretch-nach außen des circumference with das cut drawn across it.</p>
+      <p>Zylinder und alles, was daraus geschnitten wird: Rohrenden, Gehrungsbögen, Abzweige zwischen zwei Rohren. Die Mantellinien laufen parallel, die Abwicklung ist also der gestreckte Umfang mit der Schnittlinie darauf.</p>
     </div>
     <div class="method">
       <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2"><line x1="26" y1="38" x2="6" y2="6"/><line x1="26" y1="38" x2="18" y2="4"/><line x1="26" y1="38" x2="30" y2="4"/><line x1="26" y1="38" x2="46" y2="6"/></g><path d="M8 12 A 30 30 0 0 1 44 12" fill="none" stroke="#ccae6e" stroke-width="2.5"/></svg>
       <h3>Radiallinien</h3>
-      <p>Cones und pyramids. Every surface line runs bis das apex, so das Abwicklung ist a sector von a circle, seine radii und
-      angle set um das slant geometry.</p>
+      <p>Kegel und Pyramiden. Jede Mantellinie läuft zur Spitze, die Abwicklung ist also ein Kreissektor, dessen Radien und Winkel sich aus den Mantellängen ergeben.</p>
     </div>
     <div class="method">
       <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2" fill="none"><path d="M6 34 L20 8 L34 34 Z"/><path d="M20 8 L46 20 L34 34"/></g><path d="M6 34 L46 20" stroke="#ccae6e" stroke-width="2.5"/></svg>
       <h3>Triangulation</h3>
-      <p>Everything that ist neither — transitions above all. Der surface ist broken in thin triangles, jede schräg found
-      bei its true length, und das triangles are laid nach außen one after another von das seam.</p>
+      <p>Alles, was weder das eine noch das andere ist, vor allem Übergänge. Die Fläche wird in schmale Dreiecke zerlegt, jede Kante in ihrer wahren Länge bestimmt, und die Dreiecke werden von der Naht aus nacheinander aneinandergelegt.</p>
     </div>
   </div>
 </section>
 
 <section id="globe-sec">
   <h2><span class="no">Eine App, jede Zeichnung</span>Gebaut für die Werkstätten der Welt</h2>
-<p class="sub" style="margin-bottom:22px">A drawing in Montreal, a press brake in Manchester, a duct shop in Melbourne —
-      das geometry doesn't change, but das way Maße are written does. JSM Metalworks speaks das drawing's language:
-      millimetres oder inches, nominal DN Rohr Maße, und Maße taken on das inside, das outside oder das Mittelfläche line,
-      converted for das plate thickness you enter. No install, no licence tied bis one machine — it runs in das Browser,
-      on das PC in das office und das phone bei das press.</p>
+<p class="sub" style="margin-bottom:22px">Eine Zeichnung in Montreal, eine Abkantpresse in Manchester, eine Lüftungswerkstatt in Melbourne: Die Geometrie bleibt gleich, nur die Maße werden anders geschrieben. JSM Metalworks spricht die Sprache der Zeichnung: Millimeter oder Zoll, Rohre nach DN und Maße innen, außen oder auf der Mittelfläche, umgerechnet für die eingegebene Blechdicke. Keine Installation, keine Lizenz für nur einen Rechner: Es läuft auf Ihrem Gerät, auf dem PC im Büro und auf dem Handy an der Presse.</p>
   <div class="globe-sec">
     <div><canvas id="globe" width="760" height="760" aria-label="Rotierender Globus — ziehen zum Drehen"></canvas></div>
     <div>
@@ -229,7 +206,7 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
         <div class="ro"><div class="k">Einheiten</div><div class="v">mm <em>&amp;</em> inch</div></div>
         <div class="ro"><div class="k">Rohrgrößen</div><div class="v">DN <em>&amp;</em> NPS</div></div>
         <div class="ro"><div class="k">Maßreferenz</div><div class="v">Innen · Außen · <em>Mittel</em></div></div>
-        <div class="ro"><div class="k">Funktioniert</div><div class="v">Beliebig <em>Browser</em></div></div>
+        <div class="ro"><div class="k">Funktioniert</div><div class="v">Jedes <em>Gerät</em></div></div>
       </div>
       <p class="note" style="margin-top:16px">Er dreht sich von selbst — ziehen Sie ihn, um ihn selbst zu drehen. Wenn jede Region vorbeikommt, kommen ihre Zeichnungsnormen mit:</p>
       <div class="regioncard">
@@ -247,13 +224,13 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
   <table class="shapes">
     <tr><th>Form</th><th>Typische Verwendung</th><th>Handmethode</th><th></th></tr>
     <tr><td><b>Rohrabzweig, T-Stück</b></td><td>Abzweiganschlüsse, Sammelrohre</td><td>Parallellinien, Durchdringung</td><td><a href="/de/rohr-auf-rohr/">Öffnen →</a></td></tr>
-    <tr><td><b>Rohr zu cone</b></td><td>Stutzen auf Trichtern, Zykloneinlässe</td><td>Parallellinien auf einem Kegel</td><td><a href="/de/rohr-auf-kegel/">Öffnen →</a></td></tr>
-    <tr><td><b>Rohr zu schräger Kegel</b></td><td>Exzentrische Reduzierungen, versetzte Trichter</td><td>Parallellinien, versetzte Spitze</td><td><a href="/de/rohr-auf-schraegkegel/">Öffnen →</a></td></tr>
+    <tr><td><b>Rohr auf Kegel</b></td><td>Stutzen auf Trichtern, Zykloneinlässe</td><td>Parallellinien auf einem Kegel</td><td><a href="/de/rohr-auf-kegel/">Öffnen →</a></td></tr>
+    <tr><td><b>Rohr auf schrägen Kegel</b></td><td>Exzentrische Reduzierungen, versetzte Trichter</td><td>Parallellinien, versetzte Spitze</td><td><a href="/de/rohr-auf-schraegkegel/">Öffnen →</a></td></tr>
     <tr><td><b>Kegel auf Kegel / Kegel auf Rohr</b></td><td>Konische Abzweige, Reduzierungen in Hauptrohre</td><td>Radiallinien + Parallellinien</td><td><a href="/de/kegel-auf-kegel/">Öffnen →</a></td></tr>
     <tr><td><b>Rohr in einen Bogen</b></td><td>Abzweige und Abläufe an der Rückseite eines Bogens</td><td>Parallellinien auf einem Torus</td><td><a href="/de/rohr-auf-bogen/">Öffnen →</a></td></tr>
     <tr><td><b>Rechteckiger Kanal auf Rohr / Kegel</b></td><td>Kanalabgänge, Ventilatorübergänge</td><td>Parallellinien + Triangulation</td><td><a href="/de/rechteck-auf-rohr/">Öffnen →</a></td></tr>
     <tr><td><b>Hosenstücke & Y-Stücke</b></td><td>Kanäle und Rohre teilen oder verbinden</td><td>Triangulation</td><td><a href="/de/hosenstuecke/hosenstueck-drei-gleiche-rohre/">Öffnen →</a></td></tr>
-    <tr><td><b>Gehrung elbows</b></td><td>Kanal- und Rauchrohrbögen mit großem Radius</td><td>Parallellinien, pro Segment</td><td><a href="/de/gehrungsbogen/gehrungsbogen-90/">Öffnen →</a></td></tr>
+    <tr><td><b>Gehrungsbögen</b></td><td>Kanal- und Rauchrohrbögen mit großem Radius</td><td>Parallellinien, pro Segment</td><td><a href="/de/gehrungsbogen/gehrungsbogen-90/">Öffnen →</a></td></tr>
     <tr><td><b>Schneckenflügel &amp; Spiralen</b></td><td>Schneckenförderer, Schnecken, Rampen</td><td>Wendellängen, flacher Sektor</td><td><a href="/de/wendeln-und-schnecken/konischer-schneckenfluegel/">Öffnen →</a></td></tr>
     <tr><td><b>Abkantprofile</b></td><td>U-Profile, Hutprofile, Wannen, gefaltete Teile</td><td>Biegeplan</td><td><a href="/de/gekantete-profile/u-profil/">Öffnen →</a></td></tr>
     <tr><td><b>Gewölbte Böden</b></td><td>Behälter- und Tankböden</td><td>Radiallinien, Blütenanordnung</td><td><a href="/de/gewoelbte-boeden/kloepperboden/">Öffnen →</a></td></tr>
@@ -277,32 +254,24 @@ header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:
   <h2><span class="no">Fragen</span>Häufig gefragt</h2>
   <div style="margin-top:20px">
     <details><summary>Wie berechnet man eine Kegelabwicklung?</summary>
-      <p>Find das slant height s = √(H² + ((D − d) / 2)²), then das Außenhaut Radius R = s × D / (D − d), das inner Radius
-      r = R − s und das sector angle θ = 180° × D / R. Für ein Ø400 bis Ø250 mm reducer, 300 mm hoch, that gives
-      R = 824.6 mm, r = 515.4 mm und θ = 87.31°. Der cone lab above does it live — oder open das ganzes Rechner.</p></details>
+      <p>Zuerst die Mantellänge s = √(H² + ((D − d) / 2)²), dann den äußeren Radius R = s × D / (D − d), den inneren Radius r = R − s und den Sektorwinkel θ = 180° × D / R. Für eine Reduzierung von Ø400 auf Ø250 mm mit 300 mm Höhe ergibt das R = 824,6 mm, r = 515,4 mm und θ = 87,31°. Der Kegel weiter oben rechnet es live vor, oder Sie öffnen den vollständigen Rechner.</p></details>
     <details><summary>Soll ich Innen-, Außen- oder Mittelmaße verwenden?</summary>
-      <p>Develop rolled Teile on das Mittelfläche line — das middle des plate thickness — because that's das length that
-      doesn't change when das plate ist formed. Enter das Maße as your drawing gives them, set das reference bis match,
-      und das Rechner converts them for your thickness.</p></details>
+      <p>Gerollte Teile wickelt man auf der Mittelfläche ab, also in der Mitte der Blechdicke, weil sich diese Länge beim Umformen nicht ändert. Geben Sie die Maße so ein, wie sie auf der Zeichnung stehen, wählen Sie den passenden Bezug, und der Rechner rechnet sie für Ihre Dicke um.</p></details>
     <details><summary>Was ist ein Segmentbogen?</summary>
-      <p>A Segmentbogen: eine large-Radius elbow built von gerade Rohr cut bei angles. Für ein 90° Biegung in 5 Teile,
-      jede des 4 joints ist cut bei 11.25° von quadratisch — in general, A / (2(n − 1)) for a Biegung angle A in n Teile.</p></details>
+      <p>Ein Segmentbogen ist ein Bogen mit großem Radius aus geraden, schräg geschnittenen Rohrstücken. Bei 90° in 5 Teilen wird jede der 4 Verbindungen um 11,25° vom rechten Winkel abweichend geschnitten, allgemein A / (2(n − 1)) für einen Bogenwinkel A in n Teilen.</p></details>
     <details><summary>Wie breit ist die Abwicklung eines Rohrabzweigs?</summary>
-      <p>Always π × das Abzweig diameter — a Ø200 Abzweig unwraps bis 628.3 mm breit, whatever it joins. Der saddle
-      curve's depth ist what das Abzweig und main Maße decide, und that's what das Rechner draws.</p></details>
+      <p>Immer π × Durchmesser des Abzweigs: Ein Abzweig Ø200 ergibt abgewickelt 628,3 mm Breite, egal woran er anschließt. Wie tief die Sattelkurve ist, bestimmen die Maße von Abzweig und Hauptrohr, und genau das zeichnet der Rechner.</p></details>
     <details><summary>Gibt es einen kostenlosen Rechner für Blechabwicklungen?</summary>
-      <p>Yes — this one. Every Rechner bei JSM Metalworks ist free, mit no account, no watermark und nothing held
-      back for a paid tier: all 217 shapes, das drawings und das printouts.</p></details>
+      <p>Ja, diesen hier. Jeder Rechner bei JSM Metalworks ist kostenlos, ohne Konto, ohne Wasserzeichen und ohne Bezahlversion, die etwas zurückhält: alle 217 Formen, die Zeichnungen und die Ausdrucke.</p></details>
     <details><summary>Wie genau sind die Abwicklungen?</summary>
-      <p>Patterns are developed von das exact curve, nicht von a handful von divisions. Every family here ist checked
-      against captured reference patterns — most agree bis das last 0.01 mm, das rest within 0.2 mm.</p></details>
+      <p>Die Abwicklungen werden aus der exakten Kurve berechnet, nicht aus ein paar Teilungen. Jede Familie hier ist gegen Referenzabwicklungen geprüft: Die meisten stimmen auf 0,01 mm, die übrigen auf 0,2 mm überein.</p></details>
     <details><summary>Können diese Abwicklungen für die Ummantelung verwendet werden?</summary>
       <p>Ja — dieselben Abwicklungen sind die Standardmuster für Metallummantelung und Dämmungsverkleidung: Ummantelungsbleche für Rohre, Bogen- und T-Stück-Ummantelung, Kegelummantelung und Abdeckungen über gedämmten Abzweigen. Viele Rechner haben auch einen Ummantelungsmodus, der jedes Maß um das Doppelte der Dämmdicke vergrößert.</p></details>
   </div>
 </section>
 
 <div data-jsm-footer></div>
-<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/5ea4514a865b.js"></script>
 <script>
 /* Hero: four developable shapes, each folded -> unrolled -> flat pattern -> folded. Isometric at every step:
    cones: the sector (angle 2*pi*sin a0) is wrapped on a cone of growing half-angle b (wrapped angle = psi / sin b; sin b -> 1 is flat);

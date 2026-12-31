@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Çelik levhaya dikdörtgen parça yerleştirme: sac kesim rehberi | JSM Metal Works</title>
+<meta name="description" content="Dikdörtgen plakaları stok levhalara en az fireyle yerleştirmek: kesim genişliği, kenar payı, parça döndürme ve artıklar; baştan sona hesaplanmış taban plakaları ve bayraklar.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Çelik levhaya dikdörtgen parçalar nasıl yerleştirilir">
+<meta property="og:description" content="Dikdörtgen plakaları stok levhalara en az fireyle yerleştirmek: kesim genişliği, kenar payı, parça döndürme ve artıklar; baştan sona hesaplanmış taban plakaları ve bayraklar.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Çelik levhaya dikdörtgen parçalar nasıl yerleştirilir",
+  "description": "Dikdörtgen plakaları stok levhalara en az fireyle yerleştirmek: kesim genişliği, kenar payı, parça döndürme ve artıklar; baştan sona hesaplanmış taban plakaları ve bayraklar.",
+  "inLanguage": "tr",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Dikdörtgen olmayan parçalar ne olacak?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Gerçek şekil yerleştirmeyi kullanın. Gerçek dış hatları, eğrileri ve delikleriyle yerleştirir; böylece bir disk bir flanşın deliğine oturabilir."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Malzeme ve kalınlıkları karıştırabilir miyim?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Evet. Her parçaya ve her levhaya \"10 mm çelik\" ya da \"3 mm paslanmaz\" gibi bir malzeme verin. Parçalar yalnızca kendi malzemesindeki levhalara gider."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Planı kesim tezgâhına gönderebilir miyim?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "DXF indir, her levhayı parçalar kendi katmanında olacak şekilde verir. CAM yazılımınızda kontrol edin ve giriş hatlarını orada ekleyin."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Ana sayfa",
+    "item": "https://jsm-metalworks.com/tr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Sac ve levha nesting",
+    "item": "https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Rehber",
+    "item": "https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/sac-kesim-optimizasyonu/">Sac ve levha nesting</a> › Rehber</nav>
+  <h1>Çelik levhaya dikdörtgen parçalar nasıl yerleştirilir</h1>
+  <p class="lede">Taban plakaları, bayraklar, kulaklar ve kapak plakaları hep aynı levhadan çıkar. Sac nesting onları mümkün olan en az levhayı alacağınız şekilde dizer ve hangi artığın saklanmaya değdiğini söyler.</p>
+<h2 id="gap">Önce boşluk ve kenar payı</h2>
+<p>Daha hiçbir şey dizilmeden kaç parçanın sığacağını iki sayı belirler. <strong>Parçalar arası boşluk</strong>, kesim genişliği artı bıraktığınız köprüdür: plazmada yaklaşık 2 ila 3 mm, lazerde 0,2 ila 0,5 mm, oksijenle kesimde ya da parçalar çarpılmamalıysa daha fazla. <strong>Kenar payı</strong>, haddeleme kenarları ya da bağlama pabuçları için her levha kenarı boyunca kaybedilen şerittir. Yerleştirme parçaları birbirinden tam bir boşluk ve kenardan tam kenar payı kadar uzakta tutar.</p>
+<h2 id="worked">Baştan sona hesaplanmış bir kulak işi</h2>
+<p>İş, tamamı 10 mm sac, 2500 × 1250 mm levhalardan plazmayla, 5 mm boşluk ve 10 mm kenar payıyla kesiliyor:</p>
+<div class="sum">12 taban plakası 300 × 300, 10 bayrak 400 × 250, 2 başlık plakası 800 × 500.<br>
+Yalnızca yeni levhayla: <strong>2 levha</strong>. İlki 22 parça taşır; ikincisi son 2 taban plakasını taşır ve sayfa saklanacak <strong>2185 × 1250</strong> bir artık işaretler.<br>
+Raftan 800 × 600 bir artığı stok olarak ekleyin: <strong>1 yeni levha</strong>. Üç bayrak artığa gider, geri kalan her şey tek levhaya sığar.</div>
+<p>O ikinci levha her zamanki hikâyedir: tek levhaya birkaç parça fazla. Bir tane daha almadan önce rafa bakın. Kaydedilmiş artıklar önce doldurulur ve küçük bir parça koca bir levhayı kurtarabilir.</p>
+<p><a class="try" href="/tr/sac-kesim-optimizasyonu/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IlRhYmFuIHBsYWthc8SxIiwibWF0ZXJpYWwiOiIiLCJ3IjozMDAsImgiOjMwMCwicXR5IjoxMn0seyJsYWJlbCI6IkJheXJhayIsIm1hdGVyaWFsIjoiIiwidyI6NDAwLCJoIjoyNTAsInF0eSI6MTB9LHsibGFiZWwiOiJCYcWfbMSxayBwbGFrYXPEsSIsIm1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo1MDAsInF0eSI6Mn1dfQ">Bu işi sac yerleştirmede aç</a> <a class="try" href="/tr/sac-kesim-optimizasyonu/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfSx7Im1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo2MDAsInF0eSI6MSwib2ZmY3V0Ijp0cnVlfV0sInBhcnRzIjpbeyJsYWJlbCI6IlRhYmFuIHBsYWthc8SxIiwibWF0ZXJpYWwiOiIiLCJ3IjozMDAsImgiOjMwMCwicXR5IjoxMn0seyJsYWJlbCI6IkJheXJhayIsIm1hdGVyaWFsIjoiIiwidyI6NDAwLCJoIjoyNTAsInF0eSI6MTB9LHsibGFiZWwiOiJCYcWfbMSxayBwbGFrYXPEsSIsIm1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo1MDAsInF0eSI6Mn1dfQ">Aynı iş, artıkla</a></p>
+<h2 id="turn">Parça döndürme ve damar yönü</h2>
+<p>Varsayılan Serbest döndür ayarında parçalar daha iyi oturmak için çeyrek tur dönebilir. Fırçalı paslanmaz, baklavalı sac ya da hadde yönünü izlemesi gereken parçalar damar yönünü korur: Damar yönünü koru'yu seçin, her parça yazdığınız gibi kalır.</p>
+<h2 id="offcuts">Artıkları saklamak</h2>
+<p><strong>Şu ölçüden itibaren artığı sakla</strong> ayarını saklamaya değer en küçük parçaya getirin. Her levhanın kalan şeridi, kısa kenarı bu değere ulaştığında ölçüleriyle listelenir. Bu artıkları bu cihaza kaydedin; bir dahaki sefere hem bu yerleştirmede hem gerçek şekil yerleştirmede stok olarak görünürler.</p>
+  <section class="faq">
+  <h2 id="faq">Sorular</h2>
+  <h3>Dikdörtgen olmayan parçalar ne olacak?</h3>
+  <p>Gerçek şekil yerleştirmeyi kullanın. Gerçek dış hatları, eğrileri ve delikleriyle yerleştirir; böylece bir disk bir flanşın deliğine oturabilir.</p>
+  <h3>Malzeme ve kalınlıkları karıştırabilir miyim?</h3>
+  <p>Evet. Her parçaya ve her levhaya "10 mm çelik" ya da "3 mm paslanmaz" gibi bir malzeme verin. Parçalar yalnızca kendi malzemesindeki levhalara gider.</p>
+  <h3>Planı kesim tezgâhına gönderebilir miyim?</h3>
+  <p>DXF indir, her levhayı parçalar kendi katmanında olacak şekilde verir. CAM yazılımınızda kontrol edin ve giriş hatlarını orada ekleyin.</p>
+  </section>
+  <p><a class="try" href="/tr/sac-kesim-optimizasyonu/">Sac yerleştirmeyi aç</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

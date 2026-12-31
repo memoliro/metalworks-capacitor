@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Gerçek şekil yerleştirme (nesting), %100 ücretsiz: açınımları sac levhaya dizme | JSM Metal Works</title>
+<meta name="description" content="Tarayıcıda %100 ücretsiz gerçek şekil yerleştirme (nesting): dirsek dilimlerini, konileri, geçişleri, flanşları ve kendi DXF parçalarınızı 3000 × 1500 levhalara eğrileri ve delikleriyle dizin. Boşluk, kenar payı, döndürme, DXF çıktısı.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/shapes/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-formes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/freiform-schachtelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/anidado-formas/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/shapes/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest nest-plates nest-shapes">
+<nav class="nest-tabs" aria-label="Nesting araçları"><a href="/tr/profil-kesim-optimizasyonu/">Çubuk ve boru</a><a href="/tr/sac-kesim-optimizasyonu/">Sac ve levha</a><a href="/tr/serbest-sekil-yerlestirme/" aria-current="page">Gerçek şekiller</a></nav>
+<h1>Gerçek şekil yerleştirme (nesting)</h1>
+<p class="lede">Açınımlarınızı eğrileri ve delikleriyle gerçek dış hatlarına göre levhaya dizin. Parçaları herhangi bir Metal Works aracından gönderin, kendi DXF dosyalarınızı açın; alınacak levhaları ve kesime hazır bir DXF alın. Ücretsiz, cihazınızda, hiçbir şey yüklenmez.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Levhalarınız ve parçalarınız">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Ayarlar</h2>
+    <div class="set-grid">
+      <div><label>Birimler</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="gap">Parçalar arası boşluk (<span class="u">mm</span>)</label><input id="gap" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="margin">Kenar payı (<span class="u">mm</span>)</label><input id="margin" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Şu ölçüden itibaren artığı sakla (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="turn-row"><label>Parça döndürme</label><div class="seg" id="turnSeg"><button type="button" data-turn="quarter" aria-pressed="true">Çeyrek dönüş</button><button type="button" data-turn="any" aria-pressed="false">Her açı</button><button type="button" data-turn="grain" aria-pressed="false">Hadde yönünü koru</button></div></div>
+    <label class="chk flip-chk"><input type="checkbox" id="flip"> <span>Parçaları ters çevirmeye izin ver (levhanın iki yüzü aynı)</span></label>
+    <p class="hint">Boşluk, kesim genişliği artı parçalar arasında bıraktığınız köprüdür. Kenar payı, her levha kenarında kaybedilen şerittir. Hadde yönünü koru yalnızca 0° ve 180°’ye izin verir; fırçalı veya desenli sac içindir.</p>
+  </div>
+  <div class="blk">
+    <h2>Stok levhalar <span class="h-note">alabileceğiniz ölçüler</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-mat">Malzeme</th><th class="c-dim">Boy</th><th class="c-dim">En</th><th class="c-qty">Kaç adet</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Levha ölçüsü ekle</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Sınırsız için Kaç adet boş kalsın. İki ölçüde her yeni levha, kalan parçaların en iyi doldurduğu ölçüyü alır.</p>
+  </div>
+  <div class="blk">
+    <h2>Kesilecek parçalar</h2>
+    <div class="shape-list" id="partsList"></div>
+    <div class="btns"><button class="btn sm" type="button" id="addRect">Dikdörtgen ekle</button><button class="btn sm" type="button" id="addDisc">Disk veya halka ekle</button><button class="btn sm" type="button" id="openDxf">DXF aç</button><button class="btn sm" type="button" id="clearParts">Parçaları temizle</button></div>
+    <input type="file" id="dxfFile" accept=".dxf,application/dxf,image/vnd.dxf" multiple hidden>
+    <p class="hint">Bir Metal Works aracında Dışa aktar, sonra Sac nesting’e gönder’i seçin: parçaları büküm çizgileriyle birlikte gerçek şekliyle buraya gelir. Bu panele DXF de bırakabilirsiniz. Malzeme farklı levhaları ayrı tutar.</p>
+  </div>
+  <div class="blk">
+    <h2>Bu cihazda</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Parçalarımı ve ayarlarımı bu cihazda hatırla</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">İşaretlemedikçe kapalıdır. Kaydedilen parçalar ve artıklar yalnızca bu tarayıcıda kalır, hiçbir yere gitmez. Artıklar dikdörtgen sac yerleştirmeyle ortaktır.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Yerleşim planı">
+  <h2>Yerleşim planı</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>Gerçek şekil yerleştirme nasıl çalışır</h2>
+  <p>Levhanın üzerindeki ince bir ızgara boş yerleri hızla bulur. Her yer sonra gerçek dış hatlar üzerinde kontrol edilir ve her parça, kenar payına ya da başka bir parçaya tam yazdığınız boşlukta değene kadar levha üzerinde itilir; böylece birbirine değmesi gereken parçalar gerçekten değer. Delikler boş kalır, bu yüzden küçük bir disk bir flanşın ortasına yerleşebilir. Parçalar levhanın bir ucundan başlanarak dizilir ve boş şerit diğer uçta kullanılabilir artık olarak kalır. Sayfa birkaç saniye boyunca başka parça sıraları dener ve en az levha alan planı gösterir.</p>
+  <h3>Hangi parçaları yerleştirebilirim?</h3>
+  <p>Bir Metal Works aracından gelen her açınım: dilimli ve gönyeli dirsekler, koniler ve redüksiyonlar, geçişler, branşmanlar, hunilar, büküm açınımları ve diğerleri. Araç sayfasında Dışa aktar, sonra Sac nesting’e gönder’i seçin. Bu sayfa başka bir sekmede zaten açıksa parçalar ona eklenir; böylece bütün bir işi birkaç araçtan toplayabilirsiniz. Kendi DXF dosyalarınızı da açabilir, ölçüsüyle dikdörtgen, disk ve halka ekleyebilirsiniz.</p>
+  <h3>Büküm çizgilerine ne olur?</h3>
+  <p>Büküm ve abkant çizgileri her parçayla birlikte gider. Planda kesikli görünürler ve DXF’te CUT dış hatlarından ayrı, kendi PRESS katmanına yazılırlar.</p>
+  <h3>Planı kesim makineme gönderebilir miyim?</h3>
+  <p>DXF indir, her levha düzenini yan yana bir kez verir; levha, kesim hatları, büküm çizgileri ve artık kendi katmanlarındadır, mm veya inç olarak. Kesmeden önce CAM yazılımınızda kontrol edin ve giriş yollarını orada ekleyin.</p>
+  <h3>Bu kesin mi?</h3>
+  <p>Her boşluk, gerçek dış hatlar üzerinde ölçülerek en az yazdığınız kadardır ve birleşebilen parçalar tam bu boşlukta buluşana kadar birbirine itilir. Boşluk 0 iken bir levhayı tam dolduran dikdörtgenler onu hiç fire vermeden doldurur. Plan sağlam bir pratik cevaptır, mümkün olan en iyinin kanıtı değildir. Kesmeden önce ölçüleri çiziminizde kontrol edin.</p>
+
+<p class="guide-link"><a href="/tr/serbest-sekil-yerlestirme/rehber/">Rehber: Açınımları gerçek şekilleriyle yerleştirmek</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+<script src="/nesting/shapes-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/shape-engine.js"></script>
+<script src="/nesting/dxf-read.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/shapes.js"></script>
+</body>
+</html>

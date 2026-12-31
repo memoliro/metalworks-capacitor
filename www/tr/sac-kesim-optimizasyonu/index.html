@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Sac nesting ve kesim optimizasyonu, %100 ücretsiz: parçaları levhaya yerleştirme | JSM Metal Works</title>
+<meta name="description" content="%100 ücretsiz sac nesting: dikdörtgen parçaları 3000 × 1500 veya 2500 × 1250 levhalara en az fireyle yerleştirin. Kesim aralığı, kenar payı, damar yönü, karışık ölçüler, malzemeler, yeniden kullanılabilir artıklar ve DXF. Çevrimdışı çalışır, hiçbir şey yüklenmez.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest nest-plates">
+<nav class="nest-tabs" aria-label="Nesting araçları"><a href="/tr/profil-kesim-optimizasyonu/">Çubuk ve boru</a><a href="/tr/sac-kesim-optimizasyonu/" aria-current="page">Sac ve levha</a><a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekiller</a></nav>
+<h1>Sac ve levha nesting</h1>
+<p class="lede">İhtiyacınız olan parçaları standart levhalara en az fireyle yerleştirin. Kaç levha almanız gerektiğini hesaplar ve her parçanın yerini çizer. Ücretsiz, cihazınızda, hiçbir şey yüklenmez.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Levhalarınız ve parçalarınız">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Ayarlar</h2>
+    <div class="set-grid">
+      <div><label>Birimler</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="gap">Parçalar arası boşluk (<span class="u">mm</span>)</label><input id="gap" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="margin">Kenar payı (<span class="u">mm</span>)</label><input id="margin" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Şu ölçüden itibaren artığı sakla (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="turn-row"><label>Parça döndürme</label><div class="seg" id="turnSeg"><button type="button" data-turn="1" aria-pressed="true">Serbest döndür</button><button type="button" data-turn="0" aria-pressed="false">Damar yönünü koru</button></div></div>
+    <p class="hint">Boşluk, kesim genişliği artı parçalar arasında bıraktığınız köprüdür. Kenar payı, her levha kenarında kaybolan şerittir. Bir artık, kısa kenarı saklama ölçüsüne ulaştığında saklanır. Damar yönünü koru, fırçalı veya desenli sac için parçaların 90° döndürülmesini engeller.</p>
+  </div>
+  <div class="blk">
+    <h2>Stok levhalar <span class="h-note">alabileceğiniz ölçüler</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-mat">Malzeme</th><th class="c-dim">Boy</th><th class="c-dim">En</th><th class="c-qty">Kaç adet</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Levha ölçüsü ekle</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Sınır olmaması için Kaç adet alanını boş bırakın. İki ölçüyle, her yeni levha kalan parçaların en iyi doldurduğu ölçüyü alır.</p>
+  </div>
+  <div class="blk">
+    <h2>Kesilecek parçalar</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Ad</th><th class="c-mat">Malzeme</th><th class="c-dim">Boy</th><th class="c-dim">En</th><th class="c-qty">Adet</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Parça ekle</button><button class="btn sm" type="button" id="pasteBtn">Liste yapıştır</button><button class="btn sm" type="button" id="clearParts">Parçaları temizle</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">Her satıra bir parça: ad, boy x en, adet, malzeme. Bir tablodan kopyalanan satırlar da çalışır.</label>
+      <textarea id="pasteText" placeholder="Bayrak sacı, 250 x 150, 16, çelik 10 mm&#10;Taban plakası, 400, 400, 4&#10;300 x 120 x 10"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Bu parçaları ekle</button></div>
+    </div>
+    <p class="hint">Malzeme farklı sacları ayrı tutar, örneğin 10 mm çelik ve 3 mm paslanmaz. Bir parça yalnızca kendi malzemesindeki bir levhaya veya malzemesi boş bir levhaya gider. Şekilli bir parça, onu çevreleyen dikdörtgenle yerleştirilir.</p>
+  </div>
+  <div class="blk">
+    <h2>Bu cihazda</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Parçalarımı ve ayarlarımı bu cihazda hatırla</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">İşaretlemedikçe kapalıdır. Saklanan parçalar ve artıklar yalnızca bu tarayıcıda kalır ve hiçbir yere gitmez.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Yerleşim planı">
+  <h2>Yerleşim planı</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>Nesting (yerleştirme) nasıl çalışır</h2>
+  <p>Her parça, iki kenarına boşluk eklenmiş bir dikdörtgen olarak yerleştirilir. Böylece komşu parçalar arasında tam bir boşluk kalır ve dıştaki parçalar tam kenar payında durur. Her yeni levha için her ölçü birkaç yerleştirme kuralı ve parça sırasıyla denenir ve en dolu levha seçilir. Bir ölçü kalan parçaların hepsini alıyorsa, bunlar arasında en küçük levha kazanır. Plan ayrıca her seferinde tek bir ölçüyle de hesaplanır ve en az levha alanı satın alan plan gösterilir.</p>
+  <p>Aynı levhalar gruplanır, böylece plan tek bir çizimle &ldquo;3 &times; levha 3000 &times; 1500 mm&rdquo; olarak okunur. Her levhada en büyük boş dikdörtgen artık olarak gösterilir. Kısa kenarı saklama ölçünüze ulaştığında yeniden kullanım için listelenir.</p>
+  <h3>Şekilli parçaları yerleştirebilir mi?</h3>
+  <p>Burada her parça onu çevreleyen dikdörtgenle yerleştirilir; bu, plakalar, bayrak sacları, köşebentler ve taslaklar için uygundur. Eğrileri ve delikleriyle yuvarlak veya şekilli parçalar için <a href="/tr/serbest-sekil-yerlestirme/">gerçek şekil yerleştirmeyi</a> kullanın.</p>
+  <h3>Önceki bir işin artıklarını kullanabilir miyim?</h3>
+  <p>Evet. Bir plandan sonra Bu artıkları sakla seçeneğini seçin. Bir dahaki sefere Önce stok olarak kullan seçeneğini seçin; saklanan parçalar her yeni levhadan önce doldurulur. Saklamak sizin seçiminizdir ve bu cihazda kalır.</p>
+  <h3>Planı kesim makineme gönderebilir miyim?</h3>
+  <p>DXF indir, her levha planını bir kez yan yana verir; levha, parçalar ve artık kendi katmanlarında, mm veya inç olarak. Kesmeden önce CAM yazılımınızda kontrol edin ve giriş hatlarını orada ekleyin.</p>
+  <h3>Fit ve inçle çalışır mı?</h3>
+  <p>Birimler ayarını in yapın. Ölçüler 23 3/4, 4', 96 veya 1,2 m olarak yazılabilir ve hazır ölçüler 4' &times; 8', 4' &times; 10' ve 5' &times; 10' olur.</p>
+  <h3>Bu kesin mi?</h3>
+  <p>Plan güçlü, pratik bir cevaptır; mümkün olan en iyisinin kanıtı değildir. Tek bir levha ölçüsü ve sınırsız adetle, plan parça alanının izin verdiği en az levhayı kullanıyorsa sayfa bunu söyler. Kesmeden önce ölçüleri çiziminizde kontrol edin.</p>
+
+<p class="guide-link"><a href="/tr/sac-kesim-optimizasyonu/rehber/">Rehber: Çelik levhaya dikdörtgen parçalar nasıl yerleştirilir</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+<script src="/nesting/plates-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/plate-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/plates.js"></script>
+</body>
+</html>

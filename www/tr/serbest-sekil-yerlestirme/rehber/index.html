@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Açınımları levhaya yerleştirme: gerçek şekil yerleştirme rehberi | JSM Metal Works</title>
+<meta name="description" content="Dirsek dilimlerini, konileri, flanşları ve izolasyon saclarını gerçek dış hatlarıyla yerleştirmek: küçük parçalar için delikler, boşluk ve kenar payı, döndürme, DXF giriş ve çıkış; baştan sona hesaplanmış flanşlar.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/rehber/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/shapes/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-formes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/freiform-schachtelung/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/anidado-formas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/shapes/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Açınımları gerçek şekilleriyle yerleştirmek">
+<meta property="og:description" content="Dirsek dilimlerini, konileri, flanşları ve izolasyon saclarını gerçek dış hatlarıyla yerleştirmek: küçük parçalar için delikler, boşluk ve kenar payı, döndürme, DXF giriş ve çıkış; baştan sona hesaplanmış flanşlar.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/rehber/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Açınımları gerçek şekilleriyle yerleştirmek",
+  "description": "Dirsek dilimlerini, konileri, flanşları ve izolasyon saclarını gerçek dış hatlarıyla yerleştirmek: küçük parçalar için delikler, boşluk ve kenar payı, döndürme, DXF giriş ve çıkış; baştan sona hesaplanmış flanşlar.",
+  "inLanguage": "tr",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/rehber/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Büküm çizgileri de gelir mi?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Evet. Büküm ve pres çizgileri her parçayla birlikte gider, planda kesikli görünür ve DXF'te kendi PRESS katmanına gider."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Doğrudan DXF'ten kesebilir miyim?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "DXF indir, her levhayı kesim hatları, büküm çizgileri ve artık kendi katmanlarında olacak şekilde verir. Kesmeden önce CAM yazılımınızda kontrol edin ve giriş hatlarını orada ekleyin."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Bir şey yükleniyor mu?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Hayır. Yerleştirme cihazınızda çalışır; parçalar ve artıklar yalnızca \"Parçalarımı ve ayarlarımı bu cihazda hatırla\" kutusunu işaretlerseniz cihazınıza kaydedilir."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Ana sayfa",
+    "item": "https://jsm-metalworks.com/tr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gerçek şekil yerleştirme",
+    "item": "https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Rehber",
+    "item": "https://jsm-metalworks.com/tr/serbest-sekil-yerlestirme/rehber/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirme</a> › Rehber</nav>
+  <h1>Açınımları gerçek şekilleriyle yerleştirmek</h1>
+  <p class="lede">Dirsek dilimleri, koni açınımları, flanşlar ve izolasyon sacları her biri bir dikdörtgene kapatılınca sac israf eder. Gerçek şekil yerleştirme onları gerçek dış hatlarıyla dizer: eğriler birbirine oturur, küçük parçalar deliklere düşer.</p>
+<h2 id="why">Dikdörtgenler eğri parçalarda neden sac israf eder</h2>
+<p>Dilimli bir dirseğin dilimi, bir koni açınımı ya da halka bir flanş, etrafındaki dikdörtgenin yalnızca bir kısmını doldurur. Onları dikdörtgenlere kapatıp dikdörtgenleri yerleştirirseniz, her dikdörtgenin köşeleri iyi metalden boşuna kesilir. Gerçek dış hatları yerleştirirseniz, bir dilimin eğri kenarı bir sonrakine yaslanır ve bir flanşın deliği başka bir parçaya yer olur.</p>
+<h2 id="worked">Baştan sona hesaplanmış bir flanş işi</h2>
+<p>İş: 400 mm çaplı, 240 mm delikli 6 halka flanş ve 200 mm'lik 14 dolu disk; 2000 × 1000 mm levhalardan, 5 mm boşluk ve 10 mm kenar payıyla.</p>
+<div class="sum">Sac yerleştirmede dikdörtgen olarak (flanş için 400 × 400, disk için 200 × 200): <strong>2 levha</strong>; ikincisinde yalnızca son 2 disk var.<br>
+Gerçek şekilleriyle: 20 parçanın hepsi <strong>1 levhada</strong>. <strong>6 disk flanş deliklerinin içine oturur</strong>, çevresinde en az 5 mm boşlukla; levhanın sonunda da yarım metreden geniş bir şerit artık olarak kalır.</div>
+<p>Diskler sığar çünkü delik 240 mm, disk 200 mm: her yanda 20 mm pay, boşluktan fazla. Sayfa her boşluğu gerçek dış hatlar üzerinde kontrol eder; yani hiçbir şey yazdığınız boşluktan daha yakın durmaz.</p>
+<p><a class="try" href="/tr/serbest-sekil-yerlestirme/#nest=eyJraW5kIjoic2hhcGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6InF1YXJ0ZXIiLCJmbGlwIjpmYWxzZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjAwMCwiaCI6MTAwMCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IkZsYW7FnyIsIm1hdGVyaWFsIjoiIiwicXR5Ijo2LCJvIjoidXY0LGZmaywtMTcsMTBjLC0zaywxMDcsLTV4LHp2LC04OSx6ZSwtYWsseXQsLWN0LHkxLC1mMCx4NCwtaDUsdzIsLWo4LHV2LC1sNix0aywtbjIsczQsLW92LHFqLC1xaixvdiwtczQsbjIsLXRrLGw2LC11dixqOCwtdzIsaDUsLXg0LGYwLC15MSxjdCwteXQsYWssLXplLDg5LC16diw1eCwtMTA3LDNrLC0xMGMsMTcsLTEwYywtMTcsLTEwNiwtM2ssLXp3LC01eCwtemUsLTg5LC15dCwtYWssLXkxLC1jdCwteDQsLWYwLC13MiwtaDUsLXV2LC1qOCwtdGssLWw2LC1zNCwtbjIsLXFqLC1vdiwtb3YsLXFqLC1uMiwtczQsLWw2LC10aywtajcsLXV2LC1oNSwtdzIsLWYxLC14NCwtY3QsLXkxLC1haiwteXQsLThhLC16ZSwtNXgsLXp2LC0zaywtMTA3LC0xNywtMTBjLDE3LC0xMGMsM2ssLTEwNiw1eCwtencsOGEsLXplLGFqLC15dCxjdCwteTEsZjEsLXg0LGg1LC13MixqNywtdXYsbDYsLXRrLG4yLC1zNCxvdiwtcWoscWosLW92LHM0LC1uMix0aywtbDYsdXYsLWo3LHcyLC1oNSx4NCwtZjEseTEsLWN0LHl0LC1haix6ZSwtOGEsencsLTV4LDEwNiwtM2ssMTBjLC0xNywxMGMsMTcsMTA3LDNrLHp2LDV4LHplLDhhLHl0LGFqLHkxLGN0LHg0LGYxLHcyLGg1LHV2LGo3LHRrLGw2LHM0LG4yLHFqLG92LG92LHFqLG4yLHM0LGw2LHRrLGo4LHV2LGg1LHcyLGYwLHg0LGN0LHkxLGFrLHl0LDg5LHplLDV4LHp3LDNrLDEwNiIsImgiOlsib25tLGVtaSwtM3MsLXN1LC02Yiwtc2UsLThyLC1ycSwtYjQsLXF2LC1kZywtcHQsLWZtLC1vaiwtaHAsLW4yLC1qbywtbGcsLWxmLC1qbiwtbjMsLWhxLC1vaiwtZm0sLXB0LC1kZywtcXYsLWI0LC1ycSwtOHIsLXNlLC02Yiwtc3UsLTNzLC10MiwtMWEsLXQyLDFhLC1zdSwzcywtc2UsNmIsLXJxLDhyLC1xdixiNCwtcHQsZGcsLW9qLGZtLC1uMixocSwtbGcsam4sLWpuLGxnLC1ocSxuMiwtZm0sb2osLWRnLHB0LC1iNCxxdiwtOHIscnEsLTZiLHNlLC0zcyxzdSwtMWEsdDIsMWEsdDIsM3Msc3UsNmIsc2UsOHIscnEsYjQscXYsZGcscHQsZm0sb2osaHEsbjMsam4sbGYsbGcsam8sbjIsaHAsb2osZm0scHQsZGcscXYsYjQscnEsOHIsc2UsNmIsc3UsM3MsdDIsMWEsdDIsLTFhLHN1LC0zcyxzZSwtNmIscnEsLThyLHF2LC1iNCxwdCwtZGcsb2osLWZtLG4zLC1ocCxsZiwtam8sam8sLWxmLGhwLC1uMyxmbSwtb2osZGcsLXB0LGI0LC1xdiw4ciwtcnEsNmIsLXNlLDNzLC1zdSwxYSwtdDIiXX0seyJsYWJlbCI6IkRpc2siLCJtYXRlcmlhbCI6IiIsInF0eSI6MTQsIm8iOiJmZmssN3BzLC0xYyxyOCwtNDAscXosLTZuLHFnLC05NixwbywtYm8sb24sLWUwLG5lLC1nOSxsdywtaWIsazcsLWs3LGliLC1sdyxnOSwtbmUsZTAsLW9uLGJvLC1wbyw5NiwtcWcsNm4sLXF6LDQwLC1yOCwxYywtcjgsLTFjLC1xeiwtNDAsLXFnLC02biwtcG8sLTk2LC1vbiwtYm8sLW5lLC1lMCwtbHcsLWc5LC1rNywtaWIsLWliLC1rNywtZzksLWx3LC1lMCwtbmUsLWJvLC1vbiwtOTYsLXBvLC02biwtcWcsLTQwLC1xeiwtMWMsLXI4LDFjLC1yOCw0MCwtcXosNm4sLXFnLDk2LC1wbyxibywtb24sZTAsLW5lLGc5LC1sdyxpYiwtazcsazcsLWliLGx3LC1nOSxuZSwtZTAsb24sLWJvLHBvLC05NixxZywtNm4scXosLTQwLHI4LC0xYyxyOCwxYyxxeiw0MCxxZyw2bixwbyw5NixvbixibyxuZSxlMCxsdyxnOSxrNyxpYixpYixrNyxnOSxsdyxlMCxuZSxibyxvbiw5Nixwbyw2bixxZyw0MCxxeiJ9XX0">Bu işi gerçek şekil yerleştirmede aç</a></p>
+<h2 id="parts">Parçalar nereden gelir</h2>
+<ul>
+<li><strong>Bir Metalworks aracından:</strong> herhangi bir açınım aracında (dirsekler, koniler, geçişler, branşmanlar, huniler ve diğerleri) Dışa aktar'ı, ardından Sac nesting’e gönder'i seçin. Parçalar büküm çizgileriyle gelir.</li>
+<li><strong>Kendi çizimlerinizden:</strong> bir DXF açın. Kapalı dış hatlar parça olur; delikler delik kalır.</li>
+<li><strong>Ölçüyle:</strong> dikdörtgen, disk ve halkaları doğrudan sayfaya ekleyin.</li>
+</ul>
+<h2 id="settings">Planı değiştiren ayarlar</h2>
+<p><strong>Parça döndürme:</strong> Çeyrek dönüş çoğu iş için uygundur; Her açı zor şekilleri daha sıkı dizer; Hadde yönünü koru yalnızca 0° ve 180°'ye izin verir, fırçalı ya da desenli sac için. <strong>Boşluk</strong> kesim genişliği artı bıraktığınız köprüdür, <strong>kenar payı</strong> da her kenar boyunca kaybedilen şerit; tıpkı sac yerleştirmedeki gibi.</p>
+  <section class="faq">
+  <h2 id="faq">Sorular</h2>
+  <h3>Büküm çizgileri de gelir mi?</h3>
+  <p>Evet. Büküm ve pres çizgileri her parçayla birlikte gider, planda kesikli görünür ve DXF'te kendi PRESS katmanına gider.</p>
+  <h3>Doğrudan DXF'ten kesebilir miyim?</h3>
+  <p>DXF indir, her levhayı kesim hatları, büküm çizgileri ve artık kendi katmanlarında olacak şekilde verir. Kesmeden önce CAM yazılımınızda kontrol edin ve giriş hatlarını orada ekleyin.</p>
+  <h3>Bir şey yükleniyor mu?</h3>
+  <p>Hayır. Yerleştirme cihazınızda çalışır; parçalar ve artıklar yalnızca "Parçalarımı ve ayarlarımı bu cihazda hatırla" kutusunu işaretlerseniz cihazınıza kaydedilir.</p>
+  </section>
+  <p><a class="try" href="/tr/serbest-sekil-yerlestirme/">Gerçek şekil yerleştirmeyi aç</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

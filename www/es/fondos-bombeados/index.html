@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>
+/* Theme choice (Dark / Light) — applied before first paint so a saved
+   choice never flashes the other theme. Default: Dark. Stored values
+   migrate once, idempotently: "black" and "system" both become "dark"
+   ; "light", "dark" and "auto" (follows the device, chosen in Settings) stay.
+   Key "pt-theme-v1" is the landing's own: since round 35 the app uses
+   its own key ("pt-theme-app-v1"), so the two themes are independent. */
+try{
+ var __ptTheme=window.localStorage.getItem("pt-theme-v1");
+ if(__ptTheme==="black"||__ptTheme==="system"){__ptTheme="dark";try{window.localStorage.setItem("pt-theme-v1","dark");}catch(e2){}}
+ if(__ptTheme==="auto")__ptTheme=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+ if(__ptTheme!=="light"&&__ptTheme!=="dark")__ptTheme="dark";
+ document.documentElement.setAttribute("data-theme",__ptTheme);
+ var __ptMeta=document.querySelector('meta[name="color-scheme"]');
+ if(__ptMeta)__ptMeta.setAttribute("content",__ptTheme);
+}catch(e){}
+</script>
+<title>Calculadora de desarrollo plano de fondos abombados &amp; tapas de recipientes — 100 % gratis | JSM Metalworks</title>
+<meta name="description" content="Calculadora en línea gratuita de desarrollo plano para fondos abombados y tapas de recipientes: fondos abombados hemisféricos y segmentados desarrollados en tamaño real 1:1, con exportación DXF, SVG y PDF. También para revestir fondos abombados. No hace falta registrarse.">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/app/s/4c1ab95c0469.css">
+<link rel="canonical" href="https://jsm-metalworks.com/es/fondos-bombeados/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/dished-ends/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/fonds-bombes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/gewoelbte-boeden/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/fondos-bombeados/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/bombeli-kapaklar/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/dished-ends/" />
+<link rel="stylesheet" href="/app/s/c6cf2ed4a5a8.css">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body class="blue cat">
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="/es/"><svg viewBox="112 87 1084 998" aria-hidden="true"><mask id="jsmcut" maskUnits="userSpaceOnUse" x="100" y="80" width="1110" height="1020"><rect x="100" y="80" width="1110" height="1020" fill="#fff"/><path d="M134 101L305 405M1174 101L1000 415M651 657L552 849" stroke="#000" stroke-width="17" fill="none"/></mask><path fill="#ccae6e" mask="url(#jsmcut)" d="M122 128Q122 108 134 101L305 405V1070Q305 1075 300 1075H127Q122 1075 122 1070ZM134 101Q139 97 150 97H346Q353 97 357 103L651 657L566 835L552 855Q547 854 543 847L305 405ZM958 103Q962 97 969 97H1158Q1168 97 1174 101L1000 415L762 851Q759 856 752 856H562Q551 856 552 848ZM1174 101Q1186 108 1186 128V1070Q1186 1075 1181 1075H1005Q1000 1075 1000 1070V415Z"/></svg><span class="brand-text"><span class="brand-name">JSM METALWORKS</span><span class="brand-tag">Herramientas para la fabricación en metal</span></span></a>
+  <nav id="mainNav" aria-label="Principal">
+   <div class="drop">
+    <button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Herramientas</button>
+    <div class="menu" id="toolsMenu" hidden>
+     <a data-link="branches" href="/es/#all-shapes">Derivaciones y tes</a>
+    </div>
+   </div>
+   <a href="/es/#how">Cómo funciona</a>
+   <a href="/es/contacto/">Contacto</a>
+  </nav>
+  <button type="button" id="themeBtn" class="theme-btn" aria-label="Cambiar de tema" title="Cambiar de tema"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+ </div>
+</header>
+
+<!-- ROUND 30: floating hamburger, bottom-right (same corner as the app's
+     settings gear). Shown ≤1000px only; header shows brand + theme icon there.
+     ROUND 34: the theme toggle lives in the header now, not in this menu. -->
+<button type="button" id="navFab" class="fab" aria-label="Menú" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="mobileMenu" class="mobile-menu" aria-label="Menú" hidden>
+ <a data-link="branches" href="/es/#all-shapes">Derivaciones y tes</a>
+ <a href="/es/#how">Cómo funciona</a>
+</nav>
+
+<main id="top">
+<section class="hsec cat-hero"><div class="wrap">
+ <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> <span>/</span> <a href="/es/#all-shapes">Todas las formas</a> <span>/</span> Fondos abombados</nav>
+ <h1 id="headline">Fondos abombados</h1>
+ <p class="sub">Tapas de recipientes hemisféricas, semielípticas y torisféricas, desarrolladas como un solo gajo cortado n veces. No hace falta registrarse.</p>
+ <p class="cat-meta"><b>3</b> formas en línea &middot; <b>1</b> familia &middot; tamaño real 1:1 &middot; SVG, DXF, PDF y STEP</p>
+</div></section>
+<section class="hsec" style="border-top:0;padding-top:6px"><div class="wrap">
+ <div class="com-grid">
+   <a class="com-card" href="/es/fondos-bombeados/fondo-hemisferico/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/vessel-end-cap-hemispherical.webp?v=3" alt="Fondo abombado — hemisférico — calculadora de desarrollo de chapa, vista 3D" loading="lazy">
+    <span class="cat-name">Fondo abombado — hemisférico</span>
+    <span class="cat-words">Fondo abombado hemisférico en segmentos iguales sobre una pestaña recta.</span>
+   </a>
+   <a class="com-card" href="/es/fondos-bombeados/fondo-eliptico/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/vessel-end-cap-elliptical.webp?v=3" alt="Fondo abombado — semielíptico — calculadora de desarrollo de chapa, vista 3D" loading="lazy">
+    <span class="cat-name">Fondo abombado — semielíptico</span>
+    <span class="cat-words">Fondo abombado semielíptico en segmentos iguales sobre una pestaña recta.</span>
+   </a>
+   <a class="com-card" href="/es/fondos-bombeados/fondo-toriesferico/">
+    <img width="480" height="348" class="cat-render" src="/assets/part/vessel-end-cap-torispherical.webp?v=3" alt="Fondo abombado — torisférico — calculadora de desarrollo de chapa, vista 3D" loading="lazy">
+    <span class="cat-name">Fondo abombado — torisférico</span>
+    <span class="cat-words">Fondo abombado torisférico en segmentos iguales sobre una pestaña recta.</span>
+   </a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <div class="seo-close" style="max-width:860px;color:var(--dim);line-height:1.55">
+  <h2 style="font-size:18px;color:var(--text)">Acerca de los fondos abombados</h2>
+  <p>Un fondo abombado es una forma de doble curvatura, así que se construye con gajos que quedan planos cada uno. Cada variante desarrolla un gajo en tamaño real, cortado n veces para formar el fondo. El mismo desarrollo de gajo se usa para las chaquetas de revestimiento sobre fondos abombados.</p>
+  <h3 style="font-size:15px;color:var(--text)">Preguntas frecuentes</h3>
+  <p><b>¿Qué formas puedo hacer?</b> Tapas hemisféricas, semielípticas y torisféricas.</p>
+   <p><b>¿Obtengo un gajo o el conjunto?</b> Obtiene un gajo en tamaño real, que corta tantas veces como segmentos haya.</p>
+   <p><b>¿Puedo usarlo para el revestimiento?</b> Sí. Ponga la herramienta en Revestimiento e introduzca las medidas de la pieza desnuda y el espesor del aislamiento: el desarrollo es la chaqueta que va por encima.</p>
+ </div>
+</div></section>
+</main>
+
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+
+<script>
+/* Old tool links keep working: #tool=<slug> lands on the shape's own page
+   (the /app/ monolith was retired when the pour completed). */
+var JSM_PUBLIC_PATHS = { "cylinder": "cilindros/cilindro-recto", "cylinder-top-angle": "cilindros/cilindro-recto", "cylinder-top-angle-side": "cilindros/cilindro-recto", "cylinder-angled-top": "cilindros/cilindro-recto", "cylinder-cut-both-ends": "cilindros/cilindro-recto", "cylinder-ridge-top": "cilindros/cilindro-recto", "cylinder-ridge-top-offset": "cilindros/cilindro-recto", "cylinder-round-top": "cilindros/cilindro-recto", "oblique-cylinder": "cilindros/cilindro-oblicuo", "oblique-cylinder-angle": "cilindros/cilindro-oblicuo", "oval-cylinder": "cilindros/cilindro-ovalado", "oval-cylinder-top-cut": "cilindros/cilindro-ovalado", "oval-cylinder-top-cut-along": "cilindros/cilindro-ovalado", "oval-cylinder-top-base-cut": "cilindros/cilindro-ovalado", "oval-cylinder-top-base-cut-along": "cilindros/cilindro-ovalado", "oval-cylinder-top-base-cut-turned": "cilindros/cilindro-ovalado", "pipe-cut-by-plane": "cilindros/tubo-cortado-por-un-plano", "pipe-cut-by-plane-angle": "cilindros/tubo-cortado-por-un-plano", "plate-cut-by-pipe": "cilindros/tubo-cortado-por-un-plano", "plate-cut-by-pipe-angle": "cilindros/tubo-cortado-por-un-plano", "two-pipes-cut-by-plate": "cilindros/tubo-cortado-por-un-plano", "two-pipes-cut-by-plate-angle": "cilindros/tubo-cortado-por-un-plano", "segmented-bend-90": "codos-segmentados/codo-segmentado-redondo", "segmented-bend-angle": "codos-segmentados/codo-segmentado-redondo", "segmented-bend-extended": "codos-segmentados/codo-segmentado-redondo", "segmented-bend-oval-90": "codos-segmentados/codo-segmentado-ovalado", "segmented-bend-oval-angle": "codos-segmentados/codo-segmentado-ovalado", "segmented-bend-oval-extended": "codos-segmentados/codo-segmentado-ovalado", "segmented-bend-tapered-90": "codos-segmentados/codo-segmentado-conico", "segmented-bend-tapered-angle": "codos-segmentados/codo-segmentado-conico", "segmented-bend-oval-opposite-90": "codos-segmentados/codo-segmentado-ovalado-lateral", "segmented-bend-oval-opposite-angle": "codos-segmentados/codo-segmentado-ovalado-lateral", "segmented-bend-oval-opposite-extended": "codos-segmentados/codo-segmentado-ovalado-lateral", "pyramid": "tolvas/tolva-piramidal", "pyramid-frustum": "tolvas/tolva-piramidal", "pyramid-frustum-apex-height": "tolvas/tolva-piramidal", "pyramid-top-cut": "tolvas/tolva-piramidal", "rectangular-tube": "tolvas/tubo-rectangular", "rectangular-tube-top-cut": "tolvas/tubo-rectangular", "rectangular-tube-top-base-cut": "tolvas/tubo-rectangular", "rectangular-duct-straight": "conductos/conducto-recto", "rectangular-duct-reducer": "conductos/reduccion-de-conducto", "rectangular-duct-reducer-straight-side": "conductos/reduccion-de-conducto", "rectangular-duct-reducer-offset": "conductos/reduccion-de-conducto", "rectangular-duct-elbow": "conductos/codo-de-conducto", "rectangular-duct-bend": "conductos/codo-de-conducto", "rectangular-duct-elbow-square-heel": "conductos/codo-de-conducto", "rectangular-duct-bend-reducing": "conductos/codo-de-conducto", "rectangular-duct-offset": "conductos/desvio-de-conducto", "rectangular-duct-offset-radius": "conductos/desvio-de-conducto", "rectangular-duct-branch": "conductos/derivacion-de-conducto", "rectangular-duct-branch-radius": "conductos/derivacion-de-conducto", "rectangular-duct-branch-angle": "conductos/derivacion-de-conducto", "rectangular-duct-branch-angle-radius": "conductos/derivacion-de-conducto", "rectangular-duct-y": "conductos/conducto-en-y", "rectangular-duct-y-180": "conductos/conducto-en-y", "rectangular-duct-y-asymmetric": "conductos/conducto-en-y", "rectangular-duct-splitter": "conductos/divisor-de-conducto", "rectangular-duct-takeoff": "conductos/toma-de-conducto", "plenum-box-side-spigot": "conductos/caja-plenum", "plenum-box-top-spigot": "conductos/caja-plenum", "prism": "tolvas/tolva-prismatica", "prism-top-cut": "tolvas/tolva-prismatica", "prism-top-base-cut": "tolvas/tolva-prismatica", "pipe-to-pipe-two-branches": "tubo-a-tubo/pipe-to-pipe-two-branches", "pipe-to-pipe-two-branches-angled": "tubo-a-tubo/pipe-to-pipe-two-branches-angled", "pipe-to-pipe-two-branches-along": "tubo-a-tubo/pipe-to-pipe-two-branches-along", "pipe-to-pipe-four-branches": "tubo-a-tubo/pipe-to-pipe-four-branches", "pipe-to-cone-horizontal-branch":"tubo-a-cono/pipe-to-cone-horizontal-branch", "pipe-to-cone-horizontal-trunk":"tubo-a-cono/pipe-to-cone-horizontal-trunk", "pipe-to-cone-vertical-branch":"tubo-a-cono/pipe-to-cone-vertical-branch", "pipe-to-cone-vertical-trunk":"tubo-a-cono/pipe-to-cone-vertical-trunk", "breeches-4-pipes":"pantalones/pantalon-de-cuatro-tubos", "breeches-5-pipes":"pantalones/pantalon-de-cinco-tubos", "pipe-to-pipe-double-y":"pantalones/pantalon-de-tres-tubos", "pipe-to-pipe-reducing-y":"pantalones/pantalon-reductor-parte-superior-inclinada", "pipe-to-pipe-reducing-double-y":"pantalones/pantalon-reductor-derivaciones-simetricas", "reducing-breech-parallel-top":"pantalones/pantalon-reductor-parte-superior-paralela", "reducing-breech-3-equal":"pantalones/pantalon-reductor-derivaciones-iguales", "reducing-breech-3-unequal":"pantalones/pantalon-reductor-derivaciones-desiguales", "concentric-reducer":"conos-y-reducciones/reduccion-concentrica", "eccentric-reducer":"conos-y-reducciones/reduccion-excentrica", "cone-cut-top":"conos-y-reducciones/cono-cortado-por-un-plano", "cone-cut-top-base":"conos-y-reducciones/cono-cortado-por-un-plano", "cone-cut-two-planes":"conos-y-reducciones/cono-cortado-por-un-plano", "cone-cut-base-two-planes":"conos-y-reducciones/cono-cortado-por-un-plano", "cone-cut-base":"conos-y-reducciones/cono-cortado-por-un-plano", "oblique-cone-upright":"conos-y-reducciones/cono-oblicuo", "oblique-cone-offset":"conos-y-reducciones/cono-oblicuo", "oblique-cone-offset-xy":"conos-y-reducciones/cono-oblicuo", "oblique-cone-levels":"conos-y-reducciones/cono-oblicuo", "cone":"conos-y-reducciones/tronco-de-cono", "cone-full":"conos-y-reducciones/tronco-de-cono", "cone-apex-height":"conos-y-reducciones/tronco-de-cono", "cone-angle":"conos-y-reducciones/tronco-de-cono", "cone-levels":"conos-y-reducciones/tronco-de-cono", "rectangle-to-rectangle-centred":"transiciones/transicion-rectangulo-rectangulo", "rectangle-to-rectangle-offset":"transiciones/transicion-rectangulo-rectangulo", "rectangle-to-rectangle-angled-top":"transiciones/transicion-rectangulo-rectangulo", "rectangle-to-rectangle-angled-top-base":"transiciones/transicion-rectangulo-rectangulo", "rectangle-to-round-centred":"transiciones/transicion-de-rectangular-a-redondo", "rectangle-to-round-square-base":"transiciones/transicion-de-rectangular-a-redondo", "rectangle-to-round-offset":"transiciones/transicion-de-rectangular-a-redondo", "rectangle-to-round-angled-top":"transiciones/transicion-de-rectangular-a-redondo", "rectangle-to-round-angled-base":"transiciones/transicion-de-rectangular-a-redondo", "rectangle-to-round-one-angled-side":"transiciones/transicion-de-rectangular-a-redondo", "rectangle-to-round-two-angled-sides":"transiciones/transicion-de-rectangular-a-redondo", "rectangle-to-round-in-levels":"transiciones/transicion-de-rectangular-a-redondo", "saddle":"tubo-a-tubo/silla-inclinada", "pipe-branch-tee":"tubo-a-tubo/pipe-to-pipe-90-branch", "pipe-tee-header":"tubo-a-tubo/pipe-to-pipe-90-trunk",  "pipe-sizes":"medidas-de-tubos", "multi-bend":"chapa-con-varios-plegados", "vessel-end-cap-hemispherical":"fondos-bombeados/fondo-hemisferico", "vessel-end-cap-elliptical":"fondos-bombeados/fondo-eliptico", "vessel-end-cap-torispherical":"fondos-bombeados/fondo-toriesferico", "press-profile-l":"perfiles-plegados/perfil-angular", "press-profile-u":"perfiles-plegados/perfil-u", "press-profile-z":"perfiles-plegados/perfil-z", "press-profile-step":"perfiles-plegados/perfil-escalonado", "press-profile-hat":"perfiles-plegados/perfil-omega", "press-profile-c":"perfiles-plegados/perfil-c", "rain-head-conical":"conos-y-reducciones/caja-de-lluvia-conica", "post-cap":"cajas-de-lluvia-y-tapas/tapa-de-poste", "tapered-rain-head":"cajas-de-lluvia-y-tapas/caja-de-lluvia-conica", "hopper-head":"cajas-de-lluvia-y-tapas/caja-tolva", "round-rain-head":"cajas-de-lluvia-y-tapas/caja-de-lluvia-redonda", "roof-flashing":"cajas-de-lluvia-y-tapas/tapajuntas-de-techo", "helix-tapered":"helicoidales-y-sin-fines/paleta-helicoidal-conica", "cone-to-cone-horizontal-branch":"cono-a-cono/cone-to-cone-horizontal-branch", "cone-to-cone-horizontal-trunk":"cono-a-cono/cone-to-cone-horizontal-trunk", "cone-to-cone-vertical-branch":"cono-a-cono/cone-to-cone-vertical-branch", "cone-to-cone-vertical-trunk":"cono-a-cono/cone-to-cone-vertical-trunk", "cone-to-cone-angle-branch":"cono-a-cono/cone-to-cone-angle-branch", "cone-to-cone-angle-trunk":"cono-a-cono/cone-to-cone-angle-trunk", "cone-to-pipe-90-branch":"cono-a-tubo/cone-to-pipe-90-branch", "cone-to-pipe-90-trunk":"cono-a-tubo/cone-to-pipe-90-trunk", "cone-to-pipe-angle-branch":"cono-a-tubo/cone-to-pipe-angle-branch", "cone-to-pipe-angle-trunk":"cono-a-tubo/cone-to-pipe-angle-trunk","pipe-to-oblique-cone-horizontal-branch":"tubo-a-cono-oblicuo/pipe-to-oblique-cone-horizontal-branch","pipe-to-oblique-cone-horizontal-trunk":"tubo-a-cono-oblicuo/pipe-to-oblique-cone-horizontal-trunk","pipe-to-oblique-cone-vertical-branch":"tubo-a-cono-oblicuo/pipe-to-oblique-cone-vertical-branch","pipe-to-oblique-cone-vertical-trunk":"tubo-a-cono-oblicuo/pipe-to-oblique-cone-vertical-trunk","pipe-to-oblique-cone-angle-branch":"tubo-a-cono-oblicuo/pipe-to-oblique-cone-angle-branch","pipe-to-oblique-cone-angle-trunk":"tubo-a-cono-oblicuo/pipe-to-oblique-cone-angle-trunk","cone-to-oblique-cone-horizontal-branch":"cono-a-cono-oblicuo/cone-to-oblique-cone-horizontal-branch","cone-to-oblique-cone-horizontal-trunk":"cono-a-cono-oblicuo/cone-to-oblique-cone-horizontal-trunk","cone-to-oblique-cone-vertical-branch":"cono-a-cono-oblicuo/cone-to-oblique-cone-vertical-branch","cone-to-oblique-cone-vertical-trunk":"cono-a-cono-oblicuo/cone-to-oblique-cone-vertical-trunk","cone-to-oblique-cone-angle-branch":"cono-a-cono-oblicuo/cone-to-oblique-cone-angle-branch","cone-to-oblique-cone-angle-trunk":"cono-a-cono-oblicuo/cone-to-oblique-cone-angle-trunk","rectangle-to-pipe-90-branch":"rectangulo-a-tubo/rectangle-to-pipe-90-branch","rectangle-to-pipe-90-trunk":"rectangulo-a-tubo/rectangle-to-pipe-90-trunk","rectangle-to-pipe-angle-branch":"rectangulo-a-tubo/rectangle-to-pipe-angle-branch","rectangle-to-pipe-angle-trunk":"rectangulo-a-tubo/rectangle-to-pipe-angle-trunk","rectangle-to-pipe-tangent-90-branch":"rectangulo-a-tubo/rectangle-to-pipe-tangent-90-branch","rectangle-to-pipe-tangent-90-trunk":"rectangulo-a-tubo/rectangle-to-pipe-tangent-90-trunk","rectangle-to-pipe-tangent-angle-branch":"rectangulo-a-tubo/rectangle-to-pipe-tangent-angle-branch","rectangle-to-pipe-tangent-angle-trunk":"rectangulo-a-tubo/rectangle-to-pipe-tangent-angle-trunk","rectangle-to-cone-horizontal-branch":"rectangulo-a-cono/rectangle-to-cone-horizontal-branch","rectangle-to-cone-horizontal-trunk":"rectangulo-a-cono/rectangle-to-cone-horizontal-trunk","rectangle-to-cone-vertical-branch":"rectangulo-a-cono/rectangle-to-cone-vertical-branch","rectangle-to-cone-vertical-trunk":"rectangulo-a-cono/rectangle-to-cone-vertical-trunk","rectangle-to-cone-angle-branch":"rectangulo-a-cono/rectangle-to-cone-angle-branch","rectangle-to-cone-angle-trunk":"rectangulo-a-cono/rectangle-to-cone-angle-trunk","rectangle-to-oblique-cone-horizontal-branch":"rectangulo-a-cono-oblicuo/rectangle-to-oblique-cone-horizontal-branch","rectangle-to-oblique-cone-horizontal-trunk":"rectangulo-a-cono-oblicuo/rectangle-to-oblique-cone-horizontal-trunk","rectangle-to-oblique-cone-vertical-branch":"rectangulo-a-cono-oblicuo/rectangle-to-oblique-cone-vertical-branch","rectangle-to-oblique-cone-vertical-trunk":"rectangulo-a-cono-oblicuo/rectangle-to-oblique-cone-vertical-trunk","rectangle-to-oblique-cone-angle-branch":"rectangulo-a-cono-oblicuo/rectangle-to-oblique-cone-angle-branch","rectangle-to-oblique-cone-angle-trunk":"rectangulo-a-cono-oblicuo/rectangle-to-oblique-cone-angle-trunk","pipe-to-bend-concentric":"tubo-a-codo/pipe-to-bend-concentric","pipe-to-bend-offset":"tubo-a-codo/pipe-to-bend-offset","pipe-to-bend-angled":"tubo-a-codo/pipe-to-bend-angled", "round-to-round-angled-top":"transiciones/transicion-redondo-redondo", "round-to-round-axis-angled":"transiciones/transicion-redondo-redondo", "round-to-round-top-90":"transiciones/transicion-redondo-redondo", "oval-to-round-centred":"transiciones/transicion-ovalo-redondo", "oval-to-round-offset":"transiciones/transicion-ovalo-redondo", "oval-to-round-angled-top":"transiciones/transicion-ovalo-redondo", "oval-to-oval-centred":"transiciones/transicion-ovalo-ovalo", "oval-to-oval-offset":"transiciones/transicion-ovalo-ovalo", "oval-to-oval-angled-top":"transiciones/transicion-ovalo-ovalo", "oval-to-rectangle-centred":"transiciones/transicion-ovalo-rectangulo", "oval-to-rectangle-offset":"transiciones/transicion-ovalo-rectangulo", "oval-to-rectangle-angled-top":"transiciones/transicion-ovalo-rectangulo", "ellipse-to-round-centred":"transiciones/transicion-elipse-redondo", "ellipse-to-round-offset":"transiciones/transicion-elipse-redondo", "ellipse-to-round-angled-top":"transiciones/transicion-elipse-redondo", "ellipse-to-ellipse-centred":"transiciones/transicion-elipse-elipse", "ellipse-to-ellipse-offset":"transiciones/transicion-elipse-elipse", "ellipse-to-ellipse-angled-top":"transiciones/transicion-elipse-elipse", "ellipse-to-rectangle-centred":"transiciones/transicion-elipse-rectangulo", "ellipse-to-rectangle-offset":"transiciones/transicion-elipse-rectangulo", "ellipse-to-rectangle-angled-top":"transiciones/transicion-elipse-rectangulo", "hexagon-to-round-centred":"transiciones/transicion-hexagono-redondo", "hexagon-to-round-offset":"transiciones/transicion-hexagono-redondo", "octagon-to-round-centred":"transiciones/transicion-octogono-redondo", "octagon-to-round-offset":"transiciones/transicion-octogono-redondo", "register-boot-straight":"transiciones/bota-de-registro", "register-boot-offset":"transiciones/bota-de-registro", "register-boot-end":"transiciones/bota-de-registro", "register-boot-side":"transiciones/bota-de-registro" };
+if (/^#tool=[a-z0-9-]+$/.test(location.hash)) { var _tp = JSM_PUBLIC_PATHS[location.hash.slice(6)]; if (_tp) location.replace("/" + _tp + "/" + location.search); }
+
+/* ---- LINKS: real URLs, verified against the live catalogue ----
+   The tool app lives under /app/; this landing page is the root. */
+const LINKS = {
+  bends: "https://jsm-metalworks.com/es/codos-segmentados/codo-segmentado-redondo/",
+  reducers: "https://jsm-metalworks.com/es/conos-y-reducciones/reduccion-concentrica/",
+  transitions: "https://jsm-metalworks.com/es/transiciones/transicion-de-rectangular-a-redondo/",
+  branches: "https://jsm-metalworks.com/es/tubo-a-tubo/",
+  caps: "https://jsm-metalworks.com/es/fondos-bombeados/fondo-hemisferico/",
+  pipedata: "https://jsm-metalworks.com/es/medidas-de-tubos/",
+  sheet: "https://jsm-metalworks.com/es/chapa-con-varios-plegados/"
+};
+document.querySelectorAll("[data-link]").forEach(a=>{a.href=LINKS[a.dataset.link]||(a.dataset.link==="kofi"?"#":"https://jsm-metalworks.com/");});
+
+/* Review helper: open with ?h=2 or ?h=3 to compare headlines */
+const HEADLINES={"2":"Introduzca las medidas. Corte el desarrollo.","3":"De D, R y A a una plantilla 1:1."};
+const h=new URLSearchParams(location.search).get("h");
+if(HEADLINES[h]) document.getElementById("headline").textContent=HEADLINES[h];
+
+/* Tools dropdown */
+const btn=document.getElementById("toolsBtn"), menu=document.getElementById("toolsMenu");
+const setMenu=o=>{menu.hidden=!o;btn.setAttribute("aria-expanded",o)};
+btn.addEventListener("click",()=>setMenu(menu.hidden));
+document.addEventListener("click",e=>{if(!e.target.closest(".drop")||e.target.closest(".menu a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){setMenu(false);btn.focus()}});
+
+/* ---- THEME (pt-theme-v1, landing only; the app has its own key, pt-theme-app-v1) ---- */
+var THEME_KEY="pt-theme-v1";
+var themeMeta=document.querySelector('meta[name="color-scheme"]');
+function migrateTheme(t){if(t==="black"||t==="system")return "dark";if(t==="light"||t==="dark"||t==="auto")return t;return "dark";}
+function readTheme(){try{return migrateTheme(window.localStorage.getItem(THEME_KEY));}catch(e){}return "dark";}
+function applyTheme(choice){choice=migrateTheme(choice);var shown=choice==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):choice;document.documentElement.setAttribute("data-theme",shown);if(themeMeta)themeMeta.setAttribute("content",shown);try{window.localStorage.setItem(THEME_KEY,choice);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");}
+document.getElementById("themeBtn").addEventListener("click",toggleTheme);
+applyTheme(readTheme());
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").addEventListener)matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){if(readTheme()==="auto")applyTheme("auto")});
+/* ---- /THEME ---- */
+
+/* ---- MOBILE MENU (floating bottom-right hamburger, ≤1000px) ---- */
+var fab=document.getElementById("navFab"), mMenu=document.getElementById("mobileMenu");
+function setMobileMenu(o){mMenu.hidden=!o;fab.setAttribute("aria-expanded",String(o));}
+fab.addEventListener("click",function(){setMobileMenu(mMenu.hidden);});
+mMenu.addEventListener("click",function(e){if(e.target.closest("a"))setMobileMenu(false);});
+document.addEventListener("click",function(e){if(!mMenu.hidden&&!e.target.closest("#navFab,#mobileMenu"))setMobileMenu(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mMenu.hidden){setMobileMenu(false);fab.focus();}});
+window.addEventListener("resize",function(){if(window.innerWidth>1000&&!mMenu.hidden)setMobileMenu(false);});
+/* ---- /MOBILE MENU ---- */
+
+</script>
+<!-- SHELL PREFETCH (2026-12-11): idle cache warm-up for the shared shell; URLs generated by apply-shell-prefetch.py from the tool pages' own script tags — do not hand-edit. -->
+<script>
+(function(){
+  var URLS = ["/assets/shell-layer.js?v=115", "/footer.js?v=31"];
+  function warm(){
+    for (var i = 0; i < URLS.length; i++){
+      try { fetch(URLS[i], { credentials: "same-origin" }).catch(function(){}); } catch (e) {}
+    }
+  }
+  function arm(){
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 });
+    else setTimeout(warm, 1200);
+  }
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm);
+})();
+</script>
+<!-- /SHELL PREFETCH -->
+</body>
+</html>

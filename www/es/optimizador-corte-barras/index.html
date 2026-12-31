@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Optimizador de corte de barras y tubos 100 % gratis: anidado lineal | JSM Metal Works</title>
+<meta name="description" content="Anidado de barras y tubos 100 % gratis: encaje sus longitudes de corte en barras de 6 m o 12 m con el menor desperdicio. Corte de sierra, despunte, longitudes mixtas, perfiles y retales reutilizables. Funciona sin conexión, no se sube nada.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/optimizador-corte-barras/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest">
+<nav class="nest-tabs" aria-label="Herramientas de anidado"><a href="/es/optimizador-corte-barras/" aria-current="page">Barras y tubos</a><a href="/es/optimizador-corte-chapas/">Chapas y planchas</a><a href="/es/anidado-formas/">Formas reales</a></nav>
+<h1>Anidado de barras y tubos</h1>
+<p class="lede">Encaje las longitudes que necesita en barras de stock con el menor desperdicio posible. Calcula cuántas barras comprar y dónde cortar cada una. Gratis, en su dispositivo, y no se sube nada.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Sus barras y piezas">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Ajustes</h2>
+    <div class="set-grid">
+      <div><label>Unidades</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="kerf">Corte de sierra (<span class="u">mm</span>)</label><input id="kerf" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="trim">Despunte (<span class="u">mm</span>)</label><input id="trim" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Guardar retales desde (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint">El corte de sierra es el ancho de hoja que se pierde en cada corte. El despunte se corta primero en cada barra, para un extremo a escuadra y limpio.</p>
+  </div>
+  <div class="blk">
+    <h2>Barras de stock <span class="h-note">las longitudes que puede comprar</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-sec">Perfil</th><th class="c-len">Longitud</th><th class="c-qty">Cuántas</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Añadir una longitud de barra</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Deje Cuántas vacío para no poner límite. Con dos longitudes, el plan elige la mezcla que gasta menos acero.</p>
+  </div>
+  <div class="blk">
+    <h2>Piezas que cortar</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Nombre</th><th class="c-sec">Perfil</th><th class="c-len">Longitud</th><th class="c-qty">Cant.</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Añadir una pieza</button><button class="btn sm" type="button" id="pasteBtn">Pegar una lista</button><button class="btn sm" type="button" id="clearParts">Vaciar las piezas</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">Una pieza por línea: nombre, longitud, cantidad, perfil. También sirven filas copiadas de una hoja de cálculo.</label>
+      <textarea id="pasteText" placeholder="Poste, 1050, 6, 50x50x3&#10;Pasamanos, 2440, 2, 50x50x3&#10;1250 x 4"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Añadir estas piezas</button></div>
+    </div>
+    <p class="hint">El perfil separa secciones distintas, como un U150 y un tubo de 50&times;50. Una pieza solo va en una barra de su mismo perfil, o en una barra sin perfil.</p>
+  </div>
+  <div class="blk">
+    <h2>En este dispositivo</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Recordar mis piezas y ajustes en este dispositivo</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">Desactivado salvo que lo marque. Las piezas y retales guardados se quedan en este navegador y nunca salen de él.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Plan de corte">
+  <h2>Plan de corte</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>Cómo funciona el anidado</h2>
+  <p>Cada pieza ocupa su longitud más un corte de sierra, salvo la última pieza de una barra cuando termina justo en el extremo. La longitud útil de una barra es su longitud menos el despunte. En cada cambio se ejecutan dos métodos: uno llena cada barra nueva tanto como permiten las piezas restantes, el otro coloca primero las piezas más largas. Se muestra el plan que gasta menos stock, y si los dos gastan lo mismo, gana el que deja el desperdicio en menos retales y más largos.</p>
+  <p>Las barras idénticas se agrupan, de modo que un plan se lee &laquo;5 &times; barra de 6 m&raquo; con un solo dibujo. Los retales iguales o mayores que su longitud a guardar se listan para reutilizarlos; los más cortos son desecho.</p>
+  <h3>¿Puedo usar retales de un trabajo anterior?</h3>
+  <p>Sí. Después de un plan, elija Guardar estos retales. La próxima vez, elija Usarlos primero como stock, y las piezas guardadas se cortan antes de cualquier barra nueva. Guardar es su decisión y se queda en este dispositivo.</p>
+  <h3>¿Puedo mezclar barras de 6 m y de 12 m?</h3>
+  <p>Sí. Añada las dos longitudes en Barras de stock. Cada barra nueva toma la longitud que mejor llenan las piezas restantes. Indique Cuántas cuando solo le queden unas pocas de una longitud en el almacén.</p>
+  <h3>¿Funciona en pies y pulgadas?</h3>
+  <p>Cambie Unidades a in. Las longitudes se pueden escribir como 148 1/2, 12' 4-1/2&quot;, 20' o 3,5 m.</p>
+  <h3>¿Es exacto?</h3>
+  <p>El plan es una respuesta práctica sólida, no la prueba de la mejor solución posible. Con una sola longitud de barra sin límite, la página indica si el plan ya usa el menor número de barras posible. Compruebe las longitudes con su plano antes de cortar.</p>
+<p class="guide-link"><a href="/es/optimizador-corte-barras/guia/">Guía: Cortar barras y tubos de acero con el menor desperdicio</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+<script src="/nesting/nester-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/nester.js"></script>
+</body>
+</html>

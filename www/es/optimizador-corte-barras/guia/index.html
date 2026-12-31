@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Optimizador de corte de barras y tubos de acero: cortar con menos desperdicio | JSM Metal Works</title>
+<meta name="description" content="Cómo repartir las longitudes que cortar en barras de 6 m, tubos y perfiles con el menor desperdicio: corte de sierra, despunte y retales, con un marco de portón calculado entero y un optimizador gratuito.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/optimizador-corte-barras/guia/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Cortar barras y tubos de acero con el menor desperdicio">
+<meta property="og:description" content="Cómo repartir las longitudes que cortar en barras de 6 m, tubos y perfiles con el menor desperdicio: corte de sierra, despunte y retales, con un marco de portón calculado entero y un optimizador gratuito.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/optimizador-corte-barras/guia/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cortar barras y tubos de acero con el menor desperdicio",
+  "description": "Cómo repartir las longitudes que cortar en barras de 6 m, tubos y perfiles con el menor desperdicio: corte de sierra, despunte y retales, con un marco de portón calculado entero y un optimizador gratuito.",
+  "inLanguage": "es",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/optimizador-corte-barras/guia/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "¿Es el mejor plan posible?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "La página prueba dos métodos y se queda con el plan que compra menos longitud. Cuando el plan usa las menos barras que permite la longitud total, como en el marco de portón de arriba, la página lo dice."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "¿Puedo trabajar en pies y pulgadas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sí. Cambie las unidades a pulgadas y escriba longitudes como 12' 6 1/2\". La lista de corte y el plan impreso siguen la unidad elegida."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "¿Puede una escalera enviar aquí su lista de corte?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sí. En JSM Staircase (en inglés y francés), el menú Export de cada calculadora envía la lista de corte de la escalera al anidado de barras, con cada perfil nombrado."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Inicio",
+    "item": "https://jsm-metalworks.com/es/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Anidado de barras y tubos",
+    "item": "https://jsm-metalworks.com/es/optimizador-corte-barras/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Guía",
+    "item": "https://jsm-metalworks.com/es/optimizador-corte-barras/guia/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/optimizador-corte-barras/">Anidado de barras y tubos</a> › Guía</nav>
+  <h1>Cortar barras y tubos de acero con el menor desperdicio</h1>
+  <p class="lede">Un optimizador de corte decide qué longitudes van en qué barra, así que compra menos barras y deja menos puntas cortas. Así funciona, con un trabajo real calculado entero.</p>
+<h2 id="why">Por qué importa el orden de corte</h2>
+<p>La mayoría de los talleres corta una lista tal como está escrita: todos los postes, luego todos los travesaños, luego las diagonales. Cada barra se llena con una sola longitud hasta que la siguiente ya no cabe, y la punta va a la chatarra. Las barras que compra dependen de lo bien que se <strong>combinen</strong> las longitudes en cada barra, no de la longitud total.</p>
+<h2 id="worked">Un marco de portón calculado entero</h2>
+<p>El trabajo: una serie de marcos de portón en tubo cuadrado 40×40×3, comprado en largos de 6 m, cortado con sierra de hoja de 3 mm.</p>
+<div class="sum">8 postes de 1450 mm, 6 travesaños de 980 mm, 10 diagonales de 620 mm.<br>
+Longitud total de las piezas: <strong>23 680 mm</strong>, así que ningún plan puede usar menos de 4 barras (4 × 6000 = 24 000).<br>
+Una longitud cada vez: 4 postes por barra (2 barras), 6 travesaños por barra (1 barra), 9 diagonales por barra (2 barras) = <strong>5 barras</strong>.<br>
+Combinadas por el optimizador: <strong>4 barras</strong>, con 72 mm perdidos en la sierra y 248 mm de puntas cortas en total.</div>
+<p>El optimizador pone 3 postes, un travesaño y una diagonal en cada una de dos barras, un travesaño y 8 diagonales en la tercera, y 2 postes con 3 travesaños en la cuarta. Una barra ahorrada en un trabajo pequeño, y cada punta que queda mide menos de 150 mm, así que ninguna merece guardarse.</p>
+<p><a class="try" href="/es/optimizador-corte-barras/#nest=eyJ1bml0IjoibW0iLCJrZXJmIjozLCJ0cmltIjowLCJrZWVwTWluIjo1MDAsInN0b2NrIjpbeyJzZWN0aW9uIjoiVHVibyA0MHg0MHgzIiwibGVuIjo2MDAwLCJxdHkiOm51bGx9XSwicGFydHMiOlt7ImxhYmVsIjoiUG9zdGUiLCJzZWN0aW9uIjoiVHVibyA0MHg0MHgzIiwibGVuIjoxNDUwLCJxdHkiOjh9LHsibGFiZWwiOiJUcmF2ZXNhw7FvIiwic2VjdGlvbiI6IlR1Ym8gNDB4NDB4MyIsImxlbiI6OTgwLCJxdHkiOjZ9LHsibGFiZWwiOiJEaWFnb25hbCIsInNlY3Rpb24iOiJUdWJvIDQweDQweDMiLCJsZW4iOjYyMCwicXR5IjoxMH1dfQ">Abrir este trabajo en el anidado de barras</a></p>
+<h2 id="settings">Los tres ajustes que cambian el resultado</h2>
+<ul>
+<li><strong>Corte de sierra:</strong> el ancho de hoja que se pierde en cada corte. Una sierra de cinta se lleva de 1,5 a 2 mm, un disco de corte de 2 a 3 mm, una sierra circular en frío unos 3 mm. Diez cortes de 3 mm son 30 mm, y eso puede decidir si una pieza cabe o no.</li>
+<li><strong>Despunte:</strong> lo que corta primero en la punta de una barra, para escuadrarla o quitar un extremo dañado. Sale de cada barra antes que cualquier pieza.</li>
+<li><strong>Guardar retales desde:</strong> la punta más corta que merece volver al estante. Las más largas se listan como retales para guardar; la próxima vez, introdúzcalos como stock y se usan primero.</li>
+</ul>
+<h2 id="mixed">Varios perfiles y largos de barra</h2>
+<p>Dé a cada pieza y a cada barra de stock un nombre de perfil, como «40x40x3» o «UPN 140». Una pieza solo va en barras de su perfil. Si puede comprar dos largos, por ejemplo 6 m y 7,5 m, ponga los dos: cada barra nueva toma el largo que deja menos desperdicio.</p>
+  <section class="faq">
+  <h2 id="faq">Preguntas</h2>
+  <h3>¿Es el mejor plan posible?</h3>
+  <p>La página prueba dos métodos y se queda con el plan que compra menos longitud. Cuando el plan usa las menos barras que permite la longitud total, como en el marco de portón de arriba, la página lo dice.</p>
+  <h3>¿Puedo trabajar en pies y pulgadas?</h3>
+  <p>Sí. Cambie las unidades a pulgadas y escriba longitudes como 12' 6 1/2". La lista de corte y el plan impreso siguen la unidad elegida.</p>
+  <h3>¿Puede una escalera enviar aquí su lista de corte?</h3>
+  <p>Sí. En JSM Staircase (en inglés y francés), el menú Export de cada calculadora envía la lista de corte de la escalera al anidado de barras, con cada perfil nombrado.</p>
+  </section>
+  <p><a class="try" href="/es/optimizador-corte-barras/">Abrir el anidado de barras</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Cómo anidar rectángulos en una chapa de acero: guía de corte de chapas | JSM Metal Works</title>
+<meta name="description" content="Cómo colocar placas rectangulares en planchas de stock con el menor desperdicio: ancho de corte, margen de borde, giro de piezas y retales, con placas base y cartelas calculadas enteras.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Cómo anidar piezas rectangulares en una chapa de acero">
+<meta property="og:description" content="Cómo colocar placas rectangulares en planchas de stock con el menor desperdicio: ancho de corte, margen de borde, giro de piezas y retales, con placas base y cartelas calculadas enteras.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cómo anidar piezas rectangulares en una chapa de acero",
+  "description": "Cómo colocar placas rectangulares en planchas de stock con el menor desperdicio: ancho de corte, margen de borde, giro de piezas y retales, con placas base y cartelas calculadas enteras.",
+  "inLanguage": "es",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "¿Y las piezas que no son rectángulos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use el anidado de formas reales. Coloca contornos reales, con curvas y agujeros, de modo que un disco puede quedar dentro del agujero de una brida."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "¿Puedo mezclar materiales y espesores?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sí. Dé un material a cada pieza y a cada plancha, como «acero 10 mm» o «inox 3 mm». Las piezas solo van en planchas de su material."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "¿Puedo mandar el plan a la mesa de corte?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Descargar DXF da cada plancha con las piezas en su propia capa. Revíselo en su software CAM y añada allí las entradas de corte."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Inicio",
+    "item": "https://jsm-metalworks.com/es/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Anidado de chapas",
+    "item": "https://jsm-metalworks.com/es/optimizador-corte-chapas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Guía",
+    "item": "https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/optimizador-corte-chapas/">Anidado de chapas</a> › Guía</nav>
+  <h1>Cómo anidar piezas rectangulares en una chapa de acero</h1>
+  <p class="lede">Placas base, cartelas, orejetas y tapas salen todas de la misma plancha. Un anidado de chapas las coloca para que compre las menos planchas posibles, y le dice qué retal merece guardarse.</p>
+<h2 id="gap">Primero la separación y el margen</h2>
+<p>Dos números deciden cuántas piezas caben antes de colocar nada. La <strong>separación entre piezas</strong> es el ancho de corte más el puente que deje: unos 2 a 3 mm con plasma, 0,2 a 0,5 mm con láser, más con oxicorte o si las piezas no deben deformarse. El <strong>margen de borde</strong> es la franja que se pierde a lo largo de cada borde de la plancha, por los cantos de laminación o las garras. El anidado deja las piezas exactamente a una separación entre sí y exactamente en el margen.</p>
+<h2 id="worked">Un lote de orejetas calculado entero</h2>
+<p>El trabajo, todo en chapa de 10 mm, cortado con plasma de planchas de 2500 × 1250 mm con 5 mm de separación y 10 mm de margen:</p>
+<div class="sum">12 placas base 300 × 300, 10 cartelas 400 × 250, 2 placas de cabeza 800 × 500.<br>
+Solo con planchas nuevas: <strong>2 planchas</strong>. La primera lleva 22 piezas; la segunda las 2 últimas placas base, y la página marca un retal de <strong>2185 × 1250</strong> para guardar.<br>
+Añada como stock un retal de 800 × 600 del estante: <strong>1 plancha nueva</strong>. Tres cartelas van en el retal y todo lo demás cabe en una plancha.</div>
+<p>Esa segunda plancha es lo de siempre: unas pocas piezas de más para una plancha. Antes de comprar otra, mire el estante. Los retales guardados se llenan primero, y un trozo pequeño puede ahorrar una plancha entera.</p>
+<p><a class="try" href="/es/optimizador-corte-chapas/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IlBsYWNhIGJhc2UiLCJtYXRlcmlhbCI6IiIsInciOjMwMCwiaCI6MzAwLCJxdHkiOjEyfSx7ImxhYmVsIjoiQ2FydGVsYSIsIm1hdGVyaWFsIjoiIiwidyI6NDAwLCJoIjoyNTAsInF0eSI6MTB9LHsibGFiZWwiOiJQbGFjYSBkZSBjYWJlemEiLCJtYXRlcmlhbCI6IiIsInciOjgwMCwiaCI6NTAwLCJxdHkiOjJ9XX0">Abrir este trabajo en el anidado de chapas</a> <a class="try" href="/es/optimizador-corte-chapas/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfSx7Im1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo2MDAsInF0eSI6MSwib2ZmY3V0Ijp0cnVlfV0sInBhcnRzIjpbeyJsYWJlbCI6IlBsYWNhIGJhc2UiLCJtYXRlcmlhbCI6IiIsInciOjMwMCwiaCI6MzAwLCJxdHkiOjEyfSx7ImxhYmVsIjoiQ2FydGVsYSIsIm1hdGVyaWFsIjoiIiwidyI6NDAwLCJoIjoyNTAsInF0eSI6MTB9LHsibGFiZWwiOiJQbGFjYSBkZSBjYWJlemEiLCJtYXRlcmlhbCI6IiIsInciOjgwMCwiaCI6NTAwLCJxdHkiOjJ9XX0">El mismo trabajo con el retal</a></p>
+<h2 id="turn">Girar piezas y la veta</h2>
+<p>Con Girar libremente, el ajuste por defecto, las piezas pueden girar un cuarto de vuelta para encajar mejor. El inoxidable cepillado, la chapa lagrimada o las piezas que deben seguir el sentido de laminación respetan la veta: elija Respetar la veta y cada pieza queda tal como la escribió.</p>
+<h2 id="offcuts">Guardar retales</h2>
+<p>Ponga <strong>Guardar retales desde</strong> en el trozo más pequeño que merezca almacenarse. La franja sobrante de cada plancha se lista con sus medidas cuando su lado corto llega a ese valor. Guarde esos retales en este dispositivo y aparecerán como stock la próxima vez, en este anidado y en el de formas reales.</p>
+  <section class="faq">
+  <h2 id="faq">Preguntas</h2>
+  <h3>¿Y las piezas que no son rectángulos?</h3>
+  <p>Use el anidado de formas reales. Coloca contornos reales, con curvas y agujeros, de modo que un disco puede quedar dentro del agujero de una brida.</p>
+  <h3>¿Puedo mezclar materiales y espesores?</h3>
+  <p>Sí. Dé un material a cada pieza y a cada plancha, como «acero 10 mm» o «inox 3 mm». Las piezas solo van en planchas de su material.</p>
+  <h3>¿Puedo mandar el plan a la mesa de corte?</h3>
+  <p>Descargar DXF da cada plancha con las piezas en su propia capa. Revíselo en su software CAM y añada allí las entradas de corte.</p>
+  </section>
+  <p><a class="try" href="/es/optimizador-corte-chapas/">Abrir el anidado de chapas</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

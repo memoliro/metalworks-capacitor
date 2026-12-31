@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es" class="jsm-frame" style="--stageh:475px">
+  <head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Transición de ovalado a ovalado, 100 % gratis — reducción de ducto oval | JSM Metalworks</title>
+    <meta name="description" content="Transición de ovalado a ovalado — centrada: reducción de ducto oval. Desarrollo exacto, líneas de plegado y DXF. Sin instalar nada." />
+    <link rel="canonical" href="https://jsm-metalworks.com/es/transiciones/transicion-ovalo-ovalo/" />
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/transitions/oval-to-oval/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/transitions/transition-ovale-ovale/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/uebergaenge/uebergang-oval-oval/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/transiciones/transicion-ovalo-ovalo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/gecisler/ovalden-ovale/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/transitions/oval-to-oval/" />
+    <!-- WORKING SHELL (Dec 10): the frame + the complete shared layer
+         (shell-layer.js) and NO tool — no tool fields, no compute, no
+         drawing. The form column's shared zone is the shell's own:
+         the Layout selector + the Sheet section (Dec 11), held by
+         JSM_SHEET. The drawer catalogue index rides in the layer; its
+         thumbnails (thumbs.js) load lazily on first drawer open,
+         never at boot. -->
+    <link rel="icon" type="image/png" href="/favicon.png?v=1" />
+    <script>
+      /* Theme choice (Dark / Light) — applied before first paint so a saved
+         choice never flashes the other theme. Default: Dark. Stored values
+         migrate once, idempotently: "black" and "system" both become "dark"
+         ; "light", "dark" and "auto" (follows the device, chosen in Settings) stay. */
+      try {
+        var __ptTheme = window.localStorage.getItem("pt-theme-app-v1");
+        if (__ptTheme === "black" || __ptTheme === "system") {
+          __ptTheme = "dark";
+          try { window.localStorage.setItem("pt-theme-app-v1", "dark"); } catch (e2) {}
+        }
+        if (__ptTheme === "auto") __ptTheme = (window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");   /* Automatic: the device decides */
+        if (__ptTheme !== "light" && __ptTheme !== "dark") __ptTheme = "dark";
+        document.documentElement.setAttribute("data-theme", __ptTheme);
+        var __ptMeta = document.querySelector('meta[name="color-scheme"]');
+        if (__ptMeta) __ptMeta.setAttribute("content", __ptTheme);
+      } catch (e) {}
+    </script>
+    <script>
+      /* SHELL BOOT COVER (2026-12-11): see boot-cover-snippets.py. The
+         timer is only a safety net — a failed boot can never leave the
+         page covered. */
+      try {
+        document.documentElement.classList.add("jsm-shell-boot");
+        setTimeout(function(){ document.documentElement.classList.remove("jsm-shell-boot"); }, 8000);
+      } catch (e) {}
+    </script>
+    <style>
+      #jsmBoot{display:none}
+      html.jsm-shell-boot{background:#0a0d10}
+      html[data-theme="light"].jsm-shell-boot{background:#e9edf0}
+      html.jsm-shell-boot #viewTool{visibility:hidden}
+      html.jsm-shell-boot #jsmBoot{display:block;position:fixed;inset:0;z-index:999999;margin:0;background:#0a0d10}
+      html[data-theme="light"].jsm-shell-boot #jsmBoot{background:#e9edf0}
+    </style>
+    <link rel="preload" as="script" href="/assets/shell-layer.es.js" />
+    <link rel="preload" as="script" href="/app/s/ca7461012dbf.js" />
+    <link rel="preload" as="script" href="/app/s/479436411647.js" />
+    <link rel="preload" as="script" href="/app/s/9148bc9ae98e.js" />
+    <link rel="preload" as="script" href="/app/s/d9cceb8d1c8b.js" />
+                <style id="pageStyle"></style>
+    <link rel="stylesheet" href="/app/s/919586abad83.css">
+  <script>window.__jsmNames = { own: "Transición de ovalado a ovalado — centrada", map: { "oval-to-oval-centred": "Transición de ovalado a ovalado — centrada", "oval-to-oval-offset": "Transición de ovalado a ovalado — descentrada", "oval-to-oval-angled-top": "Transición de ovalado a ovalado — parte superior inclinada" } }; window.JSM_PAGE = { slug: "oval-to-oval-centred", path: "transitions/oval-to-oval" };</script>
+<link rel="stylesheet" href="/assets/tools-blue.css?v=16">
+</head>
+  <body class="tool-active">
+    <div class="screen-wrap">
+    <nav class="rail" id="rail" aria-label="Familias de herramientas">
+      <a class="rail-btn rail-brand" id="railHome" href="/" aria-label="JSM Metalworks — inicio">
+        <img src="/assets/logo-rail.webp?v=1" alt="JSM Metalworks logo" width="44" height="23" decoding="async">
+        <span class="tip" aria-hidden="true">Pipe Tools — inicio</span>
+      </a>
+      <button type="button" class="rail-btn" data-rail="search" aria-label="Buscar — encontrar una pieza">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <span class="tip" aria-hidden="true">Buscar</span>
+      </button>
+      <button type="button" class="rail-btn" data-rail="all" aria-label="Todas las herramientas, por familia">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+        <span class="tip" aria-hidden="true">Todo</span>
+      </button>
+      <span class="rail-sep" aria-hidden="true"></span>
+      <a class="rail-btn" href="/es/transiciones/" aria-label="Transiciones">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3.5 V13 M12 13 v7.5 M12 13 H4.5 M12 13 h7.5"/></svg>
+        <span class="tip" aria-hidden="true">Transiciones</span>
+      </a>
+      <span class="rail-spacer"></span>
+      <button type="button" class="rail-btn" data-rail="jobs" aria-label="Trabajos — cesta de proyectos">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-2 11a2 2 0 0 1-2 1.6H7A2 2 0 0 1 5 19L3 8"/><path d="M3 8h18l-1.5-5h-15L3 8z"/><path d="M9.5 12.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <span class="rail-count tnum" id="railProjectCount">0</span>
+        <span class="tip" aria-hidden="true">Trabajos</span>
+      </button>
+      <button type="button" class="rail-btn" data-rail="settings" aria-label="Ajustes">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        <span class="tip" aria-hidden="true">Ajustes</span>
+      </button>
+      <span class="rail-sep" aria-hidden="true"></span>
+      <div class="rail-unit" role="group" aria-label="Unidades">
+        <button type="button" id="unitMm" aria-pressed="true">mm</button>
+        <button type="button" id="unitIn" aria-pressed="false">inch</button>
+      </div>
+      <button type="button" class="rail-btn rail-theme" id="railThemeBtn" aria-label="Cambiar de tema" title="Cambiar de tema">
+        <span aria-hidden="true">◐</span>
+        <span class="tip" aria-hidden="true">Tema</span>
+      </button>
+    </nav>
+
+    <div id="jsmBoot" aria-hidden="true"></div>
+    <main class="wrap tee-compact" id="viewTool">
+      <div class="tool-title">
+        <h1 id="toolH1">Transición de ovalado a ovalado — centrada</h1>
+      </div>
+
+      <div class="tool-grid" id="toolGrid">
+        
+        <section class="col-thumb" aria-label="Miniatura del desarrollo">
+          <div class="t-cap">Desarrollo plano — en vivo</div>
+          <div class="draw-wrap"><svg id="thumbSvg" viewBox="0 0 680 480" aria-hidden="true"><g id="thumbGeom"></g></svg><img id="thumbImg" alt="Transición de ovalado a ovalado — centrada — desarrollo de chapa" aria-hidden="true" hidden></div>
+        </section>
+
+        
+        <section class="panel col-inputs" id="secSize" aria-label="Medidas">
+          <button type="button" class="sizes-bar" id="sizesBar">Medidas — toca para desplegar</button>
+          <div class="inputs-body"><div class="tool-inputs" data-tp="new" id="inputs-new"><div id="dynFields"></div></div></div>
+        </section>
+
+        
+        <div class="tool-divider" id="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Arrastra para redimensionar las entradas" aria-valuemin="280" aria-valuemax="460" aria-valuenow="380" title="Arrastra para redimensionar las entradas"><span class="grip" aria-hidden="true"></span><span class="tool-divider-tip" aria-hidden="true">Arrastra para redimensionar las entradas</span></div>
+        <button type="button" class="dock-btn" id="dockInputsBtn" aria-label="Acoplar el panel de entradas" title="Acoplar el panel de entradas">‹</button>
+
+        
+        <div class="col-right">
+          
+          
+          <button type="button" class="undock-btn" id="undockInputsBtn" aria-label="Mostrar el panel de entradas" title="Mostrar el panel de entradas">›</button>
+          
+          <div class="draw-pair has-part" id="drawPair">
+          <div class="draw-card">
+          <div class="draw-left" id="drawLeft">
+          
+          <div id="leftPanelHead" data-shell="JSM_SHELL/2"><div class="pattern-tabs left-view-switch" role="tablist" aria-label="Vista del panel izquierdo"><button type="button" role="tab" id="leftViewDrawingBtn" aria-selected="true">Dibujo</button><button type="button" role="tab" id="leftView3dBtn" aria-selected="false">3D</button></div><button type="button" id="finViewBtn" class="dim-fin-btn fin-view-btn" hidden="" title="Camera view: Perspective — tap for Front" aria-label="Camera view: Perspective — tap for Front view" aria-pressed="false">Persp.</button></div>
+          <section class="panel" id="partPanel" aria-label="Pieza, frontal y planta">
+            <div class="dim-drawing" id="partDrawing"><div id="partViews"><svg id="partSvg" viewBox="0 0 320 195" role="img" aria-label="Dibujo acotado de la pieza terminada"></svg></div></div>
+          </section>
+          
+          <section class="panel" id="finPanel" aria-label="Finished part — 3D" hidden="">
+            <div id="dim3dWrap" role="img" aria-label="Finished part — live 3D" hidden=""></div>
+          </section>
+          </div>
+          <section class="panel col-draw" id="secPattern" aria-label="Dibujo del desarrollo">
+            <div class="pattern-head">
+              <h2>Desarrollo plano</h2>
+              <div class="pattern-head-side">
+                
+                <div class="pattern-tabs" role="tablist" aria-label="Vista del desarrollo" data-shell="JSM_SHELL/2"><button type="button" role="tab" id="tabBtnPattern" aria-selected="true" aria-controls="tabPattern">Desarrollo</button><button type="button" role="tab" id="tabBtnPieces" aria-selected="false" aria-controls="tabPieces" class="" aria-disabled="false">Piezas</button><button type="button" role="tab" id="tabBtn3d" aria-selected="false" aria-controls="tab3d" hidden="">3D</button></div>
+              </div>
+            </div>
+            
+
+            
+
+            
+          <div id="patBody"><div id="tabPattern" role="tabpanel" aria-labelledby="tabBtnPattern" class="new-tool"><div class="tool-pattern" data-tp="new"><div class="err-box" id="patternGateMsg" role="alert" hidden></div><div class="draw-wrap"><svg id="patternSvg" viewBox="0 0 680 480" role="img" aria-label="Dibujo del desarrollo plano"><g id="patternGeom"></g></svg><div id="patternGrid" class="pgrid" hidden=""></div></div></div><div class="legend-row" id="legendRow"><div class="legend" id="patternLegend" aria-label="Leyenda de líneas"><span class="li"><span class="sw"></span> Línea de corte</span><span class="li"><span class="sw bend"></span> Línea de plegado</span><span class="li"><span class="sw seam"></span> Costura / solape</span></div><span class="chip" id="capCompany" hidden=""></span></div></div><div id="tabPieces" role="tabpanel" aria-labelledby="tabBtnPieces" hidden=""><div class="tool-pieces" data-tp="new"><div class="draw-wrap"><svg id="piecesSvg" viewBox="0 0 680 480" role="img" aria-label="The pattern split into its separate pieces"><g id="piecesGeom"></g></svg></div><p class="pieces-note" id="piecesNote"></p></div></div><div id="tab3d" role="tabpanel" aria-labelledby="tabBtn3d" hidden=""></div><section class="panel col-results" id="secResults" aria-label="Resultados"><h2>Resultados</h2><div class="tool-results" data-tp="new"><div id="toolMessages"></div><div class="pattern-tabs" id="teeDetailTabs" role="tablist" aria-label="Vistas de detalle" hidden><button type="button" role="tab" id="teeTabSummary" aria-selected="true" aria-controls="statsGrid">Resumen</button><button type="button" role="tab" id="teeTabWeight" aria-selected="false" aria-controls="weightPanel">Peso</button><button type="button" role="tab" id="teeTabLengths" aria-selected="false" aria-controls="ordContainer">Verdaderas magnitudes</button></div><div class="stats" id="statsGrid"></div><div class="stats" id="weightPanel" hidden></div><div id="ordContainer"></div></div></section><section class="panel markout" id="markoutPanel" hidden><h2>Trazado</h2><p class="hint" style="margin-bottom:2px">En la chapa, con los números propios de este trabajo: no hace falta calculadora en el banco.</p><ol id="markoutList"></ol></section><section class="panel" id="notesPanel" hidden><h2>Notas para esta forma</h2><div id="notesBody" style="margin-top:12px"></div></section><!-- JSM-SEO-CLOSE -->
+    <section class="seo-close" style="max-width:860px;margin:32px auto;padding:0 16px;color:var(--muted,#8b98a5);line-height:1.55">
+      <h2 style="font-size:18px;color:var(--text,#e6edf3)">Acerca de la transición de óvalo a óvalo</h2>
+      <p>Una transición de óvalo a óvalo une un conducto ovalado plano —dos semicírculos unidos por lados rectos, también llamado obround— con otro de un tamaño diferente. Se desarrolla aquí como piezas planas colocadas una tras otra entre los dos contornos, de modo que el desarrollo es el verdadero, el mismo que se usa para cortar las reducciones ovaladas y las cubiertas que las revisten. Tres variantes cubren una parte superior centrada, una parte superior desplazada a lo largo de la longitud y del ancho, y una parte superior inclinada.</p>
+      <h3 style="font-size:15px;color:var(--text,#e6edf3)">Preguntas frecuentes</h3>
+      <p><b>¿Por qué se tuercen los paneles en la parte superior inclinada?</b> Cuando la parte superior se inclina, los extremos curvos y los lados rectos ya no quedan en un solo plano entre los dos contornos. Cada uno de esos paneles es un cuadrilátero torcido, de modo que se pliega a lo largo de una diagonal, y ese pliegue se marca como línea de plegado.</p>
+      <p><b>¿Qué hace la opción de diagonal de plegado?</b> Define a lo largo de qué diagonal se pliegan los dos lados rectos. Ambas dan una pieza correcta; el desarrollo plano difiere ligeramente entre ellas.</p>
+      <p><b>¿Puedo usarla para el revestimiento?</b> Sí: use el modo Revestimiento en la parte superior del panel de medidas. Las medidas escritas son las del conducto desnudo; ambos óvalos crecen el doble del aislamiento en ancho y longitud, los lados rectos igual que los extremos de semicírculo, y el desarrollo se ejecuta de nuevo sobre las medidas crecidas para la chaqueta.</p>
+    </section>
+    <!-- /JSM-SEO-CLOSE -->
+      <div data-jsm-footer=""></div></div><div id="patFoot"><div class="summary-strip at-bottom" id="summaryStrip" data-shell="JSM_SHELL/2"><div class="cell"><div class="k">Desarrollo</div><div class="v tnum" id="ssPattern"></div></div><div class="cell" id="ssFitsCell"><div class="k">Fits</div><div class="v tnum" id="ssFits"></div></div><div class="cell" id="ssPressCell"><div class="k">Líneas de plegado</div><div class="v tnum" id="ssPress"></div></div><div class="cell"><div class="k" id="ssAreaK">Área verdadera (ambas piezas)</div><div class="v tnum" id="ssArea"></div></div><div class="cell" id="ssBboxCell"><div class="k">Área envolvente</div><div class="v tnum" id="ssBbox"></div></div><div class="cell"><div class="k" id="ssWeightK">Peso</div><div class="v tnum" id="ssWeight"></div></div><div class="cell" id="ssCutCell"><div class="k" id="ssCutK">Longitud de corte (ambos contornos)</div><div class="v tnum" id="ssCut"></div></div></div><div class="export-bar" id="exportBar" data-shell="JSM_SHELL/2"><div class="exp-wrap"><button type="button" class="btn btn-line exp-main" id="expMenuBtn" aria-haspopup="menu" aria-expanded="false">Exportar <span aria-hidden="true">▴</span></button><div class="exp-menu" id="expMenu" role="menu" hidden=""><div class="exp-group"><button type="button" class="exp-item" role="menuitem" id="expSaveBtn" title="Save this job as a JSON file (sizes + pattern numbers), and a copy on this device">Guardar trabajo</button><button type="button" class="exp-item" role="menuitem" id="expOpenBtn" title="Open a job file saved earlier — restores its tool and sizes">Abrir job</button><input type="file" id="jobFileInput" accept=".json,application/json" hidden=""><button type="button" class="exp-item" role="menuitem" id="copyOrdBtn">Copiar todo</button></div><div class="exp-group"><button type="button" class="exp-item" role="menuitem" id="expPrintBtn">Imprimir</button></div><div class="exp-group"><button type="button" class="exp-item" role="menuitem" id="expSvgBtn">SVG</button><button type="button" class="exp-item" role="menuitem" id="expDxfBtn">DXF</button><button type="button" class="exp-item" role="menuitem" id="expStepBtn" title="Flat pattern as a STEP (.stp) file, in millimetres">STEP</button></div></div></div><span class="qty-wrap" style="margin-left:auto"><label for="qtyInput">Cant.</label><input id="qtyInput" type="number" value="1" min="1" max="99" step="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><button type="button" class="btn btn-accent" id="addToProjectBtn">Añadir al proyecto</button></div></div></section>
+          </div>
+
+          
+          
+
+          
+          
+          </div>
+
+
+        </div>
+
+      </div>
+
+      
+      
+      
+
+      
+      
+
+      
+      
+      
+      
+      
+    
+</main>
+    </div>
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" hidden aria-label="Encontrar una pieza">
+      <div class="drawer-head">
+        <h2>Encontrar una pieza</h2>
+        <button type="button" class="icon-btn" id="drawerClose" aria-label="Cerrar buscar una pieza">×</button>
+      </div>
+      <div class="searchbox" role="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c8894" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input id="drawerSearch" type="search" autocomplete="off" placeholder="Buscar piezas…" aria-label="Buscar piezas" />
+      </div>
+      <p class="drawer-count" id="drawerCount" aria-live="polite"></p>
+      <div class="drawer-list" id="drawerList"></div>
+    </aside>
+    <aside class="settings-panel" id="settingsPanel" hidden aria-label="Ajustes">
+      <div class="drawer-head">
+        <h2>Ajustes</h2>
+        <button type="button" class="icon-btn" id="settingsClose" aria-label="Cerrar ajustes">×</button>
+      </div>
+      <p class="set-note">Valores por defecto que se aplican a todas las herramientas. El solape actualiza la herramienta abierta cuando confirmas el valor (pulsa Intro o toca en otro sitio), a menos que la herramienta ya tenga su propio solape — una herramienta a la que diste su propio solape lo conserva. El número de ordenadas actualiza la herramienta abierta de inmediato.</p>
+      <div class="set-field">
+        <label for="setLap">Añadido de solape por defecto (mm)</label>
+        <input type="number" id="setLap" value="10" min="0" step="any" />
+      </div>
+      <div class="set-field">
+        <label for="setOrd">Ordenadas — divisiones de la reducción excéntrica</label>
+        <select id="setOrd">
+          <option value="12">12 divisiones</option>
+          <option value="16" selected>16 divisiones</option>
+          <option value="24">24 divisiones</option>
+          <option value="32">32 divisiones</option>
+        </select>
+      </div>
+      <p class="set-note">Este número solo se aplica a la reducción excéntrica. Las demás herramientas tienen su propia casilla Divisiones.</p>
+      <div class="set-field">
+        <label for="paperSel">Tamaño de papel para impresiones 1:1</label>
+        <select id="paperSel">
+          <option value="a4" selected>A4 · 210 × 297</option>
+          <option value="letter">Letter · 216 × 279</option>
+          <option value="a3">A3 · 297 × 420</option>
+        </select>
+      </div>
+      <div class="set-field">
+        <label id="themeLabel">Tema</label>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Cambiar de tema" title="Cambiar de tema">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+      <p class="set-note">La impresión queda en papel blanco.</p>
+      <div class="set-field">
+        <label for="setCompany">Empresa name on templates</label>
+        <input type="text" id="setCompany" placeholder="e.g. Algan Sheet Metal" autocomplete="off" />
+      </div>
+      <p class="set-note">El nombre de la empresa se imprime en cada plantilla; las opciones de solape y de papel se recuerdan en este dispositivo.</p>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div id="printView" aria-hidden="true">
+      <div class="pv-bar">
+        <p><b>Hojas en mosaico 1:1.</b> Usa la orden de imprimir de tu navegador o dispositivo en esta vista, a <b>Tamaño real / 100%</b>, ajustar a la página <b>desactivado</b>. Mide la barra de 100&nbsp;mm en la primera hoja — si no mide exactamente 100&nbsp;mm, corrige el ajuste de la impresora antes de cortar. Pega las hojas con cinta sobre las líneas de solape discontinuas.</p>
+        <div class="pv-controls">
+          <div class="actions" style="margin:0;">
+            <button type="button" id="pvPrint" class="primary">Imprimir</button>
+            <button type="button" id="pvClose">Cerrar</button>
+          </div>
+        </div>
+      </div>
+      <div id="sheets"></div>
+    </div>
+
+    <div class="phonebar" role="toolbar" aria-label="Quick actions">
+      <div class="phonebar-nav">
+        <button type="button" class="pb-nav-btn" id="phoneHomeBtn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="pb-t">Herramientas</span></button>
+        <button type="button" class="pb-nav-btn pb-nav-icon" id="phoneSearchBtn" aria-label="Buscar — encontrar una pieza">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        </button>
+        <span class="seg pb-unit" role="group" aria-label="Unidades">
+          <button type="button" data-uset="mm" aria-pressed="true">mm</button>
+          <button type="button" data-uset="in" aria-pressed="false">inch</button>
+        </span>
+        <button type="button" class="pb-nav-btn" id="phoneProjectBtn"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-2 11a2 2 0 0 1-2 1.6H7A2 2 0 0 1 5 19L3 8"/><path d="M3 8h18l-1.5-5h-15L3 8z"/><path d="M9.5 12.5a2.5 2.5 0 0 0 5 0"/></svg><span class="pb-t">Proyecto</span> <span class="pb-count tnum" id="phoneProjectCount">0</span></button>
+        <button type="button" class="pb-nav-btn pb-nav-icon" id="phoneSettingsBtn" aria-label="Ajustes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="seam-pop" id="saveJobPop" hidden role="dialog" aria-modal="true" aria-labelledby="saveJobPopTitle">
+      <div class="seam-pop-card">
+        <div class="seam-pop-head">
+          <h3 id="saveJobPopTitle">Guardar trabajo</h3>
+          <button type="button" class="seam-pop-x" id="saveJobPopX" aria-label="Cancel saving">&times;</button>
+        </div>
+        <p class="seam-pop-note" style="text-align:left">Pon nombre al archivo del trabajo. En Chrome y Edge eliges después la carpeta, en el cuadro de guardar del sistema. Vuelve a abrir el archivo cuando quieras con <b>Abrir job</b>.</p>
+        <label class="save-job-label" for="saveJobName">NOMBRE DEL ARCHIVO</label>
+        <input class="save-job-name" id="saveJobName" type="text" autocomplete="off" spellcheck="false" />
+        <div class="seam-pop-actions save-job-actions">
+          <button type="button" class="btn btn-line" id="saveJobCancel">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="saveJobConfirm">Guardar</button>
+        </div>
+      </div>
+    </div>
+    <input id="cl-gauge" type="hidden" value="0.8" />
+    <script src="/app/s/eadabaaa5e62.js"></script>
+    <script src="/assets/shell-layer.es.js"></script><script src="/assets/shell-app.js"></script>
+<script src="/assets/app-share.js"></script>
+    <script src="/app/s/ca7461012dbf.js"></script>
+    <script src="/app/s/479436411647.js"></script>
+    <script src="/app/s/9148bc9ae98e.js"></script>
+    <script src="/app/s/d9cceb8d1c8b.js"></script>
+    <script>
+      /* SHELL BOOT REVEAL (2026-12-11): the shell layer's own
+         DOMContentLoaded boot runs before this handler (listener
+         registration order). The reveal first runs the deferred sizing
+         and linework-normalisation passes itself, then WAITS FOR
+         QUIESCENCE — the layer's own refit timers (+120/+450 ms, and
+         the 220/350 ms mutation-observer debounce) still fire after
+         DOMContentLoaded, and the fit they drive is a convergent
+         feedback loop over the RENDERED sizes (lwScaleOf reads
+         getBoundingClientRect; lwNormalise rewrites text sizes from
+         the scale; the fit re-measures). Timer-spaced passes let the
+         layout settle between steps; a synchronous pump to a DOM
+         fixed point was tried the same evening and REJECTED on
+         evidence: on tapered-rain-head a timer-fired refit ~300 ms
+         after the pump's fixed point still moved the fitted viewBox
+         (285.7px -> 285.5px), i.e. a visible post-swap shift — the
+         exact failure this reveal exists to prevent. So the cover
+         lifts only once the Drawing and Pattern serialisations have
+         stopped changing across two 120 ms samples, with a 3 s cap
+         guaranteeing the cover always lifts. The wait this imposes
+         (~0.5-0.75 s after DOMContentLoaded on a throttled profile)
+         is the measured price of the no-motion-after-the-swap
+         standard; the load-speed wins live elsewhere (minified
+         layer, preloads, homepage cache warm-up). */
+      (function(){
+        function snap(){
+          var a = document.getElementById("partSvg"), b = document.getElementById("patternSvg");
+          return (a ? a.outerHTML : "") + "\n" + (b ? b.outerHTML : "");
+        }
+        function lift(){
+          void document.documentElement.offsetWidth;
+          document.documentElement.classList.remove("jsm-shell-boot");
+        }
+        function settle(){
+          try { if (typeof sizeViews === "function") sizeViews(); } catch (e) {}
+          try { if (typeof lwRefit === "function") lwRefit(); } catch (e) {}
+          var last = snap(), quiet = 0, waited = 0;
+          var iv = setInterval(function(){
+            waited += 120;
+            var cur = snap();
+            if (cur === last) quiet++; else { quiet = 0; last = cur; }
+            if (quiet >= 2 || waited >= 3000) { clearInterval(iv); lift(); }
+          }, 120);
+        }
+        function arm(){ requestAnimationFrame(function(){ requestAnimationFrame(settle); }); }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arm);
+        else arm();
+      })();
+    </script>
+  </body>
+</html>

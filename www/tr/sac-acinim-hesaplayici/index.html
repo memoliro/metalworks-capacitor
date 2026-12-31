@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Sac Açınım Şablonu Hesaplayıcı — Ücretsiz Çevrimiçi, Boru, Koni, Dirsek &amp; Kanal Açınımları | JSM Metalworks</title>
+<meta name="description" content="Hesabı gösterilen ücretsiz çevrimiçi sac açınım şablonu hesaplayıcı: konileri, teleri, dilimli gönyeli dirsekleri, kareden yuvarlağa geçişleri ve kanal işlerini gerçek 1:1 açın, DXF, SVG ve PDF dışa aktarımıyla — kaplama ve ceket işlerinde kullanılan sac yerleşim açınımları. Hesap gerekmez, filigran yok.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/sac-acinim-hesaplayici/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/sheet-metal-flat-pattern-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/calculateur-patrons-tolerie/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blech-abwicklung-rechner/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/calculadora-de-desarrollo-de-chapa/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-acinim-hesaplayici/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/sheet-metal-flat-pattern-calculator/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/57e96b2f5800.css">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the text wordmark
+   (this page's header carries no "M" mark). Desktop bar height kept at 66px by trimming
+   the bar's vertical padding by what the logo adds. Delete this block to revert. */
+header.top{padding:15px 0}
+header.top .logo{display:inline-flex;align-items:center;font-size:0;line-height:0}
+header.top .logo::before{content:"";flex:none;width:66px;height:35px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home/home.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<script>(function(){try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}})()</script>
+</head>
+<body class="blue guide">
+<section class="roll" id="roll" aria-label="Bitmiş parçaya dönüşen düz açınım">
+ <canvas id="rollCanvas" role="img" aria-label="Koyu renkli markalama tezgâhında açınımına göre kesilmiş pirinç sac kıvrılıp boruya oturuyor. Etrafına bakmak için sürükleyin."></canvas>
+ <img class="roll-still" src="/assets/home/still.webp" alt="Açınımından kıvrılıp çelik boruya oturtulmuş pirinç boru branşmanı" hidden>
+ <span class="roll-dim" id="rollW" aria-hidden="true"></span><span class="roll-dim" id="rollH" aria-hidden="true"></span>
+ <div class="wrap roll-copy">
+  <h1>Sac açınım hesaplayıcı, adım adım</h1>
+  <p class="sub">Şekli seçin, çiziminizdeki ölçüleri yazın ve numaralı büküm çizgileriyle gerçek 1:1 açınımı alın; yazdırmaya veya kesmeye hazır. Burada birini kıvırın, sonra her türün nasıl hesaplandığını okuyun.</p>
+ </div>
+ <div class="roll-desk"><div class="wrap">
+  <fieldset class="roll-jobs" id="rollJobs"><legend>Birini deneyin</legend>
+   <label><input type="radio" name="rj" value="tee" data-href="/tr/borudan-boruya/" data-open="Branşman aracını aç"><span>Branşman</span></label>
+   <label><input type="radio" name="rj" value="reducer" checked data-href="/tr/koniler-ve-reduksiyonlar/konsantrik-reduksiyon/" data-open="Redüksiyon aracını aç"><span>Redüksiyon</span></label>
+   <label><input type="radio" name="rj" value="elbow" data-href="/tr/gonyeli-dirsekler/gonyeli-dirsek-serbest-aci/" data-open="Dirsek aracını aç"><span>Dirsek</span></label>
+  </fieldset>
+  <div class="roll-dials" id="rollDials"></div>
+  <div class="roll-bend"><label for="rollBar">Düz sac</label><input type="range" id="rollBar" min="0" max="1000" value="0" aria-label="Düz sacı bitmiş parçaya kıvır"><span>Bitmiş parça</span></div>
+  <p class="roll-out">Açınım ölçüsü <b id="rollBlank"></b> <a id="rollOpen" href="/tr/koniler-ve-reduksiyonlar/konsantrik-reduksiyon/">Redüksiyon aracını aç</a></p>
+ </div></div>
+</section>
+
+<div class="wrap">
+<section id="cone-lab">
+  <h2><span class="no">Laboratuvar 01 — Radyal çizgi</span>Koni &amp; redüksiyon açınım şablonu</h2>
+  <p class="sub">Konsantrik redüksiyon kesik bir konidir ve açıldığında bir halkanın dilimidir. Ölçüleri sürükleyin ve
+  sektörün yeniden çizilişini izleyin — bu, tam hesaplayıcının açtığı tam geometridir.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Büyük çap D <output id="oD">400 mm</output></label>
+        <input type="range" id="inD" min="120" max="1000" step="5" value="400"></div>
+      <div class="ctrl"><label>Küçük çap d <output id="od">250 mm</output></label>
+        <input type="range" id="ind" min="40" max="950" step="5" value="250"></div>
+      <div class="ctrl"><label>Yükseklik H <output id="oH">300 mm</output></label>
+        <input type="range" id="inH" min="60" max="800" step="5" value="300"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Eğik yükseklik s</div><div class="v" id="rS">–</div></div>
+        <div class="ro"><div class="k">Dış yarıçap R</div><div class="v" id="rR">–</div></div>
+        <div class="ro"><div class="k">İç yarıçap r</div><div class="v" id="rr">–</div></div>
+        <div class="ro"><div class="k">Sektör açısı θ</div><div class="v" id="rT">–</div></div>
+      </div>
+      <p class="note" id="arcCheck" style="margin-top:14px"></p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="coneSvg">Açınım şablonu</button><button type="button" class="on" data-vb="coneFold">Katlanmış<span class="lg"> — bitmiş parça</span></button></div><svg id="coneSvg" viewBox="0 0 340 300" role="img" aria-label="Koni açınım şablonu sektörü" style="display:none"></svg><canvas id="coneFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="formula">s = √(H² + ((D − d) / 2)²) &nbsp;·&nbsp; R = s × D / (D − d) &nbsp;·&nbsp; r = R − s &nbsp;·&nbsp; θ = 180° × D / R</div>
+  <p class="sub" style="margin-bottom:0">Atölye usulü kontrol edin: dış yay π × D'ye eşit olmalıdır. Bir yerleşim bu kontrolü
+  geçemezse, hiçbir plaka kesilmeden önce bir şey yanlıştır. Sığ bir koni sektör merkezini sacın çok dışına koyar —
+  tam hesaplayıcı açınımı, sacınızın ihtiyacı kadar parçaya böler.</p>
+  <div class="tryrow">
+    <a class="try" href="/tr/koniler-ve-reduksiyonlar/konik-yagmur-basligi/">Konik yağmur başlığı →</a>
+    <a class="try" href="/tr/koniden-koniye/">Koniden koniye →</a>
+    <a class="try" href="/tr/koniden-boruya/">Koniden boruya →</a>
+  </div>
+</section>
+
+<section id="elbow-lab">
+  <h2><span class="no">Laboratuvar 02 — Paralel çizgi</span>Gönyeli dirsek (ıstakoz sırtı) açınımı</h2>
+  <p class="sub">Dilimli dirsek, açılarda kesilmiş düz borudan yapılır — preslenmiş dirseğin seçenek olmadığı kanal işlerinde, bacalarda ve
+  büyük çaplı borularda cevaptır. Dilimler parça olarak sayılır, iki uç parça yarımdır.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Dirsek açısı A <output id="oA">90°</output></label>
+        <input type="range" id="inA" min="30" max="120" step="5" value="90"></div>
+      <div class="ctrl"><label>Parçalar n <output id="oN">5</output></label>
+        <input type="range" id="inN" min="3" max="8" step="1" value="5"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Tam dilim dönüşleri</div><div class="v" id="rFull">–</div></div>
+        <div class="ro"><div class="k">Uç dilim dönüşleri</div><div class="v" id="rEnd">–</div></div>
+        <div class="ro"><div class="k">Her birleşim şunda kesilir</div><div class="v" id="rCut">–</div></div>
+        <div class="ro"><div class="k">Kaynaklı birleşimler</div><div class="v" id="rJ">–</div></div>
+      </div>
+      <p class="note" style="margin-top:14px">Her dilimin açınımı, açılmış çevre boyunca bir dalgadır —
+      elle tek bir yanlış ordinat, birleşimde kaynakla dolduracağınız bir boşluk bırakır. Hesaplayıcı onu tam eğriden çizer.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="elbowFlat">Açınım şablonu</button><button type="button" class="on" data-vb="elbowSvg">Katlanmış<span class="lg"> — bitmiş parça</span></button></div><canvas id="elbowSvg" width="640" height="300"></canvas><svg id="elbowFlat" viewBox="0 0 340 300" role="img" aria-label="Açılmış tek dirsek dilimi" style="display:none"></svg></div>
+  </div>
+  <div class="formula">Tam dilim = A / (n − 1) &nbsp;·&nbsp; Uç dilim = bunun yarısı &nbsp;·&nbsp; Birleşim kesimi = kareden A / (2(n − 1))</div>
+  <div class="tryrow">
+    <a class="try" href="/tr/gonyeli-dirsekler/gonyeli-dirsek-90/">İki parçalı gönyeli dirsek — 90° →</a>
+    <a class="try" href="/tr/gonyeli-dirsekler/gonyeli-dirsek-serbest-aci/">İki parçalı gönyeli dirsek — her açı →</a>
+    <a class="try" href="/tr/gonyeli-dirsekler/gonyeli-dirsek-yaricapa-gore/">Yarıçaptan dirsek →</a>
+  </div>
+</section>
+
+<section id="tee-lab">
+  <h2><span class="no">Laboratuvar 03 — Semer</span>Boru te &amp; branşman açınımı</h2>
+  <p class="sub">Bir branşman paralel çizgilerle açılır: branşman borusu çevresi boyunca açılır ve her çizgi
+  ana boruyla ilk buluştuğu yere kadar uzanır — semer eğrisini çizen budur. Ana boru, aynı şekilde açılmış karşılığı deliği alır.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Branşman çapı <output id="oDb">200 mm</output></label>
+        <input type="range" id="inDb" min="60" max="600" step="10" value="200"></div>
+      <div class="ctrl"><label>Ana çap <output id="oDt">350 mm</output></label>
+        <input type="range" id="inDt" min="100" max="900" step="10" value="350"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Açınım genişliği — her zaman</div><div class="v" id="rW">–</div></div>
+        <div class="ro"><div class="k">Büküm çizgileri</div><div class="v">23 <em>+ birleşim</em></div></div>
+      </div>
+      <p class="note" style="margin-top:14px">Genişlik hiç değişmez: bir branşman her zaman π × çapına açılır.
+      Semerin derinliği, ölçülerin karar verdiğidir — branşman ana borunun ölçüsüne yaklaştıkça derinleşir. Tam hesaplayıcı
+      iki parça için de gerçek eğriyi çizer: branşman ve delikli ana boru.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="teeSvg">Açınım şablonu</button><button type="button" class="on" data-vb="teeFold">Katlanmış<span class="lg"> — bitmiş parça</span></button></div><svg id="teeSvg" viewBox="0 0 340 300" role="img" aria-label="Semer eğrili branşman açınım şablonu" style="display:none"></svg><canvas id="teeFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="tryrow">
+    <a class="try" href="/tr/borudan-boruya/">Boru te, 90° — branşman sargısı →</a>
+    <a class="try" href="/tr/borudan-boruya/">Boru te, 90° — branşman delikli ana boru →</a>
+    <a class="try" href="/tr/borudan-boruya/acili-bransman/">Boru branşmanı, açılı →</a>
+    <a class="try" href="/tr/borudan-dirsege/">Bir dirseğe giren boru →</a>
+  </div>
+</section>
+
+<section id="helix-lab">
+  <h2><span class="no">Laboratuvar 04 — Helezon</span>Konik helezon kanat</h2>
+  <p class="sub">Konik bir kanat, bir koniye sarılan bir şerittir — konik gövdeli vidalı konveyörlerin ve burguların kalbidir. Her tur tek halka parçadır: bir boşluğu olan bir halka, koni daraldıkça boyutu küçülür.
+  Döndürmek için katlanmış görünümü sürükleyin.</p>
+  <div class="lab">
+    <div>
+      <div class="ctrl"><label>Hatve P <output id="oHP">180 mm</output></label>
+        <input type="range" id="inHP" min="90" max="300" step="5" value="180"></div>
+      <div class="ctrl"><label>Kanat genişliği W <output id="oHW">110 mm</output></label>
+        <input type="range" id="inHW" min="40" max="160" step="5" value="110"></div>
+      <div class="readouts">
+        <div class="ro"><div class="k">Alt kanat, dış Ø</div><div class="v" id="rHOut">–</div></div>
+        <div class="ro"><div class="k">900 mm'de turlar</div><div class="v" id="rHTop">–</div></div>
+      </div>
+      <p class="note" style="margin-top:14px">900 mm'lik bir uzunluk çizilir — daha sık hatve, içine daha çok tur sarar. Hesaplayıcı her hatveyi, yükselişi ve
+      tur sayısını alır ve her turun parçasını çıkarır — konik durumda, aracın notlarında açıkça belirttiği ampirik bir kalınlık düzeltmesi
+      vardır.</p>
+    </div>
+    <div class="stage"><div class="viewbtns"><button type="button" data-vb="helixSvg">Açınım şablonu</button><button type="button" class="on" data-vb="helixFold">Katlanmış<span class="lg"> — bitmiş parça</span></button></div><svg id="helixSvg" viewBox="0 0 340 300" role="img" aria-label="Helezon kanat açınım şablonları, bir halka takımı" style="display:none"></svg><canvas id="helixFold" width="640" height="300"></canvas></div>
+  </div>
+  <div class="tryrow">
+    <a class="try" href="/tr/helisler-ve-burgular/konik-helis-kanat/">Konik helezon →</a>
+    <a class="try" href="/tr/helisler-ve-burgular/ucgenlenmis-helis-rampa/">Helezon rampa →</a>
+    <a class="try" href="/tr/helisler-ve-burgular/sektorlu-helis-kanat/">Burgu kanadı →</a>
+  </div>
+</section>
+
+<section id="mean">
+  <h2><span class="no">9 mm hatası</span>İç, dış veya orta mı?</h2>
+  <p class="sub">Sac yuvarlandığında iç yüz sıkışır ve dış yüz gerilir. Kabaca
+  kalınlığın ortası uzunluğunu korur, bu yüzden bir açınım şunun üzerinde açılmalıdır: <b>orta</b> çizgi. Bir gövdeyi, dış
+  çapı ortaymış gibi açın; çevre π × t fazla uzun çıkar:</p>
+  <div class="lab mean">
+    <div>
+      <div class="ctrl"><label>Sac kalınlığı t <output id="oT">3 mm</output></label>
+        <input type="range" id="inT" min="0.5" max="12" step="0.5" value="3"></div>
+      <p class="note">3 mm sacda bu 9.4 mm'dir ve ne kadar çekerseniz çekin temizce kapanmaz. 10 mm sacda 31.4 mm'dir.</p>
+      <p class="note">Buradaki her hesaplayıcı, ölçülerinizin hangi yüzeyde olduğunu sorar — iç, orta veya dış — ve girdiğiniz
+      kalınlığa göre dönüştürür, böylece ölçüleri tam çizimin verdiği gibi yazarsınız.</p>
+    </div>
+    <div class="stage" style="flex-direction:column;gap:8px">
+      <div class="bignum" id="errNum">9.4 mm</div>
+      <div style="font-family:var(--mono);color:var(--dim);font-size:15px">fazla uzun — π × t, her seferinde</div>
+    </div>
+  </div>
+</section>
+
+<section id="methods">
+  <h2><span class="no">Yönteminizi bilin</span>Bir açınımın açıldığı üç yol</h2>
+  <p class="sub">Her yerleşim üç yöntemden birine iner — bir hesaplayıcı işi yapsa bile bilmeye değer.
+  Yanlış görünen bir açınımı kontrol etme yolunuzdur.</p>
+  <div class="methods">
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2"><line x1="6" y1="4" x2="6" y2="36"/><line x1="18" y1="4" x2="18" y2="36"/><line x1="30" y1="4" x2="30" y2="36"/><line x1="42" y1="4" x2="42" y2="36"/></g><path d="M2 20 Q 14 8, 26 20 T 50 20" fill="none" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Paralel çizgi</h3>
+      <p>Silindirler ve onlardan kesilen her şey: boru uçları, gönyeli dirsekler, iki boru arasındaki teler. Yüzey çizgileri
+      paralel uzanır, bu yüzden açınım, kesim üzerine çizilmiş olarak çevrenin açılmasıdır.</p>
+    </div>
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2"><line x1="26" y1="38" x2="6" y2="6"/><line x1="26" y1="38" x2="18" y2="4"/><line x1="26" y1="38" x2="30" y2="4"/><line x1="26" y1="38" x2="46" y2="6"/></g><path d="M8 12 A 30 30 0 0 1 44 12" fill="none" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Radyal çizgi</h3>
+      <p>Koniler ve piramitler. Her yüzey çizgisi tepeye uzanır, bu yüzden açınım bir dairenin sektörüdür; yarıçapları ve
+      açısı eğik geometriyle belirlenir.</p>
+    </div>
+    <div class="method">
+      <svg width="52" height="40" viewBox="0 0 52 40"><g stroke="#7f96ab" stroke-width="2" fill="none"><path d="M6 34 L20 8 L34 34 Z"/><path d="M20 8 L46 20 L34 34"/></g><path d="M6 34 L46 20" stroke="#ccae6e" stroke-width="2.5"/></svg>
+      <h3>Üçgenleme</h3>
+      <p>İkisi de olmayan her şey — her şeyden önce geçişler. Yüzey ince üçgenlere bölünür, her kenar
+      gerçek uzunluğunda bulunur ve üçgenler birleşimden başlayarak birbiri ardına serilir.</p>
+    </div>
+  </div>
+</section>
+
+<section id="globe-sec">
+  <h2><span class="no">Tek uygulama, her çizim</span>Dünyanın atölyeleri için yapıldı</h2>
+<p class="sub" style="margin-bottom:22px">Montreal'de bir çizim, Manchester'da bir abkant pres, Melbourne'de bir kanal atölyesi —
+      geometri değişmez ama ölçülerin yazılış biçimi değişir. JSM Metalworks çizimin dilini konuşur:
+      milimetre veya inç, nominal DN boru ölçüleri ve içten, dıştan veya orta çizgiden alınan ölçüler,
+      girdiğiniz sac kalınlığına göre dönüştürülür. Kurulum yok, tek makineye bağlı lisans yok — tarayıcıda çalışır,
+      ofisteki PC'de ve presin yanındaki telefonda.</p>
+  <div class="globe-sec">
+    <div><canvas id="globe" width="760" height="760" aria-label="Dönen küre — döndürmek için sürükleyin"></canvas></div>
+    <div>
+      <div class="gstats">
+        <div class="ro"><div class="k">Birimler</div><div class="v">mm <em>&amp;</em> inch</div></div>
+        <div class="ro"><div class="k">Boru ölçüleri</div><div class="v">DN <em>&amp;</em> NPS</div></div>
+        <div class="ro"><div class="k">Ölçü referansı</div><div class="v">İç · Dış · <em>Orta</em></div></div>
+        <div class="ro"><div class="k">Çalışmalar</div><div class="v">Herhangi <em>tarayıcı</em></div></div>
+      </div>
+      <p class="note" style="margin-top:16px">Kendi kendine döner — kendiniz döndürmek için sürükleyin. Her bölge geldikçe çizim standartları da onunla gelir:</p>
+      <div class="regioncard">
+        <div class="rk">Şimdi bakan</div>
+        <div class="rn" id="regionName">Kuzey Amerika</div>
+        <p id="regionText"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculators">
+  <h2><span class="no">Tam tezgâh</span>Daha fazla şekil ve her birinin nasıl açıldığı</h2>
+  <p class="sub">Üç laboratuvarın ötesinde, bunlar sac ve kanal atölyelerinde en çok çıkan yerleşimlerdir — toplam 93 hesaplayıcı, hepsi ücretsiz.</p>
+  <table class="shapes">
+    <tr><th>Şekil</th><th>Tipik kullanım</th><th>El yöntemi</th><th></th></tr>
+    <tr><td><b>Boru branşmanı, te</b></td><td>Branşman bağlantıları, kolektörler</td><td>Paralel çizgi, kesişim</td><td><a href="/tr/borudan-boruya/">Aç →</a></td></tr>
+    <tr><td><b>Boru şuna cone</b></td><td>Hunilerde nozullar, siklon girişleri</td><td>Konide paralel çizgi</td><td><a href="/tr/borudan-koniye/">Aç →</a></td></tr>
+    <tr><td><b>Boru şuna eğik koni</b></td><td>Eksantrik redüksiyonlar, kayık huniler</td><td>Paralel çizgi, kayık tepe</td><td><a href="/tr/borudan-egik-koniye/">Aç →</a></td></tr>
+    <tr><td><b>Koniden koniye / koniden boruya</b></td><td>Konik branşmanlar, ana borulara redüksiyonlar</td><td>Radyal + paralel çizgi</td><td><a href="/tr/koniden-koniye/">Aç →</a></td></tr>
+    <tr><td><b>Bir dirseğe giren boru</b></td><td>Bir dirseğin sırtından branşmanlar ve drenajlar</td><td>Torusta paralel çizgi</td><td><a href="/tr/borudan-dirsege/">Aç →</a></td></tr>
+    <tr><td><b>Dikdörtgen kanaldan boruya / koniye</b></td><td>Kanal çıkışları, fan geçişleri</td><td>Paralel çizgi + üçgenleme</td><td><a href="/tr/dikdortgenden-boruya/">Aç →</a></td></tr>
+    <tr><td><b>Pantolonlar ve Y parçaları</b></td><td>Kanalları ve boruları bölmek veya birleştirmek</td><td>Üçgenleme</td><td><a href="/tr/pantolon-parcalari/uc-borulu-pantolon/">Aç →</a></td></tr>
+    <tr><td><b>Gönyeli elbows</b></td><td>Büyük yarıçaplı kanal ve baca dirsekleri</td><td>Paralel çizgi, dilim başına</td><td><a href="/tr/gonyeli-dirsekler/gonyeli-dirsek-90/">Aç →</a></td></tr>
+    <tr><td><b>Burgu kanatları &amp; helezonlar</b></td><td>Vidalı konveyörler, burgular, rampalar</td><td>Helezon uzunlukları, düz sektör</td><td><a href="/tr/helisler-ve-burgular/konik-helis-kanat/">Aç →</a></td></tr>
+    <tr><td><b>Abkant pres profilleri</b></td><td>Kanallar, şapkalar, tepsiler, katlanmış parçalar</td><td>Büküm yerleşimi</td><td><a href="/tr/bukulmus-profiller/profil-u/">Aç →</a></td></tr>
+    <tr><td><b>Bombe kapaklar</b></td><td>Kazan ve tank başlıkları</td><td>Radyal çizgi, taç yaprağı yerleşimi</td><td><a href="/tr/bombeli-kapaklar/torisferik-kapak/">Aç →</a></td></tr>
+    <tr><td><b>Konik yağmur başlığı</b></td><td>Çatı drenajı, huni üstleri</td><td>Radyal çizgi</td><td><a href="/tr/koniler-ve-reduksiyonlar/konik-yagmur-basligi/">Aç →</a></td></tr>
+  </table>
+</section>
+
+<section id="checklist">
+  <h2><span class="no">Atölye disiplini</span>Gerçek plakayı kesmeden önce</h2>
+  <div class="checks" style="margin-top:22px">
+    <li><b>Ölçü referansını kontrol edin.</b> İç, dış veya orta, çizime ve sac kalınlığına uygun.</li>
+    <li><b>Birleşimin nereye gideceğine karar verin.</b> Uyumu, görünümü ve açınımın sacda nasıl yerleştiğini etkiler.</li>
+    <li><b>Büküm çizgilerini işaretleyin.</b> Numaralı büküm çizgileri pres operatörüne nerede ve hangi sırayla şekillendireceğini söyler.</li>
+    <li><b>Kesim payını kesim yazılımına bırakın.</b> Açınım parçanın gerçek şeklidir; kesim payı makine tarafına aittir.</li>
+    <li><b>Yeni her şeyi önce ince sacda kanıtlayın.</b> Kesin, şekillendirin, uyumu kontrol edin — sonra gerçek plakayı işleyin.</li>
+    <li><b>Yay kontrolünü yapın.</b> Her koni yerleşiminde, kesmeden önce dış yay π × D'ye geri gelmelidir.</li>
+  </div>
+</section>
+
+<section id="faq">
+  <h2><span class="no">Sorular</span>Sık sorulanlar</h2>
+  <div style="margin-top:20px">
+    <details><summary>Bir koni açınım şablonu nasıl hesaplanır?</summary>
+      <p>Eğik yüksekliği bulun s = √(H² + ((D − d) / 2)²), sonra dış yarıçap R = s × D / (D − d), iç yarıçap
+      r = R − s ve sektör açısı θ = 180° × D / R. Ø400'den Ø250 mm'ye, 300 mm yüksekliğinde bir redüksiyon için bu,
+      R = 824.6 mm, r = 515.4 mm ve θ = 87.31° verir. Yukarıdaki koni laboratuvarı bunu canlı yapar — veya tam hesaplayıcıyı açın.</p></details>
+    <details><summary>İç, dış veya orta ölçüleri mi kullanmalıyım?</summary>
+      <p>Yuvarlanmış parçaları orta çizgi üzerinde açın — sac kalınlığının ortası — çünkü sac şekillendirildiğinde değişmeyen
+      uzunluk budur. Ölçüleri çiziminizin verdiği gibi girin, referansı uyacak şekilde ayarlayın
+      ve hesaplayıcı onları kalınlığınıza göre dönüştürür.</p></details>
+    <details><summary>Istakoz sırtı dirsek nedir?</summary>
+      <p>Dilimli dirsek: açılarda kesilmiş düz borudan yapılan büyük yarıçaplı bir dirsek. 5 parçalı 90° bir dirsekte,
+      4 birleşimin her biri kareden 11.25° kesilir — genel olarak, n parçada A dirsek açısı için A / (2(n − 1)).</p></details>
+    <details><summary>Bir boru branşmanının açınım şablonu ne kadar geniş?</summary>
+      <p>Her zaman π × branşman çapı — Ø200 bir branşman, neye birleşirse birleşsin, 628.3 mm genişliğe açılır. Semer
+      eğrisinin derinliği, branşman ve ana boru ölçülerinin karar verdiğidir ve hesaplayıcının çizdiği de budur.</p></details>
+    <details><summary>Ücretsiz bir sac açınım şablonu hesaplayıcı var mı?</summary>
+      <p>Evet — bu. JSM Metalworks'teki her hesaplayıcı ücretsizdir; hesap gerekmez, filigran yok ve ücretli bir katman için hiçbir şey saklanmaz:
+      217 şeklin hepsi, çizimler ve çıktılar.</p></details>
+    <details><summary>Açınımlar ne kadar doğru?</summary>
+      <p>Açınımlar bir avuç bölmeden değil, tam eğriden açılır. Buradaki her aile, yakalanmış referans açınımlara karşı kontrol edilir
+      — çoğu son 0.01 mm'ye kadar anlaşır, geri kalanı 0.2 mm içinde.</p></details>
+    <details><summary>Bu açınımlar kaplama için kullanılabilir mi?</summary>
+      <p>Evet — aynı açınımlar metal kaplama ve yalıtım ceketi için standart açınımlardır: boru kaplama ceketleri, dirsek ve te kaplaması, koni kaplaması ve yalıtımlı branşmanların üzerindeki ceketler. Birçok hesaplayıcı, her ölçüyü yalıtım kalınlığının iki katı büyüten bir Kaplama modu da taşır.</p></details>
+  </div>
+</section>
+
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script>
+/* Hero: four developable shapes, each folded -> unrolled -> flat pattern -> folded. Isometric at every step:
+   cones: the sector (angle 2*pi*sin a0) is wrapped on a cone of growing half-angle b (wrapped angle = psi / sin b; sin b -> 1 is flat);
+   pipes: the strip (width = circumference C) is wrapped on a cylinder of growing radius (curvature -> 0 is flat); the cut edges ride along. */
+(function(){
+  var cv=document.getElementById("heroFold"); if(!cv||!cv.getContext) return;
+  var cx=cv.getContext("2d"), cap=document.getElementById("heroCap"), W=cv.width, H=cv.height, N=96, PI=Math.PI;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+  function cone(name,S0,R1){
+    var T=2*PI*S0;
+    return { name:name, rzf:-PI/2, el:function(p){return (20+70*p)*PI/180;}, zoff:function(p){return 0.45*(1-p);},
+      pt:function(p,u,w){ var sb=S0+(1-S0)*p, cb=Math.sqrt(Math.max(0,1-sb*sb)), s=R1+(1-R1)*w, a=(u*T-T/2)/sb; return [s*sb*Math.cos(a), s*sb*Math.sin(a), -s*cb]; } };
+  }
+  function pipe(name,r,y0f,y1f){
+    var C=2*PI*r;
+    return { name:name, rzf:0, el:function(p){return (24*(1-p))*PI/180;}, zoff:function(p){return 0;},
+      pt:function(p,u,w){ var k=(2*PI/C)*(1-p), xx=(u-0.5)*C, a=k*xx, X,Y;
+        if(k<1e-4){X=xx;Y=k*xx*xx/2;} else {X=Math.sin(a)/k; Y=(1-Math.cos(a))/k;}
+        var th=(u-0.5)*2*PI, lo=y0f(th), hi=y1f(th); return [X, Y-(1-p)*r, lo+(hi-lo)*w-0.45]; } };
+  }
+  var Rm=0.62, tn=Math.tan(28*PI/180), SH=[
+    cone("Koni redüksiyonu",0.2425,0.625),
+    pipe("Te branşman semeri",0.30,function(th){return -(Rm-Math.sqrt(Rm*Rm-0.30*0.30*Math.sin(th)*Math.sin(th)))*2.2;},function(){return 0.9;}),
+    cone("Yağmur davlumbazı",0.50,0.28),
+    pipe("Gönyeli dirsek parçası",0.27,function(th){return 0.27*tn*Math.cos(th);},function(th){return 0.9-0.27*tn*Math.cos(th);})
+  ];
+  function spinOf(sh,p,t){ return (1-p)*t*0.5 + sh.rzf*p; }
+  function view(sh,p,spin,q){ var c=Math.cos(spin),s=Math.sin(spin),x=q[0]*c-q[1]*s,y=q[0]*s+q[1]*c,z=q[2]+sh.zoff(p),ce=Math.cos(sh.el(p)),se=Math.sin(sh.el(p));
+    return [x, y*se+z*ce, -y*ce+z*se]; }
+  SH.forEach(function(sh){ /* fit the framing at both ends (spin 0) */
+    sh.fit=[0,1].map(function(p){ var i,j,mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+      for(i=0;i<=N;i+=2) for(j=0;j<=2;j++){ var v=view(sh,p,sh.rzf*p,sh.pt(p,i/N,j/2)); mnx=Math.min(mnx,v[0]);mxx=Math.max(mxx,v[0]);mny=Math.min(mny,v[1]);mxy=Math.max(mxy,v[1]); }
+      var bw=mxx-mnx,bh=mxy-mny; return {cx:(mnx+mxx)/2, cy:(mny+mxy)/2, sc:Math.min(W*0.70/bw, H*0.56/bh)}; });
+  });
+  function prog(t){ if(t<1.6) return 0; if(t<3.8) return ease((t-1.6)/2.2); if(t<6.6) return 1; if(t<8.8) return 1-ease((t-6.6)/2.2); return 0; }
+  var LOOP=9, lastLabel="";
+  function draw(sh,p,t,alpha){
+    cx.clearRect(0,0,W,H); cx.globalAlpha=alpha;
+    var f0=sh.fit[0],f1=sh.fit[1], fx=f0.cx+(f1.cx-f0.cx)*p, fy=f0.cy+(f1.cy-f0.cy)*p, sc=f0.sc+(f1.sc-f0.sc)*p, spin=spinOf(sh,p,t), quads=[], i, k;
+    function proj(q){ var v=view(sh,p,spin,q); return [W/2+(v[0]-fx)*sc, H*0.47-(v[1]-fy)*sc, v[2]]; }
+    var ce=Math.cos(sh.el(p)), se=Math.sin(sh.el(p));
+    for(i=0;i<N;i++){
+      var c=[sh.pt(p,i/N,0),sh.pt(p,i/N,1),sh.pt(p,(i+1)/N,1),sh.pt(p,(i+1)/N,0)], d=0;
+      var v=c.map(function(q){return view(sh,p,spin,q);}), u1=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]], v1=[v[3][0]-v[0][0],v[3][1]-v[0][1],v[3][2]-v[0][2]];
+      var n=[u1[1]*v1[2]-u1[2]*v1[1],u1[2]*v1[0]-u1[0]*v1[2],u1[0]*v1[1]-u1[1]*v1[0]], nl=Math.hypot(n[0],n[1],n[2])||1;
+      var P=c.map(proj); for(k=0;k<4;k++) d+=P[k][2];
+      quads.push({P:P,d:d/4,l:0.50+0.38*Math.abs(n[2]/nl)+0.12*(n[0]/nl)});
+    }
+    quads.sort(function(a,b){return a.d-b.d;});
+    quads.forEach(function(q){
+      var l=q.l, r=Math.round(80*l+(150-80*l)*p*0.55), g=Math.round(98*l+(115-98*l)*p*0.5), b=Math.round(122*l+(100-122*l)*p*0.7);
+      cx.beginPath(); cx.moveTo(q.P[0][0],q.P[0][1]); for(var k=1;k<4;k++) cx.lineTo(q.P[k][0],q.P[k][1]); cx.closePath();
+      cx.fillStyle="rgb("+r+","+g+","+b+")"; cx.fill();
+      cx.strokeStyle="rgba("+Math.round(32+172*p)+","+Math.round(40+134*p)+","+Math.round(52+58*p)+",.55)"; cx.lineWidth=1.1; cx.stroke();
+    });
+    cx.strokeStyle="rgba(217,164,65,"+(0.35+0.65*p)+")"; cx.lineWidth=2.2; cx.lineJoin="round"; cx.beginPath();
+    var o=[],m; for(m=0;m<=N;m++) o.push(proj(sh.pt(p,m/N,1))); for(m=N;m>=0;m--) o.push(proj(sh.pt(p,m/N,0)));
+    cx.moveTo(o[0][0],o[0][1]); for(m=1;m<o.length;m++) cx.lineTo(o[m][0],o[m][1]); cx.closePath(); cx.stroke();
+    cx.globalAlpha=1;
+    if(cap){ var st=p>0.6?"Açınım şablonu":(p<0.1?"Katlanmış":"Açılıyor"), txt=sh.name+" · "+st; if(txt!==lastLabel){ cap.textContent=txt; lastLabel=txt; } cap.className="cap"+(p>0.6?" on":""); }
+  }
+  if(reduce){ draw(SH[0],1,0,1); return; }
+  var t0=performance.now(), vis=true, raf=0;
+  function frame(now){ raf=0; if(!vis) return; var T=Math.max(0,(now-t0)/1000), k=Math.floor(T/LOOP), t=T-k*LOOP, sh=SH[k%SH.length];
+    draw(sh,prog(t),T,Math.max(0,Math.min(1,t/0.35,(LOOP-t)/0.35))); raf=requestAnimationFrame(frame); }
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; if(vis&&!raf) raf=requestAnimationFrame(frame); }).observe(cv);
+  raf=requestAnimationFrame(frame);
+})();
+</script>
+
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Bir koni açınım şablonu nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Eğik yüksekliği bulun s = √(H² + ((D − d) / 2)²), sonra dış yarıçap R = s × D / (D − d), iç yarıçap r = R − s ve sektör açısı θ = 180° × D / R. Ø400'den Ø250 mm'ye, 300 mm yüksekliğinde bir redüksiyon için bu, R = 824.6 mm, r = 515.4 mm ve θ = 87.31° verir."}},
+{"@type":"Question","name":"İç, dış veya orta ölçüleri mi kullanmalıyım?","acceptedAnswer":{"@type":"Answer","text":"Yuvarlanmış parçaları orta çizgi üzerinde açın — sac kalınlığının ortası — çünkü sac şekillendirildiğinde değişmeyen uzunluk budur. Ölçüleri çizimin verdiği gibi girin ve referansı uyacak şekilde ayarlayın."}},
+{"@type":"Question","name":"Istakoz sırtı dirsek nedir?","acceptedAnswer":{"@type":"Answer","text":"Açılarda kesilmiş düz borudan yapılan dilimli bir dirsek. 5 parçalı 90° bir dirsekte 4 birleşimin her biri kareden 11.25° kesilir — genel olarak, n parçada A dirsek açısı için A / (2(n − 1))."}},
+{"@type":"Question","name":"Bir boru branşmanının açınım şablonu ne kadar geniş?","acceptedAnswer":{"@type":"Answer","text":"Her zaman π × branşman çapı — Ø200 bir branşman 628.3 mm genişliğe açılır. Semer eğrisinin derinliğine branşman ve ana boru ölçüleri karar verir."}},
+{"@type":"Question","name":"Ücretsiz bir sac açınım şablonu hesaplayıcı var mı?","acceptedAnswer":{"@type":"Answer","text":"Evet — JSM Metalworks'teki her hesaplayıcı ücretsizdir; hesap gerekmez, filigran yok ve hiçbir şey saklanmaz: 217 şeklin hepsi, çizimler ve çıktılar."}},
+{"@type":"Question","name":"Açınımlar ne kadar doğru?","acceptedAnswer":{"@type":"Answer","text":"Açınımlar tam eğriden açılır. Her aile, yakalanmış referans açınımlara karşı kontrol edilir — çoğu son 0.01 mm'ye kadar anlaşır, geri kalanı 0.2 mm içinde."}},
+{"@type":"Question","name":"Bu açınımlar kaplama için kullanılabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet — aynı açınımlar metal kaplama ve yalıtım ceketi için standart açınımlardır: boru kaplama ceketleri, dirsek ve te kaplaması, koni kaplaması ve yalıtımlı branşmanların üzerindeki ceketler. Birçok hesaplayıcı, her ölçüyü yalıtım kalınlığının iki katı büyüten bir Kaplama modu da taşır."}}
+]}
+</script>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- Lab 01: cone sector ---------- */
+function polar(cx, cy, r, deg){ var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function arcPath(cx, cy, rO, rI, th){
+  var p1 = polar(cx, cy, rO, -th/2), p2 = polar(cx, cy, rO, th/2),
+      p3 = polar(cx, cy, rI, th/2),  p4 = polar(cx, cy, rI, -th/2);
+  var laf = th > 180 ? 1 : 0;
+  return "M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) +
+         " A" + rO + " " + rO + " 0 " + laf + " 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1) +
+         " L" + p3[0].toFixed(1) + " " + p3[1].toFixed(1) +
+         " A" + rI + " " + rI + " 0 " + laf + " 0 " + p4[0].toFixed(1) + " " + p4[1].toFixed(1) + " Z";
+}
+function coneDraw(){
+  var D = +$("inD").value, d = +$("ind").value, H = +$("inH").value;
+  if (d >= D - 20){ d = D - 20; $("ind").value = d; }
+  $("oD").textContent = D + " mm"; $("od").textContent = d + " mm"; $("oH").textContent = H + " mm";
+  var s = Math.sqrt(H*H + Math.pow((D - d)/2, 2));
+  var R = s * D / (D - d), r = R - s, th = 180 * D / R;
+  $("rS").textContent = s.toFixed(1); $("rR").textContent = R.toFixed(1);
+  $("rr").textContent = r.toFixed(1); $("rT").textContent = th.toFixed(2) + "°";
+  var arc = Math.PI * D;
+  $("arcCheck").innerHTML = "Yay kontrolü: radyan cinsinden R × θ = <b style='color:var(--gold-hi)'>" +
+    arc.toFixed(1) + " mm</b> = π × " + D + " — yerleşim kapanır.";
+  var cx = 170, cy = 292, scale = 252 / R, rO = R * scale, rI = r * scale;
+  var mid = polar(cx, cy, (rO + rI) / 2, 0), e1 = polar(cx, cy, rO + 16, -th/2), e2 = polar(cx, cy, rO + 16, th/2);
+  coneFoldDraw(D, d, H);
+  $("coneSvg").innerHTML =
+    '<path d="' + arcPath(cx, cy, rO, rI, th) + '" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2"/>' +
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + e1[0] + '" y2="' + e1[1] + '" stroke="#7fb3d5" stroke-width="1" stroke-dasharray="4 4"/>' +
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + e2[0] + '" y2="' + e2[1] + '" stroke="#7fb3d5" stroke-width="1" stroke-dasharray="4 4"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#a19d95"/>' +
+    '<text x="' + mid[0] + '" y="' + (mid[1] - 4) + '" fill="#ece9e3" font-family="ui-monospace,Menlo,monospace" font-size="14" text-anchor="middle">R ' + R.toFixed(0) + '</text>' +
+    '<text x="' + cx + '" y="18" fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle">θ ' + th.toFixed(1) + "° · tek parça</text>";
+}
+["inD","ind","inH"].forEach(function(id){ $(id).addEventListener("input", coneDraw); });
+coneDraw();
+
+/* ---------- Lab 02: segmented elbow ---------- */
+function elbowDraw(){
+  var A = +$("inA").value, n = +$("inN").value;
+  $("oA").textContent = A + "°"; $("oN").textContent = n;
+  var full = A / (n - 1), cut = A / (2 * (n - 1));
+  $("rFull").textContent = full.toFixed(2) + "°";
+  $("rEnd").textContent = (full/2).toFixed(2) + "°";
+  $("rCut").innerHTML = "<em>" + cut.toFixed(2) + "°</em>";
+  $("rJ").textContent = (n - 1);
+  elbowFlatDraw(A, n);
+  if (window.V3D) V3D.setElbow(A, n);
+}
+["inA","inN"].forEach(function(id){ $(id).addEventListener("input", elbowDraw); });
+elbowDraw();
+
+/* ---------- Lab 03: tee saddle ---------- */
+function teeDraw(){
+  var Db = +$("inDb").value, Dt = +$("inDt").value;
+  if (Dt < Db + 40){ Dt = Db + 40; $("inDt").value = Dt; }
+  $("oDb").textContent = Db + " mm"; $("oDt").textContent = Dt + " mm";
+  $("rW").innerHTML = (Math.PI * Db).toFixed(1) + " <em>mm</em>";
+  var W = 280, x0 = 30, y0 = 84, depth = 26 + 120 * (Db / Dt), Hh = 186, d = "M" + x0 + " " + y0;
+  for (var i = 0; i <= 24; i++){
+    var x = x0 + W * i / 24;
+    var y = y0 + depth * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / 24));
+    d += " L" + x.toFixed(1) + " " + y.toFixed(1);
+  }
+  d += " L" + (x0 + W) + " " + (y0 + Hh) + " L" + x0 + " " + (y0 + Hh) + " Z";
+  var lines = "";
+  for (var j = 1; j < 24; j++){
+    var lx = x0 + W * j / 24;
+    lines += '<line x1="' + lx + '" y1="' + (y0 + 4) + '" x2="' + lx + '" y2="' + (y0 + Hh) + '" stroke="#5468c4" stroke-width="1"/>';
+  }
+  teeFoldDraw(Db, Dt);
+  $("teeSvg").innerHTML = lines +
+    '<path d="' + d + '" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2"/>' +
+    "<text x=\"170\" y=\"46\" fill=\"#d6d1c8\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"13\" text-anchor=\"middle\">genişlik π × " + Db + ' = ' + (Math.PI*Db).toFixed(1) + ' mm · 24 divisions</text>' +
+    '<text x="170" y="' + (y0 + Hh + 22) + "\" fill=\"#d6d1c8\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"13\" text-anchor=\"middle\">branşman ana boruya yaklaştıkça semer derinliği büyür</text>";
+}
+["inDb","inDt"].forEach(function(id){ $(id).addEventListener("input", teeDraw); });
+teeDraw();
+
+/* ---------- The 9 mm mistake ---------- */
+$("inT").addEventListener("input", function(){
+  var t = +$("inT").value;
+  $("oT").textContent = t + " mm";
+  $("errNum").textContent = (Math.PI * t).toFixed(1) + " mm";
+});
+$("inT").dispatchEvent(new Event("input"));
+
+/* ---------- View toggles: flat pattern / folded ---------- */
+document.querySelectorAll(".viewbtns").forEach(function(group){
+  var btns = group.querySelectorAll("button");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      btns.forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      var stage = group.parentElement;
+      stage.querySelectorAll("svg, canvas").forEach(function(s){ s.style.display = "none"; });
+      $(b.getAttribute("data-vb")).style.display = "";
+    });
+  });
+});
+
+/* ---------- Folded views ---------- */
+function coneFoldDraw(D, d, H){ if (window.V3D) V3D.setCone(D, d, H); }
+function elbowFlatDraw(A, n){
+  var cut = A / (2 * (n - 1)), D = 84, W = Math.PI * D, x0 = (340 - W) / 2, hh = 118, y0 = 92;
+  var amp = (D / 2) * Math.tan(cut * Math.PI / 180), top = "", bot = "", i, x, ph;
+  for (i = 0; i <= 48; i++){
+    ph = 2 * Math.PI * i / 48; x = x0 + W * i / 48;
+    top += (i ? " L" : "M") + x.toFixed(1) + " " + (y0 + amp - amp * Math.cos(ph)).toFixed(1);
+  }
+  for (i = 48; i >= 0; i--){
+    ph = 2 * Math.PI * i / 48; x = x0 + W * i / 48;
+    bot += " L" + x.toFixed(1) + " " + (y0 + hh + amp * Math.cos(ph) - amp + 0).toFixed(1);
+  }
+  var lines = "";
+  for (var j = 1; j < 12; j++){ var lx = x0 + W * j / 12; lines += '<line x1="' + lx.toFixed(1) + '" y1="' + (y0 - 4) + '" x2="' + lx.toFixed(1) + '" y2="' + (y0 + hh + 2 * amp) + '" stroke="#5468c4" stroke-dasharray="3 4"/>'; }
+  var tx = 'fill="#d6d1c8" font-family="ui-monospace,Menlo,monospace" font-size="13" text-anchor="middle"';
+  $("elbowFlat").innerHTML = lines +
+    '<path d="' + top + bot + ' Z" fill="rgba(217,164,65,.28)" stroke="#d9a441" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<text x="170" y="36" ' + tx + ">tek tam dilim, açılmış</text>" +
+    '<text x="170" y="' + (y0 + hh + 2 * amp + 36) + '" ' + tx + ">her birleşim şunda kesilir " + cut.toFixed(2) + "° kareden</text>" +
+    '<text x="' + x0 + '" y="' + (y0 + hh + 2 * amp + 16) + "\" fill=\"#a19d95\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"12\">topuk</text>" +
+    '<text x="' + (x0 + W / 2) + '" y="' + (y0 + hh + 2 * amp + 16) + "\" fill=\"#a19d95\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"12\" text-anchor=\"middle\">boğaz</text>" +
+    '<text x="' + (x0 + W) + '" y="' + (y0 + hh + 2 * amp + 16) + "\" fill=\"#a19d95\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"12\" text-anchor=\"end\">topuk</text>";
+}
+function teeFoldDraw(Db, Dt){ if (window.V3D) V3D.setTee(Db, Dt); }
+
+/* ---------- Folded views in real 3D — drag to turn ---------- */
+var V3D = (function(){
+  var STEEL = [214,164,72], STEEL2 = [176,128,46], GOLD = [240,187,82], GOLD2 = [205,150,56],
+      DARK = [52,34,10], SILVER = [198,203,210], CORE = [70,48,18], CORE2 = [98,68,26];
+  function shade(c, k){ return "rgb(" + Math.min(255, Math.round(c[0]*k)) + "," + Math.min(255, Math.round(c[1]*k)) + "," + Math.min(255, Math.round(c[2]*k)) + ")"; }
+  function lathe(prof, seg, col){
+    var faces = [];
+    for (var i = 0; i < prof.length - 1; i++) for (var j = 0; j < seg; j++){
+      var a1 = j/seg*2*Math.PI, a2 = (j+1)/seg*2*Math.PI;
+      function P(r, y, a){ return [r*Math.sin(a), y, r*Math.cos(a)]; }
+      faces.push({ p: [P(prof[i][0], prof[i][1], a1), P(prof[i][0], prof[i][1], a2), P(prof[i+1][0], prof[i+1][1], a2), P(prof[i+1][0], prof[i+1][1], a1)], c: col });
+    }
+    return faces;
+  }
+  function discY(cx, y, cz, r, col){ var pts = []; for (var j = 0; j < 28; j++){ var a = j/28*2*Math.PI; pts.push([cx + r*Math.sin(a), y, cz + r*Math.cos(a)]); } return { p: pts, c: col }; }
+  function discX(x, cy, cz, r, col){ var pts = []; for (var j = 0; j < 28; j++){ var a = j/28*2*Math.PI; pts.push([x, cy + r*Math.sin(a), cz + r*Math.cos(a)]); } return { p: pts, c: col }; }
+  function xform(faces, fn){ return faces.map(function(f){ return { p: f.p.map(fn), c: f.c }; }); }
+  function rotZ(a){ var c = Math.cos(a), s = Math.sin(a); return function(p){ return [p[0]*c - p[1]*s, p[0]*s + p[1]*c, p[2]]; }; }
+  function move(dx, dy, dz){ return function(p){ return [p[0]+dx, p[1]+dy, p[2]+dz]; }; }
+  function torus(R, r, arcDeg, segA, segT, colFn){
+    var faces = [], arc = arcDeg * Math.PI/180;
+    function P(b, g){
+      var cx = R - R*Math.cos(b), cy = R*Math.sin(b), nx = -Math.cos(b), ny = Math.sin(b);
+      return [cx + r*Math.cos(g)*nx, cy + r*Math.cos(g)*ny, r*Math.sin(g)];
+    }
+    for (var i = 0; i < segA; i++) for (var j = 0; j < segT; j++){
+      var b1 = arc*i/segA, b2 = arc*(i+1)/segA, g1 = j/segT*2*Math.PI, g2 = (j+1)/segT*2*Math.PI;
+      faces.push({ p: [P(b1,g1), P(b1,g2), P(b2,g2), P(b2,g1)], c: colFn(i) });
+    }
+    return faces;
+  }
+  function recentre(faces){
+    var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+    faces.forEach(function(f){ f.p.forEach(function(p){ mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
+    var dx = -(mnx + mxx)/2, dy = -(mny + mxy)/2;
+    return { faces: xform(faces, move(dx, dy, 0)), w: mxx - mnx, h: mxy - mny };
+  }
+  var views = [];
+  function reg(id){
+    var cv = document.getElementById(id);
+    var v = { cv: cv, ctx: cv.getContext("2d"), faces: [], lines: [], rot: 0.7, tilt: 0.42, drag: false, lastX: 0, lastY: 0, scale: 0.3, cyOff: 0 };
+    cv.addEventListener("pointerdown", function(e){ v.drag = true; v.lastX = e.clientX; if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", function(e){ if (!v.drag) return; v.rot -= (e.clientX - v.lastX) * 0.01; v.lastX = e.clientX; });
+    ["pointerup","pointercancel"].forEach(function(t){ cv.addEventListener(t, function(){ v.drag = false; }); });
+    views.push(v); return v;
+  }
+  function render(v){
+    var W = v.cv.width, H = v.cv.height, ctx = v.ctx;
+    var cr = Math.cos(v.rot), sr = Math.sin(v.rot), tilt = v.tilt, ct = Math.cos(tilt), st = Math.sin(tilt);
+    function M(p){ var x = p[0]*cr - p[2]*sr, z = p[0]*sr + p[2]*cr, y = p[1]; return [x, y*ct - z*st, y*st + z*ct]; }
+    ctx.clearRect(0, 0, W, H);
+    var arr = v.faces.map(function(f){
+      var pts = f.p.map(M), z = 0;
+      pts.forEach(function(p){ z += p[2]; });
+      return { pts: pts, z: z/pts.length, c: f.c };
+    }).sort(function(a, b){ return a.z - b.z; });
+    arr.forEach(function(f){
+      var p = f.pts;
+      var ux = p[1][0]-p[0][0], uy = p[1][1]-p[0][1], uz = p[1][2]-p[0][2];
+      var vx = p[2][0]-p[0][0], vy = p[2][1]-p[0][1], vz = p[2][2]-p[0][2];
+      var nx = uy*vz-uz*vy, ny = uz*vx-ux*vz, nz = ux*vy-uy*vx, nl = Math.hypot(nx, ny, nz) || 1;
+      var dl = Math.max(0, (nx*0.35 + ny*0.8 + nz*0.45)/nl);
+      var k = 0.38 + 0.62 * Math.max(dl, Math.abs(nz/nl) * 0.55);
+      ctx.beginPath();
+      p.forEach(function(q, i){ var sx = W/2 + q[0]*v.scale, sy = H/2 + v.cyOff - q[1]*v.scale; i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+      ctx.closePath(); ctx.fillStyle = shade(f.c, k); ctx.fill();
+      ctx.strokeStyle = "rgba(8,9,11,.4)"; ctx.lineWidth = 0.7; ctx.stroke();
+    });
+    v.lines.forEach(function(L){
+      ctx.strokeStyle = L.col; ctx.lineWidth = L.w || 2.5;
+      var P = L.pts.map(M);
+      if (L.vis){
+        /* per-segment visibility against the model-space view direction V:
+           segments the model itself hides are not stroked */
+        var V = [sr*ct, st, cr*ct];
+        for (var i = 0; i < L.pts.length - 1; i++){
+          var a = L.pts[i], b = L.pts[i + 1];
+          if (!L.vis([(a[0] + b[0])/2, (a[1] + b[1])/2, (a[2] + b[2])/2], V)) continue;
+          ctx.beginPath();
+          ctx.moveTo(W/2 + P[i][0]*v.scale, H/2 + v.cyOff - P[i][1]*v.scale);
+          ctx.lineTo(W/2 + P[i + 1][0]*v.scale, H/2 + v.cyOff - P[i + 1][1]*v.scale);
+          ctx.stroke();
+        }
+      } else {
+        ctx.beginPath();
+        P.forEach(function(q, i){ var sx = W/2 + q[0]*v.scale, sy = H/2 + v.cyOff - q[1]*v.scale; i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); });
+        ctx.stroke();
+      }
+    });
+  }
+  function loop(){
+    views.forEach(function(v){
+      if (!v.cv.offsetParent) return;
+      var r = v.cv.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > innerHeight + 80) return;
+      if (!v.drag) v.rot += 0.008;
+      render(v);
+    });
+    requestAnimationFrame(loop);
+  }
+  var coneV = reg("coneFold"), elbowV = reg("elbowSvg"), teeV = reg("teeFold"),
+      helixV = reg("helixFold");
+  function setCone(D, d, H){
+    coneV.faces = lathe([[D/2, -H/2],[d/2, H/2]], 44, STEEL)
+      .concat([discY(0, H/2 + 1, 0, d/2 + 5, GOLD), discY(0, H/2 + 2, 0, d/2, DARK)]);
+    coneV.scale = Math.min(600/D, 132/(H/2 + D*0.16)); coneV.cyOff = 8; coneV.lines = [];
+  }
+  function setElbow(A, n){
+    var full = A/(n - 1), bounds = [0, full/2];
+    for (var i = 1; i < n - 1; i++) bounds.push(full/2 + full*i);
+    bounds.push(A);
+    var segA = n * 7;
+    var faces = torus(300, 105, A, segA, 22, function(i){
+      var mid = (i + 0.5)/segA * A, s = 0;
+      while (s < bounds.length - 2 && mid > bounds[s + 1]) s++;
+      return (s === 0 || s === n - 1) ? GOLD : (s % 2 ? STEEL : STEEL2);
+    });
+    var rc = recentre(faces);
+    elbowV.faces = rc.faces; elbowV.scale = Math.min(560/rc.w, 250/rc.h); elbowV.cyOff = 0; elbowV.lines = [];
+  }
+  function setTee(Db, Dt){
+    var R = Dt/2, r = Db/2;
+    var main = xform(lathe([[R, -Dt*0.95],[R, Dt*0.95]], 40, STEEL), rotZ(Math.PI/2));
+    var branch = lathe([[r, R - Db*0.3],[r, R + Db*0.95]], 36, STEEL);
+    var faces = main.concat(branch).concat([
+      discX(-Dt*0.95, 0, 0, R, DARK), discX(Dt*0.95, 0, 0, R, STEEL2),
+      discY(0, R + Db*0.95 + 1, 0, r + 4, GOLD), discY(0, R + Db*0.95 + 2, 0, r, DARK)]);
+    /* centre the model on the origin, as the elbow and helix views do, and
+       carry the saddle curve through the same shift */
+    var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+    faces.forEach(function(f){ f.p.forEach(function(p){ mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
+    var dx = -(mnx + mxx)/2, dy = -(mny + mxy)/2;
+    teeV.faces = xform(faces, move(dx, dy, 0));
+    /* the saddle is the true intersection of the branch wall (x^2 + z^2 = r^2)
+       with the main wall (y^2 + z^2 = R^2) — the curve the flat pattern unwraps.
+       Only its camera-facing arc is drawn: the far half lies behind the branch,
+       and stroking it over the model made the loop float on the branch face. */
+    var pts = [];
+    for (var j = 0; j <= 48; j++){
+      var ph = j/48 * 2*Math.PI, zb = r*Math.cos(ph), xb = r*Math.sin(ph);
+      pts.push([xb + dx, Math.sqrt(Math.max(1, R*R - zb*zb)) + dy, zb]);
+    }
+    teeV.lines = [{ pts: pts, col: "#ffd27a", w: 3, vis: function(m, V){
+      var bx = m[0] - dx, my = m[1] - dy;
+      return (bx*V[0] + m[2]*V[2]) > -0.12*r && (my*V[1] + m[2]*V[2]) > -0.12*R;
+    } }];
+    /* scale so the whole tee fits the canvas at every turn angle: sweep the
+       projected extents over a full rotation at this view's tilt */
+    var ct2 = Math.cos(teeV.tilt), st2 = Math.sin(teeV.tilt), hx = 0, hy = 0;
+    for (var a = 0; a < 6.2832; a += 0.05){
+      var cr2 = Math.cos(a), sr2 = Math.sin(a);
+      teeV.faces.forEach(function(f){ f.p.forEach(function(p){
+        var x = p[0]*cr2 - p[2]*sr2, z = p[0]*sr2 + p[2]*cr2, y = p[1]*ct2 - z*st2;
+        if (Math.abs(x) > hx) hx = Math.abs(x);
+        if (Math.abs(y) > hy) hy = Math.abs(y);
+      }); });
+    }
+    teeV.scale = Math.min(302/hx, 136/hy); teeV.cyOff = 0;
+  }
+  function setHelix(D1, D2, W, P){
+    var LEN = 900, turns = LEN / P, H = LEN, rows = Math.max(24, Math.round(turns * 6)), faces = [], N = Math.round(turns * 72);
+    for (var q = 0; q < rows; q++){
+      var f1 = q/rows, f2 = (q + 1)/rows;
+      faces = faces.concat(lathe([[D1/2 + (D2/2 - D1/2)*f1, H*f1],[D1/2 + (D2/2 - D1/2)*f2, H*f2]], 60, CORE2));
+    }
+    function HP(r, th, h){ return [r*Math.sin(th), h, r*Math.cos(th)]; }
+    for (var i = 0; i < N; i++){
+      var t1 = i/N, t2 = (i + 1)/N, th1 = t1 * turns * 2*Math.PI, th2 = t2 * turns * 2*Math.PI;
+      var rc1 = (D1/2) + ((D2/2) - (D1/2)) * t1, rc2 = (D1/2) + ((D2/2) - (D1/2)) * t2;
+      faces.push({ p: [HP(rc1, th1, t1*H), HP(rc1 + W, th1, t1*H), HP(rc2 + W, th2, t2*H), HP(rc2, th2, t2*H)],
+        c: Math.floor(t1 * turns) % 2 ? GOLD : GOLD2 });
+    }
+    var rc = recentre(faces);
+    helixV.faces = rc.faces; helixV.tilt = 0.5; helixV.scale = Math.min(560/rc.w, 205/rc.h); helixV.cyOff = 2; helixV.lines = [];
+  }
+  requestAnimationFrame(loop);
+  return { setCone: setCone, setElbow: setElbow, setTee: setTee, setHelix: setHelix };
+})();
+window.V3D = V3D;
+
+/* ---------- Lab 04: tapered helix ---------- */
+function helixDraw(){
+  var D1 = 900, D2 = 500, P = +$("inHP").value, W = +$("inHW").value;
+  $("oHP").textContent = P + " mm"; $("oHW").textContent = W + " mm";
+  $("rHOut").innerHTML = (D1 + 2*W) + " <em>mm</em>"; $("rHTop").innerHTML = (900/P).toFixed(1) + " <em>tur</em>";
+  var cx = 170, cy = 152, sc = 128/((D1 + 2*W)/2), out = "", N = Math.max(1, Math.round(900/P));
+  for (var k = 0; k < N; k++){
+    var t = N > 1 ? k/(N - 1) : 0, Dc = D1 + (D2 - D1) * t, rm = ((Dc + W)/2) * sc;
+    var a0 = -Math.PI/2 + 0.35 + k * 0.5, a1 = a0 + 2*Math.PI - 0.7;
+    out += '<path d="M' + (cx + rm*Math.cos(a0)).toFixed(1) + ' ' + (cy + rm*Math.sin(a0)).toFixed(1) +
+      ' A' + rm.toFixed(1) + ' ' + rm.toFixed(1) + ' 0 1 1 ' + (cx + rm*Math.cos(a1)).toFixed(1) + ' ' + (cy + rm*Math.sin(a1)).toFixed(1) +
+      '" fill="none" stroke="' + (k % 2 ? "#d99a2b" : "#d9a441") + '" stroke-width="' + (W*sc).toFixed(1) + '" opacity="0.9"/>';
+  }
+  out += "<text x=\"170\" y=\"22\" fill=\"#d6d1c8\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"13\" text-anchor=\"middle\">tur başına bir halka</text>";
+  out += "<text x=\"170\" y=\"292\" fill=\"#ffd27a\" font-family=\"ui-monospace,Menlo,monospace\" font-size=\"13\" text-anchor=\"middle\">alt kanat Ø " + (D1 + 2*W) + '</text>';
+  $("helixSvg").innerHTML = out;
+  if (window.V3D) V3D.setHelix(D1, D2, W, P);
+}
+["inHP","inHW"].forEach(function(id){ $(id).addEventListener("input", helixDraw); });
+
+
+coneDraw(); elbowDraw(); teeDraw(); helixDraw();
+
+
+/* ---------- Globe: the radio dot-globe, land dots, auto-turning, region standards ---------- */
+var LAND_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////+AAAAAAAAAAAAAAAAAAD/P//8AAwAAAAAAAAAAAAAAYJ8H//8AAAAAAAP4AAAAAAAD5K8Af/4AAAACAH/+AIAAAAADfm/gP/4AAAAEH/////gAA////v54H/gAAPgB////////4f////4+H8AAA/x/////////AP////IcDwAAD3//////////A/v//8BgBgAAHn////////x4AEA//8BwAAAADj///////wAAAAAf//B+AAACBH///////AGAAAAH//5/gAAPH////////gEAAAAH////AAAB/////////wAAAAAB///8QAAB/////////wAAAAAB///8AAAB//X//////gAAAAAD///wAAAB6eDn/////AAAAAAD///gAAAHgObn////8AAAAAAB///AAAAPAJ/3////IAAAAAAB//+AAAAC8AP/////EQAAAAAAf/8AAAAH8AP/////gAAAAAAAP/4AAAAP/u//////gAAAAAAAH8AAAAAP////////gAAAAAAAD4AAAAA///3x////AAAAAAAAB4AAAAA///3+H//+AAAAAAAAA4AAAAB///7/D+fwAAAAAAAAA9gQAAB///5+B8PAAAAAAAAAAPgAAAB///94B4PggAAAAAAAAA4AAAB////gAwHwAAAAAAAAAAIwAAA////QAwBgAAAAAAAAAAB/AAAf///wAAAAIAAAAAAAAAB/gAAP///wAAAAAAAAAAAAAAB/8AAAD//gAACCAAAAAAAAAAD/+AAAD//AAACOAAAAAAAAAAD//AAAD/+AAADOAAAAAAAAAAD//wAAD/8AAABAA4AAAAAAAAD//8AAB/8AAAAAAeAAAAAAAAB//8AAB/8AAAAAAIAAAAAAAAB//4AAA/8AAAAAAAAAAAAAAAA//4AAB/8QAAAADAAAAAAAAAA//wAAB/8wAAAAPkAAAAAAAAAP/wAAB/wwAAAAf+AAAAAAAAAP/wAAA/wgAAAB//AAAAAAAAAP/AAAA/wgAAAD//AAAAAAAAAP+AAAA/gAAAAD//gAAAAAAAAf8AAAAfgAAAAD//gAAAAAAAAf4AAAAfAAAAAD//gAAAAAAAAf4AAAAMAAAAADg/gAAAAAAAAfgAAAAAAAAAAAAPAAAAAAAAAfAAAAAAAAAAAAAAACAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAIAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAEAAPufwAAAAAAAAAHAAAAAAD/+f////4AAAAAAAA/AAAf///////////gAAAHA///AAH////////////gAB//////wAf////////////A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
+var GW = 144, GH = 72, landBits = [];
+(function(){
+  var bin = atob(LAND_B64), bytes = [];
+  for (var i = 0; i < bin.length; i++) bytes.push(bin.charCodeAt(i));
+  for (var j = 0; j < GW * GH; j++) landBits.push((bytes[j >> 3] >> (7 - (j & 7))) & 1);
+})();
+function seeded(){ var s = 1234567; return function(){ s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; }
+var rnd = seeded(), gpts = [];
+for (var gy = 0; gy < GH - 9; gy++){
+  for (var gx = 0; gx < GW; gx++){
+    if (!landBits[gy * GW + gx]) continue;
+    for (var k = 0; k < 2; k++){
+      var lon = ((gx + rnd()) / GW) * 360 - 180, lat = 90 - ((gy + rnd()) / GH) * 180;
+      var la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+      gpts.push([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
+    }
+  }
+}
+var REGIONS = [
+  { to: -168, name: "Asya–Pasifik", text: "Burada çizimler genelde <b>milimetre</b> cinsinden, <b>DN</b> ölçüleriyle gelir — Japonya'da <b>JIS</b> uygulaması, Avustralya ve Yeni Zelanda'da <b>AS/NZS</b>. Uygulama ölçüleri çizildiği gibi alır ve orta çizgide açar." },
+  { to: -52, name: "Kuzey Amerika", text: "Burada çizimler genelde <b>inç</b> cinsinden, <b>NPS</b> boru ölçüleriyle gelir — <b>ASME B36.10</b> boru ve <b>SMACNA</b> kanal uygulaması. Uygulamayı inçe çevirin ve ölçüleri çizildiği gibi yazın." },
+  { to: -30, name: "Güney Amerika", text: "Karışık bir tezgâh: <b>milimetre</b> yaygındır ve hem <b>NPS</b> hem <b>DN</b> ölçüleri çıkar — Brezilya'da <b>ABNT</b> uygulaması. Her durumda uygulama sac kalınlığınıza göre dönüştürür." },
+  { to: 45, name: "Avrupa ve Afrika", text: "Burada çizimler genelde <b>milimetre</b> cinsinden, <b>DN</b> ölçüleriyle gelir — <b>EN 10255</b> boru ve <b>EN 1506 / EN 12237</b> kanal işi. Ölçüler içten, dıştan veya ortadan — uygulama dönüştürür." },
+  { to: 100, name: "Orta Doğu ve Asya", text: "Burada çizimler genelde <b>milimetre</b> cinsinden, <b>DN</b> ölçüleriyle gelir — Körfez genelinde <b>ISO / EN</b> uygulaması, Çin'de <b>GB</b> standartları. Aynı geometri, aynı orta çizgi açınımı." },
+  { to: 181, name: "Asya–Pasifik", text: "Burada çizimler genelde <b>milimetre</b> cinsinden, <b>DN</b> ölçüleriyle gelir — Japonya'da <b>JIS</b> uygulaması, Avustralya ve Yeni Zelanda'da <b>AS/NZS</b>. Uygulama ölçüleri çizildiği gibi alır ve orta çizgide açar." }
+];
+var cv = $("globe"), ctx = cv.getContext("2d");
+var rot = 0.9, tilt = 0.42, vel = 0.0016, dragging = false, lastX = 0, lastT = 0, W2 = 380, curRegion = "";
+function regionFor(lon){
+  for (var i = 0; i < REGIONS.length; i++) if (lon <= REGIONS[i].to) return REGIONS[i];
+  return REGIONS[REGIONS.length - 1];
+}
+function drawGlobe(){
+  ctx.clearRect(0, 0, 760, 760);
+  var R = 330;
+  var grad = ctx.createRadialGradient(W2 - 90, W2 - 90, 60, W2, W2, R);
+  grad.addColorStop(0, "#2b485c"); grad.addColorStop(1, "#12181d");
+  ctx.beginPath(); ctx.arc(W2, W2, R, 0, 6.2832); ctx.fillStyle = grad; ctx.fill();
+  ctx.strokeStyle = "rgba(127,150,171,.4)"; ctx.lineWidth = 1.5; ctx.stroke();
+  var cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+  for (var i = 0; i < gpts.length; i++){
+    var p = gpts[i];
+    var x = p[0] * cr - p[2] * sr, z = p[0] * sr + p[2] * cr, y = p[1];
+    var y2 = y * ct - z * st, z2 = y * st + z * ct;
+    if (z2 < -0.05) continue;
+    var a = 0.22 + 0.78 * ((z2 + 0.05) / 1.05);
+    ctx.fillStyle = (i % 101 === 0) ? "rgba(255,226,155," + (a * 0.98) + ")" : "rgba(216,182,106," + (a * 0.92) + ")";
+    var s = 1.2 + 1.7 * a;
+    ctx.fillRect(W2 + x * R - s/2, W2 - y2 * R - s/2, s, s);
+  }
+  var lonC = rot * 180 / Math.PI;
+  while (lonC > 180) lonC -= 360; while (lonC < -180) lonC += 360;
+  var reg = regionFor(lonC);
+  if (reg.name !== curRegion){
+    curRegion = reg.name;
+    $("regionName").textContent = reg.name;
+    $("regionText").innerHTML = reg.text;
+  }
+}
+function tick(t){
+  if (!dragging){ rot += vel; if (t - lastT > 4000) vel += (0.0016 - vel) * 0.02; }
+  drawGlobe();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function posX(e){ return (e.touches ? e.touches[0].clientX : e.clientX); }
+cv.addEventListener("pointerdown", function(e){ dragging = true; lastX = posX(e); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", function(e){
+  if (!dragging) return;
+  var dx = posX(e) - lastX; lastX = posX(e);
+  rot -= dx * 0.008; vel = -dx * 0.0004; lastT = performance.now();
+});
+["pointerup","pointercancel"].forEach(function(ev){ cv.addEventListener(ev, function(){ dragging = false; lastT = performance.now(); }); });
+})();
+</script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+<script src="/assets/home/roll.js" defer></script>
+</body>
+</html>

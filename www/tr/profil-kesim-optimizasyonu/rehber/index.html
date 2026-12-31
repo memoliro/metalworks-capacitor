@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Çelik çubuk ve boru kesim optimizasyonu: daha az fireyle kesmek | JSM Metal Works</title>
+<meta name="description" content="Kesilecek boyları 6 m&#x27;lik çubuk, boru ve profillere en az fireyle dağıtmak: testere payı, uç kesimi ve artıklar; baştan sona hesaplanmış bir kapı çerçevesi ve ücretsiz kesim optimizasyonu.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Çelik çubuk ve boruları en az fireyle kesmek">
+<meta property="og:description" content="Kesilecek boyları 6 m&#x27;lik çubuk, boru ve profillere en az fireyle dağıtmak: testere payı, uç kesimi ve artıklar; baştan sona hesaplanmış bir kapı çerçevesi ve ücretsiz kesim optimizasyonu.">
+<meta property="og:url" content="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Çelik çubuk ve boruları en az fireyle kesmek",
+  "description": "Kesilecek boyları 6 m'lik çubuk, boru ve profillere en az fireyle dağıtmak: testere payı, uç kesimi ve artıklar; baştan sona hesaplanmış bir kapı çerçevesi ve ücretsiz kesim optimizasyonu.",
+  "inLanguage": "tr",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Plan mümkün olan en iyisi mi?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sayfa iki yöntem dener ve en az boy satın alan planı tutar. Plan, toplam boyun izin verdiği en az çubuğu kullandığında, yukarıdaki kapı çerçevesinde olduğu gibi, sayfa bunu söyler."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Fit ve inçle çalışabilir miyim?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Evet. Birimi inçe çevirin ve 12' 6 1/2\" gibi boylar yazın. Kesim listesi ve yazdırılan plan seçtiğiniz birimi izler."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Bir merdiven kesim listesini buraya gönderebilir mi?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Evet. JSM Staircase'te (İngilizce ve Fransızca) her hesaplayıcının Export menüsü merdivenin kesim listesini, her profil adıyla, çubuk yerleştirmeye gönderir."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Ana sayfa",
+    "item": "https://jsm-metalworks.com/tr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Çubuk ve boru nesting",
+    "item": "https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Rehber",
+    "item": "https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> › <a href="/tr/profil-kesim-optimizasyonu/">Çubuk ve boru nesting</a> › Rehber</nav>
+  <h1>Çelik çubuk ve boruları en az fireyle kesmek</h1>
+  <p class="lede">Kesim optimizasyonu hangi boyun hangi çubuğa gideceğine karar verir; böylece daha az çubuk alır, daha az kısa uç bırakırsınız. Nasıl çalıştığını gerçek bir iş üzerinde baştan sona görün.</p>
+<h2 id="why">Kesim sırası neden önemli</h2>
+<p>Çoğu atölye listeyi yazıldığı sırayla keser: önce bütün dikmeler, sonra bütün kuşaklar, sonra çaprazlar. Her çubuk tek bir boyla, bir sonraki sığmayana kadar doldurulur ve uç hurdaya gider. Alacağınız çubuk sayısını toplam boy değil, boyların her çubukta ne kadar iyi <strong>karıştığı</strong> belirler.</p>
+<h2 id="worked">Baştan sona hesaplanmış bir kapı çerçevesi</h2>
+<p>İş: 40×40×3 kare profilden bir dizi kapı çerçevesi; profil 6 m boyda alınıyor ve 3 mm ağızlı testereyle kesiliyor.</p>
+<div class="sum">1450 mm'de 8 dikme, 980 mm'de 6 kuşak, 620 mm'de 10 çapraz.<br>
+Parçaların toplam boyu: <strong>23 680 mm</strong>; yani hiçbir plan 4 çubuktan azıyla yetinemez (4 × 6000 = 24 000).<br>
+Her seferinde tek boy: çubuk başına 4 dikme (2 çubuk), 6 kuşak (1 çubuk), 9 çapraz (2 çubuk) = <strong>5 çubuk</strong>.<br>
+Optimizasyonla karıştırılınca: <strong>4 çubuk</strong>; testereye giden 72 mm ve toplam 248 mm kısa uç.</div>
+<p>Optimizasyon iki çubuğun her birine 3 dikme, bir kuşak ve bir çapraz; üçüncüye bir kuşak ve 8 çapraz; dördüncüye 2 dikme ile 3 kuşak koyar. Küçük bir işte bir çubuk kazanılır ve kalan her uç 150 mm'den kısadır, yani saklamaya değmez.</p>
+<p><a class="try" href="/tr/profil-kesim-optimizasyonu/#nest=eyJ1bml0IjoibW0iLCJrZXJmIjozLCJ0cmltIjowLCJrZWVwTWluIjo1MDAsInN0b2NrIjpbeyJzZWN0aW9uIjoiUHJvZmlsIDQweDQweDMiLCJsZW4iOjYwMDAsInF0eSI6bnVsbH1dLCJwYXJ0cyI6W3sibGFiZWwiOiJEaWttZSIsInNlY3Rpb24iOiJQcm9maWwgNDB4NDB4MyIsImxlbiI6MTQ1MCwicXR5Ijo4fSx7ImxhYmVsIjoiS3XFn2FrIiwic2VjdGlvbiI6IlByb2ZpbCA0MHg0MHgzIiwibGVuIjo5ODAsInF0eSI6Nn0seyJsYWJlbCI6IsOHYXByYXoiLCJzZWN0aW9uIjoiUHJvZmlsIDQweDQweDMiLCJsZW4iOjYyMCwicXR5IjoxMH1dfQ">Bu işi çubuk yerleştirmede aç</a></p>
+<h2 id="settings">Sonucu değiştiren üç ayar</h2>
+<ul>
+<li><strong>Testere payı:</strong> her kesimde testere ağzının götürdüğü genişlik. Şerit testere 1,5 ila 2 mm, kesme taşı 2 ila 3 mm, soğuk daire testere yaklaşık 3 mm götürür. 3 mm'lik on kesim 30 mm eder; bu da bir parçanın sığıp sığmamasını belirleyebilir.</li>
+<li><strong>Uç kesimi:</strong> çubuğun ucunu gönyeye almak ya da hasarlı ucu atmak için önce kestiğiniz kısım. Her çubuktan, hiçbir parça kesilmeden önce düşülür.</li>
+<li><strong>Şu boydan itibaren artığı sakla:</strong> rafa geri konmaya değer en kısa uç. Daha uzun uçlar saklanacak artık olarak listelenir; bir dahaki sefere onları stok olarak girin, önce onlar kullanılır.</li>
+</ul>
+<h2 id="mixed">Birden çok profil ve çubuk boyu</h2>
+<p>Her parçaya ve her stok çubuğa "40x40x3" ya da "NPU 140" gibi bir profil adı verin. Bir parça yalnızca kendi profilindeki çubuklara gider. İki boy alabiliyorsanız, örneğin 6 m ve 7,5 m, ikisini de yazın: her yeni çubuk en az fire bırakan boyu alır.</p>
+  <section class="faq">
+  <h2 id="faq">Sorular</h2>
+  <h3>Plan mümkün olan en iyisi mi?</h3>
+  <p>Sayfa iki yöntem dener ve en az boy satın alan planı tutar. Plan, toplam boyun izin verdiği en az çubuğu kullandığında, yukarıdaki kapı çerçevesinde olduğu gibi, sayfa bunu söyler.</p>
+  <h3>Fit ve inçle çalışabilir miyim?</h3>
+  <p>Evet. Birimi inçe çevirin ve 12' 6 1/2" gibi boylar yazın. Kesim listesi ve yazdırılan plan seçtiğiniz birimi izler.</p>
+  <h3>Bir merdiven kesim listesini buraya gönderebilir mi?</h3>
+  <p>Evet. JSM Staircase'te (İngilizce ve Fransızca) her hesaplayıcının Export menüsü merdivenin kesim listesini, her profil adıyla, çubuk yerleştirmeye gönderir.</p>
+  </section>
+  <p><a class="try" href="/tr/profil-kesim-optimizasyonu/">Çubuk yerleştirmeyi aç</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+</body>
+</html>

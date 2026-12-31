@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Profil kesim optimizasyonu, %100 ücretsiz: çubuk ve boru nesting | JSM Metal Works</title>
+<meta name="description" content="%100 ücretsiz çubuk ve boru nesting: kesim uzunluklarınızı 6 m veya 12 m stok çubuklara en az fireyle sığdırın. Testere payı, uç kesimi, karışık boylar, profiller ve yeniden kullanılabilir artıklar. Çevrimdışı çalışır, hiçbir şey yüklenmez.">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest">
+<nav class="nest-tabs" aria-label="Nesting araçları"><a href="/tr/profil-kesim-optimizasyonu/" aria-current="page">Çubuk ve boru</a><a href="/tr/sac-kesim-optimizasyonu/">Sac ve levha</a><a href="/tr/serbest-sekil-yerlestirme/">Gerçek şekiller</a></nav>
+<h1>Çubuk ve boru nesting</h1>
+<p class="lede">İhtiyacınız olan uzunlukları stok çubuklara en az fireyle sığdırın. Kaç çubuk alınacağını ve her birinin nereden kesileceğini hesaplar. Ücretsiz, cihazınızda çalışır ve hiçbir şey yüklenmez.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Çubuklarınız ve parçalarınız">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Ayarlar</h2>
+    <div class="set-grid">
+      <div><label>Birim</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="kerf">Testere payı (<span class="u">mm</span>)</label><input id="kerf" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="trim">Uç kesimi (<span class="u">mm</span>)</label><input id="trim" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Şu boydan itibaren artığı sakla (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint">Testere payı, her kesimde testere ağzının götürdüğü genişliktir. Uç kesimi, gönyeli ve temiz bir uç için her çubuğun başından önce kesilir.</p>
+  </div>
+  <div class="blk">
+    <h2>Stok çubuklar <span class="h-note">alabileceğiniz boylar</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-sec">Profil</th><th class="c-len">Uzunluk</th><th class="c-qty">Kaç adet</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Çubuk boyu ekle</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Sınır olmaması için Kaç adet alanını boş bırakın. İki boy girildiğinde plan en az çelik harcayan karışımı seçer.</p>
+  </div>
+  <div class="blk">
+    <h2>Kesilecek parçalar</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Ad</th><th class="c-sec">Profil</th><th class="c-len">Uzunluk</th><th class="c-qty">Adet</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Parça ekle</button><button class="btn sm" type="button" id="pasteBtn">Liste yapıştır</button><button class="btn sm" type="button" id="clearParts">Parçaları temizle</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">Her satıra bir parça: ad, uzunluk, adet, profil. Bir tablodan kopyalanan satırlar da çalışır.</label>
+      <textarea id="pasteText" placeholder="Dikme, 1050, 6, 50x50x3&#10;Küpeşte, 2440, 2, 50x50x3&#10;1250 x 4"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Bu parçaları ekle</button></div>
+    </div>
+    <p class="hint">Profil, farklı kesitleri birbirinden ayırır; örneğin bir U150 ile 50&times;50 kutu profil. Bir parça yalnızca kendi profilindeki ya da profilsiz bir çubuğa yerleşir.</p>
+  </div>
+  <div class="blk">
+    <h2>Bu cihazda</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Parçalarımı ve ayarlarımı bu cihazda hatırla</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">İşaretlemedikçe kapalıdır. Saklanan parçalar ve artıklar yalnızca bu tarayıcıda kalır ve hiçbir yere gitmez.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Kesim planı">
+  <h2>Kesim planı</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>Nesting (yerleştirme) nasıl çalışır</h2>
+  <p>Her parça kendi uzunluğu artı bir testere payı yer kaplar; çubuğun son parçası tam çubuk ucunda bitiyorsa pay eklenmez. Bir çubuğun kullanılabilir uzunluğu, boyundan uç kesiminin çıkarılmasıyla bulunur. Her değişiklikte iki yöntem çalışır: biri her yeni çubuğu kalan parçaların izin verdiği kadar doldurur, diğeri önce en uzun parçaları yerleştirir. Daha az stok harcayan plan gösterilir; ikisi eşitse fireyi daha az ve daha uzun artıklarda bırakan kazanır.</p>
+  <p>Aynı çubuklar gruplanır, böylece plan tek bir çizimle &ldquo;5 &times; 6 m çubuk&rdquo; diye okunur. Saklama boyunuza eşit ya da daha uzun artıklar yeniden kullanım için listelenir; daha kısalar firedir.</p>
+  <h3>Önceki bir işten kalan artıkları kullanabilir miyim?</h3>
+  <p>Evet. Bir plandan sonra Bu artıkları sakla seçeneğini seçin. Bir dahaki sefere Önce stok olarak kullan seçeneğini seçin; saklanan parçalar her yeni çubuktan önce kesilir. Saklamak sizin seçiminizdir ve bu cihazda kalır.</p>
+  <h3>6 m ve 12 m çubukları karıştırabilir miyim?</h3>
+  <p>Evet. İki boyu da Stok çubuklar altına ekleyin. Her yeni çubuk, kalan parçaların en iyi doldurduğu boyu alır. Raftan bir boydan yalnızca birkaç tane kaldıysa Kaç adet alanını doldurun.</p>
+  <h3>Fit ve inç ile çalışır mı?</h3>
+  <p>Birim ayarını in yapın. Uzunluklar 148 1/2, 12' 4-1/2&quot;, 20' ya da 3,5 m olarak yazılabilir.</p>
+  <h3>Sonuç kesin mi?</h3>
+  <p>Plan, mümkün olan en iyi çözümün kanıtı değil, sağlam ve pratik bir cevaptır. Tek bir çubuk boyu ve sınırsız adet olduğunda sayfa, planın zaten en az çubuğu kullanıp kullanmadığını söyler. Kesmeden önce uzunlukları çiziminizle karşılaştırın.</p>
+<p class="guide-link"><a href="/tr/profil-kesim-optimizasyonu/rehber/">Rehber: Çelik çubuk ve boruları en az fireyle kesmek</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+<script src="/nesting/nester-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/nester.js"></script>
+</body>
+</html>

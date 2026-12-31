@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="tr">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>
+/* Theme choice (Dark / Light) — applied before first paint so a saved
+   choice never flashes the other theme. Default: Dark. Stored values
+   migrate once, idempotently: "black" and "system" both become "dark"
+   ; "light", "dark" and "auto" (follows the device, chosen in Settings) stay.
+   Key "pt-theme-v1" is the landing's own: since round 35 the app uses
+   its own key ("pt-theme-app-v1"), so the two themes are independent. */
+try{
+ var __ptTheme=window.localStorage.getItem("pt-theme-v1");
+ if(__ptTheme==="black"||__ptTheme==="system"){__ptTheme="dark";try{window.localStorage.setItem("pt-theme-v1","dark");}catch(e2){}}
+ if(__ptTheme==="auto")__ptTheme=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+ if(__ptTheme!=="light"&&__ptTheme!=="dark")__ptTheme="dark";
+ document.documentElement.setAttribute("data-theme",__ptTheme);
+ var __ptMeta=document.querySelector('meta[name="color-scheme"]');
+ if(__ptMeta)__ptMeta.setAttribute("content",__ptTheme);
+}catch(e){}
+</script>
+<title>Huni, Oluk &amp; Piramit Açınım Şablonu Hesaplayıcı — %100 ücretsiz | JSM Metalworks</title>
+<meta name="description" content="Huniler, oluklar ve piramitler için ücretsiz çevrimiçi açınım şablonu hesaplayıcı — prizmalar, dikdörtgen borular, piramitler ve kesik piramitler, HVAC ve huni yerleşimleri için gerçek 1:1 açılır. Kolonları, gövdeleri ve piramit çatıları kaplamak için de. Telefonda ve bilgisayarda ücretsiz.">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/app/s/481e5e0ac9bb.css">
+<link rel="canonical" href="https://jsm-metalworks.com/tr/bunkerler/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/hoppers/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/tremies-et-goulottes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/trichter-und-rutschen/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/tolvas/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/bunkerler/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/hoppers/" />
+<link rel="stylesheet" href="/app/s/258a6176f810.css">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body class="blue cat">
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="/tr/"><svg viewBox="112 87 1084 998" aria-hidden="true"><mask id="jsmcut" maskUnits="userSpaceOnUse" x="100" y="80" width="1110" height="1020"><rect x="100" y="80" width="1110" height="1020" fill="#fff"/><path d="M134 101L305 405M1174 101L1000 415M651 657L552 849" stroke="#000" stroke-width="17" fill="none"/></mask><path fill="#ccae6e" mask="url(#jsmcut)" d="M122 128Q122 108 134 101L305 405V1070Q305 1075 300 1075H127Q122 1075 122 1070ZM134 101Q139 97 150 97H346Q353 97 357 103L651 657L566 835L552 855Q547 854 543 847L305 405ZM958 103Q962 97 969 97H1158Q1168 97 1174 101L1000 415L762 851Q759 856 752 856H562Q551 856 552 848ZM1174 101Q1186 108 1186 128V1070Q1186 1075 1181 1075H1005Q1000 1075 1000 1070V415Z"/></svg><span class="brand-text"><span class="brand-name">JSM METALWORKS</span><span class="brand-tag">Metal Şekillendirme Araçları</span></span></a>
+  <nav id="mainNav" aria-label="Ana">
+   <div class="drop">
+    <button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Araçlar</button>
+    <div class="menu" id="toolsMenu" hidden>
+     <a data-link="branches" href="/tr/#all-shapes">Branşmanlar ve teler</a>
+    </div>
+   </div>
+   <a href="/tr/#how">Nasıl çalışır</a>
+   <a href="/tr/iletisim/">İletişim</a>
+  </nav>
+  <button type="button" id="themeBtn" class="theme-btn" aria-label="Temayı değiştir" title="Temayı değiştir"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+ </div>
+</header>
+
+<!-- ROUND 30: floating hamburger, bottom-right (same corner as the app's
+     settings gear). Shown ≤1000px only; header shows brand + theme icon there.
+     ROUND 34: the theme toggle lives in the header now, not in this menu. -->
+<button type="button" id="navFab" class="fab" aria-label="Menü" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="mobileMenu" class="mobile-menu" aria-label="Menü" hidden>
+ <a data-link="branches" href="/tr/#all-shapes">Branşmanlar ve teler</a>
+ <a href="/tr/#how">Nasıl çalışır</a>
+</nav>
+
+<main id="top">
+<section class="hsec cat-hero"><div class="wrap">
+ <nav class="crumbs" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a> <span>/</span> <a href="/tr/#all-shapes">Tüm şekiller</a> <span>/</span> Huniler, oluklar &amp; piramitler</nav>
+ <h1 id="headline">Huniler, oluklar ve piramitler</h1>
+ <p class="sub">Prizmalar, dikdörtgen borular ve piramitler: hunilerin, olukların ve gövdelerin düz ve daralan gövdeleri. Telefonda ve bilgisayarda ücretsiz.</p>
+ <p class="cat-meta"><b>10</b> şekil yayında &middot; <b>3</b> aileler &middot; gerçek 1:1 &middot; SVG, DXF, PDF ve STEP</p>
+</div></section>
+<section class="hsec" style="border-top:0;padding-top:6px"><div class="wrap">
+ <div class="com-grid">
+   <a class="com-card" href="/tr/bunkerler/prizma-bunker/"><img width="480" height="348" class="cat-render" src="/assets/part/prism.webp?v=3" alt="Prizma oluk — düz uçlar — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Prizma oluk — düz uçlar</span><span class="cat-words">Düzenli prizma, iki uçta da düz kesim</span></a>
+   <a class="com-card" href="/hoppers/prism/?variant=prism-top-cut"><img width="480" height="348" class="cat-render" src="/assets/part/prism-top-cut.webp?v=3" alt="Prizma oluk — kesik üst — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Prizma oluk — kesik üst</span><span class="cat-words">Üstü açıyla kesilmiş düzenli prizma</span></a>
+   <a class="com-card" href="/hoppers/prism/?variant=prism-top-base-cut"><img width="480" height="348" class="cat-render" src="/assets/part/prism-top-base-cut.webp?v=3" alt="Prizma oluk — kesik üst &amp; taban — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Prizma oluk — kesik üst &amp; taban</span><span class="cat-words">Üstte ve tabanda açıyla kesilmiş düzenli prizma</span></a>
+   <a class="com-card" href="/tr/bunkerler/dikdortgen-boru/"><img width="480" height="348" class="cat-render" src="/assets/part/rectangular-tube.webp?v=3" alt="Kutu boru — düz uçlar — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Kutu boru — düz uçlar</span><span class="cat-words">Kutu kesitli boru, iki uçta da düz kesim</span></a>
+   <a class="com-card" href="/hoppers/rectangular-tube/?variant=rectangular-tube-top-cut"><img width="480" height="348" class="cat-render" src="/assets/part/rectangular-tube-top-cut.webp?v=3" alt="Kutu boru — kesik üst — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Kutu boru — kesik üst</span><span class="cat-words">Üstü açıyla kesilmiş kutu kesitli boru</span></a>
+   <a class="com-card" href="/hoppers/rectangular-tube/?variant=rectangular-tube-top-base-cut"><img width="480" height="348" class="cat-render" src="/assets/part/rectangular-tube-top-base-cut.webp?v=3" alt="Kutu boru — kesik üst &amp; taban — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Kutu boru — kesik üst &amp; taban</span><span class="cat-words">Üstte ve tabanda açıyla kesilmiş kutu kesitli boru</span></a>
+   <a class="com-card" href="/tr/bunkerler/piramit-bunker/"><img width="480" height="348" class="cat-render" src="/assets/part/pyramid.webp?v=3" alt="Piramit huni — tam, tepeye kadar — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Piramit huni — tam, tepeye kadar</span><span class="cat-words">Tepe noktasına kadar çıkarılmış düzenli piramit</span></a>
+   <a class="com-card" href="/hoppers/pyramid/?variant=pyramid-frustum"><img width="480" height="348" class="cat-render" src="/assets/part/pyramid-frustum.webp?v=3" alt="Piramit huni — düz kesilmiş — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Piramit huni — düz kesilmiş</span><span class="cat-words">Belirlenen yükseklikte düz kesilmiş düzenli piramit</span></a>
+   <a class="com-card" href="/hoppers/pyramid/?variant=pyramid-frustum-apex-height"><img width="480" height="348" class="cat-render" src="/assets/part/pyramid-frustum-apex-height.webp?v=3" alt="Piramit huni — düz kesilmiş, tepe yüksekliğiyle — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Piramit huni — düz kesilmiş, tepe yüksekliğiyle</span><span class="cat-words">Tam tepe yüksekliğine göre ölçülendirilmiş düz kesimli piramit</span></a>
+   <a class="com-card" href="/hoppers/pyramid/?variant=pyramid-top-cut"><img width="480" height="348" class="cat-render" src="/assets/part/pyramid-top-cut.webp?v=3" alt="Piramit huni — üstü açıyla kesilmiş — sac açınım hesaplayıcı, 3D görünüm" width="640" height="640" loading="lazy"><span class="cat-name">Piramit huni — üstü açıyla kesilmiş</span><span class="cat-words">Üstü açıyla kesilmiş piramit</span></a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <div class="seo-close" style="max-width:860px;color:var(--dim);line-height:1.55">
+  <h2 style="font-size:18px;color:var(--text)">Huni, oluk ve piramit açınımları hakkında</h2>
+  <p>Bu gövdeler düz yüzlerden yapılır, bu yüzden her açınım, her köşede bir büküm çizgisiyle gerçek boyda serilmiş düz yüzlerden bir şerit veya bir yelpazedir. Ölçüleri girin; parça kesilip katlanmaya hazır çizilir. Aynı açınımlar kolonları, kanalları ve gövdeleri sacda kaplamakta da kullanılır.</p>
+  <h3 style="font-size:15px;color:var(--text)">Sık sorulan sorular</h3>
+  <p><b>Hangi şekiller burada?</b> Üç prizma ve üç dikdörtgen boru (düz uçlar, kesik üst, kesik üst ve taban) şimdi yayında; tam piramit, düz kesimli piramit, tepe yüksekliğine göre düz kesim ve açıyla kesilmiş piramit ile.</p>
+   <p><b>n ne anlama gelir?</b> Prizmanın kenar sayısı. D çapı, köşelerinden, merkezden geçerek ölçülür.</p>
+   <p><b>Kaplama için kullanabilir miyim?</b> Evet. Açınım şablonu, bir kaplama sargısının kesildiği şablondur; sac kalınlığı ve ölçüm esası işe göre ayarlanır.</p>
+ </div>
+</div></section>
+</main>
+
+<div data-jsm-footer></div>
+<script src="/app/s/d90a5e1ba231.js"></script>
+<script src="/app/s/dcde4a4deed0.js"></script>
+
+<script>
+/* Old tool links keep working: #tool=<slug> lands on the shape's own page
+   (the /app/ monolith was retired when the pour completed). */
+var JSM_PUBLIC_PATHS = { "cylinder": "silindirler/duz-silindir", "cylinder-top-angle": "silindirler/duz-silindir", "cylinder-top-angle-side": "silindirler/duz-silindir", "cylinder-angled-top": "silindirler/duz-silindir", "cylinder-cut-both-ends": "silindirler/duz-silindir", "cylinder-ridge-top": "silindirler/duz-silindir", "cylinder-ridge-top-offset": "silindirler/duz-silindir", "cylinder-round-top": "silindirler/duz-silindir", "oblique-cylinder": "silindirler/egik-silindir", "oblique-cylinder-angle": "silindirler/egik-silindir", "oval-cylinder": "silindirler/oval-silindir", "oval-cylinder-top-cut": "silindirler/oval-silindir", "oval-cylinder-top-cut-along": "silindirler/oval-silindir", "oval-cylinder-top-base-cut": "silindirler/oval-silindir", "oval-cylinder-top-base-cut-along": "silindirler/oval-silindir", "oval-cylinder-top-base-cut-turned": "silindirler/oval-silindir", "pipe-cut-by-plane": "silindirler/duzlemle-kesilmis-boru", "pipe-cut-by-plane-angle": "silindirler/duzlemle-kesilmis-boru", "plate-cut-by-pipe": "silindirler/duzlemle-kesilmis-boru", "plate-cut-by-pipe-angle": "silindirler/duzlemle-kesilmis-boru", "two-pipes-cut-by-plate": "silindirler/duzlemle-kesilmis-boru", "two-pipes-cut-by-plate-angle": "silindirler/duzlemle-kesilmis-boru", "segmented-bend-90": "dilimli-dirsekler/yuvarlak-dilimli-dirsek", "segmented-bend-angle": "dilimli-dirsekler/yuvarlak-dilimli-dirsek", "segmented-bend-extended": "dilimli-dirsekler/yuvarlak-dilimli-dirsek", "segmented-bend-oval-90": "dilimli-dirsekler/oval-dilimli-dirsek", "segmented-bend-oval-angle": "dilimli-dirsekler/oval-dilimli-dirsek", "segmented-bend-oval-extended": "dilimli-dirsekler/oval-dilimli-dirsek", "segmented-bend-tapered-90": "dilimli-dirsekler/konik-dilimli-dirsek", "segmented-bend-tapered-angle": "dilimli-dirsekler/konik-dilimli-dirsek", "segmented-bend-oval-opposite-90": "dilimli-dirsekler/yandan-oval-dilimli-dirsek", "segmented-bend-oval-opposite-angle": "dilimli-dirsekler/yandan-oval-dilimli-dirsek", "segmented-bend-oval-opposite-extended": "dilimli-dirsekler/yandan-oval-dilimli-dirsek", "pyramid": "bunkerler/piramit-bunker", "pyramid-frustum": "bunkerler/piramit-bunker", "pyramid-frustum-apex-height": "bunkerler/piramit-bunker", "pyramid-top-cut": "bunkerler/piramit-bunker", "rectangular-tube": "bunkerler/dikdortgen-boru", "rectangular-tube-top-cut": "bunkerler/dikdortgen-boru", "rectangular-tube-top-base-cut": "bunkerler/dikdortgen-boru", "rectangular-duct-straight": "kanallar/duz-kanal", "rectangular-duct-reducer": "kanallar/kanal-reduksiyonu", "rectangular-duct-reducer-straight-side": "kanallar/kanal-reduksiyonu", "rectangular-duct-reducer-offset": "kanallar/kanal-reduksiyonu", "rectangular-duct-elbow": "kanallar/kanal-dirsegi", "rectangular-duct-bend": "kanallar/kanal-dirsegi", "rectangular-duct-elbow-square-heel": "kanallar/kanal-dirsegi", "rectangular-duct-bend-reducing": "kanallar/kanal-dirsegi", "rectangular-duct-offset": "kanallar/kanal-kaydirmasi", "rectangular-duct-offset-radius": "kanallar/kanal-kaydirmasi", "rectangular-duct-branch": "kanallar/kanal-bransmani", "rectangular-duct-branch-radius": "kanallar/kanal-bransmani", "rectangular-duct-branch-angle": "kanallar/kanal-bransmani", "rectangular-duct-branch-angle-radius": "kanallar/kanal-bransmani", "rectangular-duct-y": "kanallar/kanal-y-parcasi", "rectangular-duct-y-180": "kanallar/kanal-y-parcasi", "rectangular-duct-y-asymmetric": "kanallar/kanal-y-parcasi", "rectangular-duct-splitter": "kanallar/kanal-ayirici", "rectangular-duct-takeoff": "kanallar/kanal-cikisi", "plenum-box-side-spigot": "kanallar/plenum-kutusu", "plenum-box-top-spigot": "kanallar/plenum-kutusu", "prism": "bunkerler/prizma-bunker", "prism-top-cut": "bunkerler/prizma-bunker", "prism-top-base-cut": "bunkerler/prizma-bunker", "pipe-to-pipe-two-branches": "borudan-boruya/pipe-to-pipe-two-branches", "pipe-to-pipe-two-branches-angled": "borudan-boruya/pipe-to-pipe-two-branches-angled", "pipe-to-pipe-two-branches-along": "borudan-boruya/pipe-to-pipe-two-branches-along", "pipe-to-pipe-four-branches": "borudan-boruya/pipe-to-pipe-four-branches", "pipe-to-cone-horizontal-branch":"borudan-koniye/pipe-to-cone-horizontal-branch", "pipe-to-cone-horizontal-trunk":"borudan-koniye/pipe-to-cone-horizontal-trunk", "pipe-to-cone-vertical-branch":"borudan-koniye/pipe-to-cone-vertical-branch", "pipe-to-cone-vertical-trunk":"borudan-koniye/pipe-to-cone-vertical-trunk", "breeches-4-pipes":"pantolon-parcalari/dort-borulu-pantolon", "breeches-5-pipes":"pantolon-parcalari/bes-borulu-pantolon", "pipe-to-pipe-double-y":"pantolon-parcalari/uc-borulu-pantolon", "pipe-to-pipe-reducing-y":"pantolon-parcalari/reduksiyonlu-pantolon-egimli-ust", "pipe-to-pipe-reducing-double-y":"pantolon-parcalari/reduksiyonlu-pantolon-simetrik", "reducing-breech-parallel-top":"pantolon-parcalari/reduksiyonlu-pantolon-paralel-ust", "reducing-breech-3-equal":"pantolon-parcalari/reduksiyonlu-pantolon-esit-bransmanlar", "reducing-breech-3-unequal":"pantolon-parcalari/reduksiyonlu-pantolon-farkli-bransmanlar", "concentric-reducer":"koniler-ve-reduksiyonlar/konsantrik-reduksiyon", "eccentric-reducer":"koniler-ve-reduksiyonlar/eksantrik-reduksiyon", "cone-cut-top":"koniler-ve-reduksiyonlar/duzlemle-kesilmis-koni", "cone-cut-top-base":"koniler-ve-reduksiyonlar/duzlemle-kesilmis-koni", "cone-cut-two-planes":"koniler-ve-reduksiyonlar/duzlemle-kesilmis-koni", "cone-cut-base-two-planes":"koniler-ve-reduksiyonlar/duzlemle-kesilmis-koni", "cone-cut-base":"koniler-ve-reduksiyonlar/duzlemle-kesilmis-koni", "oblique-cone-upright":"koniler-ve-reduksiyonlar/egik-koni", "oblique-cone-offset":"koniler-ve-reduksiyonlar/egik-koni", "oblique-cone-offset-xy":"koniler-ve-reduksiyonlar/egik-koni", "oblique-cone-levels":"koniler-ve-reduksiyonlar/egik-koni", "cone":"koniler-ve-reduksiyonlar/kesik-koni", "cone-full":"koniler-ve-reduksiyonlar/kesik-koni", "cone-apex-height":"koniler-ve-reduksiyonlar/kesik-koni", "cone-angle":"koniler-ve-reduksiyonlar/kesik-koni", "cone-levels":"koniler-ve-reduksiyonlar/kesik-koni", "rectangle-to-rectangle-centred":"gecisler/dikdortgenden-dikdortgene", "rectangle-to-rectangle-offset":"gecisler/dikdortgenden-dikdortgene", "rectangle-to-rectangle-angled-top":"gecisler/dikdortgenden-dikdortgene", "rectangle-to-rectangle-angled-top-base":"gecisler/dikdortgenden-dikdortgene", "rectangle-to-round-centred":"gecisler/dikdortgenden-yuvarlaga", "rectangle-to-round-square-base":"gecisler/dikdortgenden-yuvarlaga", "rectangle-to-round-offset":"gecisler/dikdortgenden-yuvarlaga", "rectangle-to-round-angled-top":"gecisler/dikdortgenden-yuvarlaga", "rectangle-to-round-angled-base":"gecisler/dikdortgenden-yuvarlaga", "rectangle-to-round-one-angled-side":"gecisler/dikdortgenden-yuvarlaga", "rectangle-to-round-two-angled-sides":"gecisler/dikdortgenden-yuvarlaga", "rectangle-to-round-in-levels":"gecisler/dikdortgenden-yuvarlaga", "saddle":"borudan-boruya/acili-bransman", "pipe-branch-tee":"borudan-boruya/pipe-to-pipe-90-branch", "pipe-tee-header":"borudan-boruya/pipe-to-pipe-90-trunk",  "pipe-sizes":"boru-olculeri", "multi-bend":"cok-bukumlu-sac", "vessel-end-cap-hemispherical":"bombeli-kapaklar/yarim-kure-kapak", "vessel-end-cap-elliptical":"bombeli-kapaklar/eliptik-kapak", "vessel-end-cap-torispherical":"bombeli-kapaklar/torisferik-kapak", "press-profile-l":"bukulmus-profiller/profil-l", "press-profile-u":"bukulmus-profiller/profil-u", "press-profile-z":"bukulmus-profiller/profil-z", "press-profile-step":"bukulmus-profiller/basamak-profili", "press-profile-hat":"bukulmus-profiller/sapka-profili", "press-profile-c":"bukulmus-profiller/profil-c", "rain-head-conical":"koniler-ve-reduksiyonlar/konik-yagmur-basligi", "post-cap":"yagmur-basliklari-ve-kapaklar/direk-kapagi", "tapered-rain-head":"yagmur-basliklari-ve-kapaklar/konik-yagmur-basligi", "hopper-head":"yagmur-basliklari-ve-kapaklar/huni-baslik", "round-rain-head":"yagmur-basliklari-ve-kapaklar/yuvarlak-yagmur-basligi", "roof-flashing":"yagmur-basliklari-ve-kapaklar/cati-etegi", "helix-tapered":"helisler-ve-burgular/konik-helis-kanat", "cone-to-cone-horizontal-branch":"koniden-koniye/cone-to-cone-horizontal-branch", "cone-to-cone-horizontal-trunk":"koniden-koniye/cone-to-cone-horizontal-trunk", "cone-to-cone-vertical-branch":"koniden-koniye/cone-to-cone-vertical-branch", "cone-to-cone-vertical-trunk":"koniden-koniye/cone-to-cone-vertical-trunk", "cone-to-cone-angle-branch":"koniden-koniye/cone-to-cone-angle-branch", "cone-to-cone-angle-trunk":"koniden-koniye/cone-to-cone-angle-trunk", "cone-to-pipe-90-branch":"koniden-boruya/cone-to-pipe-90-branch", "cone-to-pipe-90-trunk":"koniden-boruya/cone-to-pipe-90-trunk", "cone-to-pipe-angle-branch":"koniden-boruya/cone-to-pipe-angle-branch", "cone-to-pipe-angle-trunk":"koniden-boruya/cone-to-pipe-angle-trunk","pipe-to-oblique-cone-horizontal-branch":"borudan-egik-koniye/pipe-to-oblique-cone-horizontal-branch","pipe-to-oblique-cone-horizontal-trunk":"borudan-egik-koniye/pipe-to-oblique-cone-horizontal-trunk","pipe-to-oblique-cone-vertical-branch":"borudan-egik-koniye/pipe-to-oblique-cone-vertical-branch","pipe-to-oblique-cone-vertical-trunk":"borudan-egik-koniye/pipe-to-oblique-cone-vertical-trunk","pipe-to-oblique-cone-angle-branch":"borudan-egik-koniye/pipe-to-oblique-cone-angle-branch","pipe-to-oblique-cone-angle-trunk":"borudan-egik-koniye/pipe-to-oblique-cone-angle-trunk","cone-to-oblique-cone-horizontal-branch":"koniden-egik-koniye/cone-to-oblique-cone-horizontal-branch","cone-to-oblique-cone-horizontal-trunk":"koniden-egik-koniye/cone-to-oblique-cone-horizontal-trunk","cone-to-oblique-cone-vertical-branch":"koniden-egik-koniye/cone-to-oblique-cone-vertical-branch","cone-to-oblique-cone-vertical-trunk":"koniden-egik-koniye/cone-to-oblique-cone-vertical-trunk","cone-to-oblique-cone-angle-branch":"koniden-egik-koniye/cone-to-oblique-cone-angle-branch","cone-to-oblique-cone-angle-trunk":"koniden-egik-koniye/cone-to-oblique-cone-angle-trunk","rectangle-to-pipe-90-branch":"dikdortgenden-boruya/rectangle-to-pipe-90-branch","rectangle-to-pipe-90-trunk":"dikdortgenden-boruya/rectangle-to-pipe-90-trunk","rectangle-to-pipe-angle-branch":"dikdortgenden-boruya/rectangle-to-pipe-angle-branch","rectangle-to-pipe-angle-trunk":"dikdortgenden-boruya/rectangle-to-pipe-angle-trunk","rectangle-to-pipe-tangent-90-branch":"dikdortgenden-boruya/rectangle-to-pipe-tangent-90-branch","rectangle-to-pipe-tangent-90-trunk":"dikdortgenden-boruya/rectangle-to-pipe-tangent-90-trunk","rectangle-to-pipe-tangent-angle-branch":"dikdortgenden-boruya/rectangle-to-pipe-tangent-angle-branch","rectangle-to-pipe-tangent-angle-trunk":"dikdortgenden-boruya/rectangle-to-pipe-tangent-angle-trunk","rectangle-to-cone-horizontal-branch":"dikdortgenden-koniye/rectangle-to-cone-horizontal-branch","rectangle-to-cone-horizontal-trunk":"dikdortgenden-koniye/rectangle-to-cone-horizontal-trunk","rectangle-to-cone-vertical-branch":"dikdortgenden-koniye/rectangle-to-cone-vertical-branch","rectangle-to-cone-vertical-trunk":"dikdortgenden-koniye/rectangle-to-cone-vertical-trunk","rectangle-to-cone-angle-branch":"dikdortgenden-koniye/rectangle-to-cone-angle-branch","rectangle-to-cone-angle-trunk":"dikdortgenden-koniye/rectangle-to-cone-angle-trunk","rectangle-to-oblique-cone-horizontal-branch":"dikdortgenden-egik-koniye/rectangle-to-oblique-cone-horizontal-branch","rectangle-to-oblique-cone-horizontal-trunk":"dikdortgenden-egik-koniye/rectangle-to-oblique-cone-horizontal-trunk","rectangle-to-oblique-cone-vertical-branch":"dikdortgenden-egik-koniye/rectangle-to-oblique-cone-vertical-branch","rectangle-to-oblique-cone-vertical-trunk":"dikdortgenden-egik-koniye/rectangle-to-oblique-cone-vertical-trunk","rectangle-to-oblique-cone-angle-branch":"dikdortgenden-egik-koniye/rectangle-to-oblique-cone-angle-branch","rectangle-to-oblique-cone-angle-trunk":"dikdortgenden-egik-koniye/rectangle-to-oblique-cone-angle-trunk","pipe-to-bend-concentric":"borudan-dirsege/pipe-to-bend-concentric","pipe-to-bend-offset":"borudan-dirsege/pipe-to-bend-offset","pipe-to-bend-angled":"borudan-dirsege/pipe-to-bend-angled", "round-to-round-angled-top":"gecisler/yuvarlaktan-yuvarlaga", "round-to-round-axis-angled":"gecisler/yuvarlaktan-yuvarlaga", "round-to-round-top-90":"gecisler/yuvarlaktan-yuvarlaga", "oval-to-round-centred":"gecisler/ovalden-yuvarlaga", "oval-to-round-offset":"gecisler/ovalden-yuvarlaga", "oval-to-round-angled-top":"gecisler/ovalden-yuvarlaga", "oval-to-oval-centred":"gecisler/ovalden-ovale", "oval-to-oval-offset":"gecisler/ovalden-ovale", "oval-to-oval-angled-top":"gecisler/ovalden-ovale", "oval-to-rectangle-centred":"gecisler/ovalden-dikdortgene", "oval-to-rectangle-offset":"gecisler/ovalden-dikdortgene", "oval-to-rectangle-angled-top":"gecisler/ovalden-dikdortgene", "ellipse-to-round-centred":"gecisler/elipsten-yuvarlaga", "ellipse-to-round-offset":"gecisler/elipsten-yuvarlaga", "ellipse-to-round-angled-top":"gecisler/elipsten-yuvarlaga", "ellipse-to-ellipse-centred":"gecisler/elipsten-elipse", "ellipse-to-ellipse-offset":"gecisler/elipsten-elipse", "ellipse-to-ellipse-angled-top":"gecisler/elipsten-elipse", "ellipse-to-rectangle-centred":"gecisler/elipsten-dikdortgene", "ellipse-to-rectangle-offset":"gecisler/elipsten-dikdortgene", "ellipse-to-rectangle-angled-top":"gecisler/elipsten-dikdortgene", "hexagon-to-round-centred":"gecisler/altigenden-yuvarlaga", "hexagon-to-round-offset":"gecisler/altigenden-yuvarlaga", "octagon-to-round-centred":"gecisler/sekizgenden-yuvarlaga", "octagon-to-round-offset":"gecisler/sekizgenden-yuvarlaga", "register-boot-straight":"gecisler/menfez-botu", "register-boot-offset":"gecisler/menfez-botu", "register-boot-end":"gecisler/menfez-botu", "register-boot-side":"gecisler/menfez-botu" };
+if (/^#tool=[a-z0-9-]+$/.test(location.hash)) { var _tp = JSM_PUBLIC_PATHS[location.hash.slice(6)]; if (_tp) location.replace("/" + _tp + "/" + location.search); }
+
+/* ---- LINKS: real URLs, verified against the live catalogue ----
+   The tool app lives under /app/; this landing page is the root. */
+const LINKS = {
+  bends: "https://jsm-metalworks.com/tr/dilimli-dirsekler/yuvarlak-dilimli-dirsek/",
+  reducers: "https://jsm-metalworks.com/tr/koniler-ve-reduksiyonlar/konsantrik-reduksiyon/",
+  transitions: "https://jsm-metalworks.com/tr/gecisler/dikdortgenden-yuvarlaga/",
+  branches: "https://jsm-metalworks.com/tr/borudan-boruya/",
+  caps: "https://jsm-metalworks.com/tr/bombeli-kapaklar/yarim-kure-kapak/",
+  pipedata: "https://jsm-metalworks.com/tr/boru-olculeri/",
+  sheet: "https://jsm-metalworks.com/tr/cok-bukumlu-sac/"
+};
+document.querySelectorAll("[data-link]").forEach(a=>{a.href=LINKS[a.dataset.link]||(a.dataset.link==="kofi"?"#":"https://jsm-metalworks.com/");});
+
+/* Review helper: open with ?h=2 or ?h=3 to compare headlines */
+const HEADLINES={"2":"Ölçüleri girin. Açınımı kesin.","3":"D, R ve A'dan 1:1 bir şablona."};
+const h=new URLSearchParams(location.search).get("h");
+if(HEADLINES[h]) document.getElementById("headline").textContent=HEADLINES[h];
+
+/* Tools dropdown */
+const btn=document.getElementById("toolsBtn"), menu=document.getElementById("toolsMenu");
+const setMenu=o=>{menu.hidden=!o;btn.setAttribute("aria-expanded",o)};
+btn.addEventListener("click",()=>setMenu(menu.hidden));
+document.addEventListener("click",e=>{if(!e.target.closest(".drop")||e.target.closest(".menu a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){setMenu(false);btn.focus()}});
+
+/* ---- THEME (pt-theme-v1, landing only; the app has its own key, pt-theme-app-v1) ---- */
+var THEME_KEY="pt-theme-v1";
+var themeMeta=document.querySelector('meta[name="color-scheme"]');
+function migrateTheme(t){if(t==="black"||t==="system")return "dark";if(t==="light"||t==="dark"||t==="auto")return t;return "dark";}
+function readTheme(){try{return migrateTheme(window.localStorage.getItem(THEME_KEY));}catch(e){}return "dark";}
+function applyTheme(choice){choice=migrateTheme(choice);var shown=choice==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):choice;document.documentElement.setAttribute("data-theme",shown);if(themeMeta)themeMeta.setAttribute("content",shown);try{window.localStorage.setItem(THEME_KEY,choice);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");}
+document.getElementById("themeBtn").addEventListener("click",toggleTheme);
+applyTheme(readTheme());
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").addEventListener)matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){if(readTheme()==="auto")applyTheme("auto")});
+/* ---- /THEME ---- */
+
+/* ---- MOBILE MENU (floating bottom-right hamburger, ≤1000px) ---- */
+var fab=document.getElementById("navFab"), mMenu=document.getElementById("mobileMenu");
+function setMobileMenu(o){mMenu.hidden=!o;fab.setAttribute("aria-expanded",String(o));}
+fab.addEventListener("click",function(){setMobileMenu(mMenu.hidden);});
+mMenu.addEventListener("click",function(e){if(e.target.closest("a"))setMobileMenu(false);});
+document.addEventListener("click",function(e){if(!mMenu.hidden&&!e.target.closest("#navFab,#mobileMenu"))setMobileMenu(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mMenu.hidden){setMobileMenu(false);fab.focus();}});
+window.addEventListener("resize",function(){if(window.innerWidth>1000&&!mMenu.hidden)setMobileMenu(false);});
+/* ---- /MOBILE MENU ---- */
+
+</script>
+<!-- SHELL PREFETCH (2026-12-11): idle cache warm-up for the shared shell; URLs generated by apply-shell-prefetch.py from the tool pages' own script tags — do not hand-edit. -->
+<script>
+(function(){
+  var URLS = ["/assets/shell-layer.js?v=115", "/footer.js?v=31"];
+  function warm(){
+    for (var i = 0; i < URLS.length; i++){
+      try { fetch(URLS[i], { credentials: "same-origin" }).catch(function(){}); } catch (e) {}
+    }
+  }
+  function arm(){
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 });
+    else setTimeout(warm, 1200);
+  }
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm);
+})();
+</script>
+<!-- /SHELL PREFETCH -->
+</body>
+</html>

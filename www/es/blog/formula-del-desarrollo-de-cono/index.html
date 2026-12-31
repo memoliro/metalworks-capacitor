@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Fórmula de desarrollo del cono — el método de líneas radiales, calculado por completo | JSM Metal Works</title>
+<meta name="description" content="El desarrollo por líneas radiales de un tronco de cono: encuentre el vértice, la altura inclinada, los dos radios del sector y el ángulo del sector, con las comprobaciones de arcos — una reducción de Ø 500 a Ø 250, de 400 de alto, calculada por completo.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/formula-del-desarrollo-de-cono/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/formule-de-developpement-du-cone/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/kegel-abwicklung-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/formula-del-desarrollo-de-cono/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/koni-acinim-formulu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cone-development-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Fórmula de desarrollo del cono — método de líneas radiales">
+<meta property="og:description" content="El desarrollo por líneas radiales de un tronco de cono: el vértice, la altura inclinada, los radios y el ángulo del sector, y las comprobaciones de arcos — Ø 500 a Ø 250, de 400 de alto, calculado por completo.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/formula-del-desarrollo-de-cono/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Fórmula de desarrollo del cono — método de líneas radiales",
+  "description": "El desarrollo por líneas radiales de un tronco de cono: encuentre el vértice, la altura inclinada, los dos radios del sector y el ángulo del sector, con las comprobaciones de arcos — una reducción de Ø 500 a Ø 250, de 400 de alto, calculada por completo.",
+  "image": "https://jsm-metalworks.com/blog/cone-development-formula/cone-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/formula-del-desarrollo-de-cono/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Desde el banco de trabajo · 18 de diciembre de 2026 · 6 min de lectura</p>
+  <h1>Fórmula de desarrollo del cono — método de líneas radiales</h1>
+  <p class="lede">Cada cono, entero o truncado, se desarrolla en un trozo de círculo. Esa es toda la promesa del método de líneas radiales: encuentre el vértice del que vino el cono, trace dos arcos desde él, y el sector entre ellos se enrolla en el tronco sin estirarse y sin forzarse. Este artículo calcula la fórmula paso a paso y termina una reducción por completo.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/cone-development-formula/cone-diagram.png?v=2" alt="El dibujo de la calculadora del tronco de cono calculado: vista frontal del diámetro 500 al diámetro 250, de 400 mm de alto, y la vista en planta con ambos círculos — desarrollo de chapa" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>El trabajo calculado tal como la propia calculadora lo dibuja — frontal y planta: Ø 500 a Ø 250, de 400 mm de alto. El desarrollo plano de abajo es el propio sector de la calculadora para el mismo trabajo.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#frustum">El tronco forma parte de un cono completo</a></li>
+    <li><a href="#formula">La fórmula, paso a paso</a></li>
+    <li><a href="#worked">Un cono calculado por completo</a></li>
+    <li><a href="#marking">El trazado</a></li>
+    <li><a href="#watch">Qué vigilar</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="frustum">El tronco forma parte de un cono completo</h2>
+  <p>Un tronco de cono — un frustum — es lo que queda cuando la parte superior de un cono completo se corta paralela a su base. El trabajo de chapa se lo encuentra constantemente: reducciones, tolvas, manguitos cónicos, cualquier pieza que cambia de diámetro manteniéndose redonda y de lados rectos. El corte quita la punta, pero no quita la geometría. Prolongue los lados inclinados y todavía se encuentran en el vértice original, a una altura definida sobre el extremo grande.</p>
+  <p>Ese vértice es la clave del desarrollo. Cada línea por el lado de un cono pasa por él, y por eso el trazado de conos se llama <strong>método de líneas radiales</strong>: en el desarrollo plano, todas esas líneas laterales irradian desde el punto del vértice. Un punto a una distancia fija bajando por la pendiente permanece a una distancia fija del vértice al desenrollarse, así que cada borde circular del cono se convierte en un arco circular en el desarrollo, centrado en el vértice.</p>
+  <p>Un cono completo se desarrolla por tanto como un sector sencillo — una cuña de un disco. Un tronco se desarrolla como el mismo sector con un sector más pequeño y semejante quitado de su punta: un sector anular, limitado por dos arcos y dos bordes radiales rectos. Todo en la fórmula existe para dimensionar esa única forma.</p>
+
+  <h2 id="formula">La fórmula, paso a paso</h2>
+  <p>Tome el diámetro grande como <strong>D1</strong>, el diámetro pequeño como <strong>D2</strong>, y la altura vertical como <strong>H</strong>. Cuatro pasos producen todo el desarrollo.</p>
+  <p><strong>1. Generatriz.</strong> El lado baja de D1 a D2 a lo largo de la altura H, así que su retroceso radial es (D1 − D2) ÷ 2. La altura inclinada — la verdadera longitud del lado — es la hipotenusa: s = √(H² + ((D1 − D2) ÷ 2)²). Esta, no la altura vertical, es la longitud que aparece en el desarrollo.</p>
+  <p><strong>2. Altura del vértice.</strong> Por triángulos semejantes, el vértice se sitúa a H × D1 ÷ (D1 − D2) sobre el extremo grande. La misma relación escala cada longitud medida a lo largo de la pendiente.</p>
+  <p><strong>3. Los dos radios.</strong> El radio exterior del desarrollo es la distancia inclinada desde el vértice hasta el extremo grande: R = s × D1 ÷ (D1 − D2). El radio interior es la distancia inclinada desde el vértice hasta el extremo pequeño: r = s × D2 ÷ (D1 − D2). Como comprobación, R − r debe igualar la altura inclinada s — el lado del tronco es la parte del lado del cono completo entre los dos arcos.</p>
+  <p><strong>4. Ángulo de sector.</strong> El arco exterior del desarrollo es la circunferencia grande, π × D1, enrollada alrededor de un círculo de radio R. El ángulo del sector es por tanto 360° × D1 ÷ (2 × R) — o, en palabras, la circunferencia dividida por el radio, convertida a grados. Ningún otro ángulo del trabajo es el ángulo del sector; en particular no es el ángulo del vértice del cono, y confundir los dos es el error de trazado de conos más común que existe.</p>
+
+  <h2 id="worked">Un cono calculado por completo</h2>
+  <p>El trabajo: un tronco de cono de <strong>Ø 500</strong> en el extremo grande a <strong>Ø 250</strong> en el extremo pequeño, <strong>400 mm</strong> de alto, en <strong>0.8 mm</strong> chapa con las medidas en la <strong>superficie media</strong>. Calculado por la fórmula:</p>
+  <div class="sum">
+    Generatriz = √(400² + ((500 − 250) ÷ 2)²) = √(160,000 + 15,625) = <strong>419.1 mm</strong>.<br>
+    Altura del vértice = 400 × 500 ÷ (500 − 250) = <strong>800.0 mm</strong>.<br>
+    Radio exterior R = 419.1 × 500 ÷ 250 = <strong>838.2 mm</strong>.<br>
+    Radio interior r = 419.1 × 250 ÷ 250 = <strong>419.1 mm</strong> — y 838.2 − 419.1 = 419.1, la altura inclinada, como debe ser.<br>
+    Ángulo de sector = 360 × 500 ÷ (2 × 838.2) = <strong>107.4°</strong>.
+  </div>
+  <p>Ponga el mismo trabajo en la <a href="/es/conos-y-reducciones/tronco-de-cono/">calculadora de cono</a> y devuelve exactamente estas cifras, junto con las comprobaciones que demuestran el sector antes de cortar ningún metal: el arco exterior mide <strong>1,570.8 mm = π × 500</strong>, el arco interior <strong>785.4 mm = π × 250</strong>, el semiángulo en el vértice es 17.4°, y el área lateral neta es <strong>0.4937 m²</strong>. Las comprobaciones de arcos son el propio veredicto del desarrollo — un sector cuyos arcos son las dos circunferencias no puede enrollarse en otra cosa que los dos diámetros para los que se hizo.</p>
+  <p>Para marcar puntos alrededor del sector, la tabla de ordenadas de la calculadora hace avanzar los arcos y el ángulo juntos:</p>
+  <table class="mult">
+    <tr><th>Posición</th><th>Arco exterior</th><th>Arco interior</th><th>Ángulo</th></tr>
+    <tr><td>0%</td><td>0.0</td><td>0.0</td><td>0.0°</td></tr>
+    <tr><td>25%</td><td>392.7</td><td>196.3</td><td>26.8°</td></tr>
+    <tr><td>50%</td><td>785.4</td><td>392.7</td><td>53.7°</td></tr>
+    <tr><td>75%</td><td>1,178.1</td><td>589.0</td><td>80.5°</td></tr>
+    <tr><td>100%</td><td>1,570.8</td><td>785.4</td><td>107.4°</td></tr>
+  </table>
+  <p>Una distinción importa antes de que esas cifras netas se conviertan en una pieza en bruto. El cálculo de la calculadora para este trabajo llevaba su <strong>solape de 5 mm</strong> estándar en los cuatro lados, y el solape pertenece fuera de las líneas del sector neto: con el solape incluido, el tamaño envolvente de la pieza en bruto es <strong>1,358.9 × 599.0 mm</strong>, su área <strong>0.5097 m²</strong>, y su longitud de corte <strong>3,234.3 mm</strong>. Cite el sector neto cuando compruebe la geometría; cite la pieza en bruto con solape cuando pida o corte chapa.</p>
+  <figure>
+    <img src="/blog/cone-development-formula/cone-pattern.png?v=2" alt="El desarrollo plano de la calculadora para el cono calculado: una pieza en bruto en sector de 1,358.9 por 599.0 mm con el solape de 5 mm dibujado discontinuo alrededor del sector neto" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>El desarrollo plano de la calculadora para este trabajo, solape incluido: la pieza en bruto mide 1,358.9 × 599.0 mm, con el solape de 5 mm dibujado como el añadido discontinuo. Dentro del solape se sitúa el sector neto calculado arriba — R 838.2 mm, r 419.1 mm, 107.4° — cuyos arcos son las dos circunferencias, 1,570.8 y 785.4 mm.</figcaption>
+  </figure>
+  <p><a class="try" href="/es/conos-y-reducciones/tronco-de-cono/">Abrir la calculadora de cono</a></p>
+
+  <h2 id="marking">El trazado</h2>
+  <p>Marque el punto del vértice y ajuste un compás de varas al radio exterior, 838.2 mm. Trace el arco exterior. Sin mover el vértice, reajuste el compás de varas al radio interior, 419.1 mm, y trace el arco interior. Dibuje los dos bordes radiales con el ángulo del sector, 107.4°, y el cuerpo neto del tronco está en la chapa.</p>
+  <p>Si el ángulo es incómodo de ajustar, trabaje desde el arco en su lugar: haga caminar una cinta a lo largo del arco exterior y cierre el sector cuando mida 1,570.8 mm. Las notas de trazado de la calculadora dan ambas rutas y ambas comprobaciones — antes de cortar, el arco interior debe medir 785.4 mm y los bordes radiales 419.1 mm, la altura inclinada. Un error en el vértice o en un radio aparece en esas mediciones mientras todavía es lápiz, no después de enrollar la pieza.</p>
+  <p>En trabajos grandes el vértice puede caer por completo fuera de la chapa. A la geometría no le importa: prolongue el compás de varas, trabaje desde un listón fijado en la verdadera posición del vértice fuera del borde de la chapa, o disponga el sector desde la tabla de ordenadas. Lo que no puede hacerse es mover el vértice por comodidad — cada arco y cada línea radial del desarrollo se mide desde ese único punto.</p>
+
+  <h2 id="watch">Qué vigilar</h2>
+  <ul>
+    <li><strong>Usar la altura vertical como altura inclinada.</strong> En este trabajo eso es 400 en lugar de 419.1 — cada radio se encoge en proporción, y la pieza enrollada sale pequeña en ambos extremos. El lado del cono es la hipotenusa, siempre.</li>
+    <li><strong>Confundir el ángulo del sector con el ángulo del cono.</strong> El semiángulo del cono aquí es 17.4°; el ángulo del sector es 107.4°. Trace 17.4° de sector y habrá hecho una cuña estrecha que se enrolla en una punta, no en una reducción.</li>
+    <li><strong>Tratar un tronco como un sector sencillo.</strong> Olvide el arco interior y la pieza en bruto incluye la parte superior que falta del cono — 419.1 mm de radio extra en todo el contorno. El desarrollo de un tronco de cono es un sector con el centro quitado.</li>
+    <li><strong>Contar el solape dos veces — o ninguna.</strong> El sector neto es la superficie terminada. El solape se añade fuera de sus líneas, una vez, donde la unión lo necesita. El solape de 5 mm del trabajo calculado es la diferencia entre el área neta de 0.4937 m² y la pieza en bruto de 0.5097 m².</li>
+    <li><strong>Mezclar diámetros interiores, exteriores y medios.</strong> La fórmula escala todo desde los dos diámetros, así que un error de base también escala. Este ejemplo está en la superficie media de principio a fin; elija una base para el trabajo y manténgala.</li>
+  </ul>
+
+  <h2 id="faq">Preguntas</h2>
+  <div class="faq">
+    <h3>¿Qué cambia para un cono completo sin truncamiento?</h3>
+    <p>El diámetro pequeño se convierte en cero, el radio interior se convierte en cero, y el desarrollo es un sector sencillo: radio igual a la altura inclinada completa, ángulo 360° × D ÷ (2 × altura inclinada). Es la misma fórmula con el arco interior encogido hasta el punto del vértice.</p>
+    <h3>¿Se desarrolla una reducción concéntrica de la misma manera?</h3>
+    <p>Sí — una reducción concéntrica es un tronco: dos extremos redondos sobre una línea central, unidos por una conicidad recta. El método de líneas radiales es su desarrollo, y la misma familia de calculadoras lo cubre. Una reducción excéntrica, cuyos extremos están desplazados, es una superficie diferente y un trazado diferente.</p>
+    <h3>¿Por qué el arco exterior debe igualar la circunferencia exactamente?</h3>
+    <p>Porque enrollar ni estira ni comprime el borde. El extremo grande del cono terminado es un círculo de Ø 500, cuyo borde mide π × 500 = 1,570.8 mm. El arco plano que se convierte en él debe medir lo mismo, o la pieza enrollada no puede cerrarse en Ø 500.</p>
+    <h3>¿Qué tamaño puede tener un cono antes de que el método del vértice deje de funcionar?</h3>
+    <p>La geometría no tiene límite de tamaño; el banco de trabajo sí. Cuando el vértice cae más allá de la chapa o del alcance del compás de varas, disponga el sector desde ordenadas calculadas en lugar de trazarlo, y mantenga las comprobaciones de arcos — no dependen de cómo se dibujaron las líneas.</p>
+  </div>
+
+  <p class="updated">Publicado el 18 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="/es/conos-y-reducciones/tronco-de-cono/">La calculadora de cono</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

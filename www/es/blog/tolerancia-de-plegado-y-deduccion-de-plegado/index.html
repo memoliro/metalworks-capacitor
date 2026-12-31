@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Tolerancia de plegado — factor K, retroceso, deducción de plegado y la longitud de la pieza en bruto plana | JSM Metal Works</title>
+<meta name="description" content="Cómo se calcula la longitud de una pieza en bruto plana para un pliegue de chapa: la tolerancia de plegado y la fibra neutra, el factor K en términos sencillos, el retroceso y la deducción de plegado, un pliegue calculado por completo, y los errores que hacen que las piezas salgan largas o cortas.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/valeur-de-pliage-et-perte-au-pli/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/biegezugabe-und-biegeverkuerzung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/bukum-payi-ve-bukum-dusumu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="La tolerancia de plegado, hecha como es debido — factor K, retroceso, deducción de plegado y la pieza en bruto plana">
+<meta property="og:description" content="Por qué la pieza en bruto nunca es simplemente los dos tramos sumados: la fibra neutra, el factor K, el retroceso y la deducción de plegado, con un pliegue calculado por completo — tramos de 50 + 50 en acero dulce de 2 mm.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/96a972b1ff02.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "La tolerancia de plegado, hecha como es debido — factor K, retroceso, deducción de plegado y la pieza en bruto plana",
+  "description": "Cómo se calcula la longitud de una pieza en bruto plana para un pliegue de chapa: la tolerancia de plegado y la fibra neutra, el factor K en términos sencillos, el retroceso y la deducción de plegado, un pliegue calculado por completo, y los errores que hacen que las piezas salgan largas o cortas.",
+  "image": "https://jsm-metalworks.com/blog/bend-allowance-and-bend-deduction/bend-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Desde el banco de trabajo · 17 de diciembre de 2026 · 8 min de lectura</p>
+  <h1>La tolerancia de plegado, hecha como es debido — factor K, retroceso, deducción de plegado y la pieza en bruto plana</h1>
+  <p class="lede">Cada pieza plegada empieza como una pieza en bruto plana, y la pieza en bruto nunca es simplemente los dos tramos terminados sumados. El propio pliegue consume longitud — parte se gana, parte se pierde — y tres números dan cuenta de ello: la tolerancia de plegado, el retroceso y la deducción de plegado. Este artículo los calcula desde el metal hacia fuera, pone un valor al factor K sin el misterio, termina un pliegue de principio a fin, y acaba con los errores que hacen que las piezas salgan de la plegadora largas o cortas.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/bend-allowance-and-bend-deduction/bend-diagram.png?v=2" alt="Sección transversal de un pliegue de 90 grados en acero dulce de 2 mm: dos tramos exteriores de 50 mm que se encuentran en un punto de molde, el radio interior R3, la fibra neutra discontinua a través del pliegue, y el retroceso de 5.0 mm marcado desde el vértice — desarrollo de chapa" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>El pliegue que calcula este artículo, en sección transversal. Los dos tramos exteriores se miden hasta el punto de molde — el vértice donde sus caras exteriores se encontrarían si la esquina fuera viva. Dentro del pliegue, la fibra neutra discontinua es la única línea que ni se estira ni se comprime, y su longitud a través del pliegue es la tolerancia de plegado.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#flat">Por qué la pieza en bruto no es los dos tramos sumados</a></li>
+    <li><a href="#three">Los tres números: tolerancia, retroceso, deducción</a></li>
+    <li><a href="#k">El factor K, en términos sencillos</a></li>
+    <li><a href="#worked">Un pliegue calculado por completo</a></li>
+    <li><a href="#tryit">Calcúlelo aquí</a></li>
+    <li><a href="#metals">Mismos tramos, otro metal</a></li>
+    <li><a href="#watch">Qué vigilar</a></li>
+    <li><a href="#many">Un pliegue o muchos</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="flat">Por qué la pieza en bruto no es los dos tramos sumados</h2>
+  <p>Cuando la chapa se pliega, el exterior del pliegue se estira y el interior se comprime. En algún punto entre las dos caras hay una capa que no hace ninguna de las dos cosas — la <strong>fibra neutra</strong>. No está exactamente en el centro del espesor; se sitúa un poco hacia la cara interior, y precisamente dónde se sitúa es lo que describe el factor K. Pero el punto práctico viene primero: la longitud de la pieza terminada, medida a lo largo de esa capa neutra, se conserva. La pieza en bruto plana es esa misma capa, desenrollada. Así que una longitud de pieza en bruto siempre se calcula a lo largo de la fibra neutra — recta a lo largo de los tramos, alrededor del arco a través del pliegue.</p>
+  <p>Por eso falla la suma ingenua. Sume los dos tramos exteriores de una escuadra plegada y habrá medido un camino que sube por una cara exterior, gira alrededor de una esquina imaginaria viva, y baja por el otro lado — un camino más largo que el que la capa neutra recorre realmente, porque el exterior de un pliegue se estira, no se conserva. La diferencia es pequeña en un pliegue y decisiva en una pieza con seis. Todo el trabajo de la tolerancia de plegado consiste en poner un número exacto a esa diferencia, pliegue a pliegue.</p>
+  <p>Una convención gobierna todo lo que sigue, y coincide con cómo se dibujan y se miden las piezas: <strong>los tramos son dimensiones exteriores, medidas hasta el punto de molde</strong> — el vértice donde las dos caras exteriores se encontrarían si la esquina llegara a una punta viva en lugar de un radio. Esa es la convención que usa la calculadora de esta página, y aquella sobre la que se calcula el ejemplo desarrollado de abajo. (Si sus tramos se miden hasta los puntos de tangencia en su lugar, el mismo trabajo se hace sumando la tolerancia en lugar de restar la deducción — las dos rutas se reconcilian en el ejemplo desarrollado, y confundirlas es uno de los errores clásicos de la última sección.)</p>
+
+  <h2 id="three">Los tres números: tolerancia, retroceso, deducción</h2>
+  <p><strong>Tolerancia de plegado (BA).</strong> La longitud de la fibra neutra a través del pliegue — el arco, desenrollado. Es el ángulo del pliegue, en radianes, por el radio de la fibra neutra: BA = ángulo × (R + K × t), donde R es el radio interior, t el espesor, y K el factor K. A 90° el ángulo en radianes es π/2, así que la tolerancia es un cuarto de la circunferencia del círculo de la fibra neutra. Esta es la longitud que el pliegue aporta a la pieza en bruto plana.</p>
+  <p><strong>Retroceso — también llamado retroceso exterior (OSSB).</strong> La distancia desde el punto de molde hacia atrás hasta donde el pliegue empieza realmente — el punto de tangencia donde el tramo plano termina y la curva comienza. Es (R + t) × tan(ángulo ÷ 2): la geometría de las dos caras exteriores y el arco entre ellas. A 90° la tangente de 45° es exactamente 1, así que el retroceso es simplemente R + t — la suma más limpia de todo el tema. El retroceso es también un número de banco de trabajo, no solo un número de pieza en bruto: la línea de plegado se marca a un retroceso desde el extremo del tramo.</p>
+  <p><strong>Deducción de plegado (BD).</strong> La cantidad en que la suma ingenua sobreestima la pieza en bruto: BD = 2 × retroceso − tolerancia de plegado. Dos retrocesos porque la medición al punto de molde cuenta la región de la esquina dos veces, una desde cada tramo; la tolerancia es lo que el pliegue usa realmente; la diferencia es lo que se quita. <strong>Pieza en bruto plana = tramo A + tramo B − deducción de plegado.</strong> Esa única línea, con un K honesto, es todo el cálculo — todo lo demás en este artículo trata de alimentarla con los números correctos.</p>
+  <p>Observe lo que hace el ángulo. Abra el pliegue desarrollado de abajo hasta 45° y los mismos tramos necesitan una pieza en bruto de 98.9 mm, no 96.1: la tolerancia cae a 3.0 y la deducción a 1.1, porque un pliegue menos profundo curva menos metal y corta menos la esquina. Ángulo, radio, espesor y K — cambie cualquiera de ellos y la pieza en bruto se mueve. No hay ningún «quite 4 mm por pliegue» universal que sobreviva al contacto con un radio diferente.</p>
+
+  <h2 id="k">El factor K, en términos sencillos</h2>
+  <p>El factor K es un solo número: <strong>dónde se sitúa la fibra neutra, como fracción del espesor, medida desde la cara interior del pliegue.</strong> K = 0 la pondría en la propia cara interior; K = 1 en la cara exterior; K = 0.5 exactamente en el medio. Los pliegues reales la ponen entre 0.3 y 0.5 aproximadamente. El material blando, recocido, deja que el interior se comprima más, así que la fibra se sitúa más cerca de la cara interior y K es bajo; el material duro resiste, la fibra permanece más cerca del centro, y K es más alto. Esa es toda la idea — una posición, expresada como fracción.</p>
+  <p>De ello se sigue que K es <strong>una estimación, no una constante del material</strong>. Se mueve con la relación de radio a espesor, con el estado del material, y con cómo se forma el pliegue — el plegado al aire, el plegado a fondo y el acuñado no dejan la fibra en el mismo sitio. Los valores que lleva la calculadora son puntos de partida, los mismos con los que se abre la herramienta completa de pliegues múltiples:</p>
+  <table class="mult">
+    <tr><th>Material</th><th>K de partida</th></tr>
+    <tr><td>Acero dulce</td><td>0.440</td></tr>
+    <tr><td>Inoxidable 304</td><td>0.460</td></tr>
+    <tr><td>Aluminio 5052-H32</td><td>0.415</td></tr>
+    <tr><td>Aluminio 6061-T6</td><td>0.435</td></tr>
+    <tr><td>Aluminio 6061-O</td><td>0.365</td></tr>
+  </table>
+  <p>Lea la dispersión: el estado más blando de la lista se sitúa en 0.365 y el inoxidable en 0.460 — no hay un único «K del aluminio», y menos aún un único K para el metal. ¿Cuánto importa la elección? Con 2 mm de espesor en un pliegue de 90°, cada 0.01 de K mueve la tolerancia unos 0.03 mm. Eso parece nada hasta que se multiplica por cada pliegue de la pieza y se compara con una tolerancia: tome K como 0.30 para el ejemplo desarrollado de abajo — un valor citado a veces para chapa blanda — y la pieza en bruto sale a 95.7 mm en lugar de 96.1, cuatro décimas corta en un solo pliegue. La respuesta profesional es una probeta de prueba: pliegue un recorte del material real con el radio real en la plegadora real, mida los tramos y el plano, y extraiga K de ellos — K = [(BA ÷ ángulo en radianes) − R] ÷ t. La herramienta completa tiene una sección de probetas que hace esa aritmética por usted y promedia varias probetas.</p>
+
+  <h2 id="worked">Un pliegue calculado por completo</h2>
+  <p>El trabajo: un simple par de tramos de escuadra — <strong>tramos exteriores de 50 mm y 50 mm</strong>, en <strong>acero dulce de 2 mm</strong>, plegada a <strong>90°</strong> sobre un <strong>radio interior de 3 mm</strong>, con el K de partida del acero dulce de <strong>0.440</strong>. Aquí está todo ello, en el orden en que la calculadora lo calcula:</p>
+  <div class="sum">
+    Tolerancia de plegado = (π ÷ 2) × (R + K × t) = 1.5708 × (3 + 0.440 × 2) = 1.5708 × 3.88 = <strong>6.1 mm</strong>.<br>
+    Retroceso = (R + t) × tan(90° ÷ 2) = (3 + 2) × 1 = <strong>5.0 mm</strong>.<br>
+    Deducción de plegado = 2 × retroceso − tolerancia = 2 × 5.0 − 6.1 = <strong>3.9 mm</strong>.<br>
+    Pieza en bruto plana = 50 + 50 − 3.9 = <strong>96.1 mm</strong>.
+  </div>
+  <p>Ahora compruébelo por el otro camino, a lo largo de la fibra neutra, porque una suma que no puede comprobar es una suma según la cual no debería cortar. Cada tramo medido hasta su punto de tangencia es 50 − 5.0 = 45.0 mm; dos tramos tangentes más la tolerancia: 45.0 + 45.0 + 6.1 = <strong>96.1 mm</strong>. Las dos rutas — tramos exteriores menos la deducción, tramos tangentes más la tolerancia — llegan a la misma pieza en bruto, como deben; son el mismo camino medido desde extremos diferentes. Y los números de banco de trabajo salen del mismo trabajo: marque la línea de plegado 5.0 mm hacia atrás desde donde se situaría una esquina viva — un retroceso desde el punto de molde — y corte la pieza en bruto a 96.1.</p>
+  <p>Ponga los mismos números en la calculadora de abajo — tramos 50 y 50, espesor 2, radio 3, 90°, acero dulce — y devuelve exactamente estas cifras, con el mismo decimal. Se abre con este mismo trabajo, así que la comprobación lleva diez segundos.</p>
+
+  <h2 id="tryit">Calcúlelo aquí</h2>
+  <p>Esta es la propia calculadora, en directo en esta página — la versión de un solo pliegue de la herramienta de pliegues múltiples del sitio, con el mismo motor y los mismos preajustes de material. Cambie cualquier valor y la pieza en bruto, la tolerancia y la deducción siguen.</p>
+  <figure class="embed-fig">
+    <iframe src="https://jsm-metalworks.com/embed/bend-allowance/?units=mm&amp;theme=dark" width="100%" height="680" style="border:0;max-width:720px" loading="lazy" title="Bend allowance calculator by JSM Metal Works"></iframe>
+    <p><small>Sheet metal calculator by <a href="https://jsm-metalworks.com" target="_blank" rel="noopener">JSM Metal Works</a></small></p>
+  </figure>
+  <p>¿Gestiona su propio sitio de fabricación, climatización o maker? La misma calculadora puede estar en sus páginas de la misma manera — la <a href="/es/calculadora-de-plegado-para-incrustar/">página de incrustación</a> tiene el código y las opciones. Es gratuita, y la línea de crédito bajo ella es todo el precio.</p>
+
+  <h2 id="metals">Mismos tramos, otro metal</h2>
+  <p>Mantenga el trabajo fijo — tramos de 50 + 50, 2 mm de espesor, R3, 90° — y cambie solo el preajuste de material. El retroceso nunca se mueve (es geometría pura: radio y espesor), pero la tolerancia, la deducción y la pieza en bruto siguen a K:</p>
+  <table class="mult">
+    <tr><th>Material</th><th>K</th><th>Tolerancia</th><th>Deducción</th><th>Pieza en bruto plana</th></tr>
+    <tr><td>Acero dulce</td><td>0.440</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Inoxidable 304</td><td>0.460</td><td>6.2</td><td>3.8</td><td>96.2</td></tr>
+    <tr><td>Aluminio 5052-H32</td><td>0.415</td><td>6.0</td><td>4.0</td><td>96.0</td></tr>
+    <tr><td>Aluminio 6061-T6</td><td>0.435</td><td>6.1</td><td>3.9</td><td>96.1</td></tr>
+    <tr><td>Aluminio 6061-O</td><td>0.365</td><td>5.9</td><td>4.1</td><td>95.9</td></tr>
+  </table>
+  <p>Tres décimas de milímetro separan la pieza en bruto más larga de la más corta — con tramos idénticos, con radio idéntico. En una escuadra única nadie lo sabrá nunca. En una pieza que tiene que encajar con una pieza conjugada, o en el cuarto pliegue de una bandeja donde los errores se han ido sumando en la misma dirección, es la diferencia entre una pieza que se monta y una pieza que se vuelve a cortar. El metal es un dato del cálculo, no un detalle.</p>
+
+  <h2 id="watch">Qué vigilar</h2>
+  <ul>
+    <li><strong>Sumar los tramos y cortar eso.</strong> El error de pieza en bruto más común que existe. Corte el ejemplo desarrollado a 50 + 50 = 100 mm y la pieza sale de la plegadora 3.9 mm larga — toda la deducción de plegado, todavía en el metal. La deducción siempre se quita; es lo que es.</li>
+    <li><strong>Un K tomado del metal equivocado — o del estado equivocado.</strong> «Aluminio» no es un K: la tabla de arriba pone el 6061-O en 0.365 y el 6061-T6 en 0.435, y un 0.30 genérico deja la pieza en bruto desarrollada 0.4 mm corta en un pliegue. Los errores de un K equivocado se repiten idénticamente en cada pliegue de la pieza, así que se suman en lugar de compensarse.</li>
+    <li><strong>Medir los tramos hasta el punto equivocado.</strong> La ruta de la deducción necesita tramos exteriores hasta el punto de molde; la ruta de la tolerancia necesita tramos hasta los puntos de tangencia. Meta tramos tangentes en la ruta de la deducción y los retrocesos se quitan dos veces — la pieza llega corta en unos dos retrocesos por pliegue. Elija una convención por trabajo y manténgala.</li>
+    <li><strong>Olvidar el retroceso en el banco de trabajo.</strong> La pieza en bruto puede ser correcta y la pieza aun así equivocada: la línea de plegado se marca a un retroceso desde el punto de molde (5.0 mm en el ejemplo), no a la longitud del tramo. Márquela a 50 desde el extremo y el pliegue empieza tarde, un tramo largo y el otro corto, en una pieza en bruto de exactamente la longitud correcta.</li>
+    <li><strong>Un K de tabla para un radio o un método diferentes.</strong> K deriva con la relación radio-espesor y con el método de conformado — un valor demostrado plegando al aire un radio generoso no se mantendrá para un pliegue cerrado a fondo. Cuando el trabajo importa, la probeta en su propia plegadora supera a cualquier tabla, esta incluida.</li>
+  </ul>
+
+  <h2 id="many">Un pliegue o muchos</h2>
+  <p>La respuesta de un solo pliegue es la respuesta completa más a menudo de lo que sugiere el catálogo de software. Una escuadra, un ángulo simple, una grapa o una cubierta de un pliegue: un pliegue, una deducción, corte la pieza en bruto. La calculadora de arriba basta, y el ejemplo desarrollado es todo el método. También es la herramienta correcta para comprobar — valorar un trabajo, verificar la anotación de pieza en bruto de un dibujo, confirmar un valor de tabla frente a su propio radio.</p>
+  <p>Donde deja de bastar es en el segundo pliegue. Un canal, una bandeja, una caja: cada pliegue toma su propia deducción, los pliegues interactúan a través de los tramos que comparten, las direcciones se alternan, y los radios y los K pueden diferir pliegue a pliegue. Ese es el trabajo de la herramienta completa — encadena hasta veinte pliegues, guarda un radio y un K por pliegue, calibra K a partir de sus probetas de prueba, y produce el desarrollo imprimible y el DXF. La ruta entre las dos es un solo toque: la calculadora de arriba lleva su pliegue a ella, con los números y todo.</p>
+  <p><a class="try" href="/es/chapa-con-varios-plegados/">Abrir la calculadora completa de pliegues múltiples</a></p>
+
+  <h2 id="faq">Preguntas</h2>
+  <div class="faq">
+    <h3>¿Qué es la tolerancia de plegado, en una frase?</h3>
+    <p>La longitud de la fibra neutra a través del pliegue — el arco de metal que el pliegue consume realmente, medido a lo largo de la única capa que ni se estira ni se comprime. Súmela a los tramos tangentes, o trabaje a través de la deducción desde los tramos exteriores; ambas describen la misma pieza en bruto.</p>
+    <h3>¿Cuál es la diferencia entre la tolerancia de plegado y la deducción de plegado?</h3>
+    <p>Son dos vistas del mismo pliegue. La tolerancia se suma a los tramos medidos hasta los puntos de tangencia; la deducción se resta de los tramos medidos hasta el punto de molde. Deducción = 2 × retroceso − tolerancia, así que las dos rutas siempre concuerdan — en el ejemplo desarrollado, 45.0 + 45.0 + 6.1 y 50 + 50 − 3.9 dan ambos 96.1 mm.</p>
+    <h3>¿Qué factor K debo usar?</h3>
+    <p>Empiece con el preajuste para su material y su estado reales — 0.440 para acero dulce, 0.460 para inoxidable 304, 0.415 para 5052-H32, 0.435 para 6061-T6, 0.365 para 6061-O — y después, para un trabajo que tiene que encajar, calíbrelo: pliegue una probeta del material real con el radio real en su plegadora, mídala, y extraiga K de la medición. Ningún valor de tabla, el nuestro incluido, conoce sus herramientas.</p>
+    <h3>¿Por qué salió mi pieza con el tamaño equivocado?</h3>
+    <p>Casi siempre una de tres: la pieza en bruto se cortó a la suma de los tramos sin quitar ninguna deducción; los tramos se midieron hasta los puntos de tangencia pero se calcularon como tramos al punto de molde (o al revés), así que los retrocesos se contaron dos veces o ninguna; o el K venía de un material, un estado o un radio diferentes a los del trabajo. La lista de vigilancia de arriba los toma en orden.</p>
+  </div>
+
+  <p class="updated">Publicado el 17 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="/es/chapa-con-varios-plegados/">La calculadora de chapa de pliegues múltiples</a> · <a href="/es/calculadora-de-plegado-para-incrustar/">Incrustar esta calculadora</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

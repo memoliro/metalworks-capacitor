@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Zuschnittoptimierung für Stahlstangen und Rohre: mit weniger Verschnitt sägen | JSM Metal Works</title>
+<meta name="description" content="So verteilen Sie Zuschnittlängen mit möglichst wenig Verschnitt auf 6-m-Stangen, Rohre und Profile: Schnittbreite, Endbeschnitt und Reststücke, mit einem durchgerechneten Torrahmen und kostenloser Zuschnittoptimierung.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Stahlstangen und Rohre mit möglichst wenig Verschnitt sägen">
+<meta property="og:description" content="So verteilen Sie Zuschnittlängen mit möglichst wenig Verschnitt auf 6-m-Stangen, Rohre und Profile: Schnittbreite, Endbeschnitt und Reststücke, mit einem durchgerechneten Torrahmen und kostenloser Zuschnittoptimierung.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Stahlstangen und Rohre mit möglichst wenig Verschnitt sägen",
+  "description": "So verteilen Sie Zuschnittlängen mit möglichst wenig Verschnitt auf 6-m-Stangen, Rohre und Profile: Schnittbreite, Endbeschnitt und Reststücke, mit einem durchgerechneten Torrahmen und kostenloser Zuschnittoptimierung.",
+  "inLanguage": "de",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Ist der Plan der bestmögliche?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Die Seite probiert zwei Verfahren und behält den Plan, der am wenigsten Länge kauft. Wenn der Plan so wenige Stangen braucht, wie die Gesamtlänge zulässt, wie beim Torrahmen oben, sagt die Seite das."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kann ich in Fuß und Zoll rechnen?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ja. Stellen Sie die Einheit auf Zoll und geben Sie Längen wie 12' 6 1/2\" ein. Schnittliste und Druckplan folgen der gewählten Einheit."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kann eine Treppe ihre Schnittliste hierher schicken?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ja. Auf JSM Staircase (auf Englisch und Französisch) schickt das Export-Menü jedes Rechners die Schnittliste der Treppe an den Stangen-Zuschnitt, mit jedem Profil benannt."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Startseite",
+    "item": "https://jsm-metalworks.com/de/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Zuschnitt für Stangen und Rohre",
+    "item": "https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Anleitung",
+    "item": "https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/anleitung/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/zuschnittoptimierung-stangen-rohre/">Zuschnitt für Stangen und Rohre</a> › Anleitung</nav>
+  <h1>Stahlstangen und Rohre mit möglichst wenig Verschnitt sägen</h1>
+  <p class="lede">Eine Zuschnittoptimierung entscheidet, welche Länge auf welche Stange kommt. So kaufen Sie weniger Stangen und behalten weniger kurze Enden übrig. Hier sehen Sie, wie das geht, an einem echten Auftrag durchgerechnet.</p>
+<h2 id="why">Warum die Schnittfolge zählt</h2>
+<p>Die meisten Werkstätten sägen eine Liste so, wie sie geschrieben ist: erst alle Pfosten, dann alle Riegel, dann die Streben. Jede Stange wird mit einer Länge gefüllt, bis die nächste nicht mehr passt, und das Ende landet im Schrott. Wie viele Stangen Sie kaufen, hängt davon ab, wie gut sich die Längen auf jeder Stange <strong>mischen</strong>, nicht von der Gesamtlänge.</p>
+<h2 id="worked">Ein Torrahmen, durchgerechnet</h2>
+<p>Der Auftrag: eine Serie Torrahmen aus Vierkantrohr 40×40×3, gekauft in 6-m-Längen, gesägt mit einem 3-mm-Blatt.</p>
+<div class="sum">8 Pfosten zu 1450 mm, 6 Riegel zu 980 mm, 10 Streben zu 620 mm.<br>
+Gesamtlänge der Teile: <strong>23 680 mm</strong>, also kommt kein Plan mit weniger als 4 Stangen aus (4 × 6000 = 24 000).<br>
+Eine Länge nach der anderen: 4 Pfosten je Stange (2 Stangen), 6 Riegel je Stange (1 Stange), 9 Streben je Stange (2 Stangen) = <strong>5 Stangen</strong>.<br>
+Von der Optimierung gemischt: <strong>4 Stangen</strong>, mit 72 mm Schnittverlust und insgesamt 248 mm kurzen Enden.</div>
+<p>Die Optimierung legt auf zwei Stangen je 3 Pfosten, einen Riegel und eine Strebe, auf die dritte einen Riegel und 8 Streben und auf die vierte 2 Pfosten und 3 Riegel. Eine Stange gespart bei einem kleinen Auftrag, und jedes übrige Ende ist kürzer als 150 mm, also lohnt sich keines zum Aufheben.</p>
+<p><a class="try" href="/de/zuschnittoptimierung-stangen-rohre/#nest=eyJ1bml0IjoibW0iLCJrZXJmIjozLCJ0cmltIjowLCJrZWVwTWluIjo1MDAsInN0b2NrIjpbeyJzZWN0aW9uIjoiUm9ociA0MHg0MHgzIiwibGVuIjo2MDAwLCJxdHkiOm51bGx9XSwicGFydHMiOlt7ImxhYmVsIjoiUGZvc3RlbiIsInNlY3Rpb24iOiJSb2hyIDQweDQweDMiLCJsZW4iOjE0NTAsInF0eSI6OH0seyJsYWJlbCI6IlJpZWdlbCIsInNlY3Rpb24iOiJSb2hyIDQweDQweDMiLCJsZW4iOjk4MCwicXR5Ijo2fSx7ImxhYmVsIjoiU3RyZWJlIiwic2VjdGlvbiI6IlJvaHIgNDB4NDB4MyIsImxlbiI6NjIwLCJxdHkiOjEwfV19">Diesen Auftrag im Stangen-Zuschnitt öffnen</a></p>
+<h2 id="settings">Die drei Einstellungen, die das Ergebnis ändern</h2>
+<ul>
+<li><strong>Schnittbreite:</strong> was das Sägeblatt bei jedem Schnitt wegnimmt. Eine Bandsäge nimmt 1,5 bis 2 mm, eine Trennscheibe 2 bis 3 mm, eine Kaltkreissäge etwa 3 mm. Zehn Schnitte zu 3 mm sind 30 mm, und das kann entscheiden, ob ein Teil noch passt.</li>
+<li><strong>Endbeschnitt:</strong> was Sie zuerst vom Stangenende abschneiden, um es rechtwinklig zu machen oder ein beschädigtes Ende zu entfernen. Er geht von jeder Stange ab, bevor ein Teil kommt.</li>
+<li><strong>Reststücke behalten ab:</strong> das kürzeste Ende, das zurück ins Lager soll. Längere Enden werden als Reststücke aufgeführt; geben Sie sie beim nächsten Mal als Lager ein, dann werden sie zuerst verwendet.</li>
+</ul>
+<h2 id="mixed">Mehrere Profile und Stangenlängen</h2>
+<p>Geben Sie jedem Teil und jeder Lagerstange einen Profilnamen, etwa „40x40x3“ oder „U 140“. Ein Teil kommt nur auf Stangen seines Profils. Wenn Sie zwei Längen kaufen können, zum Beispiel 6 m und 7,5 m, tragen Sie beide ein: Jede neue Stange bekommt die Länge, die am wenigsten Verschnitt lässt.</p>
+  <section class="faq">
+  <h2 id="faq">Fragen</h2>
+  <h3>Ist der Plan der bestmögliche?</h3>
+  <p>Die Seite probiert zwei Verfahren und behält den Plan, der am wenigsten Länge kauft. Wenn der Plan so wenige Stangen braucht, wie die Gesamtlänge zulässt, wie beim Torrahmen oben, sagt die Seite das.</p>
+  <h3>Kann ich in Fuß und Zoll rechnen?</h3>
+  <p>Ja. Stellen Sie die Einheit auf Zoll und geben Sie Längen wie 12' 6 1/2" ein. Schnittliste und Druckplan folgen der gewählten Einheit.</p>
+  <h3>Kann eine Treppe ihre Schnittliste hierher schicken?</h3>
+  <p>Ja. Auf JSM Staircase (auf Englisch und Französisch) schickt das Export-Menü jedes Rechners die Schnittliste der Treppe an den Stangen-Zuschnitt, mit jedem Profil benannt.</p>
+  </section>
+  <p><a class="try" href="/de/zuschnittoptimierung-stangen-rohre/">Stangen-Zuschnitt öffnen</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

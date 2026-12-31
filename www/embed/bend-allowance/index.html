@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bend allowance calculator | JSM Metal Works</title>
+<meta name="description" content="Free bend allowance calculator: enter two leg lengths, thickness, inside radius and material, and get the flat blank length to cut — with bend allowance and bend deduction.">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://jsm-metalworks.com/multi-bend-sheet-metal/">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/app/s/3a611e826b7f.css">
+</head>
+<body>
+<main class="widget">
+  <div class="w-head">
+    <div class="logo" aria-hidden="true">M</div>
+    <div>
+      <div class="w-title">Bend allowance calculator</div>
+      <div class="w-sub">Flat blank length for a single press-brake bend</div>
+    </div>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" id="uMm" aria-pressed="true">mm</button>
+      <button type="button" id="uIn" aria-pressed="false">in</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="fld"><label for="legA">Leg A (outside)</label><div class="in"><input id="legA" type="number" inputmode="decimal" step="any" min="0" value="50"><span class="u" data-unit>mm</span></div></div>
+    <div class="fld"><label for="legB">Leg B (outside)</label><div class="in"><input id="legB" type="number" inputmode="decimal" step="any" min="0" value="50"><span class="u" data-unit>mm</span></div></div>
+    <div class="fld"><label for="thk">Thickness</label><div class="in"><input id="thk" type="number" inputmode="decimal" step="any" min="0" value="2"><span class="u" data-unit>mm</span></div></div>
+    <div class="fld"><label for="rad">Inside radius</label><div class="in"><input id="rad" type="number" inputmode="decimal" step="any" min="0" value="3"><span class="u" data-unit>mm</span></div></div>
+    <div class="fld"><label for="ang">Bend angle</label><div class="in"><input id="ang" type="number" inputmode="decimal" step="any" min="0" value="90"><span class="u">°</span></div></div>
+    <div class="fld"><label for="mat">Material (K-factor)</label><div class="in"><select id="mat"></select></div></div>
+    <div class="fld" id="krow" hidden><label for="kf">K-factor (custom)</label><div class="in"><input id="kf" type="number" inputmode="decimal" step="0.001" min="0" value="0.44"></div></div>
+  </div>
+
+  <div class="diagram"><svg id="prof" viewBox="0 0 640 148" role="img" aria-label="Bent profile diagram"></svg></div>
+
+  <p class="msg" id="msg" role="alert"></p>
+
+  <div class="res" aria-live="polite">
+    <div class="stat hero"><div class="k">Cut the blank at</div><div class="v" id="rFlat">—</div></div>
+    <div class="stat"><div class="k">Bend allowance</div><div class="v" id="rBA">—</div></div>
+    <div class="stat"><div class="k">Bend deduction</div><div class="v" id="rBD">—</div></div>
+  </div>
+
+  <a class="full-link" id="fullLink" href="https://jsm-metalworks.com/multi-bend-sheet-metal/" target="_blank" rel="noopener">Open the full multi-bend calculator →</a>
+  <p class="credit">Sheet metal calculator by <a href="https://jsm-metalworks.com" target="_blank" rel="noopener">JSM Metal Works</a></p>
+</main>
+
+<script>
+"use strict";
+/* ==== BEND MATH — ported verbatim from multi-bend-sheet-metal/mb.js (mbBendMath + MB_MATS K presets);
+   flat length for outside legs is the engine's own route: sum of legs − bend deduction. ==== */
+var MB_MATS = {
+  mild:     { name:"Mild steel",         K:0.440 },
+  ss304:    { name:"Stainless 304",      K:0.460 },
+  al5052:   { name:"Aluminium 5052-H32", K:0.415 },
+  al6061t6: { name:"Aluminium 6061-T6",  K:0.435 },
+  al6061o:  { name:"Aluminium 6061-O",   K:0.365 }
+};
+function mbBendMath(A, R, K, T){
+  var Ar = A * Math.PI / 180;
+  var BA = Ar * (R + K * T);
+  var OSSB = (R + T) * Math.tan(Ar / 2);
+  return { BA: BA, OSSB: OSSB, BD: 2 * OSSB - BA };
+}
+function bendCalc(legA, legB, T, R, A, K){
+  var m = mbBendMath(A, R, K, T);
+  return { BA: m.BA, OSSB: m.OSSB, BD: m.BD, flat: legA + legB - m.BD };
+}
+/* ==== /BEND MATH ==== */
+
+var $ = function(id){ return document.getElementById(id); };
+var qs = new URLSearchParams(window.location.search);
+var unit = (qs.get("units") === "in") ? "in" : "mm";
+if (qs.get("theme") === "light" || qs.get("theme") === "dark") {
+  document.documentElement.dataset.theme = qs.get("theme");
+  var csMeta = document.querySelector('meta[name="color-scheme"]');
+  if (csMeta) csMeta.setAttribute("content", qs.get("theme"));
+}
+
+/* canonical job state, in mm and degrees — the same way the full tool keeps its state;
+   the input fields are only views onto it, so switching units never moves a number. */
+var S = { legA: 50, legB: 50, T: 2, R: 3, A: 90 };
+
+var matSel = $("mat");
+Object.keys(MB_MATS).forEach(function(k){
+  var o = document.createElement("option");
+  o.value = k;
+  o.textContent = MB_MATS[k].name + " · K " + MB_MATS[k].K.toFixed(3);
+  matSel.appendChild(o);
+});
+var oc = document.createElement("option");
+oc.value = "custom"; oc.textContent = "Custom K…";
+matSel.appendChild(oc);
+
+function toMm(v){ return unit === "in" ? v * 25.4 : v; }
+function fromMm(v){ return unit === "in" ? v / 25.4 : v; }
+function fmtVal(mm, dec){
+  if (unit === "in") return (mm / 25.4).toFixed(3);
+  return mm.toFixed(dec);
+}
+function trimNum(v){ return String(Math.round(v * 1000) / 1000); }
+function parseVal(str){
+  var v = parseFloat(String(str).replace(",", "."));
+  return isFinite(v) ? v : NaN;
+}
+function effK(){
+  if (matSel.value === "custom") return parseVal($("kf").value);
+  return MB_MATS[matSel.value] ? MB_MATS[matSel.value].K : NaN;
+}
+var FIELD = { legA: "legA", legB: "legB", thk: "T", rad: "R" };
+function renderInputs(){
+  Object.keys(FIELD).forEach(function(id){ $(id).value = trimNum(fromMm(S[FIELD[id]])); });
+  $("ang").value = trimNum(S.A);
+}
+function readField(id){
+  var v = parseVal($(id).value);
+  if (id === "ang"){ if (isFinite(v)) S.A = v; return; }
+  if (isFinite(v)) S[FIELD[id]] = toMm(v);
+}
+
+/* single-bend centreline profile, same construction as the engine's mbProfile for one bend */
+function profilePts(tA, tB, R, T, A){
+  var Rc = R + T / 2, dAng = A * Math.PI / 180, pts = [{x:0, y:0}], p = {x:0, y:0}, s;
+  p = { x: p.x + tA, y: p.y };
+  pts.push({ x: p.x, y: p.y });
+  var cx = p.x, cy = p.y + Rc, th0 = Math.atan2(p.y - cy, p.x - cx);
+  for (s = 1; s <= 32; s++){
+    var th = th0 + dAng * s / 32;
+    p = { x: cx + Rc * Math.cos(th), y: cy + Rc * Math.sin(th) };
+    pts.push({ x: p.x, y: p.y });
+  }
+  p = { x: p.x + Math.cos(dAng) * tB, y: p.y + Math.sin(dAng) * tB };
+  pts.push({ x: p.x, y: p.y });
+  return pts;
+}
+
+function draw(res){
+  var svg = $("prof");
+  var W = Math.max(280, Math.min(640, svg.clientWidth || 640));
+  var H = Math.max(118, Math.round(W * 0.34));
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  var pad = 26;
+  var legA = S.legA, legB = S.legB, T = S.T, R = S.R, A = S.A;
+  var tA = Math.max(legA - res.OSSB, 0.01), tB = Math.max(legB - res.OSSB, 0.01);
+  var pts = profilePts(tA, tB, R, T, A);
+  var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+  pts.forEach(function(p){ minx = Math.min(minx, p.x); maxx = Math.max(maxx, p.x); miny = Math.min(miny, p.y); maxy = Math.max(maxy, p.y); });
+  var sc = Math.min((W - 2 * pad) / Math.max(maxx - minx, 1), (H - 2 * pad) / Math.max(maxy - miny, 1));
+  var xoff = (W - (maxx - minx) * sc) / 2, yoff = (H - (maxy - miny) * sc) / 2;
+  function X(x){ return xoff + (x - minx) * sc; }
+  function Y(y){ return yoff + (maxy - y) * sc; }
+  var d = pts.map(function(p, i){ return (i ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1); }).join(" ");
+  var cs = getComputedStyle(document.documentElement);
+  var dim = cs.getPropertyValue("--dim"), gold = cs.getPropertyValue("--gold");
+  var mid1 = pts[1], last = pts[pts.length - 1], prev = pts[pts.length - 2];
+  var arcMid = pts[Math.floor(pts.length / 2)];
+  var h = '<path d="' + d + '" fill="none" stroke="' + gold + '" stroke-width="' + Math.max(T * sc, 3).toFixed(1) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  h += '<text x="' + Math.max((X(pts[0].x) + X(mid1.x)) / 2 - 30, 2) + '" y="' + Math.min(Y(0) + 20, H - 4) + '" fill="' + dim + '" font-size="12.5" font-family="Arial">Leg A · ' + trimNum(fromMm(legA)) + '</text>';
+  var lx = (X(prev.x) + X(last.x)) / 2, ly = (Y(prev.y) + Y(last.y)) / 2;
+  h += '<text x="' + Math.min(lx + 8, W - 92) + '" y="' + Math.max(ly - 8, 12) + '" fill="' + dim + '" font-size="12.5" font-family="Arial">Leg B · ' + trimNum(fromMm(legB)) + '</text>';
+  h += '<text x="' + Math.min(X(arcMid.x) + 10, W - 108) + '" y="' + Math.max(Y(arcMid.y) - 6, 12) + '" fill="' + dim + '" font-size="12" font-family="Arial">R ' + trimNum(fromMm(R)) + ' · ' + trimNum(A) + '°</text>';
+  svg.innerHTML = h;
+}
+
+function compute(){
+  var legA = S.legA, legB = S.legB, T = S.T, R = S.R, A = S.A, K = effK();
+  var msg = $("msg"), err = "";
+  if (!(legA > 0) || !(legB > 0)) err = "Both leg lengths must be more than 0.";
+  else if (!(T > 0)) err = "Thickness must be more than 0.";
+  else if (!(R > 0)) err = "Inside radius must be more than 0.";
+  else if (!(A > 0 && A <= 175)) err = "Bend angle must be 1–175°. Hems of 180° are not covered.";
+  else if (!(K >= 0.10 && K <= 0.60)) err = "K-factor must be 0.10–0.60.";
+  var res = null;
+  if (!err){
+    res = bendCalc(legA, legB, T, R, A, K);
+    if (!(legA - res.OSSB > 0)) err = "Leg A is too short for its bend setback — the tangent length comes out at " + (legA - res.OSSB).toFixed(1) + " mm. Make the leg longer, or reduce the radius or angle.";
+    else if (!(legB - res.OSSB > 0)) err = "Leg B is too short for its bend setback — the tangent length comes out at " + (legB - res.OSSB).toFixed(1) + " mm. Make the leg longer, or reduce the radius or angle.";
+  }
+  if (err){
+    msg.textContent = err; msg.className = "msg on";
+    $("rFlat").textContent = "—"; $("rBA").textContent = "—"; $("rBD").textContent = "—";
+    return;
+  }
+  msg.textContent = ""; msg.className = "msg";
+  var un = unit === "in" ? " in" : " mm";
+  $("rFlat").textContent = fmtVal(res.flat, 1) + un;
+  $("rBA").textContent = fmtVal(res.BA, 1) + un;
+  $("rBD").textContent = fmtVal(res.BD, 1) + un;
+  draw(res);
+  var link = "https://jsm-metalworks.com/multi-bend-sheet-metal/?u=" + unit + "&dim=oml" +
+    "&T=" + trimNum(T) +
+    "&legs=" + trimNum(fromMm(legA)) + "," + trimNum(fromMm(legB)) +
+    "&ang=" + trimNum(A) + "&R=" + trimNum(fromMm(R)) + "&K=" + trimNum(K);
+  if (matSel.value === "mild") link += "&mat=mild";
+  $("fullLink").href = link;
+}
+
+function setUnit(u){
+  unit = u;
+  $("uMm").setAttribute("aria-pressed", u === "mm" ? "true" : "false");
+  $("uIn").setAttribute("aria-pressed", u === "in" ? "true" : "false");
+  document.querySelectorAll("[data-unit]").forEach(function(el){ el.textContent = u; });
+  renderInputs();
+  compute();
+}
+
+/* ---- initial state: worked example, then query-param preselects ---- */
+(function init(){
+  var t = parseFloat(qs.get("t"));
+  if (isFinite(t) && t > 0) S.T = t;
+  var mk = qs.get("mat");
+  if (mk && MB_MATS[mk]) matSel.value = mk;
+  var kk = parseFloat(qs.get("k"));
+  if (isFinite(kk) && kk > 0){ matSel.value = "custom"; $("kf").value = trimNum(kk); }
+  $("krow").hidden = matSel.value !== "custom";
+  setUnit(unit);
+})();
+
+["legA", "legB", "thk", "rad", "ang"].forEach(function(id){
+  $(id).addEventListener("input", function(){ readField(id); compute(); });
+});
+$("kf").addEventListener("input", compute);
+matSel.addEventListener("change", function(){
+  $("krow").hidden = matSel.value !== "custom";
+  compute();
+});
+$("uMm").addEventListener("click", function(){ setUnit("mm"); });
+$("uIn").addEventListener("click", function(){ setUnit("in"); });
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Un codo a inglete desde el radio y el ángulo — desarrollo, hoja de banco, y un archivo 3D comprobado a mano | JSM Metal Works</title>
+<meta name="description" content="Un trabajo ordinario de taller recorrido por completo: un codo a inglete de dos piezas (Ø250, R 900, 50°) desde las medidas al desarrollo plano, la hoja de banco, el DXF y un modelo STEP — y el cálculo a mano que demuestra el archivo exportado antes de cortar ningún metal.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/codo-a-inglete-de-principio-a-fin/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/coude-a-onglets-de-bout-en-bout/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/gehrungsbogen-von-anfang-bis-ende/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/codo-a-inglete-de-principio-a-fin/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gonyeli-dirsek-bastan-sona/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Un codo a inglete, de principio a fin — y cómo compruebo el archivo antes de confiar en él">
+<meta property="og:description" content="Medidas dentro, desarrollo leído, dibujo comprobado, hoja impresa, archivos fuera — luego una medición y una suma a mano para demostrar el modelo 3D exportado. Un codo de Ø250, R 900, 50°, calculado por completo.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/codo-a-inglete-de-principio-a-fin/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png">
+<meta property="article:published_time" content="2026-12-16">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/858b8b326052.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Un codo a inglete, de principio a fin — y cómo compruebo el archivo antes de confiar en él",
+  "description": "Un trabajo ordinario de taller recorrido por completo: un codo a inglete de dos piezas (Ø250, R 900, 50°) desde las medidas al desarrollo plano, la hoja de banco, el DXF y un modelo STEP — y el cálculo a mano que demuestra el archivo exportado antes de cortar ningún metal.",
+  "image": "https://jsm-metalworks.com/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/codo-a-inglete-de-principio-a-fin/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Desde el banco de trabajo · 16 de diciembre de 2026 · 6 min de lectura</p>
+  <h1>Un codo a inglete, de principio a fin — y cómo compruebo el archivo antes de confiar en él</h1>
+  <p class="lede">La mayoría de las semanas en un taller de chapa son las mismas pocas formas volviendo por la puerta. Esta es una de ellas — un codo a inglete de dos piezas — llevada desde las medidas en un trozo de papel a un desarrollo plano, una hoja de banco y un archivo 3D, con la comprobación que hago antes de confiar en cualquiera de ellas.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/mitred-elbow-start-to-finish/assets/step-solid-cream.png?v=2" alt="El modelo 3D exportado del codo de este artículo, renderizado a partir del archivo STEP realmente descargado — desarrollo de chapa" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>El fin del camino: el codo terminado como un archivo sólido, renderizado a partir de la exportación real del trabajo de abajo — inglete, pared y línea de costura, todo en él. Cómo llegó allí, y cómo lo demostré, es el resto de este artículo.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#shapes">Las formas que vuelven cada semana</a></li>
+    <li><a href="#job">El trabajo: ajuste las medidas</a></li>
+    <li><a href="#pattern">Leer el desarrollo plano</a></li>
+    <li><a href="#drawing">El dibujo de la pieza terminada</a></li>
+    <li><a href="#sheet">La hoja que va al banco de trabajo</a></li>
+    <li><a href="#files">Archivos fuera: DXF, luego el modelo 3D</a></li>
+    <li><a href="#check">La comprobación: una medición, una suma</a></li>
+    <li><a href="#watch">Qué vigilar</a></li>
+  </ol></nav>
+
+  <h2 id="shapes">Las formas que vuelven cada semana</h2>
+  <p>Pregunte a cualquiera que trace chapa para ganarse la vida qué hace realmente, semana tras semana, y la lista es corta. Cinco formas cubren la mayor parte del trabajo:</p>
+  <ul>
+    <li><strong>Transición de cuadrado a redondo</strong> — une un conducto rectangular o una tolva a un tubo redondo. Vigile las esquinas: se desarrollan por triangulación, y una línea de esquina descuidada vuelve como una torsión que no puede enderezar.</li>
+    <li><strong>Codo a inglete</strong> — gira un tramo a través de un ángulo, construido con piezas rectas cortadas a inglete. Vigile la posición de la costura, y si sus medidas son interiores, exteriores o medias — la pieza en bruto se mueve en el espesor.</li>
+    <li><strong>Cono / reducción concéntrica</strong> — baja o sube un conducto redondo de tamaño, permaneciendo centrado. Vigile el vértice: cada longitud del desarrollo cuelga de ese único punto, así que un pequeño error allí crece por toda la pieza.</li>
+    <li><strong>Derivación de tubo — te o pieza en Y</strong> — un tubo que se une a otro. Vigile la curva de silla donde la derivación se encuentra con el tubo principal; esa línea decide si se asienta ajustada o si queda hueco.</li>
+    <li><strong>El desplazamiento</strong> — desplaza un tramo de lado y lo devuelve paralelo. Vigile las matemáticas de la línea central: dos codos que deben cancelarse exactamente, o el tramo se sale de la línea.</li>
+  </ul>
+  <p>El codo es el que recorreré, porque su camino es todo el camino — desarrollo, dibujo, hoja, archivo de corte, y un modelo sólido al final de él.</p>
+
+  <h2 id="job">El trabajo: ajuste las medidas</h2>
+  <p>El trabajo es un codo a inglete de dos piezas trazado desde el radio y el ángulo: <strong>tubo de Ø250 mm, radio de línea central de 900 mm, codo de 50°, aluminio de 0.8 mm, medidas tomadas en la media, costuras en una línea — ambas en el interior del codo</strong>. Dos piezas, un inglete entre ellas, una unión a tope sin añadido.</p>
+  <p>La herramienta que uso para el trazado es <a href="/es/codos-a-inglete/codo-a-inglete-por-radio/">esta calculadora en línea gratuita de desarrollos planos</a> — pero la herramienta no es el tema de este artículo. Los pasos sí lo son, y son los mismos pasos trace el desarrollo lo que lo trace, incluido un lápiz y un compás de varas.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/tool-job.png?v=2" alt="La herramienta de codo con el trabajo ajustado: tubo de Ø250, radio de codo de 900, ángulo de codo de 50 grados, costuras en el mismo lado dentro del codo — desarrollo de chapa" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>El trabajo tal como está en pantalla: diámetro 250, radio 900, ángulo 50, modo Chapa, y el tipo de corte puesto en «costuras en el mismo lado, dentro del codo». Todo lo que sigue — desarrollo, hoja y ambos archivos — lee este único conjunto de elecciones.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/step-strip.png?v=2" alt="Los seis pasos del trabajo en orden: ajustar el trabajo, leer el desarrollo, comprobar el dibujo, imprimir la hoja, exportar los archivos, comprobar el sólido" width="1188" height="660" loading="lazy" decoding="async">
+    <figcaption>El camino en seis imágenes, todas de este único trabajo. El resto del artículo las recorre en orden.</figcaption>
+  </figure>
+
+  <h2 id="pattern">Leer el desarrollo plano</h2>
+  <p>Un codo de dos piezas desde el radio y el ángulo le da <strong>dos piezas en bruto idénticas</strong> — corte dos de la misma pieza. Cada pieza en bruto es <strong>785.4 mm de ancho</strong>, lo cual no tiene misterio: es la circunferencia del tubo con el diámetro medio, π × 250. Su borde largo — el talón, el exterior del codo — recorre <strong>478.0 mm</strong>; su borde corto, la garganta, <strong>361.4 mm</strong>; y cada tramo mide <strong>419.7 mm</strong> desde su extremo abierto hasta el punto de encuentro en el inglete. Guarde esos tres números; el último es la clave de la comprobación del final.</p>
+  <p>Por cada pieza en bruto corren <strong>23 líneas de plegado numeradas</strong>. La circunferencia se divide en estaciones, la curva del inglete se traza a través de la longitud en cada estación, y las líneas son donde trabaja el metal cuando enrolla o prensa la pieza en bruto hasta redondearla — unos pocos milímetros cada vez, estación a estación, para que la curva suba regular en lugar de quebrada. Los números mantienen las estaciones en orden y le dicen qué extremo de la pieza en bruto es cuál cuando las dos piezas se juntan.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/flat-pattern-full.png?v=2" alt="El desarrollo plano para el trabajo: dos piezas en bruto idénticas, cada una de 785.40 mm de ancho y 477.97 mm en el talón, con líneas de plegado numeradas" width="1440" height="1000" loading="lazy" decoding="async">
+    <figcaption>Ambas piezas en bruto, a pantalla completa. El borde superior ondulado es el inglete, desenrollado: más largo en el talón, más corto en la garganta, y las líneas numeradas son las estaciones a través de las que se trazó.</figcaption>
+  </figure>
+
+  <h2 id="drawing">El dibujo de la pieza terminada</h2>
+  <p>Antes de cortar nada, el dibujo merece un minuto. La vista frontal lleva la geometría que importa: el <strong>50°</strong> es el codo medido desde el eje del primer tramo, así que el ángulo entre las dos líneas centrales es <strong>130°</strong> — el número que necesita cuando el codo tiene que aterrizar entre dos tramos fijos. El <strong>R 900</strong> corre hasta el punto central desde el que pivotan ambos tramos, y la vista en planta muestra la boca redonda que la siguiente pieza tiene que encontrar. En total, la pieza terminada se sitúa <strong>526.8 × 785.2 × 250.0 mm</strong> — el tamaño del espacio en el que tiene que encajar, comprobado ahora, mientras todavía es barato.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/drawing.png?v=2" alt="El dibujo de la pieza terminada: vista frontal con el ángulo de 50 grados, el radio R 900 y el D 250 marcados, y la vista en planta debajo — desarrollo de chapa" width="858" height="1728" loading="lazy" decoding="async">
+    <figcaption>Frontal y planta. La curva discontinua dentro de la vista frontal es el interior del codo — la línea de garganta de la que viene el borde corto del desarrollo.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/elbow-3d-view.png?v=2" alt="El mismo codo en la vista 3D de la herramienta, con la línea de costura bajando por el tramo interior — desarrollo de chapa" width="858" height="1676" loading="lazy" decoding="async">
+    <figcaption>La misma pieza girada en la mano, en la propia vista 3D de la herramienta. La línea fina a lo largo del tramo es la costura — en el interior del codo, donde este trabajo la pone.</figcaption>
+  </figure>
+
+  <h2 id="sheet">La hoja que va al banco de trabajo</h2>
+  <p>La Hoja grande pone todo el trabajo en una página A3: ambas piezas en bruto, el dibujo, los resultados y un cajetín. Las piezas se dibujan a <strong>1:8</strong> y las vistas a <strong>1:12.5</strong>, y ambas escalas se imprimen en la hoja, para que nadie tome medidas a escala del papel por error. Cuando necesito en su lugar una pieza en bruto a tamaño completo, el mismo trabajo se imprime en mosaico a 1:1 en varias hojas.</p>
+  <p>Al pie de la hoja hay una barra negra que <strong>debe medir 100 mm</strong> en la impresión. Mídala antes de confiar en cualquier otra cosa de la página — las impresoras reescalan en silencio, y una hoja un 2% pequeña le hará perseguir un problema de ajuste que no existe.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/wide-sheet.png?v=2" alt="La Hoja grande (A3) para el trabajo: ambas piezas en bruto, el dibujo de la pieza terminada, los resultados y el cajetín en una página, con la barra de comprobación de impresión de 100 mm al pie — desarrollo de chapa" width="1304" height="903" loading="lazy" decoding="async">
+    <figcaption>La hoja de banco para este trabajo. Todo en ella — el tramo de 419.7 mm, los 130° entre líneas centrales, los 1.424 kg de aluminio — viene del mismo conjunto de medidas que el desarrollo y los archivos.</figcaption>
+  </figure>
+
+  <h2 id="files">Archivos fuera: DXF, luego el modelo 3D</h2>
+  <p>Dos archivos salen del trabajo. El <strong>DXF</strong> lleva el desarrollo a la mesa de corte — el contorno y las líneas de plegado, a tamaño completo. El <strong>Modelo 3D</strong> es un archivo STEP de la pieza terminada: el sólido, con su pared de 0.8, su inglete, y su costura situada donde el desarrollo la pone — construido a partir del trabajo exactamente tal como está en pantalla, tipo de corte incluido.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/export-menu.png?v=2" alt="El menú Exportar: Imprimir, SVG, DXF, STEP, Modelo 3D y Hoja grande (A3) — desarrollo de chapa" width="436" height="826" loading="lazy" decoding="async">
+    <figcaption>Un menú, un trabajo. El DXF es el desarrollo plano para cortar; «Modelo 3D» es la pieza terminada como sólido.</figcaption>
+  </figure>
+
+  <h2 id="check">La comprobación: una medición, una suma</h2>
+  <p>Aquí está la parte del camino que no me saltaré. Un archivo exportado puede parecer correcto y aun así estar discretamente equivocado — construido sobre la superficie equivocada, un espesor desviado — y lo descubre en el montaje, que es el lugar más caro para descubrirlo. Así que antes de que el STEP se acerque a un trabajo real, lo abro en mi programa CAD y mido algo que el archivo no puede falsear: <strong>la piel exterior de un tramo</strong>.</p>
+
+  <figure>
+    <img src="/blog/mitred-elbow-start-to-finish/assets/cad-measure.png?v=2" alt="El sólido exportado con la piel exterior de un tramo medida: 330,668.22 milímetros cuadrados — desarrollo de chapa" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>El archivo exportado, abierto y medido: la piel exterior del tramo azul da 330,668.22 mm². (Renderizado a partir del archivo realmente descargado, con la cara medida destacada — la misma cara, el mismo número.)</figcaption>
+  </figure>
+
+  <p>El programa CAD dice <strong>330,668.22 mm²</strong>. Ahora la suma, a mano, como la haría en el dorso de la hoja:</p>
+  <div class="sum">
+    Un tramo a inglete es un trozo de cilindro, así que su piel exterior es la circunferencia exterior por la longitud central del tramo.<br>
+    Diámetro exterior: 250 medio + la pared de 0.8 = <strong>250.8 mm</strong>.<br>
+    Longitud central: el tramo corre desde su extremo abierto hasta el punto de encuentro a lo largo de la línea central — radio × tan(la mitad del codo) = 900 × tan 25° = <strong>419.68 mm</strong> (los 419.7 en la hoja).<br>
+    Piel = π × 250.8 × 419.68 = <strong>330,668 mm²</strong>.
+  </div>
+  <p>El archivo concuerda con la suma, hasta la unidad. Eso no es poca cosa: significa que el sólido se construyó sobre la superficie correcta, con el radio correcto, con el inglete en el lugar correcto.</p>
+  <p>Una cosa más que los números explican. El área propia del desarrollo para una pieza es 329,613 mm² — unos <strong>0.3% menos</strong> menos que la cara CAD. No es un error en ninguno de los dos. El desarrollo plano se traza sobre la <em>superficie</em> media, Ø250; la cara que medí es la <em>piel</em> exterior, Ø250.8 — y 250.8 ÷ 250 = 1.0032, el 0.3% exacto. La diferencia es la pared, apareciendo precisamente donde debe y en ningún otro sitio. Si la exportación se hubiera construido sobre la superficie equivocada, las dos cifras habrían diferido en eso, y lo habría sabido antes de cortar ningún metal.</p>
+  <p><strong>No confíe en una exportación que no ha comprobado.</strong> Una medición y una suma es todo lo que hace falta.</p>
+
+  <h2 id="watch">Qué vigilar</h2>
+  <ul>
+    <li><strong>La colocación de la costura es una elección, no un detalle.</strong> En línea — ambas costuras en el interior del codo — o alterna, una dentro y una fuera. El desarrollo y ambos archivos siguen la elección en pantalla. Cambie de opinión después de exportar, y exporta de nuevo.</li>
+    <li><strong>Media, interior o exterior.</strong> El mismo codo trazado con medidas interiores en lugar de medias sale un espesor diferente en sus longitudes. Sepa con cuál trabaja su taller antes de empezar, y mantenga la misma desde el desarrollo hasta el archivo.</li>
+    <li><strong>La barra de comprobación, en cada impresión.</strong> 100 mm, medidos con una regla, antes de tomar una sola medida del papel.</li>
+  </ul>
+  <p>Ese es todo el camino: medidas dentro, desarrollo leído, dibujo comprobado, hoja impresa, archivos fuera — y el propio archivo comprobado antes de confiar en él. Las demás formas de la lista recorren el mismo camino. Solo cambian los datos.</p>
+
+  <p class="updated">Publicado el 16 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="/es/codos-a-inglete/">La familia de los codos</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

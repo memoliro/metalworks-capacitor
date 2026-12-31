@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>
+/* Theme choice (Dark / Light) — applied before first paint so a saved
+   choice never flashes the other theme. Default: Dark. Stored values
+   migrate once, idempotently: "black" and "system" both become "dark"
+   ; "light", "dark" and "auto" (follows the device, chosen in Settings) stay.
+   Key "pt-theme-v1" is the landing's own: since round 35 the app uses
+   its own key ("pt-theme-app-v1"), so the two themes are independent. */
+try{
+ var __ptTheme=window.localStorage.getItem("pt-theme-v1");
+ if(__ptTheme==="black"||__ptTheme==="system"){__ptTheme="dark";try{window.localStorage.setItem("pt-theme-v1","dark");}catch(e2){}}
+ if(__ptTheme==="auto")__ptTheme=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+ if(__ptTheme!=="light"&&__ptTheme!=="dark")__ptTheme="dark";
+ document.documentElement.setAttribute("data-theme",__ptTheme);
+ var __ptMeta=document.querySelector('meta[name="color-scheme"]');
+ if(__ptMeta)__ptMeta.setAttribute("content",__ptTheme);
+}catch(e){}
+</script>
+<title>Abwicklungsrechner für Ummantelung — 100 % kostenlos | JSM Metalworks</title>
+<meta name="description" content="Kostenlose Abwicklungen für die Ummantelung von Dämmung: gerade Rohre, Bögen, T-Stücke, Reduzierungen, Übergänge, Kanäle und Böden. Blankes Maß und Dämmdicke eingeben, 1:1 drucken oder als DXF exportieren. Vorlage kostenlos zum Ausdrucken.">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/app/s/2a5368348531.css">
+<link rel="canonical" href="https://jsm-metalworks.com/de/ummantelung/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/cladding/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/calorifugeage/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/ummantelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/revestimiento/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/kaplama/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/cladding/" />
+<link rel="stylesheet" href="/app/s/c6cf2ed4a5a8.css">
+<link rel="stylesheet" href="/app/s/c68d53a39080.css">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+</head>
+<body class="blue cat">
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="/de/"><svg viewBox="112 87 1084 998" aria-hidden="true"><mask id="jsmcut" maskUnits="userSpaceOnUse" x="100" y="80" width="1110" height="1020"><rect x="100" y="80" width="1110" height="1020" fill="#fff"/><path d="M134 101L305 405M1174 101L1000 415M651 657L552 849" stroke="#000" stroke-width="17" fill="none"/></mask><path fill="#ccae6e" mask="url(#jsmcut)" d="M122 128Q122 108 134 101L305 405V1070Q305 1075 300 1075H127Q122 1075 122 1070ZM134 101Q139 97 150 97H346Q353 97 357 103L651 657L566 835L552 855Q547 854 543 847L305 405ZM958 103Q962 97 969 97H1158Q1168 97 1174 101L1000 415L762 851Q759 856 752 856H562Q551 856 552 848ZM1174 101Q1186 108 1186 128V1070Q1186 1075 1181 1075H1005Q1000 1075 1000 1070V415Z"/></svg><span class="brand-text"><span class="brand-name">JSM METALWORKS</span><span class="brand-tag">Werkzeuge für die Metallbearbeitung</span></span></a>
+  <nav id="mainNav" aria-label="Hauptteil">
+   <div class="drop">
+    <button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Werkzeuge</button>
+    <div class="menu" id="toolsMenu" hidden>
+     <a data-link="branches" href="/de/#all-shapes">Abzweige & T-Stücke</a>
+    </div>
+   </div>
+   <a href="/de/#how">So funktioniert es</a>
+   <a href="/de/kontakt/">Contact</a>
+  </nav>
+  <button type="button" id="themeBtn" class="theme-btn" aria-label="Design wechseln" title="Design wechseln"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+ </div>
+</header>
+
+<!-- ROUND 30: floating hamburger, bottom-right (same corner as the app's
+     settings gear). Shown ≤1000px only; header shows brand + theme icon there.
+     ROUND 34: the theme toggle lives in the header now, not in this menu. -->
+<button type="button" id="navFab" class="fab" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="mobileMenu" class="mobile-menu" aria-label="Menu" hidden>
+ <a data-link="branches" href="/de/#all-shapes">Abzweige & T-Stücke</a>
+ <a href="/de/#how">So funktioniert es</a>
+</nav>
+
+<main id="top">
+<section class="hsec cat-hero"><div class="wrap">
+ <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> <span>/</span> <a href="/de/#all-shapes">Alle Formen</a> <span>/</span> Abwicklungen für Ummantelung</nav>
+ <h1 id="headline">Abwicklungen für Ummantelung</h1>
+ <p class="sub">Abwicklungen für den Blechmantel über gedämmten Rohren, Kanälen und Formstücken. Geben Sie die Maße des blanken Teils und die Dämmdicke ein, das Werkzeug berechnet den Mantel. Vorlage kostenlos zum Ausdrucken.</p>
+ <p class="cat-meta"><b>200</b> Formen mit Ummantelungsmodus &middot; <b>10</b> Gruppen &middot; wahre Größe 1:1 &middot; SVG, DXF, PDF und STEP</p>
+</div></section>
+<section class="hsec" style="border-top:0;padding-top:6px"><div class="wrap">
+ <h2 class="cl-h">Wählen Sie das Teil, das Sie ummanteln</h2>
+ <p class="cl-n">Jedes Werkzeug öffnet sich mit eingeschalteter Ummantelung.</p>
+ <div class="com-grid">
+   <a class="com-card cl-mode" href="/de/gehrungsbogen/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/mitred-elbow-90.webp?v=3" alt="Bögen — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Bögen</span><span class="cat-pill">12 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/segmentbogen/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/segmented-bend-90.webp?v=3" alt="Segmentbögen — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Segmentbögen</span><span class="cat-pill">11 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/zylinder/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/cylinder.webp?v=3" alt="Zylinder & Rohrschnitte — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Zylinder & Rohrschnitte</span><span class="cat-pill">22 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/abzweige-und-t-stuecke/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/pipe-branch-tee.webp?v=3" alt="Abzweige & T-Stücke — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Abzweige & T-Stücke</span><span class="cat-pill">56 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/kegel-und-reduzierungen/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/concentric-reducer.webp?v=3" alt="Kegel & Reduzierungen — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Kegel & Reduzierungen</span><span class="cat-pill">16 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/y-stuecke/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/pipe-to-pipe-double-y.webp?v=3" alt="Y-Rohre — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Y-Rohre</span><span class="cat-pill">8 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/uebergaenge/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/rectangle-to-round-centred.webp?v=3" alt="Übergänge — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Übergänge</span><span class="cat-pill">41 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/luftkanaele/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/rectangular-duct-elbow.webp?v=3" alt="Rechteckige Luftkanäle — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Rechteckige Luftkanäle</span><span class="cat-pill">21 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/trichter-und-rutschen/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/pyramid.webp?v=3" alt="Trichter, Rutschen & Pyramiden — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Trichter, Rutschen & Pyramiden</span><span class="cat-pill">10 Formen</span></a>
+   <a class="com-card cl-mode" href="/de/gewoelbte-boeden/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/part/vessel-end-cap-hemispherical.webp?v=3" alt="Gewölbte Böden — Abwicklung für Ummantelung, 3D-Ansicht" loading="lazy"></span><span class="cat-name">Gewölbte Böden</span><span class="cat-pill">3 Formen</span></a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <h2 class="cl-h">Von der Abwicklung zur Blechtafel</h2>
+ <div class="com-grid">
+   <a class="com-card cl-wide" href="/de/freiform-schachtelung/"><span class="cat-thumb" aria-hidden="true"><img class="vt-pic" src="/blog/nesting-parts-inside-holes/assets/gores-flanges-discs.png?v=2" alt="Freiform-Schachtelung — Schachtelung von Blechteilen" loading="lazy"></span><span class="cat-name">Freiform-Schachtelung</span><span class="cat-words">Fügen Sie jedes Teil zum Projekt hinzu und senden Sie den ganzen Auftrag an die Schachtelung: Sie ordnet die Mäntel auf Ihren Tafeln an und zeigt, wie viele Sie kaufen müssen.</span><span class="cat-pill">Kostenlos, im Browser</span></a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <h2 class="cl-h">Rohrdaten und Blech</h2>
+ <div class="com-grid">
+   <a class="com-card" href="https://jsm-metalworks.com/de/rohrgroessen/"><span class="cat-thumb" aria-hidden="true"><img class="vt-pic" src="/assets/home/fam/pipe-sizes.webp?v=3" alt="Rohrgrößen — Abwicklung für Ummantelung, 3D-Ansicht" width="288" height="288" loading="lazy"></span><span class="cat-name">Rohrgrößen</span><span class="cat-words">NPS & DN tables — OD, wall und bore for ASME & EN Rohr</span></a>
+   <a class="com-card" href="https://jsm-metalworks.com/de/blech-mit-mehreren-biegungen/"><span class="cat-thumb" aria-hidden="true"><img width="480" height="348" class="vt-pic" src="/assets/home/fam/multi-bend.webp?v=3" alt="Blech mit mehreren Biegungen — Abwicklung für Ummantelung, 3D-Ansicht" width="288" height="288" loading="lazy"></span><span class="cat-name">Blech mit mehreren Biegungen</span><span class="cat-words">Mehrere Abkantpressen-Biegungen in einem Zuschnitt aneinanderreihen — K-Faktor pro Biegung</span></a>
+ </div>
+</div></section>
+<section class="hsec"><div class="wrap">
+ <div class="seo-close" style="max-width:860px;color:var(--dim);line-height:1.55">
+  <h2 style="font-size:18px;color:var(--text)">So funktioniert der Ummantelungsmodus</h2>
+  <p>Geben Sie die Maße des blanken Teils und die Dicke der Dämmung ein. Abgewickelt wird auf der Außenseite der Dämmung: Jeder Durchmesser sowie jede Kanalbreite und -höhe wächst um die doppelte Dämmdicke. Längen und Winkel bleiben, wie Sie sie eingegeben haben. Eine Ausnahme: Ein Abgang oder Stutzen, der an einem gedämmten Kanal oder Kasten beginnt, wird um eine Dämmdicke kürzer.</p>
+  <h3 style="font-size:15px;color:var(--text)">Häufige Fragen</h3>
+  <p><b>Sind Überlappungen enthalten?</b> Nein. In der Ummantelung ist die Abwicklung das Nettomaß des Mantels. Geben Sie Überlappungen für Sicken, Schrauben oder Niete beim Anreißen selbst zu.</p>
+  <p><b>Welches Maß gebe ich für das Rohr ein?</b> Den tatsächlichen Außendurchmesser des blanken Rohrs, nicht die Nennweite. Die Rohrmaßtabelle nennt ihn für jede NPS- und DN-Größe.</p>
+  <p><b>Kann ich einen ganzen Auftrag aus denselben Tafeln schneiden?</b> Ja. Drücken Sie in jedem Werkzeug Zum Projekt hinzufügen, öffnen Sie das Projekt über das Korbsymbol und senden Sie alles an die Schachtelung. Ummantelung und Blechteile können zusammen hinein.</p>
+  <p><b>Soll ich das erste Teil prüfen?</b> Ja. Schneiden Sie ein Teil aus Restblech, passen Sie es über der Dämmung an und schneiden Sie dann die übrigen.</p>
+  <h3 style="font-size:15px;color:var(--text)">Weiterlesen</h3>
+  <ul class="cl-arts"><li><a href="/de/blog/was-ist-ummantelung/">Was ist Ummantelung?</a></li><li><a href="/de/blog/ummantelung-masse-manteldurchmesser/">Ummantelungsmaße: der Manteldurchmesser</a></li><li><a href="/de/blog/ummantelung-schneiden-bogen-t-stuecke-reduzierungen/">Ummantelung schneiden: Bögen, T-Stücke, Reduzierungen</a></li></ul>
+ </div>
+</div></section>
+</main>
+<script>/* cards on this page open their tools in Cladding: the shell remembers one mode for all tools */
+document.querySelectorAll("a.cl-mode").forEach(function(a){a.addEventListener("click",function(){try{var m=JSON.parse(localStorage.getItem("pt-mode-v1")||"{}")||{};m.all="clad";localStorage.setItem("pt-mode-v1",JSON.stringify(m));}catch(e){}});});</script>
+
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+
+<script>
+/* Old tool links keep working: #tool=<slug> lands on the shape's own page
+   (the /app/ monolith was retired when the pour completed). */
+var JSM_PUBLIC_PATHS = { "cylinder": "zylinder/gerader-zylinder", "cylinder-top-angle": "zylinder/gerader-zylinder", "cylinder-top-angle-side": "zylinder/gerader-zylinder", "cylinder-angled-top": "zylinder/gerader-zylinder", "cylinder-cut-both-ends": "zylinder/gerader-zylinder", "cylinder-ridge-top": "zylinder/gerader-zylinder", "cylinder-ridge-top-offset": "zylinder/gerader-zylinder", "cylinder-round-top": "zylinder/gerader-zylinder", "oblique-cylinder": "zylinder/schraeger-zylinder", "oblique-cylinder-angle": "zylinder/schraeger-zylinder", "oval-cylinder": "zylinder/ovaler-zylinder", "oval-cylinder-top-cut": "zylinder/ovaler-zylinder", "oval-cylinder-top-cut-along": "zylinder/ovaler-zylinder", "oval-cylinder-top-base-cut": "zylinder/ovaler-zylinder", "oval-cylinder-top-base-cut-along": "zylinder/ovaler-zylinder", "oval-cylinder-top-base-cut-turned": "zylinder/ovaler-zylinder", "pipe-cut-by-plane": "zylinder/rohr-von-ebene-geschnitten", "pipe-cut-by-plane-angle": "zylinder/rohr-von-ebene-geschnitten", "plate-cut-by-pipe": "zylinder/rohr-von-ebene-geschnitten", "plate-cut-by-pipe-angle": "zylinder/rohr-von-ebene-geschnitten", "two-pipes-cut-by-plate": "zylinder/rohr-von-ebene-geschnitten", "two-pipes-cut-by-plate-angle": "zylinder/rohr-von-ebene-geschnitten", "segmented-bend-90": "segmentbogen/segmentbogen-rund", "segmented-bend-angle": "segmentbogen/segmentbogen-rund", "segmented-bend-extended": "segmentbogen/segmentbogen-rund", "segmented-bend-oval-90": "segmentbogen/segmentbogen-oval", "segmented-bend-oval-angle": "segmentbogen/segmentbogen-oval", "segmented-bend-oval-extended": "segmentbogen/segmentbogen-oval", "segmented-bend-tapered-90": "segmentbogen/segmentbogen-konisch", "segmented-bend-tapered-angle": "segmentbogen/segmentbogen-konisch", "segmented-bend-oval-opposite-90": "segmentbogen/segmentbogen-oval-seitlich", "segmented-bend-oval-opposite-angle": "segmentbogen/segmentbogen-oval-seitlich", "segmented-bend-oval-opposite-extended": "segmentbogen/segmentbogen-oval-seitlich", "pyramid": "trichter-und-rutschen/pyramidentrichter", "pyramid-frustum": "trichter-und-rutschen/pyramidentrichter", "pyramid-frustum-apex-height": "trichter-und-rutschen/pyramidentrichter", "pyramid-top-cut": "trichter-und-rutschen/pyramidentrichter", "rectangular-tube": "trichter-und-rutschen/rechteckiger-kasten", "rectangular-tube-top-cut": "trichter-und-rutschen/rechteckiger-kasten", "rectangular-tube-top-base-cut": "trichter-und-rutschen/rechteckiger-kasten", "rectangular-duct-straight": "luftkanaele/gerader-kanal", "rectangular-duct-reducer": "luftkanaele/kanalreduzierung", "rectangular-duct-reducer-straight-side": "luftkanaele/kanalreduzierung", "rectangular-duct-reducer-offset": "luftkanaele/kanalreduzierung", "rectangular-duct-elbow": "luftkanaele/kanalbogen", "rectangular-duct-bend": "luftkanaele/kanalbogen", "rectangular-duct-elbow-square-heel": "luftkanaele/kanalbogen", "rectangular-duct-bend-reducing": "luftkanaele/kanalbogen", "rectangular-duct-offset": "luftkanaele/kanalversatz", "rectangular-duct-offset-radius": "luftkanaele/kanalversatz", "rectangular-duct-branch": "luftkanaele/kanalabzweig", "rectangular-duct-branch-radius": "luftkanaele/kanalabzweig", "rectangular-duct-branch-angle": "luftkanaele/kanalabzweig", "rectangular-duct-branch-angle-radius": "luftkanaele/kanalabzweig", "rectangular-duct-y": "luftkanaele/kanal-y-stueck", "rectangular-duct-y-180": "luftkanaele/kanal-y-stueck", "rectangular-duct-y-asymmetric": "luftkanaele/kanal-y-stueck", "rectangular-duct-splitter": "luftkanaele/kanalverteiler", "rectangular-duct-takeoff": "luftkanaele/kanalabgang", "plenum-box-side-spigot": "luftkanaele/plenumkasten", "plenum-box-top-spigot": "luftkanaele/plenumkasten", "prism": "trichter-und-rutschen/prismenrutsche", "prism-top-cut": "trichter-und-rutschen/prismenrutsche", "prism-top-base-cut": "trichter-und-rutschen/prismenrutsche", "pipe-to-pipe-two-branches": "rohr-auf-rohr/pipe-to-pipe-two-branches", "pipe-to-pipe-two-branches-angled": "rohr-auf-rohr/pipe-to-pipe-two-branches-angled", "pipe-to-pipe-two-branches-along": "rohr-auf-rohr/pipe-to-pipe-two-branches-along", "pipe-to-pipe-four-branches": "rohr-auf-rohr/pipe-to-pipe-four-branches", "pipe-to-cone-horizontal-branch":"rohr-auf-kegel/pipe-to-cone-horizontal-branch", "pipe-to-cone-horizontal-trunk":"rohr-auf-kegel/pipe-to-cone-horizontal-trunk", "pipe-to-cone-vertical-branch":"rohr-auf-kegel/pipe-to-cone-vertical-branch", "pipe-to-cone-vertical-trunk":"rohr-auf-kegel/pipe-to-cone-vertical-trunk", "breeches-4-pipes":"hosenstuecke/hosenstueck-vier-gleiche-rohre", "breeches-5-pipes":"hosenstuecke/hosenstueck-fuenf-gleiche-rohre", "pipe-to-pipe-double-y":"hosenstuecke/hosenstueck-drei-gleiche-rohre", "pipe-to-pipe-reducing-y":"hosenstuecke/reduzier-hosenstueck-schraege-oberteile", "pipe-to-pipe-reducing-double-y":"hosenstuecke/reduzier-hosenstueck-symmetrische-abzweige", "reducing-breech-parallel-top":"hosenstuecke/reduzier-hosenstueck-parallele-oberteile", "reducing-breech-3-equal":"hosenstuecke/reduzier-hosenstueck-gleiche-abzweige", "reducing-breech-3-unequal":"hosenstuecke/reduzier-hosenstueck-ungleiche-abzweige", "concentric-reducer":"kegel-und-reduzierungen/konzentrische-reduzierung", "eccentric-reducer":"kegel-und-reduzierungen/exzentrische-reduzierung", "cone-cut-top":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "cone-cut-top-base":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "cone-cut-two-planes":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "cone-cut-base-two-planes":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "cone-cut-base":"kegel-und-reduzierungen/kegel-von-ebene-geschnitten", "oblique-cone-upright":"kegel-und-reduzierungen/schraegkegel", "oblique-cone-offset":"kegel-und-reduzierungen/schraegkegel", "oblique-cone-offset-xy":"kegel-und-reduzierungen/schraegkegel", "oblique-cone-levels":"kegel-und-reduzierungen/schraegkegel", "cone":"kegel-und-reduzierungen/kegelstumpf", "cone-full":"kegel-und-reduzierungen/kegelstumpf", "cone-apex-height":"kegel-und-reduzierungen/kegelstumpf", "cone-angle":"kegel-und-reduzierungen/kegelstumpf", "cone-levels":"kegel-und-reduzierungen/kegelstumpf", "rectangle-to-rectangle-centred":"uebergaenge/uebergang-rechteck-rechteck", "rectangle-to-rectangle-offset":"uebergaenge/uebergang-rechteck-rechteck", "rectangle-to-rectangle-angled-top":"uebergaenge/uebergang-rechteck-rechteck", "rectangle-to-rectangle-angled-top-base":"uebergaenge/uebergang-rechteck-rechteck", "rectangle-to-round-centred":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-square-base":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-offset":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-angled-top":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-angled-base":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-one-angled-side":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-two-angled-sides":"uebergaenge/uebergang-eckig-auf-rund", "rectangle-to-round-in-levels":"uebergaenge/uebergang-eckig-auf-rund", "saddle":"rohr-auf-rohr/schraeger-rohrsattel", "pipe-branch-tee":"rohr-auf-rohr/pipe-to-pipe-90-branch", "pipe-tee-header":"rohr-auf-rohr/pipe-to-pipe-90-trunk", "pipe-sizes":"rohrgroessen", "multi-bend":"blech-mit-mehreren-biegungen", "vessel-end-cap-hemispherical":"gewoelbte-boeden/halbkugel-boden", "vessel-end-cap-elliptical":"gewoelbte-boeden/elliptischer-boden", "vessel-end-cap-torispherical":"gewoelbte-boeden/kloepperboden", "press-profile-l":"gekantete-profile/winkelprofil", "press-profile-u":"gekantete-profile/u-profil", "press-profile-z":"gekantete-profile/z-profil", "press-profile-step":"gekantete-profile/stufenprofil", "press-profile-hat":"gekantete-profile/hutprofil", "press-profile-c":"gekantete-profile/c-profil", "rain-head-conical":"kegel-und-reduzierungen/konischer-regenkasten", "post-cap":"regenkaesten-und-kappen/pfostenkappe", "tapered-rain-head":"regenkaesten-und-kappen/konischer-regenkasten", "hopper-head":"regenkaesten-und-kappen/trichterkopf", "round-rain-head":"regenkaesten-und-kappen/runder-regenkasten", "roof-flashing":"regenkaesten-und-kappen/dachverwahrung", "helix-tapered":"wendeln-und-schnecken/konischer-schneckenfluegel", "cone-to-cone-horizontal-branch":"kegel-auf-kegel/cone-to-cone-horizontal-branch", "cone-to-cone-horizontal-trunk":"kegel-auf-kegel/cone-to-cone-horizontal-trunk", "cone-to-cone-vertical-branch":"kegel-auf-kegel/cone-to-cone-vertical-branch", "cone-to-cone-vertical-trunk":"kegel-auf-kegel/cone-to-cone-vertical-trunk", "cone-to-cone-angle-branch":"kegel-auf-kegel/cone-to-cone-angle-branch", "cone-to-cone-angle-trunk":"kegel-auf-kegel/cone-to-cone-angle-trunk", "cone-to-pipe-90-branch":"kegel-auf-rohr/cone-to-pipe-90-branch", "cone-to-pipe-90-trunk":"kegel-auf-rohr/cone-to-pipe-90-trunk", "cone-to-pipe-angle-branch":"kegel-auf-rohr/cone-to-pipe-angle-branch", "cone-to-pipe-angle-trunk":"kegel-auf-rohr/cone-to-pipe-angle-trunk","pipe-to-oblique-cone-horizontal-branch":"rohr-auf-schraegkegel/pipe-to-oblique-cone-horizontal-branch","pipe-to-oblique-cone-horizontal-trunk":"rohr-auf-schraegkegel/pipe-to-oblique-cone-horizontal-trunk","pipe-to-oblique-cone-vertical-branch":"rohr-auf-schraegkegel/pipe-to-oblique-cone-vertical-branch","pipe-to-oblique-cone-vertical-trunk":"rohr-auf-schraegkegel/pipe-to-oblique-cone-vertical-trunk","pipe-to-oblique-cone-angle-branch":"rohr-auf-schraegkegel/pipe-to-oblique-cone-angle-branch","pipe-to-oblique-cone-angle-trunk":"rohr-auf-schraegkegel/pipe-to-oblique-cone-angle-trunk","cone-to-oblique-cone-horizontal-branch":"kegel-auf-schraegkegel/cone-to-oblique-cone-horizontal-branch","cone-to-oblique-cone-horizontal-trunk":"kegel-auf-schraegkegel/cone-to-oblique-cone-horizontal-trunk","cone-to-oblique-cone-vertical-branch":"kegel-auf-schraegkegel/cone-to-oblique-cone-vertical-branch","cone-to-oblique-cone-vertical-trunk":"kegel-auf-schraegkegel/cone-to-oblique-cone-vertical-trunk","cone-to-oblique-cone-angle-branch":"kegel-auf-schraegkegel/cone-to-oblique-cone-angle-branch","cone-to-oblique-cone-angle-trunk":"kegel-auf-schraegkegel/cone-to-oblique-cone-angle-trunk","rectangle-to-pipe-90-branch":"rechteck-auf-rohr/rectangle-to-pipe-90-branch","rectangle-to-pipe-90-trunk":"rechteck-auf-rohr/rectangle-to-pipe-90-trunk","rectangle-to-pipe-angle-branch":"rechteck-auf-rohr/rectangle-to-pipe-angle-branch","rectangle-to-pipe-angle-trunk":"rechteck-auf-rohr/rectangle-to-pipe-angle-trunk","rectangle-to-pipe-tangent-90-branch":"rechteck-auf-rohr/rectangle-to-pipe-tangent-90-branch","rectangle-to-pipe-tangent-90-trunk":"rechteck-auf-rohr/rectangle-to-pipe-tangent-90-trunk","rectangle-to-pipe-tangent-angle-branch":"rechteck-auf-rohr/rectangle-to-pipe-tangent-angle-branch","rectangle-to-pipe-tangent-angle-trunk":"rechteck-auf-rohr/rectangle-to-pipe-tangent-angle-trunk","rectangle-to-cone-horizontal-branch":"rechteck-auf-kegel/rectangle-to-cone-horizontal-branch","rectangle-to-cone-horizontal-trunk":"rechteck-auf-kegel/rectangle-to-cone-horizontal-trunk","rectangle-to-cone-vertical-branch":"rechteck-auf-kegel/rectangle-to-cone-vertical-branch","rectangle-to-cone-vertical-trunk":"rechteck-auf-kegel/rectangle-to-cone-vertical-trunk","rectangle-to-cone-angle-branch":"rechteck-auf-kegel/rectangle-to-cone-angle-branch","rectangle-to-cone-angle-trunk":"rechteck-auf-kegel/rectangle-to-cone-angle-trunk","rectangle-to-oblique-cone-horizontal-branch":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-horizontal-branch","rectangle-to-oblique-cone-horizontal-trunk":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-horizontal-trunk","rectangle-to-oblique-cone-vertical-branch":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-vertical-branch","rectangle-to-oblique-cone-vertical-trunk":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-vertical-trunk","rectangle-to-oblique-cone-angle-branch":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-angle-branch","rectangle-to-oblique-cone-angle-trunk":"rechteck-auf-schraegkegel/rectangle-to-oblique-cone-angle-trunk","pipe-to-bend-concentric":"rohr-auf-bogen/pipe-to-bend-concentric","pipe-to-bend-offset":"rohr-auf-bogen/pipe-to-bend-offset","pipe-to-bend-angled":"rohr-auf-bogen/pipe-to-bend-angled", "round-to-round-angled-top":"uebergaenge/uebergang-rund-rund", "round-to-round-axis-angled":"uebergaenge/uebergang-rund-rund", "round-to-round-top-90":"uebergaenge/uebergang-rund-rund", "oval-to-round-centred":"uebergaenge/uebergang-oval-rund", "oval-to-round-offset":"uebergaenge/uebergang-oval-rund", "oval-to-round-angled-top":"uebergaenge/uebergang-oval-rund", "oval-to-oval-centred":"uebergaenge/uebergang-oval-oval", "oval-to-oval-offset":"uebergaenge/uebergang-oval-oval", "oval-to-oval-angled-top":"uebergaenge/uebergang-oval-oval", "oval-to-rectangle-centred":"uebergaenge/uebergang-oval-rechteck", "oval-to-rectangle-offset":"uebergaenge/uebergang-oval-rechteck", "oval-to-rectangle-angled-top":"uebergaenge/uebergang-oval-rechteck", "ellipse-to-round-centred":"uebergaenge/uebergang-ellipse-rund", "ellipse-to-round-offset":"uebergaenge/uebergang-ellipse-rund", "ellipse-to-round-angled-top":"uebergaenge/uebergang-ellipse-rund", "ellipse-to-ellipse-centred":"uebergaenge/uebergang-ellipse-ellipse", "ellipse-to-ellipse-offset":"uebergaenge/uebergang-ellipse-ellipse", "ellipse-to-ellipse-angled-top":"uebergaenge/uebergang-ellipse-ellipse", "ellipse-to-rectangle-centred":"uebergaenge/uebergang-ellipse-rechteck", "ellipse-to-rectangle-offset":"uebergaenge/uebergang-ellipse-rechteck", "ellipse-to-rectangle-angled-top":"uebergaenge/uebergang-ellipse-rechteck", "hexagon-to-round-centred":"uebergaenge/uebergang-sechseck-rund", "hexagon-to-round-offset":"uebergaenge/uebergang-sechseck-rund", "octagon-to-round-centred":"uebergaenge/uebergang-achteck-rund", "octagon-to-round-offset":"uebergaenge/uebergang-achteck-rund", "register-boot-straight":"uebergaenge/registerstutzen", "register-boot-offset":"uebergaenge/registerstutzen", "register-boot-end":"uebergaenge/registerstutzen", "register-boot-side":"uebergaenge/registerstutzen" };
+if (/^#tool=[a-z0-9-]+$/.test(location.hash)) { var _tp = JSM_PUBLIC_PATHS[location.hash.slice(6)]; if (_tp) location.replace("/" + _tp + "/" + location.search); }
+
+/* ---- LINKS: real URLs, verified against the live catalogue ----
+   The tool app lives under /app/; this landing page is the root. */
+const LINKS = {
+  bends: "https://jsm-metalworks.com/de/segmentbogen/segmentbogen-rund/",
+  reducers: "https://jsm-metalworks.com/de/kegel-und-reduzierungen/konzentrische-reduzierung/",
+  transitions: "https://jsm-metalworks.com/de/uebergaenge/uebergang-eckig-auf-rund/",
+  branches: "https://jsm-metalworks.com/de/rohr-auf-rohr/",
+  caps: "https://jsm-metalworks.com/de/gewoelbte-boeden/halbkugel-boden/",
+  pipedata: "https://jsm-metalworks.com/de/rohrgroessen/",
+  sheet: "https://jsm-metalworks.com/de/blech-mit-mehreren-biegungen/"
+};
+document.querySelectorAll("[data-link]").forEach(a=>{a.href=LINKS[a.dataset.link]||(a.dataset.link==="kofi"?"#":"https://jsm-metalworks.com/");});
+
+/* Review helper: open with ?h=2 or ?h=3 to compare headlines */
+const HEADLINES={"2":"Key in the sizes. Cut the pattern.","3":"From D, R and A to a 1:1 template."};
+const h=new URLSearchParams(location.search).get("h");
+if(HEADLINES[h]) document.getElementById("headline").textContent=HEADLINES[h];
+
+/* Tools dropdown */
+const btn=document.getElementById("toolsBtn"), menu=document.getElementById("toolsMenu");
+const setMenu=o=>{menu.hidden=!o;btn.setAttribute("aria-expanded",o)};
+btn.addEventListener("click",()=>setMenu(menu.hidden));
+document.addEventListener("click",e=>{if(!e.target.closest(".drop")||e.target.closest(".menu a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){setMenu(false);btn.focus()}});
+
+/* ---- THEME (pt-theme-v1, landing only; the app has its own key, pt-theme-app-v1) ---- */
+var THEME_KEY="pt-theme-v1";
+var themeMeta=document.querySelector('meta[name="color-scheme"]');
+function migrateTheme(t){if(t==="black"||t==="system")return "dark";if(t==="light"||t==="dark"||t==="auto")return t;return "dark";}
+function readTheme(){try{return migrateTheme(window.localStorage.getItem(THEME_KEY));}catch(e){}return "dark";}
+function applyTheme(choice){choice=migrateTheme(choice);var shown=choice==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):choice;document.documentElement.setAttribute("data-theme",shown);if(themeMeta)themeMeta.setAttribute("content",shown);try{window.localStorage.setItem(THEME_KEY,choice);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");}
+document.getElementById("themeBtn").addEventListener("click",toggleTheme);
+applyTheme(readTheme());
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").addEventListener)matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){if(readTheme()==="auto")applyTheme("auto")});
+/* ---- /THEME ---- */
+
+/* ---- MOBILE MENU (floating bottom-right hamburger, ≤1000px) ---- */
+var fab=document.getElementById("navFab"), mMenu=document.getElementById("mobileMenu");
+function setMobileMenu(o){mMenu.hidden=!o;fab.setAttribute("aria-expanded",String(o));}
+fab.addEventListener("click",function(){setMobileMenu(mMenu.hidden);});
+mMenu.addEventListener("click",function(e){if(e.target.closest("a"))setMobileMenu(false);});
+document.addEventListener("click",function(e){if(!mMenu.hidden&&!e.target.closest("#navFab,#mobileMenu"))setMobileMenu(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mMenu.hidden){setMobileMenu(false);fab.focus();}});
+window.addEventListener("resize",function(){if(window.innerWidth>1000&&!mMenu.hidden)setMobileMenu(false);});
+/* ---- /MOBILE MENU ---- */
+
+</script>
+</body>
+</html>

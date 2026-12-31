@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Rechtecke auf einer Stahltafel schachteln: Anleitung zum Blechzuschnitt | JSM Metal Works</title>
+<meta name="description" content="So legen Sie rechteckige Platten mit möglichst wenig Verschnitt auf Lagertafeln: Schnittbreite, Randabstand, Drehen der Teile und Reststücke, mit durchgerechneten Fußplatten und Knotenblechen.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/guide/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/guia/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/rehber/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/guide/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Rechteckige Teile auf einer Stahltafel schachteln">
+<meta property="og:description" content="So legen Sie rechteckige Platten mit möglichst wenig Verschnitt auf Lagertafeln: Schnittbreite, Randabstand, Drehen der Teile und Reststücke, mit durchgerechneten Fußplatten und Knotenblechen.">
+<meta property="og:url" content="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/">
+<link rel="stylesheet" href="/app/s/d5893cd84430.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Rechteckige Teile auf einer Stahltafel schachteln",
+  "description": "So legen Sie rechteckige Platten mit möglichst wenig Verschnitt auf Lagertafeln: Schnittbreite, Randabstand, Drehen der Teile und Reststücke, mit durchgerechneten Fußplatten und Knotenblechen.",
+  "inLanguage": "de",
+  "author": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "JSM Metal Works",
+   "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Und Teile, die keine Rechtecke sind?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nehmen Sie die Freiform-Schachtelung. Sie legt echte Konturen mit Bögen und Löchern, sodass eine Ronde im Loch eines Flansches liegen kann."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kann ich Werkstoffe und Dicken mischen?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ja. Geben Sie jedem Teil und jeder Tafel einen Werkstoff, etwa „Stahl 10 mm“ oder „Edelstahl 3 mm“. Teile kommen nur auf Tafeln ihres Werkstoffs."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kann ich den Plan an die Schneidanlage geben?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "DXF herunterladen liefert jede Tafel mit den Teilen auf einem eigenen Layer. Prüfen Sie ihn in Ihrer CAM-Software und setzen Sie dort die Anschnitte."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Startseite",
+    "item": "https://jsm-metalworks.com/de/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Zuschnitt für Bleche",
+    "item": "https://jsm-metalworks.com/de/zuschnittoptimierung-blech/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Anleitung",
+    "item": "https://jsm-metalworks.com/de/zuschnittoptimierung-blech/anleitung/"
+   }
+  ]
+ }
+]
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="/de/">Startseite</a> › <a href="/de/zuschnittoptimierung-blech/">Zuschnitt für Bleche</a> › Anleitung</nav>
+  <h1>Rechteckige Teile auf einer Stahltafel schachteln</h1>
+  <p class="lede">Fußplatten, Knotenbleche, Laschen und Deckplatten kommen alle aus derselben Tafel. Eine Blech-Schachtelung ordnet sie so an, dass Sie möglichst wenige Tafeln kaufen, und sagt, welches Reststück sich lohnt.</p>
+<h2 id="gap">Zuerst Abstand und Rand</h2>
+<p>Zwei Zahlen entscheiden, wie viele Teile passen, bevor überhaupt geschachtelt wird. Der <strong>Abstand zwischen Teilen</strong> ist die Schnittbreite plus jeder Steg, den Sie stehen lassen: etwa 2 bis 3 mm beim Plasma, 0,2 bis 0,5 mm beim Laser, mehr beim Brennschneiden oder wenn sich die Teile nicht verziehen dürfen. Der <strong>Randabstand</strong> ist der Streifen, der an jeder Tafelkante verloren geht, für Walzkanten oder Spannpratzen. Die Schachtelung hält die Teile genau einen Abstand auseinander und genau am Rand.</p>
+<h2 id="worked">Ein Laschen-Auftrag, durchgerechnet</h2>
+<p>Der Auftrag, alles aus 10-mm-Blech, mit Plasma aus Tafeln 2500 × 1250 mm geschnitten, mit 5 mm Abstand und 10 mm Rand:</p>
+<div class="sum">12 Fußplatten 300 × 300, 10 Knotenbleche 400 × 250, 2 Kopfplatten 800 × 500.<br>
+Nur mit neuen Tafeln: <strong>2 Tafeln</strong>. Die erste trägt 22 Teile; die zweite die letzten 2 Fußplatten, und die Seite markiert ein Reststück von <strong>2185 × 1250</strong> zum Aufheben.<br>
+Ein Reststück 800 × 600 aus dem Lager als Bestand dazu: <strong>1 neue Tafel</strong>. Drei Knotenbleche kommen auf das Reststück, alles andere passt auf eine Tafel.</div>
+<p>Diese zweite Tafel ist der übliche Fall: ein paar Teile zu viel für eine Tafel. Bevor Sie eine weitere kaufen, schauen Sie ins Lager. Gespeicherte Reststücke werden zuerst gefüllt, und ein kleines Stück kann eine ganze Tafel sparen.</p>
+<p><a class="try" href="/de/zuschnittoptimierung-blech/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfV0sInBhcnRzIjpbeyJsYWJlbCI6IkZ1w59wbGF0dGUiLCJtYXRlcmlhbCI6IiIsInciOjMwMCwiaCI6MzAwLCJxdHkiOjEyfSx7ImxhYmVsIjoiS25vdGVuYmxlY2giLCJtYXRlcmlhbCI6IiIsInciOjQwMCwiaCI6MjUwLCJxdHkiOjEwfSx7ImxhYmVsIjoiS29wZnBsYXR0ZSIsIm1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo1MDAsInF0eSI6Mn1dfQ">Diesen Auftrag in der Blech-Schachtelung öffnen</a> <a class="try" href="/de/zuschnittoptimierung-blech/#nest=eyJraW5kIjoicGxhdGUiLCJ1bml0IjoibW0iLCJnYXAiOjUsIm1hcmdpbiI6MTAsImtlZXBNaW4iOjMwMCwidHVybiI6dHJ1ZSwic3RvY2siOlt7Im1hdGVyaWFsIjoiIiwidyI6MjUwMCwiaCI6MTI1MCwicXR5IjpudWxsfSx7Im1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo2MDAsInF0eSI6MSwib2ZmY3V0Ijp0cnVlfV0sInBhcnRzIjpbeyJsYWJlbCI6IkZ1w59wbGF0dGUiLCJtYXRlcmlhbCI6IiIsInciOjMwMCwiaCI6MzAwLCJxdHkiOjEyfSx7ImxhYmVsIjoiS25vdGVuYmxlY2giLCJtYXRlcmlhbCI6IiIsInciOjQwMCwiaCI6MjUwLCJxdHkiOjEwfSx7ImxhYmVsIjoiS29wZnBsYXR0ZSIsIm1hdGVyaWFsIjoiIiwidyI6ODAwLCJoIjo1MDAsInF0eSI6Mn1dfQ">Derselbe Auftrag mit dem Reststück</a></p>
+<h2 id="turn">Drehen der Teile und Faserrichtung</h2>
+<p>Mit Frei drehen, der Voreinstellung, dürfen sich Teile um eine Vierteldrehung drehen, damit sie besser passen. Gebürsteter Edelstahl, Riffelblech oder Teile, die der Walzrichtung folgen müssen, behalten die Faserrichtung: Wählen Sie Faserrichtung halten, dann bleibt jedes Teil so liegen, wie Sie es eingegeben haben.</p>
+<h2 id="offcuts">Reststücke behalten</h2>
+<p>Stellen Sie <strong>Reststücke behalten ab</strong> auf das kleinste Stück, das sich zu lagern lohnt. Der übrige Streifen jeder Tafel wird mit seinen Maßen aufgeführt, wenn seine kürzere Seite diesen Wert erreicht. Speichern Sie diese Reststücke auf diesem Gerät, dann erscheinen sie beim nächsten Mal als Bestand, in dieser Schachtelung und in der Freiform-Schachtelung.</p>
+  <section class="faq">
+  <h2 id="faq">Fragen</h2>
+  <h3>Und Teile, die keine Rechtecke sind?</h3>
+  <p>Nehmen Sie die Freiform-Schachtelung. Sie legt echte Konturen mit Bögen und Löchern, sodass eine Ronde im Loch eines Flansches liegen kann.</p>
+  <h3>Kann ich Werkstoffe und Dicken mischen?</h3>
+  <p>Ja. Geben Sie jedem Teil und jeder Tafel einen Werkstoff, etwa „Stahl 10 mm“ oder „Edelstahl 3 mm“. Teile kommen nur auf Tafeln ihres Werkstoffs.</p>
+  <h3>Kann ich den Plan an die Schneidanlage geben?</h3>
+  <p>DXF herunterladen liefert jede Tafel mit den Teilen auf einem eigenen Layer. Prüfen Sie ihn in Ihrer CAM-Software und setzen Sie dort die Anschnitte.</p>
+  </section>
+  <p><a class="try" href="/de/zuschnittoptimierung-blech/">Blech-Schachtelung öffnen</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+</body>
+</html>

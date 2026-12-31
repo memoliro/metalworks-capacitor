@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Zuschnittoptimierung für Bleche, 100 % kostenlos: Teile auf Tafeln schachteln | JSM Metal Works</title>
+<meta name="description" content="100 % kostenlose Blech-Schachtelung: rechteckige Teile mit dem wenigsten Verschnitt auf Tafeln 3000 × 1500 oder 2500 × 1250 verteilen. Schnittabstand, Randabstand, Faserrichtung, gemischte Formate, Werkstoffe, wiederverwendbare Reststücke und DXF. Läuft offline, nichts wird hochgeladen.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/plates/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-toles/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-blech/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-chapas/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/sac-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/plates/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest nest-plates">
+<nav class="nest-tabs" aria-label="Zuschnitt-Werkzeuge"><a href="/de/zuschnittoptimierung-stangen-rohre/">Stangen und Rohre</a><a href="/de/zuschnittoptimierung-blech/" aria-current="page">Bleche und Platten</a><a href="/de/freiform-schachtelung/">Freie Formen</a></nav>
+<h1>Schachtelung von Blechen und Platten</h1>
+<p class="lede">Verteilen Sie die benötigten Teile mit dem wenigsten Verschnitt auf Standardtafeln. Das Werkzeug berechnet, wie viele Tafeln Sie kaufen müssen, und zeichnet, wo jedes Teil liegt. Kostenlos, offline, und nichts wird hochgeladen.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Ihre Tafeln und Teile">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Einstellungen</h2>
+    <div class="set-grid">
+      <div><label>Einheiten</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="gap">Abstand zwischen Teilen (<span class="u">mm</span>)</label><input id="gap" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="margin">Randabstand (<span class="u">mm</span>)</label><input id="margin" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Reststücke behalten ab (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="turn-row"><label>Teile drehen</label><div class="seg" id="turnSeg"><button type="button" data-turn="1" aria-pressed="true">Frei drehen</button><button type="button" data-turn="0" aria-pressed="false">Faserrichtung halten</button></div></div>
+    <p class="hint">Der Abstand ist die Schnittbreite plus der Steg, den Sie zwischen den Teilen lassen. Der Randabstand ist der Streifen, der an jeder Tafelkante verloren geht. Ein Reststück wird behalten, wenn seine kürzere Seite das Behaltemaß erreicht. Faserrichtung halten verhindert, dass Teile um 90° gedreht werden, für geschliffenes oder gemustertes Blech.</p>
+  </div>
+  <div class="blk">
+    <h2>Lagertafeln <span class="h-note">die Formate, die Sie kaufen können</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-mat">Werkstoff</th><th class="c-dim">Länge</th><th class="c-dim">Breite</th><th class="c-qty">Wie viele</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Tafelformat hinzufügen</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Lassen Sie Wie viele leer für keine Grenze. Bei zwei Formaten nimmt jede neue Tafel das Format, das die übrigen Teile am besten füllen.</p>
+  </div>
+  <div class="blk">
+    <h2>Zu schneidende Teile</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Name</th><th class="c-mat">Werkstoff</th><th class="c-dim">Länge</th><th class="c-dim">Breite</th><th class="c-qty">Anz.</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Teil hinzufügen</button><button class="btn sm" type="button" id="pasteBtn">Liste einfügen</button><button class="btn sm" type="button" id="clearParts">Teile leeren</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">Ein Teil pro Zeile: Name, Länge x Breite, Anzahl, Werkstoff. Aus einer Tabelle kopierte Zeilen funktionieren auch.</label>
+      <textarea id="pasteText" placeholder="Knotenblech, 250 x 150, 16, Stahl 10 mm&#10;Fußplatte, 400, 400, 4&#10;300 x 120 x 10"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Diese Teile hinzufügen</button></div>
+    </div>
+    <p class="hint">Der Werkstoff hält verschiedene Bleche auseinander, zum Beispiel Stahl 10 mm und Edelstahl 3 mm. Ein Teil kommt nur auf eine Tafel desselben Werkstoffs oder auf eine Tafel ohne Werkstoff. Ein Formteil wird über das umschließende Rechteck geschachtelt.</p>
+  </div>
+  <div class="blk">
+    <h2>Auf diesem Gerät</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Meine Teile und Einstellungen auf diesem Gerät merken</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">Aus, solange Sie es nicht ankreuzen. Gespeicherte Teile und Reststücke bleiben nur in diesem Browser und verlassen ihn nie.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Schachtelplan">
+  <h2>Schachtelplan</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>So funktioniert die Schachtelung</h2>
+  <p>Jedes Teil wird als Rechteck gesetzt, an zwei Seiten um den Abstand vergrößert. So liegen benachbarte Teile genau einen Abstand auseinander und die äußeren Teile genau am Randabstand. Für jede neue Tafel wird jedes Format mit mehreren Setzregeln und Teilereihenfolgen probiert, und die vollste Tafel wird behalten. Nimmt ein Format alle übrigen Teile auf, gewinnt die kleinste solche Tafel. Der Plan wird außerdem mit jeweils nur einem Format berechnet, und der Plan mit der geringsten gekauften Tafelfläche wird angezeigt.</p>
+  <p>Gleiche Tafeln werden zusammengefasst, sodass ein Plan als &bdquo;3 &times; Tafel 3000 &times; 1500 mm&ldquo; mit einer Zeichnung erscheint. Auf jeder Tafel wird das größte freie Rechteck als Reststück gezeigt. Es wird zur Wiederverwendung aufgeführt, wenn seine kürzere Seite Ihr Behaltemaß erreicht.</p>
+  <h3>Kann es Formteile schachteln?</h3>
+  <p>Hier wird jedes Teil über das umschließende Rechteck geschachtelt, was für Platten, Knotenbleche, Winkel und Zuschnitte passt. Für runde und geformte Teile, mit Kurven und Löchern, nutzen Sie die <a href="/de/freiform-schachtelung/">Freiform-Schachtelung</a>.</p>
+  <h3>Kann ich Reststücke aus einem früheren Auftrag nutzen?</h3>
+  <p>Ja. Wählen Sie nach einem Plan Diese Reststücke speichern. Wählen Sie beim nächsten Mal Zuerst als Material verwenden, dann werden die gespeicherten Stücke vor jeder neuen Tafel belegt. Das Speichern ist Ihre Wahl und bleibt auf diesem Gerät.</p>
+  <h3>Kann ich den Plan an meine Schneidanlage geben?</h3>
+  <p>DXF herunterladen liefert jeden Tafelplan einmal nebeneinander, mit Tafel, Teilen und Reststück auf eigenen Layern, in mm oder Zoll. Prüfen Sie ihn vor dem Schneiden in Ihrer CAM-Software und setzen Sie dort die Anschnitte.</p>
+  <h3>Geht es auch in Fuß und Zoll?</h3>
+  <p>Stellen Sie Einheiten auf in. Maße lassen sich als 23 3/4, 4', 96 oder 1,2 m eingeben, und die Formatvorschläge wechseln zu 4' &times; 8', 4' &times; 10' und 5' &times; 10'.</p>
+  <h3>Ist das exakt?</h3>
+  <p>Der Plan ist eine starke praktische Lösung, kein Beweis für die bestmögliche. Bei einem einzigen Tafelformat ohne Grenze zeigt die Seite an, wenn der Plan bereits die wenigsten Tafeln nutzt, die die Teilefläche zulässt. Prüfen Sie die Maße an Ihrer Zeichnung vor dem Schneiden.</p>
+
+<p class="guide-link"><a href="/de/zuschnittoptimierung-blech/anleitung/">Anleitung: Rechteckige Teile auf einer Stahltafel schachteln</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+<script src="/nesting/plates-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/plate-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/plates.js"></script>
+</body>
+</html>

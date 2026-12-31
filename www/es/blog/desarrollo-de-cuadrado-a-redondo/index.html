@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Desarrollo de cuadrado a redondo — el método de triangulación, calculado por completo | JSM Metal Works</title>
+<meta name="description" content="Cómo se desarrolla una pieza de transición de cuadrado a redondo por triangulación: verdaderas magnitudes desde la planta y la altura, la tabla de elementos y diagonales, y una pieza calculada por completo — base de 600 × 400 a una parte superior de Ø 300, 350 de alto.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/desarrollo-de-cuadrado-a-redondo/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-du-carre-rond/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/abwicklung-eckig-auf-rund/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-cuadrado-a-redondo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kareden-yuvarlaga-acinim/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/square-to-round-development/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Desarrollo de cuadrado a redondo — método de triangulación">
+<meta property="og:description" content="El desarrollo por triangulación de una pieza de transición: triángulos planos, esquinas de cono oblicuo, verdaderas magnitudes desde la planta y la altura, y una pieza de 600 × 400 a Ø 300 calculada por completo.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/desarrollo-de-cuadrado-a-redondo/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Desarrollo de cuadrado a redondo — método de triangulación",
+  "description": "Cómo se desarrolla una pieza de transición de cuadrado a redondo por triangulación: verdaderas magnitudes desde la planta y la altura, la tabla de elementos y diagonales, y una pieza calculada por completo — base de 600 × 400 a una parte superior de Ø 300, 350 de alto.",
+  "image": "https://jsm-metalworks.com/blog/square-to-round-development/transition-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/desarrollo-de-cuadrado-a-redondo/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Desde el banco de trabajo · 18 de diciembre de 2026 · 6 min de lectura</p>
+  <h1>Desarrollo de cuadrado a redondo — método de triangulación</h1>
+  <p class="lede">Una transición de cuadrado a redondo une dos formas que no se desenrollan de la misma manera: un rectángulo en un extremo, un círculo en el otro, y una superficie entre ellos hecha de triángulos planos y piezas de esquina curvas. La triangulación es el método que lo trata con honestidad — divida la superficie en triángulos, encuentre cada lado en su verdadera magnitud, y avance el desarrollo plano un triángulo cada vez.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/square-to-round-development/transition-diagram.png?v=2" alt="El dibujo de la calculadora del trabajo de cuadrado a redondo calculado: vista frontal con la parte superior de diámetro 300, altura de 350 mm y cara de 400 mm, y vista en planta con la base de 600 por 400, la parte superior de diámetro 300 y el radio de esquina de 30 mm — desarrollo de chapa" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>El trabajo calculado tal como la propia calculadora lo dibuja — frontal y planta. Los cuatro lados son triángulos planos; cada esquina es parte de un cono oblicuo cuyo vértice se sitúa en la esquina de la base. Cada figura de este artículo es el propio dibujo, piezas o desarrollo plano de la calculadora para este trabajo.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#surface">De qué está hecha la superficie</a></li>
+    <li><a href="#triangulation">Por qué funciona la triangulación</a></li>
+    <li><a href="#true">Verdadera magnitud: la única suma</a></li>
+    <li><a href="#worked">Un cuadrado a redondo calculado por completo</a></li>
+    <li><a href="#marking">El trazado</a></li>
+    <li><a href="#watch">Qué vigilar</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="surface">De qué está hecha la superficie</h2>
+  <p>Mire un rectángulo a redondo centrado desde el lado y se lee como una simple conicidad. Mire más de cerca y la superficie cambia de carácter a medida que recorre el contorno. A lo largo del centro de cada lado recto, la transición puede formarse como un panel triangular plano. En cada esquina, la superficie tiene que girar de una esquina rectangular a un arco redondo; esa región de esquina es parte de un cono oblicuo. Una transición completa es por tanto un anillo de triángulos planos alternando con cuatro piezas de esquina curvas.</p>
+  <p>Esa mezcla es por qué ninguno de los métodos de desarrollo más sencillos encaja en la pieza entera. Las líneas paralelas pertenecen a superficies cuyas generatrices permanecen paralelas, como un tubo. Las líneas radiales pertenecen a un cono con un solo vértice. Una transición tiene muchas líneas inclinadas, corriendo entre dos contornos diferentes, y la mayoría de ellas no son ni paralelas ni irradian desde un solo punto. Necesita un método que pueda tomar cada línea inclinada en sus propios términos.</p>
+  <figure>
+    <img src="/blog/square-to-round-development/transition-pieces.png?v=2" alt="La vista de piezas de la calculadora para el trabajo calculado en su disposición de ocho piezas: dos piezas triangulares planas de 353.6 mm de alto, dos triángulos planos de 380.8 mm de alto, y cuatro piezas de gajo de esquina — desarrollo de chapa" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>El mismo trabajo en la disposición de ocho piezas de la calculadora. A y B son los triángulos laterales planos — A lleva la costura, y su altura es la propia inclinación de la costura, 353.6 mm; B, de pie sobre los lados cortos, tiene 380.8 mm de alto. C y D son las piezas de esquina: partes de conos oblicuos, no triángulos.</figcaption>
+  </figure>
+
+  <h2 id="triangulation">Por qué funciona la triangulación</h2>
+  <p><strong>Triangulación</strong> divide la superficie en un abanico de triángulos estrechos. Cada triángulo queda fijado por tres puntos: dos en un contorno y uno en el otro, o al revés. Si las tres longitudes de los lados se conocen en su verdadera magnitud, el triángulo puede dibujarse plano sin distorsión. Una bastantes de esos triángulos borde con borde y el desarrollo plano reproduce la superficie — aproximadamente a través de las piezas de esquina curvas, y más de cerca a medida que las divisiones se hacen más finas.</p>
+  <p>La tabla de la calculadora nombra las dos longitudes que hacen el trabajo. Un <strong>elemento</strong> es una línea de verdadera magnitud desde un punto del contorno de la base hasta el punto correspondiente en el círculo superior. Una <strong>diagonal</strong> une ese punto superior al siguiente punto de la base, cerrando el triángulo. Avance elemento, luego diagonal, luego elemento, y el abanico se construye solo: cada nuevo triángulo comparte un lado con el anterior, así que el desarrollo no puede derivar hacia una forma diferente a mitad de camino.</p>
+  <p>Las piezas de esquina son donde vive la aproximación. Un triángulo estrecho es plano; la verdadera superficie de la esquina es suavemente curva. Con bastantes divisiones la diferencia se hace lo bastante pequeña para formarse sin forzar, y el borde superior se cierra sobre el círculo que tiene que encontrar. Ese intercambio — más líneas por una curva más regular — es el mismo que hace cada método de desarrollo; la triangulación solo lo hace visible, un triángulo cada vez.</p>
+
+  <h2 id="true">Verdadera magnitud: la única suma</h2>
+  <p>Casi cada línea inclinada en una transición se ve acortada en planta. La planta muestra su recorrido horizontal correctamente, pero la línea también sube la altura de la pieza, y esa subida no está en la vista en planta. La verdadera magnitud es la hipotenusa de esas dos:</p>
+  <div class="sum">
+    Verdadera magnitud = √(longitud en planta² + altura²).
+  </div>
+  <p>La costura del trabajo calculado da la comprobación más limpia. A través del centro de un lado de 600 mm, el borde de la base está a 200 mm del centro y la parte superior de Ø 300 está a 150 mm de él, así que la separación en planta es 50 mm. La pieza tiene 350 mm de alto. La verdadera longitud inclinada de la costura es por tanto √(50² + 350²) = √125,000 = <strong>353.6 mm</strong> — exactamente la cifra que devuelve la calculadora. Cada elemento y diagonal de la tabla es esa misma suma aplicada a su propia longitud en planta.</p>
+  <p>Este es el paso que no puede saltarse ni estimarse. Una línea cuya longitud en planta es 200 mm en una transición de 350 mm de alto no es una línea de 200 mm; es una línea de 403.1 mm. Marque el desarrollo con longitudes en planta y la pieza terminada queda corta en todas las direcciones a la vez, sin una sola costura a la que culpar.</p>
+
+  <h2 id="worked">Un cuadrado a redondo calculado por completo</h2>
+  <p>El trabajo: una transición centrada desde una <strong>600 × 400 mm</strong> base rectangular con <strong>radio de esquina de 30 mm</strong> a un <strong>Ø 300 mm</strong> parte superior redonda, <strong>350 mm</strong> de alto, en <strong>0.8 mm</strong> hoja en la <strong>superficie media</strong>, con <strong>sin solape</strong>. Puesto en el <a href="/es/transiciones/transicion-de-rectangular-a-redondo/">calculadora de rectángulo a redondo</a> exactamente tal como se enuncia, devuelve un desarrollo plano de <strong>1,371.3 × 613.9 mm</strong>, un área verdadera del desarrollo de <strong>0.5390 m²</strong>, <strong>28 líneas de plegado</strong>, y una longitud de corte de <strong>3,597.3 mm</strong>.</p>
+  <p>Las primeras filas de su tabla de elementos y diagonales se leen:</p>
+  <table class="mult">
+    <tr><th>Línea</th><th>Elemento L</th><th>Diagonal D</th></tr>
+    <tr><td>1</td><td>444.9</td><td>449.5</td></tr>
+    <tr><td>2</td><td>427.2</td><td>430.9</td></tr>
+    <tr><td>3</td><td>413.5</td><td>415.9</td></tr>
+    <tr><td>4</td><td>405.0</td><td>406.0</td></tr>
+    <tr><td>5</td><td>402.7</td><td>402.1</td></tr>
+    <tr><td>6</td><td>406.9</td><td>404.7</td></tr>
+    <tr><td>7</td><td>417.0</td><td>417.0</td></tr>
+    <tr><td>14</td><td>444.9</td><td>444.9</td></tr>
+    <tr><td>28</td><td>444.9</td><td>—</td></tr>
+  </table>
+  <p>Lea la forma en esos números. Los elementos se acortan a medida que el abanico cruza una región de esquina, alcanzan su mínimo cerca del centro de un lado, y se alargan de nuevo hacia la siguiente esquina. En la línea 7 el elemento y la diagonal son iguales — el abanico está pasando un punto simétrico — y en la línea 14 el elemento vuelve a su valor de partida, 444.9. El último elemento cierra el desarrollo en la costura, y por eso no lleva una diagonal siguiente.</p>
+  <p>Dos comprobaciones van con la tabla. La calculadora da la cuerda del círculo superior como <strong>39.3 mm</strong>, y la inclinación de la costura como <strong>353.6 mm en 16.0826°</strong>. Sobre todo, la curva a través de los puntos superiores debe medir la circunferencia superior cuando la pieza se forma: π × 300 = <strong>942.5 mm</strong>. Si el borde superior desarrollado no se cierra en esa longitud, un elemento o una diagonal se ha leído mal, sea cual sea el aspecto del resto del desarrollo.</p>
+  <figure>
+    <img src="/blog/square-to-round-development/transition-pattern.png?v=2" alt="El desarrollo plano de la calculadora para el trabajo de cuadrado a redondo calculado: 1,371.3 por 613.9 mm con 28 líneas de plegado numeradas y un abanico de líneas de triangulación en cada esquina" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>El desarrollo plano de la calculadora para este trabajo: 1,371.3 × 613.9 mm con sus 28 líneas de plegado numeradas. El abanico en cada esquina es un cono de esquina abriéndose; las amplias regiones planas entre los abanicos son los triángulos laterales.</figcaption>
+  </figure>
+  <p><a class="try" href="/es/transiciones/transicion-de-rectangular-a-redondo/">Abrir la calculadora de rectángulo a redondo</a></p>
+
+  <h2 id="marking">El trazado</h2>
+  <p>La triangulación es un método de compás de puntas. Empiece en la costura — en este desarrollo, la línea de altura del triángulo plano central. Ajuste el compás de puntas al primer elemento y trace el primer punto superior. Reajústelo a la primera diagonal y trace desde ese punto para fijar el siguiente punto de la base. Luego el siguiente elemento, luego la siguiente diagonal, leyendo la tabla fila a fila. Cada trazado cierra un triángulo contra el trabajo ya marcado, así que los errores aparecen inmediatamente en lugar de acumularse en silencio hasta la última línea.</p>
+  <p>A lo largo de los tramos rectos de la base, los triángulos planos no tienen ninguna línea de plegado entre sus extremos — las líneas de plegado de cada lado son sus bordes — así que el abanico no es una fila de pasos idénticos. Siga el orden de la tabla en lugar de un ritmo. Cuando el abanico esté completo, una los puntos superiores con una sola curva suave y compruebe su longitud frente a 942.5 mm antes de cortar. Las notas de trazado de la calculadora hacen la misma exigencia: la longitud de la curva superior debe comprobarse frente a π × D.</p>
+  <p>Forme los triángulos planos en sus líneas de plegado y deje que las regiones de esquina tomen su curva gradualmente. El radio de esquina en la base — 30 mm en este trabajo — forma parte del dato, no un detalle a improvisar en la plegadora: fija dónde empiezan las piezas de esquina y cómo corren sus elementos.</p>
+
+  <h2 id="watch">Qué vigilar</h2>
+  <ul>
+    <li><strong>Trazar con longitudes en planta.</strong> El error clásico de la triangulación. Cada lado inclinado sube toda la altura de la pieza; hasta que se ha aplicado √(planta² + H²), el número es una sombra de la línea, no la línea.</li>
+    <li><strong>Avanzar sobre la diagonal equivocada.</strong> Cada triángulo tiene dos diagonales; solo una pertenece a la dirección de avance del abanico. Cruce a la otra y el desarrollo se pliega sobre sí mismo en planta mucho antes de hacerlo en el banco de trabajo.</li>
+    <li><strong>Demasiado pocas divisiones en el extremo redondo.</strong> El borde superior es una curva construida con cuerdas. Demasiado pocos puntos y la parte superior formada se vuelve poligonal — no se asentará en una brida o un tubo de Ø 300 sin forzar, y la comprobación de la circunferencia ya se lo habrá dicho.</li>
+    <li><strong>Olvidar el radio de esquina.</strong> Una suposición de esquina viva mueve cada elemento de esquina. En este trabajo las esquinas de la base tienen un radio de 30 mm, y las piezas de esquina son cuartos de cono oblicuo, no triángulos planos con un pliegue.</li>
+    <li><strong>Suponer que la parte superior está centrada cuando no lo está.</strong> Este ejemplo calculado está centrado, así que su tabla se repite simétricamente. Desplace la parte superior redonda y cada elemento cambia; ninguna mitad de la tabla puede tomarse de la otra.</li>
+  </ul>
+
+  <h2 id="faq">Preguntas</h2>
+  <div class="faq">
+    <h3>¿Por qué no desarrollar una transición por líneas paralelas o por líneas radiales?</h3>
+    <p>Porque su superficie no es ni un cilindro ni un solo cono. Los paneles laterales planos, las esquinas de cono oblicuo y las líneas entre ellos se comportan cada uno de manera diferente. La triangulación no hace ninguna suposición sobre la superficie entera — solo necesita las tres verdaderas magnitudes de cada triángulo — así que trata la mezcla.</p>
+    <h3>¿Cuál es la diferencia entre un elemento y una diagonal?</h3>
+    <p>Un elemento une puntos correspondientes en los dos contornos — punto de la base a punto superior. Una diagonal une un punto superior al siguiente punto de la base. Junto con el segmento de contorno entre los puntos de la base, forman un triángulo del abanico.</p>
+    <h3>¿Funciona el cuadrado a redondo al revés — redondo abajo, cuadrado arriba?</h3>
+    <p>Sí. La misma triangulación describe la misma superficie leída desde el otro extremo. Introduzca los dos contornos y la altura, y el desarrollo es el patrón de la transición, se instale en el sentido que se instale.</p>
+    <h3>¿Qué precisión tiene una esquina triangulada?</h3>
+    <p>Tanta como sus divisiones. Cada triángulo plano es exacto; la curva de la esquina se aproxima por los triángulos que la cruzan, y la aproximación se estrecha a medida que las divisiones se multiplican. La comprobación de la circunferencia en el borde superior es el veredicto práctico.</p>
+  </div>
+
+  <p class="updated">Publicado el 18 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="/es/transiciones/transicion-de-rectangular-a-redondo/">La calculadora de rectángulo a redondo</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

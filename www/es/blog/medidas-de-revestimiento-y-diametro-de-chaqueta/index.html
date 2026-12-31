@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Medidas de revestimiento: cómo se calcula el diámetro de la chaqueta | JSM Metal Works</title>
+<meta name="description" content="El diámetro de la chaqueta es el diámetro del tubo más dos veces el espesor de aislamiento. La regla, un ejemplo calculado por completo (Ø350 + 25 mm → chaqueta de Ø400, 1,276.6 mm de ancho de corte), los anillos de extremo, y las medidas que no crecen.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/medidas-de-revestimiento-y-diametro-de-chaqueta/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/cotes-de-calorifugeage-diametre-de-tole/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/ummantelung-masse-manteldurchmesser/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/medidas-de-revestimiento-y-diametro-de-chaqueta/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/kaplama-olculeri-ve-ceket-capi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Medidas de revestimiento: cómo se calcula el diámetro de la chaqueta">
+<meta property="og:description" content="Diámetro de la chaqueta = diámetro del tubo + 2 × espesor de aislamiento. Una regla, un ejemplo calculado por completo, y la lista de lo que no crece: longitudes, posiciones, radios y ángulos.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/medidas-de-revestimiento-y-diametro-de-chaqueta/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png">
+<meta property="article:published_time" content="2026-12-19">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Medidas de revestimiento: cómo se calcula el diámetro de la chaqueta",
+  "description": "El diámetro de la chaqueta es el diámetro del tubo más dos veces el espesor de aislamiento. La regla, un ejemplo calculado por completo (Ø350 + 25 mm → chaqueta de Ø400, 1,276.6 mm de ancho de corte), los anillos de extremo, y las medidas que no crecen.",
+  "image": "https://jsm-metalworks.com/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+
+  <p class="post-meta">Desde el banco de trabajo · 19 de diciembre de 2026 · 4 min de lectura</p>
+  <h1>Medidas de revestimiento: cómo se calcula el diámetro de la chaqueta</h1>
+  <p class="lede">Cada error de revestimiento que he visto — los míos incluidos — era el mismo error: una chaqueta cortada a la medida del tubo, o crecida en el espesor de aislamiento una vez en lugar de dos. La chaqueta no se asienta sobre el tubo. Se asienta sobre el <em>exterior del aislamiento</em>, y cada medida del trabajo se sigue de ese único hecho. Este artículo da la regla, calcula un ejemplo por completo, y luego enumera las medidas que <strong>no</strong> crecen — porque saber cuáles son cuáles es la mayor parte del oficio.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/cladding-sizes-jacket-diameter/cylinder-pattern.png?v=2" alt="La calculadora de cilindro en modo Revestimiento: el desarrollo plano para un tubo de 350 mm con 25 mm de aislamiento y 700 mm de longitud, desarrollado con el diámetro crecido de 400 mm como un rectángulo de 1256.6 por 700 mm con líneas de plegado numeradas" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>El ejemplo calculado como desarrollo: tubo de &Oslash;350, aislamiento de 25&nbsp;mm, 700&nbsp;mm de largo. En modo Revestimiento la herramienta Cilindro desarrolla la chaqueta con el &Oslash;400 crecido — una circunferencia de 1,256.6&nbsp;mm — y el solape se añade cuando la chaqueta se corta, para un ancho de corte de 1,276.6&nbsp;mm.</figcaption>
+  </figure>
+
+  <nav class="post-toc"><b>Contenido</b><ol>
+    <li><a href="#one-rule">La única regla</a></li>
+    <li><a href="#worked">El ejemplo calculado, por completo</a></li>
+    <li><a href="#rings">Anillos de extremo y cubiertas</a></li>
+    <li><a href="#not-grow">Lo que no crece</a></li>
+    <li><a href="#laps">Solapes, bordones y tornillos</a></li>
+    <li><a href="#both-ways">Calculado de las dos maneras — las herramientas</a></li>
+  </ol></nav>
+
+  <h2 id="one-rule">La única regla</h2>
+  <p>El aislamiento envuelve el tubo por <strong>todos los lados</strong>. Un tubo de diámetro <strong>D</strong> con un aislamiento de <strong>t</strong> de espesor presenta una superficie cilíndrica de diámetro <strong>D + 2t</strong> — el diámetro del tubo más el espesor de aislamiento en el lado cercano y en el lado lejano. Ese diámetro crecido es el <strong>diámetro de la chaqueta</strong>, y es el diámetro sobre el que se desarrolla el revestimiento:</p>
+  <div class="sum">
+    Diámetro de la chaqueta = diámetro del tubo + 2 &times; espesor de aislamiento.
+  </div>
+  <p>El &ldquo;dos veces&rdquo; es donde los trabajos se equivocan. Crecer en el espesor una vez — D + t — es el desliz natural, y produce una chaqueta que es un espesor demasiado pequeña en todo su contorno: no cerrará, y la costura no se encontrará. Si se lleva una frase de este artículo, llévese esa: <strong>el aislamiento está en ambos lados del tubo, así que entra en la suma dos veces</strong>.</p>
+  <p>Todo lo redondo del trabajo obedece la misma regla, porque todo lo redondo se asienta sobre el mismo conjunto:</p>
+  <ul>
+    <li>Una derivación de &Oslash;200 en el mismo trabajo se reviste a &Oslash;250.</li>
+    <li>Una reducción de &Oslash;350 a &Oslash;200 se reviste de &Oslash;400 a &Oslash;250 — ambos extremos crecidos, en la misma cantidad.</li>
+    <li>Un codo en &Oslash;350 se reviste como un codo en &Oslash;400, con el <strong>mismo radio de línea central</strong> — el radio se mide hasta el centro del tubo, y el centro no se mueve. Solo el tubo se hace más grueso.</li>
+  </ul>
+
+  <h2 id="worked">El ejemplo calculado, por completo</h2>
+  <p>El trabajo más sencillo que hay: un tramo recto de <strong>tubo de &Oslash;350</strong>, <strong>700&nbsp;mm</strong> de él a cubrir, con <strong>25&nbsp;mm</strong> de aislamiento.</p>
+  <div class="sum">
+    Diámetro de la chaqueta = 350 + 2 &times; 25 = <strong>400&nbsp;mm</strong>.<br>
+    Circunferencia en la chaqueta = &pi; &times; 400 = <strong>1,256.6&nbsp;mm</strong>.<br>
+    Añada el solape de la costura — una unión de solape de 20&nbsp;mm: ancho de corte = 1,256.6 + 20 = <strong>1,276.6&nbsp;mm</strong>.<br>
+    Longitud de corte = <strong>700&nbsp;mm</strong> — las longitudes no crecen (véase abajo).
+  </div>
+  <p>Así que la pieza en bruto de la chaqueta es un rectángulo <strong>1,276.6 &times; 700&nbsp;mm</strong>, enrollada a &Oslash;400 y cerrada en el solape. Esto es exactamente lo que hacen las herramientas de este sitio en modo Revestimiento: escribe la medida del tubo y el espesor de aislamiento, y cada medida del trabajo crece según la regla antes de desarrollar el patrón. Pruébelo en la sencilla <a href="/es/cilindros/cilindro-recto/">herramienta Cilindro</a>: introduzca &Oslash;350, ponga el modo en Revestimiento, ponga Aislamiento en 25, y el desarrollo sale con la circunferencia de &Oslash;400 — la suma de arriba, dibujada.</p>
+
+  <h2 id="rings">Anillos de extremo y cubiertas</h2>
+  <p>Donde un tramo termina — en una brida, una válvula, el fin del aislamiento — la cara de extremo del aislamiento se cierra con un anillo plano (un anillo circular) de revestimiento, o con una cubierta abombada en las medidas mayores. Las medidas del anillo vienen del mismo conjunto, leídas de las dos superficies que abarca:</p>
+  <div class="sum">
+    Diámetro exterior del anillo = el diámetro de la chaqueta (D + 2t).<br>
+    Diámetro interior del anillo = el diámetro del tubo (D).
+  </div>
+  <p>Para el ejemplo calculado: un anillo de <strong>&Oslash;400 fuera, &Oslash;350 dentro</strong> — un anillo circular de 25&nbsp;mm de ancho, exactamente el espesor de aislamiento, como debe ser: el anillo cubre la cara de extremo del aislamiento y nada más. Las herramientas dibujan y cortan estos anillos como parte del trabajo en modo Revestimiento; un anillo calculado desde el diámetro de la chaqueta en ambos bordes, o desde el diámetro del tubo en ambos bordes, es el mismo error de una capa en miniatura.</p>
+
+  <h2 id="not-grow">Lo que no crece</h2>
+  <p>La regla hace crecer los <strong>diámetros</strong> — medidas tomadas a través del conjunto. Las medidas tomadas <em>a lo largo</em> del tubo, y las medidas que pertenecen a la propia geometría del tubo, permanecen exactamente como se escribieron:</p>
+  <ul>
+    <li><strong>Longitudes a lo largo del tubo.</strong> Un tramo de 700&nbsp;mm necesita una chaqueta de 700&nbsp;mm (más el añadido de extremo que el detalle pida). El aislamiento no añade nada a lo largo del eje.</li>
+    <li><strong>Alturas y posiciones.</strong> La altura de una derivación sobre el tubo principal, la posición de un orificio a lo largo del tramo — sin cambios. El orificio se hace <em>más ancho</em> (se abre para la derivación crecida), pero no se hace <em>más largo</em>, y no se mueve.</li>
+    <li><strong>Radio de línea central de un codo.</strong> El codo gira alrededor del mismo centro; el tubo sobre él es más grueso, el camino es el mismo.</li>
+    <li><strong>Ángulos.</strong> Una derivación a 90&deg; es una derivación a 90&deg; con cualquier espesor de aislamiento. Los ángulos nunca crecen.</li>
+  </ul>
+
+  <figure>
+    <img src="/blog/cladding-sizes-jacket-diameter/trunk-pattern.png?v=2" alt="La calculadora de tubo a tubo, variante Tubo principal en modo Revestimiento: el desarrollo de la chaqueta del tubo principal de 1256.6 por 700 mm para un tubo principal de 350 mm con 25 mm de aislamiento, con el orificio para la derivación crecida de 250 mm abierto en él y las líneas de plegado deteniéndose en el orificio" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Crecido a través, sin cambios a lo largo: la chaqueta del tubo principal para un principal de &Oslash;350 con 25&nbsp;mm de aislamiento se desarrolla con el &Oslash;400 crecido — 1,256.6&nbsp;mm de ancho — y permanece de 700&nbsp;mm de largo. El orificio de la derivación se abre con el &Oslash;250 crecido, en la misma posición que ocupa en el tubo desnudo.</figcaption>
+  </figure>
+
+  <h2 id="laps">Solapes, bordones y tornillos</h2>
+  <p>Los añadidos que cierran y rigidizan la chaqueta no están <strong>no</strong> crecidos tampoco — pertenecen a la chapa, no al conjunto. Un solape de costura de 20&nbsp;mm es 20&nbsp;mm en una chaqueta de &Oslash;100 y en una de &Oslash;1000; el solape del ejemplo calculado de arriba se añade después del crecimiento, con su valor completo, sin crecer con el diámetro. Lo mismo ocurre con los bordones estampados enrollados en los bordes de un tramo recto para rigidizarlo, y con la separación de los tornillos a lo largo de una costura: detalles de chapa, fijados por la chapa y por la práctica del taller, idénticos en ambos modos.</p>
+  <p>En las herramientas, la unión se ajusta en el trabajo en modo Chapa: elija el tipo de unión y el añadido de solape y las medidas de la chapa los llevan. En modo Revestimiento el desarrollo permanece como la chaqueta neta con las medidas crecidas, y el solape se añade cuando la chaqueta se corta, como en el ejemplo calculado — el crecimiento cambia las medidas, nunca la lógica de la unión.</p>
+
+  <figure>
+    <img src="/blog/cladding-sizes-jacket-diameter/reducer-3d.png?v=2" alt="La calculadora de reducción concéntrica en modo Revestimiento, vista 3D: una reducción de 350 a 200 mm con 25 mm de aislamiento y 300 mm de altura, la chaqueta dorada sobre el anillo amarillo de aislamiento en el extremo abierto" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>Ambos extremos crecen por la misma regla: la chaqueta de la reducción va de &Oslash;400 en el extremo grande a &Oslash;250 en el extremo pequeño — &Oslash;350&nbsp;&rarr;&nbsp;&Oslash;400, &Oslash;200&nbsp;&rarr;&nbsp;&Oslash;250 — sobre 25&nbsp;mm de aislamiento.</figcaption>
+  </figure>
+
+  <h2 id="both-ways">Calculado de las dos maneras — las herramientas</h2>
+  <p>Cada calculadora de este sitio que lleva el modo <strong>Revestimiento</strong> hace esta aritmética por usted: escriba las medidas del tubo y el espesor de aislamiento una vez, y el dibujo, la vista 3D y el desarrollo plano salen todos con las medidas de la chaqueta — el crecimiento aplicado a cada diámetro, a los orificios, los gajos y los anillos, y a nada más. El <a href="/es/codos-segmentados/codo-segmentado-redondo/">codo segmentado</a>, el <a href="/es/codos-a-inglete/codo-a-inglete-90/">codo a inglete</a>, el <a href="/es/tubo-a-tubo/">te de tubo</a> y el <a href="/es/conos-y-reducciones/reduccion-concentrica/">reducciones</a> funcionan todos así. Si llega a esto sin conocerlo, <a href="/es/blog/que-es-el-revestimiento/">¿Qué es el revestimiento?</a> separa las propias capas; y <a href="/es/blog/cortar-revestimientos-codos-tes-y-reducciones/">Cortar el revestimiento</a> lleva las medidas crecidas a las formas — conjuntos de gajos, orificios de tes y chaquetas de reducciones.</p>
+
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

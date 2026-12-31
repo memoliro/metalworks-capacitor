@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Cómo se probó el anidado de formas reales: 1276 colocaciones, cero solapes | JSM Metal Works</title>
+<meta name="description" content="Qué se comprobó antes de publicar el anidado de formas reales gratuito: 1276 colocaciones auditadas, cero solapes, cero separaciones incumplidas y cero piezas fuera de la plancha, los casos de prueba y qué buscaba cada uno, y los dos planes que las pruebas permitieron mejorar.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/como-se-probo-el-anidado-de-formas-reales/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/comment-l-imbrication-de-formes-a-ete-testee/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/wie-die-freiform-schachtelung-getestet-wurde/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/como-se-probo-el-anidado-de-formas-reales/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-nasil-test-edildi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Cómo se probó el anidado de formas reales: 1276 colocaciones, cero solapes">
+<meta property="og:description" content="Qué se comprobó antes de publicar el anidado de formas reales gratuito: 1276 colocaciones auditadas, cero solapes, cero separaciones incumplidas y cero piezas fuera de la plancha, los casos de prueba y qué buscaba cada uno, y los dos planes que las pruebas permitieron mejorar.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/como-se-probo-el-anidado-de-formas-reales/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cómo se probó el anidado de formas reales: 1276 colocaciones, cero solapes",
+  "description": "Qué se comprobó antes de publicar el anidado de formas reales gratuito: 1276 colocaciones auditadas, cero solapes, cero separaciones incumplidas y cero piezas fuera de la plancha, los casos de prueba y qué buscaba cada uno, y los dos planes que las pruebas permitieron mejorar.",
+  "image": "https://jsm-metalworks.com/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/como-se-probo-el-anidado-de-formas-reales/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">De las pruebas · 23 de diciembre de 2026 · 4 min de lectura</p>
+  <h1>Cómo se probó el anidado de formas reales: 1276 colocaciones, cero solapes</h1>
+  <p class="lede">Un plan de anidado solo sirve si se puede cortar sin revisar cada pieza a mano. Por eso, antes de publicarse, el <a href="/es/anidado-formas/">anidado de formas reales</a> gratuito pasó pruebas de esfuerzo hechas aparte del código que crea los planes, con cada colocación auditada. Esto es lo que se comprobó, lo que salió y lo que cambiaron las pruebas.</p>
+
+  <figure>
+    <img src="/blog/how-the-sheet-nester-was-tested/assets/mixed-job.png?v=2" alt="Plancha 1 del trabajo de prueba mixto: dos zancas largas en diagonal, aros, engranajes, gajos, piezas en T, cruces, trapecios y muchos discos pequeños en una plancha de 3000 por 1500 mm — anidado de chapa" width="640" height="423" fetchpriority="high">
+    <figcaption>Plancha 1 del trabajo de prueba mixto: 16 de sus 19 tipos de piezas juntos en una plancha de 3000 × 1500 mm, usada al 71 %. Un engranaje (5) queda dentro de un aro grande (2), con un disco pequeño (19) en su agujero central.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#checks">Qué se comprobó en cada pieza</a></li>
+    <li><a href="#results">Los resultados</a></li>
+    <li><a href="#cases">Los casos de prueba</a></li>
+    <li><a href="#short">Qué cambiaron las pruebas</a></li>
+    <li><a href="#exact">Qué significa «exacto» aquí</a></li>
+    <li><a href="#tools">Las tres herramientas de anidado</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="checks">Qué se comprobó en cada pieza</h2>
+  <p>Cada trabajo de prueba pasó por la herramienta, y el plan que salió se auditó colocación por colocación. Para cada pieza en cada plancha se comprobaron tres cosas:</p>
+  <ul>
+    <li><strong>Ningún solape.</strong> Ninguna pieza puede cubrir a otra, en ningún punto de su contorno.</li>
+    <li><strong>Ninguna separación incumplida.</strong> Dos piezas nunca pueden quedar más cerca que la separación escrita, medida sobre los contornos reales.</li>
+    <li><strong>Dentro de la plancha.</strong> Cada pieza debe estar entera sobre la plancha, dentro del margen de borde.</li>
+  </ul>
+  <p>Los trabajos de prueba eran difíciles a propósito: piezas que solo caben si se entrelazan, piezas que solo caben dentro de agujeros, piezas enormes y diminutas en un mismo trabajo, contornos con cientos de puntos y multitudes de formas distintas.</p>
+
+  <h2 id="results">Los resultados</h2>
+  <div class="sum">En todas las series de pruebas de esfuerzo: <strong>1276 colocaciones auditadas</strong>.<br>
+  <strong>0 solapes. 0 separaciones incumplidas. 0 piezas fuera de la plancha.</strong><br>
+  Las piezas que podían juntarse se empujaron exactamente hasta la separación fijada, los agujeros sirvieron como espacio real de anidado, y los contornos DXF libres pasaron punto por punto.</div>
+
+  <h2 id="cases">Los casos de prueba</h2>
+  <div class="tbl"><table class="mult">
+    <thead><tr><th>Prueba</th><th>Qué buscaba</th><th>Qué salió</th></tr></thead>
+    <tbody>
+      <tr><td>Piezas en U</td><td>Piezas que solo caben si se entrelazan</td><td>4 en 1 plancha en vez de 2 (<a href="/es/blog/anidado-formas-reales-contorno-o-rectangulo/#u">ver el plan</a>)</td></tr>
+      <tr><td>Medias lunas y discos</td><td>Curvas dentro de curvas, a la separación</td><td>Discos en los huecos, exactamente a la separación; un retal de 474.2 mm guardado (<a href="/es/blog/anidado-formas-reales-contorno-o-rectangulo/#crescent">ver</a>)</td></tr>
+      <tr><td>Aro dentro de aro</td><td>Los agujeros como espacio de anidado</td><td>El aro de 650 mm dentro del agujero del de 900 mm, a la separación (<a href="/es/blog/anidar-piezas-dentro-de-agujeros/#ring">ver</a>)</td></tr>
+      <tr><td>Mezcla de tamaños</td><td>Una pieza enorme y 220 pequeñas</td><td>Todo en 1 plancha, cubierta al 91.3 % (<a href="/es/blog/placa-grande-piezas-pequenas-y-dxf/#scale">ver</a>)</td></tr>
+      <tr><td>Engranaje DXF</td><td>Un contorno libre de 240 puntos</td><td>Anidado seis veces, sin perder un punto (<a href="/es/blog/placa-grande-piezas-pequenas-y-dxf/#dxf">ver</a>)</td></tr>
+      <tr><td>Zancas</td><td>Piezas largas y rectas y los modos de giro</td><td>1 plancha, el apilado exacto; también con Cualquier ángulo desde la actualización del 23 de diciembre (<a href="/es/blog/anidado-formas-reales-contorno-o-rectangulo/#turning">ver</a>)</td></tr>
+      <tr><td>Multitud mixta</td><td>19 tipos de piezas a la vez, luego el doble</td><td>71 % y 73 % usados en las primeras planchas, piezas en tres niveles dentro de agujeros (<a href="/es/blog/anidar-piezas-dentro-de-agujeros/#deep">ver</a>)</td></tr>
+      <tr><td>Trabajo de demostración</td><td>Gajos, bridas, discos y placas en planchas de 10 × 4 pies</td><td>Los discos viajan gratis en huecos de gajos y agujeros de bridas (<a href="/es/blog/anidar-piezas-dentro-de-agujeros/#job">ver</a>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="short">Qué cambiaron las pruebas</h2>
+  <p>Seguro no es lo mismo que óptimo, y las pruebas miraron las dos cosas. Todos los planes podían cortarse sin riesgo, pero dos tipos de trabajo salieron con más planchas de las necesarias:</p>
+  <ul>
+    <li><strong>Tiras largas con Cualquier ángulo.</strong> Seis zancas de 2600 × 120 mm cabían en 1 plancha con Giros de 90°, pero en 2 con Cualquier ángulo, porque las tiras se colocaron en diagonal (<a href="/es/blog/anidado-formas-reales-contorno-o-rectangulo/#turning">los dos planes se muestran aquí</a>).</li>
+    <li><strong>Trapecios que deberían ir en parejas.</strong> Trapecios que encajan por parejas, uno invertido junto al otro, no siempre se emparejaban.</li>
+  </ul>
+  <p>Los dos casos llevaron a una actualización del motor, en línea desde el 23 de diciembre de 2026. Las seis zancas caben ahora en 1 plancha también con Cualquier ángulo, comprobado en la herramienta en línea.</p>
+
+  <h2 id="exact">Qué significa «exacto» aquí</h2>
+  <p>Exacto significa aquí que la separación que escribe es la separación que obtiene: nunca menos, medida sobre los contornos reales, y las piezas que pueden juntarse se juntan a esa separación. Con separación 0, las piezas que llenan una plancha sin huecos la llenan sin desperdicio.</p>
+  <p>No significa que el plan esté demostrado como el mejor posible. El anidado no tiene una respuesta perfecta rápida. La página prueba muchos órdenes de piezas durante unos segundos y muestra el plan que compra menos plancha. Y como con cualquier herramienta, compare las medidas con su dibujo y revise el DXF en su software CAM antes de cortar.</p>
+
+  <h2 id="tools">Las tres herramientas de anidado</h2>
+  <p>Las tres son gratuitas, no piden cuenta y funcionan en su dispositivo:</p>
+  <ul>
+    <li><strong><a href="/es/optimizador-corte-barras/">Anidado de barras y tubos</a></strong> para barras, tubos y pletinas cortadas a medida (<a href="/es/optimizador-corte-barras/guia/">guía</a>).</li>
+    <li><strong><a href="/es/optimizador-corte-chapas/">Anidado de chapas y planchas</a></strong> para rectángulos en planchas (<a href="/es/optimizador-corte-chapas/guia/">guía</a>).</li>
+    <li><strong><a href="/es/anidado-formas/">Anidado de formas reales</a></strong> para contornos reales, agujeros y piezas DXF (<a href="/es/anidado-formas/guia/">guía</a>).</li>
+  </ul>
+  <p><a class="try" href="/es/anidado-formas/">Abrir el anidado de formas reales</a></p>
+
+  <section class="faq">
+  <h2 id="faq">Preguntas</h2>
+  <h3>¿Las imágenes se hicieron para este artículo?</h3>
+  <p>No. Cada plan que se muestra en este blog es un resultado real de la herramienta en línea durante las pruebas, con las medidas que da el texto.</p>
+  <h3>¿Puedo repetir las mismas pruebas?</h3>
+  <p>Sí. Escriba las medidas de cualquiera de estos artículos en el <a href="/es/anidado-formas/">anidado de formas reales</a>, o use Copiar el enlace de este trabajo en un plan suyo para guardarlo y compartirlo.</p>
+  <h3>¿Y si encuentro un plan que parece incorrecto?</h3>
+  <p>Use Copiar el enlace de este trabajo y envíelo por la <a href="/es/contacto/">página de contacto</a>. El enlace contiene todo el trabajo, así que puede abrirse y revisarse exactamente como usted lo vio.</p>
+  </section>
+
+  <p class="updated">Publicado el 23 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="/es/anidado-formas/">El anidado de formas reales</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

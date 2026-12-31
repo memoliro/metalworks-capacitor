@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Desarrollo de codo de 90° — trazado y fórmula para un codo a inglete de dos piezas | JSM Metal Works</title>
+<meta name="description" content="Cómo se desarrolla un codo a inglete de 90° de dos piezas por el método de líneas paralelas: la pieza en bruto de la circunferencia, la fórmula de longitud de las líneas, el trazado, y un codo calculado por completo — Ø 300 con tramos de 600 mm.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/developpement-coude-90-tracage-et-formule/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/bogen-90-abwicklung-anreissen-formel/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/dirsek-acinimi-isaretleme-ve-formul/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Desarrollo de codo de 90° — trazado y fórmula">
+<meta property="og:description" content="El desarrollo por líneas paralelas de un codo de 90° de dos piezas: por qué el inglete se convierte en una curva, la longitud de cada línea alrededor del tubo, y un codo de Ø 300 con tramos de 600 mm calculado por completo.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Desarrollo de codo de 90° — trazado y fórmula",
+  "description": "Cómo se desarrolla un codo a inglete de 90° de dos piezas por el método de líneas paralelas: la pieza en bruto de la circunferencia, la fórmula de longitud de las líneas, el trazado, y un codo calculado por completo — Ø 300 con tramos de 600 mm.",
+  "image": "https://jsm-metalworks.com/blog/elbow-development-marking-and-formula/elbow-diagram.png",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/desarrollo-de-codo-90-trazado-y-formula/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Desde el banco de trabajo · 18 de diciembre de 2026 · 6 min de lectura</p>
+  <h1>Desarrollo de codo de 90° — trazado y fórmula</h1>
+  <p class="lede">Un codo a inglete de 90° de dos piezas parece sencillo porque son solo dos longitudes de tubo unidas en un solo corte diagonal. Su desarrollo plano es igualmente directo una vez que se siguen las líneas correctas: desenrolle la circunferencia, mantenga cada línea paralela, y deje que el inglete se convierta en una curva suave. Este artículo da el trazado, la fórmula detrás de cada longitud de línea, y un codo calculado por completo.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/elbow-development-marking-and-formula/elbow-diagram.png?v=2" alt="El dibujo de la calculadora del codo a inglete de 90 grados calculado: vista frontal con diámetro 300 y dos tramos de 600 mm a 90 grados, y la vista en planta — desarrollo de chapa" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>El trabajo calculado tal como la propia calculadora lo dibuja — frontal y planta: Ø 300, ambos tramos de 600 mm, 90°. Las piezas y el desarrollo plano de abajo son las propias vistas de la calculadora del mismo trabajo.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#shape">Dos piezas y un inglete</a></li>
+    <li><a href="#parallel">El trazado por líneas paralelas</a></li>
+    <li><a href="#formula">La fórmula de longitud de las líneas</a></li>
+    <li><a href="#worked">Un codo de 90° calculado por completo</a></li>
+    <li><a href="#marking">El trazado sobre la chapa</a></li>
+    <li><a href="#watch">Qué vigilar</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="shape">Dos piezas y un inglete</h2>
+  <p>Un codo de 90° de dos piezas se hace con dos longitudes rectas de tubo. Un extremo de cada longitud permanece redondo y abierto; el otro extremo se corta en un plano que biseca el codo terminado. Junte las dos caras cortadas y la dirección cambia 90°. No hay gajos que distribuir ni una segunda unión que calcular: todo el desarrollo gira sobre la forma de ese único corte a medida que recorre el tubo.</p>
+  <p>El corte es más corto donde cruza el interior del codo — la garganta — y más largo donde cruza el exterior — el talón. Entre esos extremos cambia continuamente. Una línea dibujada a lo largo del tubo en la garganta, en el lado, o en el talón tiene por tanto una longitud diferente en cada posición. El desarrollo plano debe conservar todas esas longitudes, en el orden correcto, alrededor de la circunferencia completa.</p>
+  <p>Por eso el desarrollo terminado tiene un borde recto y un borde curvo. El borde recto es el extremo abierto del tubo. El borde curvo no es una aproximación artística del inglete; es el propio inglete, desenrollado. Cada punto de la curva queda fijado por dos mediciones: su distancia alrededor de la circunferencia desde la costura, y la longitud de la generatriz del tubo en esa posición.</p>
+  <figure>
+    <img src="/blog/elbow-development-marking-and-formula/elbow-pieces.png?v=2" alt="La vista de piezas de la calculadora para el codo calculado: pieza 1, tramo de tubo 1, dos piezas idénticas, cada una de 942.5 por 750.0 mm — desarrollo de chapa" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>La vista de piezas de la calculadora para este trabajo: Pieza 1 — tramo de tubo 1 — ×2 idénticas, 942.5 × 750.0 mm. El codo son dos copias de esta única pieza en bruto; la disposición en la hoja las apila sin hueco.</figcaption>
+  </figure>
+
+  <h2 id="parallel">El trazado por líneas paralelas</h2>
+  <p>El desarrollo de tubos usa el <strong>método de líneas paralelas</strong> porque la superficie es cilíndrica. Las líneas que corren a lo largo de un tubo — sus generatrices — son paralelas entre sí en la pieza terminada, y permanecen paralelas cuando la superficie se desenrolla. La circunferencia se convierte en una línea horizontal recta, las generatrices se convierten en una familia de líneas verticales que la cruzan, y el desarrollo se construye poniendo la verdadera longitud en cada generatriz.</p>
+  <p>El trazado de banco sigue el mismo orden:</p>
+  <ul>
+    <li>Divida la circunferencia del tubo en partes iguales. Más divisiones dan más puntos en la curva del inglete y una línea más regular a través de ellos.</li>
+    <li>Dibuje una generatriz en cada división, a escuadra con el borde del extremo abierto.</li>
+    <li>Ponga la longitud calculada o proyectada en cada generatriz.</li>
+    <li>Una los extremos con una sola curva suave. Esa curva es la línea de corte del inglete.</li>
+  </ul>
+  <p>El ejemplo calculado de abajo usa 24 divisiones, así que la circunferencia avanza en incrementos de 15°. La tabla de la calculadora da una longitud en cada paso. Para el trazado a mano, los puntos cada 30° bastan para mostrar claramente la forma de la fórmula, y son los valores tabulados en el ejemplo calculado.</p>
+
+  <h2 id="formula">La fórmula de longitud de las líneas</h2>
+  <p>Llame al radio del tubo <strong>r</strong>, la longitud del tramo <strong>L</strong>, y al ángulo alrededor del tubo desde el interior del codo <strong>θ</strong>. Para un codo de dos piezas cuyos tramos se encuentran a 90°, el plano del inglete se sitúa a 45° — la mitad del ángulo del codo — respecto a cada tramo. Una generatriz desplazada desde el plano central hacia el talón encuentra ese plano más lejos del extremo abierto; una generatriz desplazada hacia la garganta lo encuentra antes.</p>
+  <div class="sum">
+    Longitud con el ángulo θ = L − r × tan(45°) × cos θ.<br>
+    Como tan 45° = 1, esto se convierte en <strong>Longitud = L − r cos θ</strong> para un codo de 90° de dos piezas.
+  </div>
+  <p>Los tres valores de referencia salen directamente de ella. En la garganta, θ = 0° y cos θ = 1, así que la longitud es L − r. A mitad de camino, θ = 90° y cos θ = 0, así que la longitud es exactamente L. En el talón, θ = 180° y cos θ = −1, así que la longitud es L + r. La curva es por tanto simétrica: lo que el inglete quita en el lado de la garganta, lo añade en el lado del talón.</p>
+  <p>Para otro ángulo de codo de dos piezas A, la misma geometría da L − r × tan(A ÷ 2) × cos θ. El caso de 90° es el familiar porque tan 45° es exactamente 1, y por eso su garganta y su talón difieren de la longitud del tramo en exactamente un radio cada uno — no en un diámetro, una distinción que importa en la sierra.</p>
+
+  <h2 id="worked">Un codo de 90° calculado por completo</h2>
+  <p>El trabajo es un codo de dos piezas en tubo de <strong>Ø 300</strong> , con <strong>ambos tramos de 600 mm</strong>, <strong>0.8 mm</strong> de espesor, medidas tomadas en la <strong>superficie media</strong>, a <strong>unión a tope</strong> sin añadido, <strong>24 divisiones</strong>, y las costuras colocadas juntas en el interior del codo. Introducido en la <a href="/es/codos-a-inglete/codo-a-inglete-90/">calculadora de codo a inglete</a> exactamente tal como se enuncia, devuelve el siguiente desarrollo:</p>
+  <div class="sum">
+    Circunferencia = π × 300 = <strong>942.5 mm</strong> — el ancho de cada pieza.<br>
+    Línea más corta = 600 − 150 × tan 45° = <strong>450.0 mm</strong> en la garganta.<br>
+    Línea en el lado = <strong>600.0 mm</strong>.<br>
+    Línea más larga = 600 + 150 × tan 45° = <strong>750.0 mm</strong> en el talón.<br>
+    Pieza en bruto de cada pieza = <strong>942.5 × 750.0 mm</strong>; las dos piezas juntas ocupan <strong>942.5 × 1500.0 mm</strong>.
+  </div>
+  <p>La longitud a cada 30° desde la costura es:</p>
+  <table class="mult">
+    <tr><th>Ángulo desde la costura</th><th>Longitud</th></tr>
+    <tr><td>0° — garganta</td><td>450.0</td></tr>
+    <tr><td>30°</td><td>470.1</td></tr>
+    <tr><td>60°</td><td>525.0</td></tr>
+    <tr><td>90° — side</td><td>600.0</td></tr>
+    <tr><td>120°</td><td>675.0</td></tr>
+    <tr><td>150°</td><td>729.9</td></tr>
+    <tr><td>180° — talón</td><td>750.0</td></tr>
+  </table>
+  <p>La segunda mitad de la circunferencia refleja la primera: 729.9, 675.0, 600.0 y de vuelta a 450.0 en la costura. La calculadora da los 24 pasos, 46 líneas de plegado entre las dos piezas, un área de corte verdadera de <strong>1.1310 m²</strong>, y una longitud de corte total de <strong>5,977.1 mm</strong>. No son estimaciones separadas añadidas después; todas vienen de la misma geometría del desarrollo.</p>
+  <p><a class="try" href="/es/codos-a-inglete/codo-a-inglete-90/">Abrir la calculadora de codo a inglete</a></p>
+  <p>Como los dos tramos son iguales aquí, las dos piezas son idénticas. Con tramos desiguales, la curva del inglete mantiene la misma subida y bajada alrededor de la circunferencia, pero cada pieza se mide desde su propia longitud de tramo. La calculadora mantiene las dos piezas separadas exactamente por esa razón.</p>
+  <figure>
+    <img src="/blog/elbow-development-marking-and-formula/elbow-pattern.png?v=2" alt="El desarrollo plano de la calculadora para el codo calculado: dos piezas idénticas apiladas, cada una de 942.5 por 750.0 mm con 23 líneas de plegado numeradas" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>El desarrollo plano de la calculadora para este trabajo: las dos piezas idénticas apiladas sin hueco, cada una de 942.5 × 750.0 mm — el ancho es la circunferencia de Ø 300 — con 23 líneas de plegado numeradas por pieza, 46 en total. La curva va de 450.0 mm en la costura a 750.0 mm en el talón.</figcaption>
+  </figure>
+
+  <h2 id="marking">El trazado sobre la chapa</h2>
+  <p>Empiece por el extremo abierto, no por la curva. Dibuje el borde recto que se convertirá en el extremo abierto de la pieza, y marque las posiciones de las divisiones a lo largo de él desde la costura. En el trabajo calculado el ancho completo es 942.5 mm y las 24 divisiones están separadas por unos 39.3 mm. En cada marca, dibuje una línea a escuadra con el borde y marque la longitud de esa generatriz. Una los extremos con una curva regular, luego dibuje los dos bordes de costura.</p>
+  <p>La propia instrucción de trazado de la calculadora dice lo mismo en orden de banco: a lo largo del borde inferior recto, marque cada posición de la tabla; allí, marque la longitud de esa línea a escuadra con el borde; dibuje los bordes laterales y una sola curva suave a través de los extremos de las líneas. Ambas piezas de este trabajo son simétricas respecto a sus líneas centrales, así que puede marcarse cualquier cara, con la cara marcada enrollada hacia dentro.</p>
+  <p>Corte ambas piezas, enróllelas a Ø 300, y junte los ingletes con ambas costuras longitudinales en el interior del codo, como se especifica para este trabajo. Compruebe el ángulo entre las líneas centrales antes de cerrar la unión: el desarrollo puede ser perfecto y el codo aun así equivocado si las dos piezas se enrollan o se presentan fuera de escuadra.</p>
+
+  <h2 id="watch">Qué vigilar</h2>
+  <ul>
+    <li><strong>Trazar desde el borde equivocado.</strong> Las longitudes de la tabla van del extremo abierto al inglete. Márquelas desde el borde curvo, o desde un borde cualquiera de la pieza en bruto, y cada generatriz se desplaza. El extremo abierto recto es la referencia.</li>
+    <li><strong>Usar el diámetro donde la fórmula necesita el radio.</strong> En este trabajo ese error movería la garganta y el talón 150 mm cada uno — el desarrollo iría de 300.0 a 900.0 en lugar de 450.0 a 750.0. La comprobación es sencilla: en el lado del tubo, la longitud debe volver a la longitud del tramo, 600.0.</li>
+    <li><strong>Demasiado pocas divisiones.</strong> Un puñado de puntos unidos por cuerdas rectas hace un inglete poligonal, no la intersección suave que las dos caras necesitan. Veinticuatro divisiones dan una curva regular en un tubo de este tamaño; los trabajos mayores merecen más.</li>
+    <li><strong>Perder la posición de la costura.</strong> Aquí ambas costuras se especifican en una línea en el interior del codo. Si una pieza se enrolla con su costura en otro sitio, el desarrollo todavía forma un tubo, pero la costura aterriza donde el trabajo no la puso.</li>
+    <li><strong>Mezclar bases de medidas.</strong> Este ejemplo se calcula sobre la superficie media con 0.8 mm de espesor. Las medidas interior, exterior y media están cerca en chapa fina, pero no son intercambiables cuando el desarrollo se comprueba a la décima.</li>
+  </ul>
+
+  <h2 id="faq">Preguntas</h2>
+  <div class="faq">
+    <h3>¿Por qué el desarrollo plano es más ancho que lo que el tubo es redondo?</h3>
+    <p>No es más ancho que la circunferencia del tubo — es exactamente la circunferencia desenrollada. Para Ø 300 eso es π × 300 = 942.5 mm. Enrollar la pieza plana junta sus dos bordes de costura de 450.0 mm y restaura la sección redonda.</p>
+    <h3>¿Por qué el inglete es una curva si el corte en sí es plano?</h3>
+    <p>El plano de corte es plano, pero cruza una superficie cilíndrica. Desenrollar ese cilindro convierte la intersección del plano en una curva. En la pieza terminada el corte yace de nuevo en un solo plano; en la chapa plana sus generatrices tienen longitudes diferentes, así que su borde es curvo.</p>
+    <h3>¿Funciona la misma fórmula para un ángulo de codo distinto de 90°?</h3>
+    <p>Sí, para un codo de dos piezas: use L − r × tan(A ÷ 2) × cos θ, donde A es el ángulo entre los tramos. A 90° el término de la tangente es 1. Los codos de varias piezas y los codos segmentados son un trazado diferente porque el giro se reparte entre varios ingletes.</p>
+    <h3>¿Dónde debe ir la costura?</h3>
+    <p>Donde el trabajo lo especifica. En el ejemplo calculado ambas costuras están en una línea en el interior del codo. El desarrollo debe leerse con esa posición de costura, porque el ángulo cero de la tabla es la costura en la garganta.</p>
+  </div>
+
+  <p class="updated">Publicado el 18 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="/es/codos-a-inglete/codo-a-inglete-90/">La calculadora de codo a inglete</a> · <a href="/es/blog/codo-a-inglete-de-principio-a-fin/">Un codo a inglete, de principio a fin</a></p>
+
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

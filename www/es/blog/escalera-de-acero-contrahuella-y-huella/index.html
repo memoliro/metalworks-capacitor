@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Altura y recorrido de una escalera de acero — altura total, contrahuellas iguales, huellas y la zanca | JSM Metal Works</title>
+<meta name="description" content="Cómo se calcula una escalera de acero antes de cortar ningún metal: la altura total medida de suelo terminado a suelo terminado, dividiéndola en contrahuellas iguales, huellas y recorrido total, las reglas empíricas de comodidad, la longitud de la zanca desde la línea de pendiente, y los errores de medición que convierten una zanca en chatarra — con una escalera de 2,740 mm calculada por completo.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/escalera-de-acero-contrahuella-y-huella/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/hauteur-et-giron-escalier-en-acier/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/stahltreppe-steigung-und-auftritt/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/escalera-de-acero-contrahuella-y-huella/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/celik-merdiven-riht-ve-basamak/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Calcular una escalera de acero antes de cortarla — altura, recorrido y la zanca">
+<meta property="og:description" content="Altura total, contrahuellas iguales, huellas y el recorrido, las reglas empíricas de comodidad y la longitud de la zanca — una escalera de acero de 2,740 mm calculada por completo, con la calculadora de altura y recorrido en directo en la página.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/escalera-de-acero-contrahuella-y-huella/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/steel-stair-rise-and-run/stair-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/a0ca7057e5ef.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Calcular una escalera de acero antes de cortarla — altura, recorrido y la zanca",
+  "description": "Cómo se calcula una escalera de acero antes de cortar ningún metal: la altura total medida de suelo terminado a suelo terminado, dividiéndola en contrahuellas iguales, huellas y recorrido total, las reglas empíricas de comodidad, la longitud de la zanca desde la línea de pendiente, y los errores de medición que convierten una zanca en chatarra — con una escalera de 2,740 mm calculada por completo.",
+  "image": "https://jsm-metalworks.com/blog/steel-stair-rise-and-run/stair-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/escalera-de-acero-contrahuella-y-huella/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Desde el banco de trabajo · 17 de diciembre de 2026 · 8 min de lectura</p>
+  <h1>Calcular una escalera de acero antes de cortarla — altura, recorrido y la zanca</h1>
+  <p class="lede">Una escalera de acero se calcula dos veces: una en números y una en metal, y la segunda vez cuesta una zanca si la primera estaba equivocada. Las escaleras son el oficio de nuestro sitio hermano — <a href="https://jsm-staircase.com/">JSM Staircase</a> las calcula todo el día — pero el corte aterriza en bancos como este: zancas, placas de huella, balaustradas. Este artículo calcula los números como un fabricante los necesita, desde la única medición de la que todo cuelga hasta la longitud de acero a pedir, y acaba con los errores de medición que convierten las zancas en chatarra.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/steel-stair-rise-and-run/stair-diagram.png?v=2" alt="Perfil lateral de una escalera de acero: 15 contrahuellas de 182.7 mm subiendo una altura total de 2740 mm, 14 huellas de 265 mm haciendo un recorrido total de 3710 mm, la zanca bajo los peldaños y la línea de pendiente discontinua a 34.6 grados — desarrollo de chapa" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>La escalera que calcula este artículo, en perfil. Quince contrahuellas iguales suben la altura total de 2,740 mm; catorce huellas hacen el recorrido total de 3,710 mm; la línea de pendiente discontinua a través de los salientes de huella coloca la zanca bajo los peldaños a 34.6°.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#first">La única medición de la que todo cuelga</a></li>
+    <li><a href="#divide">Dividir la altura: contrahuellas iguales, una huella menos</a></li>
+    <li><a href="#comfort">Las reglas de comodidad, enunciadas como reglas empíricas</a></li>
+    <li><a href="#worked">Una escalera calculada por completo</a></li>
+    <li><a href="#tryit">Calcúlelo aquí</a></li>
+    <li><a href="#stringer">De los números a la zanca</a></li>
+    <li><a href="#watch">Qué vigilar</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="first">La única medición de la que todo cuelga</h2>
+  <p>El <strong>altura total</strong> es la distancia vertical que la escalera tiene que subir: desde la superficie del suelo terminado abajo hasta la superficie del suelo terminado arriba. Cada otro número del trabajo — la altura de contrahuella, las posiciones de las huellas, la zanca — es este único número dividido, multiplicado o proyectado, así que un error en él no es un error: es el mismo error repetido en cada peldaño.</p>
+  <p>Dos palabras en la definición hacen el trabajo pesado: <strong>suelo terminado</strong>, en ambos extremos. Si el suelo inferior recibirá 15 mm de pavimento sobre el hormigón desde el que midió, y el suelo superior ya lleva 10 mm de madera sobre el nivel hasta el que midió, la escalera tiene que subir la diferencia entre las dos superficies terminadas — no la distancia entre las dos estructurales. Mida hasta la estructura en ambos extremos y los acabados, cuando llegan, aterrizan enteros en la primera y la última contrahuella: un peldaño bajo, un peldaño alto, en una escalera donde cada otro peldaño es perfecto.</p>
+  <p>Mídala donde se situará la escalera, y más de una vez. Los suelos se inclinan, las losas varían, y una altura total tomada en la pared puede diferir de la de la posición real de la escalera en lo bastante para importar — una contrahuella es solo unos 180 mm, y 10 mm de error es una veintésima parte de cada peldaño si se divide en él, o un bulto bien visible si no. Un nivel largo, un láser, o un nivel de agua y una cinta: el método importa menos que medir el hueco real, cara terminada a cara terminada, en el sitio real.</p>
+
+  <h2 id="divide">Dividir la altura: contrahuellas iguales, una huella menos</h2>
+  <p>Todo después de la altura total es división. Elija un número de contrahuellas, y la <strong>altura de contrahuella</strong> es la altura total dividida por ese número — la misma para cada peldaño, sin que ningún peldaño tome un resto. Esta es la primera ley de las escaleras y no admite excepciones: <strong>cada contrahuella en un tramo de escalera tiene la misma altura.</strong> Sus piernas aprenden una escalera en dos peldaños y confían en que el tercero coincida; la única contrahuella que difiere — más alta, más baja, no importa — es aquella en la que la gente tropieza, y los códigos de construcción mantienen las contrahuellas en una uniformidad estricta exactamente por esa razón.</p>
+  <p>El <strong>huellas</strong> — las superficies horizontales sobre las que se pone de pie, también llamadas recorridos de huella — son una menos que las contrahuellas, porque el propio suelo superior es la última huella. Quince contrahuellas significan catorce huellas, y la última contrahuella sube desde la decimocuarta huella hasta el descansillo. El <strong>recorrido total</strong> es las huellas sumadas: huellas × profundidad de huella, el espacio horizontal que el tramo ocupa desde la cara de la primera contrahuella hasta la cara de la última.</p>
+  <p>Así que la decisión de diseño es el número de contrahuellas, y tira en dos direcciones. Demasiado pocas contrahuellas y cada una es alta — una escalera inclinada y fatigosa que puede infringir la contrahuella máxima que su código permite. Demasiadas y cada contrahuella es baja, el número de huellas sube con ella, y el recorrido total come espacio de suelo en ambos niveles. El número se elige por la contrahuella que produce y el recorrido que cuesta, y la siguiente sección trata de juzgar ambos.</p>
+
+  <h2 id="comfort">Las reglas de comodidad, enunciadas como reglas empíricas</h2>
+  <p>La geometría de las escaleras la han fijado las piernas a lo largo de siglos, y la sabiduría fijada se comprime en unas pocas reglas empíricas. Se enuncian aquí como exactamente eso — <strong>reglas empíricas, no código</strong>. Le dicen si una escalera se sentirá bien; si está permitida es una pregunta separada, respondida por el código de construcción de donde usted está.</p>
+  <p>La más conocida es la <strong>2R + G rule</strong>: dos veces la altura de contrahuella más la profundidad de huella debería dar unos <strong>630 mm</strong> (una banda cómoda es aproximadamente 600–650). Funciona porque sigue una zancada: una huella más corta quiere una contrahuella más baja, una huella más profunda puede llevar una más alta, y la suma permanece cerca de la longitud de un paso natural en la pendiente. Alrededor de ella se sitúan las proporciones habituales para una escalera principal: una contrahuella en algún punto del rango <strong>150–200 mm</strong> , una huella de <strong>250–300 mm o más</strong>, y una pendiente — el ángulo del tramo — alrededor de <strong>30–37°</strong>. Por debajo de esa banda las escaleras se sienten grandiosas y comen espacio; por encima empiezan a sentirse como escaleras de mano con pretensiones.</p>
+  <p>Los códigos trazan después sus propias líneas duras alrededor del mismo territorio — contrahuella máxima, huella mínima, y difieren entre países y entre una casa y un edificio público. La calculadora de abajo comprueba los números frente al código que elija (el IRC de EE. UU., el NBC de Canadá para viviendas o para otros edificios, Québec, y las reglas del Reino Unido están en su lista) y marca cada candidato que falla. Trate las reglas empíricas como la herramienta de diseño y la comprobación del código como la puerta: diseñe con las primeras, nunca envíe sin la segunda, y recuerde que el inspector local tiene la última palabra en ambos casos.</p>
+
+  <h2 id="worked">Una escalera calculada por completo</h2>
+  <p>El trabajo: un tramo recto de escalera de acero entre dos suelos terminados, a <strong>2,740 mm</strong> de distancia — un pelo por debajo de nueve pies, aproximadamente la altura de suelo a suelo más común que existe. Aquí está todo ello, en el orden en que se calcula el trabajo:</p>
+  <div class="sum">
+    Altura total = <strong>2,740 mm</strong>, de suelo terminado a suelo terminado.<br>
+    Contrahuellas: pruebe 15 → altura de contrahuella = 2,740 ÷ 15 = <strong>182.7 mm</strong> cada una (la calculadora lo redondea a 183).<br>
+    Huellas: 15 − 1 = <strong>14 huellas</strong>, a 265 mm → recorrido total = 14 × 265 = <strong>3,710 mm</strong>.<br>
+    Ángulo = el ángulo cuya tangente es 182.7 ÷ 265 = <strong>34.6°</strong>.<br>
+    Comprobación de comodidad: 2 × 182.7 + 265 = <strong>630.3</strong> — en el 630 de la regla empírica.
+  </div>
+  <p>Y aquí está la parte honesta: 15 es una elección, no la única respuesta. Pase la misma altura total por la calculadora y dispone los números vecinos, cada uno comprobado frente al código — estas son sus cifras, exactamente como las devuelve para esta altura bajo el IRC:</p>
+  <table class="mult">
+    <tr><th>Contrahuellas</th><th>Altura de contrahuella</th><th>Huella</th><th>Recorrido total</th><th>Ángulo</th><th>2R + G</th></tr>
+    <tr><td>14</td><td>196</td><td>255</td><td>3,315</td><td>37.5°</td><td>646</td></tr>
+    <tr><td>15</td><td>183</td><td>265</td><td>3,710</td><td>34.6°</td><td>630</td></tr>
+    <tr><td>16</td><td>171</td><td>290</td><td>4,350</td><td>30.6°</td><td>633</td></tr>
+    <tr><td>17</td><td>161</td><td>310</td><td>4,960</td><td>27.5°</td><td>632</td></tr>
+  </table>
+  <p>Lea la tabla como un intercambio, porque eso es lo que es. Los cuatro números superan los límites de contrahuella y huella del IRC para esta altura — pero 14 contrahuellas está en el extremo inclinado, su contrahuella de 196 mm un pelo por debajo del techo de 7¾ pulgadas, y compra su recorrido corto con sus pantorrillas. Dieciséis y diecisiete son más suaves y colocan su 2R + G casi igual de bien, pero lo pagan en recorrido: 4,350 mm y 4,960 mm de hueco de escalera frente a 3,710. La calculadora marca 15 <em>recomendado</em> porque su 2R + G — 630 — se sitúa más cerca del objetivo de la regla empírica. Que la habitación esté de acuerdo es la pregunta del sitio: la escalera más suave del mundo no sirve de nada si su recorrido aterriza en el vano de la puerta.</p>
+  <p>Una comprobación más que vale la pena hacer, porque sorprende a la gente: haga la misma pregunta en pulgadas. El mismo suelo a 9′ 0″ vuelve con <strong>16 contrahuellas de 6¾″, 15 huellas de 11¼″, un recorrido de 14′ ¾″ y un ángulo de 31°</strong> — un número diferente para el mismo hueco en el edificio. Nada está mal: la calculadora redondea las huellas a los incrementos en los que trabaja cada sistema — pasos de 5 mm en métrico, cuartos de pulgada en imperial — y el redondeo mueve la recomendación. Los incrementos en los que trabaja forman parte de la respuesta, lo cual vale la pena saber antes de convertir un diseño métrico terminado dividiendo por 25.4 y cortando según el resultado.</p>
+
+  <h2 id="tryit">Calcúlelo aquí</h2>
+  <p>Esta es la calculadora de altura y recorrido del sitio hermano, en directo en esta página. Se abre con el ejemplo calculado de arriba — los 2,740 mm ya están en la casilla. Introduzca su propia altura de suelo a suelo, elija el código, y si el hueco de escalera es estrecho, el espacio que tiene para el recorrido. Recomienda un número de contrahuellas y dibuja esa escalera a escala, con la contrahuella y la huella, el recorrido total, el ángulo, la línea de pendiente de la zanca, la comprobación de comodidad 2R + G y los límites del código que cumple. Los demás números están en el desplegable, cada uno marcado con si cumple el código y si encaja en el espacio. El botón bajo el dibujo abre la escalera elegida en la calculadora completa de su sitio, en una pestaña nueva, con sus números ya introducidos.</p>
+  <figure class="embed-fig">
+    <iframe id="stairCalc" src="https://jsm-staircase.com/embed/rise-run?u=mm&amp;theme=dark" title="Calculadora de altura y recorrido de escalera" width="100%" height="760" style="max-width:720px;border:0" loading="lazy"></iframe>
+    <script>(function(){var f=document.getElementById("stairCalc");if(!f)return;var th=function(){var t=document.documentElement.dataset.theme==="light"?"light":"dark",s=f.getAttribute("src").replace(/theme=(light|dark)/,"theme="+t);if(s!==f.getAttribute("src"))f.setAttribute("src",s)};th();new MutationObserver(th).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});addEventListener("message",function(e){if(e.origin==="https://jsm-staircase.com"&&e.data&&e.data.type==="jsm-embed-height"&&e.source===f.contentWindow)f.style.height=e.data.h+"px"})})();</script>
+    <p><small>Calculadora de escaleras de <a href="https://jsm-staircase.com/stair-rise-and-run-calculator" target="_blank" rel="noopener">JSM Staircase</a></small></p>
+  </figure>
+  <p>Las calculadoras completas continúan desde ahí — escaleras rectas, en L, en U, compensadas y de caracol, con cifras de zanca y huella para el banco de trabajo. ¿Gestiona su propio sitio de escaleras o de construcción? La misma calculadora puede estar en sus páginas de la misma manera que está aquí — su <a href="https://jsm-staircase.com/embed-stair-calculator">página de incrustación</a> tiene el código. Es gratis, y la línea de crédito bajo ella es todo el precio.</p>
+  <p><a class="try" href="https://jsm-staircase.com/stair-rise-and-run-calculator">Abrir las calculadoras completas de escaleras en JSM Staircase</a></p>
+
+  <h2 id="stringer">De los números a la zanca</h2>
+  <p>La zanca — el elemento inclinado que lleva las huellas, una barra plana, un perfil en U o una chapa plegada en acero — se traza desde la <strong>línea de pendiente</strong>: la línea a través de los salientes de huella, las esquinas superiores delanteras de las huellas, corriendo con el ángulo de la escalera. Su longitud no es el recorrido total, y la diferencia pilla a la gente desprevenida, porque la pendiente siempre es más larga que la planta. Un paso de línea de pendiente es la diagonal de una contrahuella y una huella: √(182.7² + 265²) = <strong>321.9 mm</strong>. Catorce huellas de ella: 14 × 321.9 = <strong>4,506 mm</strong> de línea de pendiente — frente a un recorrido total de 3,710. Pida o corte el material de zanca desde el recorrido y le falta la mayor parte de un metro antes incluso de pensar en los cortes de extremo; la línea de pendiente, más lo que toman las conexiones superior e inferior, es la longitud desde la que trabajar.</p>
+  <p>El trazado se sigue de la misma línea. Divida la línea de pendiente en sus catorce partes iguales y coloque cada posición de huella desde las divisiones — cada soporte de huella, taco o pliegue se sitúa entonces sobre una sola línea dividida, y cada posición es independiente. La alternativa, el encadenado — medir una huella desde la última, catorce veces a lo largo de la barra — apila cada pequeño error de trazado en el siguiente, así que la última huella lleva los catorce errores. En una escalera de madera eso es un crujido; en una de acero soldado es una huella que no se asienta plana, descubierta en la instalación.</p>
+  <p>Por último, el <strong>espesor de huella</strong> — el silencioso. Las contrahuellas se miden hasta las superficies terminadas de las huellas, así que todo lo que se sitúa sobre la zanca — una bandeja de huella plegada, un panel de rejilla, una huella de madera sobre tacos de acero — tiene un espesor que pertenece al cálculo. Importa más en la parte superior: la última contrahuella se mide desde la superficie terminada de la huella superior hasta el descansillo terminado, y si el conjunto de la huella nunca se tuvo en cuenta, esa contrahuella sola sale equivocada en el espesor de la huella — la contrahuella rara, incorporada por la cinta. Las propias bandejas de huella son trabajo de banco, por cierto: chapa plegada, calculada con las mismas sumas de pliegue que cualquier otra pieza — el <a href="/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/">artículo sobre la tolerancia de plegado</a> calcula ese lado por completo.</p>
+
+  <h2 id="watch">Qué vigilar</h2>
+  <ul>
+    <li><strong>Medir hasta el suelo sin terminar.</strong> El error de escalera más común que existe, en cualquiera de los dos extremos. Altura total tomada hasta el hormigón o el subsuelo, acabados añadidos después — y todo el espesor del acabado aterriza en una contrahuella, la primera o la última, en una escalera por lo demás perfecta. Cara terminada a cara terminada, o añada los acabados a la cinta antes de dividir.</li>
+    <li><strong>La contrahuella rara.</strong> Dividir la altura total con pereza — redondear una contrahuella, «perder» el resto en el último peldaño — rompe la primera ley. En acero hace doble daño: cada fijación de huella soldada desde esa contrahuella hereda el error, y el riesgo de tropiezo se incorpora al mismo tiempo.</li>
+    <li><strong>Olvidar el espesor de huella.</strong> La contrahuella se mide hasta la superficie terminada de la huella. Calcule la zanca y sus tacos como si la huella no tuviera espesor y la contrahuella superior — la que todo el mundo nota, al subir al descansillo — sale equivocada en exactamente ese espesor.</li>
+    <li><strong>Cortar antes de comprobar el recorrido frente a la habitación.</strong> La escalera calculada necesita 3,710 mm de recorrido más sus descansillos; los números más suaves necesitan hasta 4,960. Una escalera calculada magníficamente y cortada antes de que nadie la comprobara frente a la abertura del hueco de escalera es una escultura. Recorrido primero, frente a la abertura real, luego acero.</li>
+    <li><strong>Encadenar las posiciones de las huellas.</strong> Medir cada huella desde la anterior apila cada error de trazado en el último peldaño. Divida toda la línea de pendiente en partes iguales y marque desde las divisiones — cada posición lleva entonces solo su propio error, es decir, casi ninguno.</li>
+    <li><strong>Suponer que el suelo está nivelado.</strong> Una altura total medida en el lado alto de un suelo inclinado es un número diferente del del lado bajo, y la escalera se apoya en ambos. Mida donde aterriza la escalera, en ambas zancas si están separadas, y deje que la conexión inferior absorba lo que el suelo está haciendo.</li>
+  </ul>
+
+  <h2 id="faq">Preguntas</h2>
+  <div class="faq">
+    <h3>¿Por qué cada contrahuella debe tener la misma altura?</h3>
+    <p>Porque la gente sube escaleras por ritmo, no mirando: sus piernas aprenden la altura del peldaño en dos huellas y confían en ella para el resto del tramo. La única contrahuella que difiere es donde ocurre el tropiezo, y por eso los códigos limitan la variación de contrahuellas tan estrechamente. En fabricación hay una segunda razón — contrahuellas iguales significan que cada posición de huella se repite, así que la zanca puede dividirse uniformemente en lugar de calcularse peldaño a peldaño.</p>
+    <h3>¿Por qué hay una huella menos que contrahuellas?</h3>
+    <p>Porque el suelo superior es la última huella. La contrahuella final sube desde la huella superior hasta el descansillo, así que un tramo de quince contrahuellas necesita solo catorce superficies de huella propias. Olvidar esto es una manera fácil de comprar una huella de más — o de trazar el recorrido una huella demasiado largo.</p>
+    <h3>¿Qué ángulo debe tener una escalera?</h3>
+    <p>Como regla empírica, unos 30–37° para una escalera principal — el ejemplo calculado se sitúa en 34.6°, de lleno en la banda. Más suave pertenece a escaleras grandiosas y exteriores, más inclinado a escaleras secundarias, escaleras de barco y accesos a desvanes. Su código de construcción fija los límites que realmente se aplican a su edificio; la calculadora no comprueba el ángulo por sí solo; comprueba la contrahuella y la huella de las que viene el ángulo, frente al código que seleccione.</p>
+    <h3>¿Comprueba la calculadora los códigos de construcción?</h3>
+    <p>Comprueba la contrahuella y la huella de cada número candidato frente a los límites del código que elija — el IRC de EE. UU., el NBC de Canadá para viviendas o para otros edificios, Québec, y las reglas del Reino Unido — y marca los que fallan, lo cual es una verdadera comprobación de los números. No es una aprobación: los códigos tienen más que dos dimensiones, y la autoridad local tiene la última palabra en cualquier escalera real.</p>
+  </div>
+
+  <p class="updated">Publicado el 17 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="https://jsm-staircase.com/stair-rise-and-run-calculator">Las calculadoras completas de escaleras en JSM Staircase</a> · <a href="/es/blog/tolerancia-de-plegado-y-deduccion-de-plegado/">La tolerancia de plegado, calculada como es debido</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Matemáticas del desplazamiento de tubo — desplazamiento verdadero, recorrido, avance y longitud de corte, calculado por completo | JSM Metal Works</title>
+<meta name="description" content="Cómo se calcula un desplazamiento de tubo: el desplazamiento verdadero desde el desplazamiento y el rodamiento, el recorrido y el avance para codos de 45°, 60°, 30° y 22.5°, un desplazamiento rodante calculado de principio a fin, y cómo el recorrido de centro a centro se convierte en la longitud de corte.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/calculo-del-desvio-de-tubo/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/calculs-de-deport-de-tube/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/rohrversatz-berechnen/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/calculo-del-desvio-de-tubo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/boru-ofset-hesabi/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Desplazamientos de tubo, calculados como es debido — desplazamiento verdadero, recorrido, avance y la longitud de corte">
+<meta property="og:description" content="Las tres longitudes sobre las que gira cada desplazamiento, los multiplicadores para los codos estándar, y un desplazamiento rodante calculado por completo — 450 de lado, 200 hacia arriba, con codos de 45°.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/calculo-del-desvio-de-tubo/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/9de2db5b532d.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Desplazamientos de tubo, calculados como es debido — desplazamiento verdadero, recorrido, avance y la longitud de corte",
+  "description": "Cómo se calcula un desplazamiento de tubo: el desplazamiento verdadero desde el desplazamiento y el rodamiento, el recorrido y el avance para los ángulos de codo estándar, un desplazamiento rodante calculado de principio a fin, y cómo el recorrido de centro a centro se convierte en la longitud de corte.",
+  "image": "https://jsm-metalworks.com/blog/pipe-offset-travel-and-run/offset-diagram.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "publisher": { "@type": "Organization", "name": "JSM Metal Works", "url": "https://jsm-metalworks.com/" },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/calculo-del-desvio-de-tubo/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Desde el banco de trabajo · 17 de diciembre de 2026 · 6 min de lectura</p>
+  <h1>Desplazamientos de tubo, calculados como es debido — desplazamiento verdadero, recorrido, avance y la longitud de corte</h1>
+  <p class="lede">Tarde o temprano cada tramo se encuentra con algo que tiene que rodear — una viga, una pared, otro tubo — y tiene que volver paralelo al otro lado. Ese paso es un desplazamiento, y se sostiene o cae sobre tres longitudes. Este artículo las calcula desde las definiciones, termina un desplazamiento rodante de principio a fin, y acaba donde acaba el trabajo de banco: la longitud de corte.</p>
+
+  <figure class="hero-fig">
+    <span class="pic"><img src="/blog/pipe-offset-travel-and-run/offset-diagram.png?v=2" alt="Un desplazamiento de tubo plano: dos tramos paralelos unidos por una pieza de recorrido diagonal a 45 grados, con el avance y el desplazamiento marcados como líneas discontinuas — desarrollo de chapa" width="1200" height="900" fetchpriority="high"></span>
+    <figcaption>Toda la geometría en una imagen. Dos tramos paralelos, la pieza de recorrido diagonal entre los dos centros de codo (los puntos), el avance a lo largo de la dirección original, y el desplazamiento entre las líneas centrales. Todo lo de abajo son esas cuatro líneas y un ángulo.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#what">Qué es un desplazamiento</a></li>
+    <li><a href="#lengths">Las tres longitudes sobre las que gira el trabajo</a></li>
+    <li><a href="#multipliers">Los codos estándar y sus multiplicadores</a></li>
+    <li><a href="#worked">Un desplazamiento rodante, calculado por completo</a></li>
+    <li><a href="#cut">Del recorrido a la longitud de corte</a></li>
+    <li><a href="#clad">Desplazamientos bajo aislamiento y revestimiento</a></li>
+    <li><a href="#watch">Qué vigilar</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="what">Qué es un desplazamiento</h2>
+  <p>Un desplazamiento mueve un tramo de tubo de lado — o de lado y hacia arriba a la vez — manteniendo los dos tramos paralelos. Dos codos y una pieza recta hacen el trabajo: el primer codo gira el tramo hacia una diagonal, la pieza diagonal cruza el hueco, y el segundo codo lo gira de vuelta a su dirección original, desplazado exactamente en la cantidad que necesitaba.</p>
+  <p>Describe el trabajo con tres datos. El <strong>desplazamiento</strong> es el desplazamiento lateral entre los dos tramos. El <strong>rodamiento</strong> es el desplazamiento hacia arriba o hacia abajo — cero para un desplazamiento plano, donde todo el paso ocurre en un solo plano. Y el <strong>ángulo del codo</strong> es el ángulo de los dos accesorios, que fija con qué inclinación cruza la diagonal. Un desplazamiento plano es el caso sencillo; en cuanto el desplazamiento tiene una parte lateral y una parte arriba/abajo, el desplazamiento es un <strong>desplazamiento rodante</strong>, y aparece un paso extra de matemáticas — el tema del ejemplo calculado de abajo.</p>
+  <p>Una convención gobierna todo lo que sigue, y vale la pena enunciarla antes de cualquier número: <strong>cada longitud en un desplazamiento se mide sobre las líneas centrales</strong> — centro del primer codo a centro del segundo, línea central de un tramo a línea central del otro. No pared con pared, no cara con cara. Centro a centro es la geometría fija del trazado; los accesorios en su mano se tratan una vez, al final, cuando el recorrido se convierte en longitud de corte.</p>
+
+  <h2 id="lengths">Las tres longitudes sobre las que gira el trabajo</h2>
+  <p><strong>Desplazamiento verdadero.</strong> La distancia en línea recta entre las dos líneas centrales de los tramos. En un desplazamiento plano es simplemente el desplazamiento que pidió. En un desplazamiento rodante el desplazamiento lateral y el rodamiento son los dos lados de un triángulo rectángulo, y el desplazamiento verdadero es su hipotenusa: la raíz cuadrada de (desplazamiento² + rodamiento²). Esta es la longitud que la diagonal tiene que cruzar realmente, así que es ella — nunca la cifra lateral sola — sobre la que se construye el resto de las sumas.</p>
+  <p><strong>Recorrido.</strong> La longitud de la pieza diagonal, medida de centro a centro entre los dos codos. El desplazamiento verdadero y el recorrido forman un triángulo rectángulo con el ángulo del codo en su esquina, y el recorrido es el desplazamiento verdadero dividido por el seno de ese ángulo. Siempre es la más larga de las tres longitudes.</p>
+  <p><strong>Avance — también llamado adelanto.</strong> Cuánto progresa el tubo a lo largo de su dirección original mientras hace la diagonal: el desplazamiento verdadero dividido por la tangente del ángulo del codo. El avance es la longitud que decide si el desplazamiento encaja en el espacio que tiene — es la cantidad de espacio en línea recta que el paso consume antes de que el tramo vuelva a su nueva línea.</p>
+  <p>Un desplazamiento rodante devuelve un número más: la <strong>dirección del desplazamiento</strong>, el ángulo de la diagonal del desplazamiento verdadero desde el plano — el ángulo cuya tangente es el rodamiento dividido por el desplazamiento. Le dice cuánto hay que rodar el accesorio fuera del plano para que la diagonal apunte hacia donde va realmente el desplazamiento. En un desplazamiento plano es 0°, y es el número que convierte un desplazamiento rodante de adivinanza en ajuste.</p>
+  <p>Esas son todas las definiciones. Todo lo demás — la tabla, el ejemplo, la longitud de corte — es aritmética sobre ellas. También son exactamente los números que devuelven las matemáticas del desplazamiento de tubo, con las mismas palabras: desplazamiento verdadero, recorrido (centro–centro), avance / adelanto, y dirección del desplazamiento.</p>
+
+  <h2 id="multipliers">Los codos estándar y sus multiplicadores</h2>
+  <p>Como el recorrido y el avance escalan ambos en proporción directa al desplazamiento verdadero, cada ángulo de codo estándar tiene dos multiplicadores que vale la pena conocer: multiplique el desplazamiento verdadero por el primero para obtener el recorrido, por el segundo para obtener el avance.</p>
+  <table class="mult">
+    <tr><th>Ángulo del codo</th><th>Recorrido = desplazamiento verdadero ×</th><th>Avance = desplazamiento verdadero ×</th></tr>
+    <tr><td>60°</td><td>1.1547</td><td>0.5774</td></tr>
+    <tr><td>45°</td><td>1.4142</td><td>1.0000</td></tr>
+    <tr><td>30°</td><td>2.0000</td><td>1.7321</td></tr>
+    <tr><td>22.5°</td><td>2.6131</td><td>2.4142</td></tr>
+  </table>
+  <p>Cualquier otro ángulo funciona de la misma manera — divida por su seno para el recorrido, por su tangente para el avance.</p>
+  <p>Lea la tabla como un compromiso, porque eso es lo que es. Un ángulo inclinado cruza el desplazamiento rápidamente y come poco espacio a lo largo del tramo — a 60° el avance es apenas más de la mitad del desplazamiento verdadero — pero la diagonal cambia de dirección bruscamente. Un ángulo poco inclinado es suave y come espacio a un ritmo sorprendente: a 22.5° el recorrido es más de dos veces y media el desplazamiento verdadero, y el avance casi otro tanto. El 45° está donde está por una razón: el avance iguala el desplazamiento verdadero exactamente, y el recorrido es el desplazamiento verdadero por √2 — el desplazamiento más fácil del libro para comprobar de cabeza.</p>
+
+  <h2 id="worked">Un desplazamiento rodante, calculado por completo</h2>
+  <p>El trabajo: un tramo tiene que desplazarse <strong>450 mm de lado</strong> y <strong>200 mm up</strong> para despejar lo que hay en su camino, y los accesorios en la estantería son <strong>codos de 45°</strong>. Ambos desplazamientos a la vez, así que esto es un desplazamiento rodante. Aquí está todo ello, en el orden en que las matemáticas lo calculan:</p>
+  <div class="sum">
+    Desplazamiento verdadero = √(450² + 200²) = √(202,500 + 40,000) = √242,500 = <strong>492.4 mm</strong>.<br>
+    Recorrido = desplazamiento verdadero ÷ sen 45° = 492.4 ÷ 0.7071 = <strong>696.4 mm</strong> (492.4 × 1.4142, el multiplicador de la tabla).<br>
+    Avance = desplazamiento verdadero ÷ tan 45° = 492.4 ÷ 1 = <strong>492.4 mm</strong>.<br>
+    Dirección del desplazamiento = el ángulo cuya tangente es 200 ÷ 450 = <strong>24.0° desde el plano</strong>.
+  </div>
+  <p>Lea eso de vuelta frente al trabajo. La pieza diagonal abarca 696.4 mm de centro a centro; mientras cruza, el tramo avanza 492.4 mm a lo largo de su dirección original — ese es el espacio que el paso necesita, medido antes de cortar nada; y la pareja de codos se rueda 24.0° fuera del plano, para que la diagonal apunte a lo largo del desplazamiento verdadero en lugar de a lo largo del lateral. Calcule los mismos números a mano — desplazamiento 450, rodamiento 200, codos de 45° — y aterriza en exactamente estas cuatro cifras, con el mismo decimal.</p>
+  <p>Ahora cambie una cosa. Los mismos desplazamientos, pero codos de 22.5°, porque la diagonal tiene que permanecer suave: el desplazamiento verdadero no se mueve — es una propiedad del desplazamiento, no de los accesorios — pero el recorrido se estira a <strong>1,286.8 mm</strong> y el avance a <strong>1,188.9 mm</strong>. Con codos de 60° el mismo trabajo vuelve al revés: recorrido <strong>568.6 mm</strong>, avance <strong>284.3 mm</strong>. Un trabajo, tres cantidades de espacio muy diferentes — por eso el ángulo es una decisión, no un valor por defecto.</p>
+  
+
+  <h2 id="cut">Del recorrido a la longitud de corte</h2>
+  <p>El recorrido es una longitud de centro a centro, y ninguna sierra corta un centro. La pieza que va entre los dos codos es más corta que el recorrido en el espacio que los propios codos ocupan, y más larga en los huecos que suelda. Toda la regla, palabra por palabra, es una línea: <strong>para obtener la longitud de corte de la pieza de recorrido, reste del recorrido las retiradas de centro a extremo de los dos codos, y añada sus huecos de soldadura.</strong></p>
+  <p>Para el ejemplo calculado eso se lee: longitud de corte = 696.4 − retirada − retirada + hueco + hueco, con las retiradas leídas de los codos reales en su mano. La razón de que el trabajo se calcule así — centro a centro primero, accesorios después — es que las retiradas difieren entre marcas de codos, tamaños y clases de presión, mientras el recorrido de centro a centro es la geometría fija del trazado. Calcule la geometría una vez, en números que no pueden cambiar; luego reste los accesorios que realmente sostiene. El mismo trazado sirve para cualquier marca de codo, porque solo el último paso sabe de qué marca es.</p>
+
+  <h2 id="clad">Desplazamientos bajo aislamiento y revestimiento</h2>
+  <p>Las mismas matemáticas de recorrido de centro a centro son las que usa cuando el tramo está aislado y revestido. El desplazamiento se traza primero sobre la línea central del tubo, exactamente como arriba, y los codos de revestimiento se cortan después con el diámetro de la chaqueta sobre el aislamiento. El desplazamiento, el ángulo y las tres longitudes no cambian porque el tubo ganó una chaqueta — la línea central es la línea central, y el desplazamiento se calcula sobre ella antes de tomar de ella las medidas del revestimiento.</p>
+
+  <h2 id="watch">Qué vigilar</h2>
+  <ul>
+    <li><strong>Cortar el recorrido como longitud de corte.</strong> El error de desplazamiento más común que existe. El recorrido es de centro a centro; córtelo tal como está y la pieza sale larga en ambas retiradas, menos sus huecos — y el segundo tramo aterriza más allá de su línea.</li>
+    <li><strong>Calcular un desplazamiento rodante como uno plano.</strong> Calcule el ejemplo desarrollado sobre su desplazamiento lateral solo — 450 en lugar del verdadero 492.4 — y el recorrido sale a 636.4 mm: 60 mm corto, con el avance aterrizando bajo además de corto. Si hay rodamiento, el desplazamiento verdadero va primero, siempre.</li>
+    <li><strong>Medir el desplazamiento desde la pared del tubo.</strong> El desplazamiento va de línea central a línea central. Un desplazamiento medido desde el exterior del tubo queda corto en el propio diámetro del tubo antes de llegar a ningún accesorio, y ningún ajuste en los codos lo recuperará.</li>
+    <li><strong>Un ángulo poco inclinado sin el espacio para él.</strong> Un desplazamiento de 22.5° consume casi dos veces y media su desplazamiento verdadero en avance. Compruebe el avance frente al espacio antes de elegir los codos, no después de cortar la pieza.</li>
+    <li><strong>Rodar el accesorio a ojo.</strong> La dirección del desplazamiento es un número, no un juicio — 24.0° desde el plano en el ejemplo calculado. Ajuste el rodamiento al número y la diagonal apunta a lo largo del desplazamiento; adivínelo, y el tramo abandona el plano en el que midió.</li>
+  </ul>
+
+  <h2 id="faq">Preguntas</h2>
+  <div class="faq">
+    <h3>¿Cuál es la diferencia entre recorrido y avance?</h3>
+    <p>El recorrido es la propia diagonal, medida de centro a centro entre los dos codos; el avance es cuánto progresa el tubo a lo largo de su dirección original mientras hace esa diagonal. El recorrido es siempre el más largo de los dos — a 45° el recorrido es el desplazamiento verdadero por √2, mientras el avance iguala el desplazamiento verdadero.</p>
+    <h3>¿Qué hace que un desplazamiento sea «rodante»?</h3>
+    <p>Un desplazamiento plano desplaza el tramo en un solo plano. En cuanto el desplazamiento tiene un componente lateral y uno arriba/abajo, el desplazamiento rueda: el desplazamiento verdadero es la diagonal de los dos desplazamientos, y la dirección del desplazamiento le da el ángulo de esa diagonal desde el plano, para que el accesorio pueda rodarse para coincidir.</p>
+    <h3>¿Por qué centro a centro?</h3>
+    <p>Porque las retiradas difieren entre marcas de codos, tamaños y clases de presión. El recorrido de centro a centro es la geometría fija del trazado; restar las retiradas de los codos reales en su mano da la longitud de corte para esos accesorios, sean de la marca que sean.</p>
+    <h3>¿Para qué ángulos funciona?</h3>
+    <p>Los codos estándar — 45°, 22.5°, 30° y 60° — y cualquier otro ángulo que necesite, desde justo por encima de 0° hasta 90°. Las mismas tres longitudes vuelven para cada ángulo.</p>
+    
+  </div>
+
+  <p class="updated">Publicado el 17 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

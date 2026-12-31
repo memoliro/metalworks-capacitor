@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>try{var t=localStorage.getItem("pt-theme-v1");if(t==="auto")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<title>Zuschnittoptimierung für Stangen und Rohre, 100 % kostenlos: Schnittplan | JSM Metal Works</title>
+<meta name="description" content="100 % kostenlose Längenoptimierung für Stangen und Rohre: Ihre Schnittlängen auf 6-m- oder 12-m-Stangen mit möglichst wenig Verschnitt verteilen. Schnittbreite, Endbeschnitt, gemischte Längen, Profile und Reststücke. Läuft offline, nichts wird hochgeladen.">
+<link rel="canonical" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/nesting/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/imbrication-barres-tubes/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/zuschnittoptimierung-stangen-rohre/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/optimizador-corte-barras/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/profil-kesim-optimizasyonu/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/nesting/" />
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/nesting/nester.css?v=10">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue nestp">
+<main class="nest">
+<nav class="nest-tabs" aria-label="Zuschnitt-Werkzeuge"><a href="/de/zuschnittoptimierung-stangen-rohre/" aria-current="page">Stangen und Rohre</a><a href="/de/zuschnittoptimierung-blech/">Bleche und Platten</a><a href="/de/freiform-schachtelung/">Freie Formen</a></nav>
+<h1>Längenoptimierung für Stangen und Rohre</h1>
+<p class="lede">Verteilen Sie die Längen, die Sie brauchen, mit möglichst wenig Verschnitt auf die Stangen. Das Werkzeug rechnet aus, wie viele Stangen Sie kaufen müssen und wo jede geschnitten wird. Kostenlos, offline, und nichts wird hochgeladen.</p>
+<div class="nest-grid">
+<section class="panel nest-in" aria-label="Ihre Stangen und Teile">
+  <p class="src-note" id="srcNote" hidden></p>
+  <div class="blk">
+    <h2>Einstellungen</h2>
+    <div class="set-grid">
+      <div><label>Einheiten</label><div class="seg" id="unitSeg"><button type="button" data-u="mm" aria-pressed="false">mm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+      <div><label for="kerf">Schnittbreite (<span class="u">mm</span>)</label><input id="kerf" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="trim">Endbeschnitt (<span class="u">mm</span>)</label><input id="trim" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="keepMin">Reststücke behalten ab (<span class="u">mm</span>)</label><input id="keepMin" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint">Die Schnittbreite ist das Material, das das Sägeblatt bei jedem Schnitt wegnimmt. Der Endbeschnitt wird zuerst an jeder Stange abgeschnitten, für ein rechtwinkliges, sauberes Ende.</p>
+  </div>
+  <div class="blk">
+    <h2>Stangen <span class="h-note">die Längen, die Sie kaufen können</span></h2>
+    <table class="rows stock"><thead><tr><th class="c-sec">Profil</th><th class="c-len">Länge</th><th class="c-qty">Wie viele</th><th class="x"></th></tr></thead><tbody id="stockBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addStock">Stangenlänge hinzufügen</button><span id="presets" class="btns" style="margin:0"></span></div>
+    <p class="hint">Lassen Sie Wie viele leer für keine Grenze. Mit zwei Längen wählt der Plan die Mischung, die am wenigsten Stahl braucht.</p>
+  </div>
+  <div class="blk">
+    <h2>Zuzuschneidende Teile</h2>
+    <table class="rows parts"><thead><tr><th class="c-lab">Name</th><th class="c-sec">Profil</th><th class="c-len">Länge</th><th class="c-qty">Anz.</th><th class="x"></th></tr></thead><tbody id="partsBody"></tbody></table>
+    <div class="btns"><button class="btn sm" type="button" id="addPart">Teil hinzufügen</button><button class="btn sm" type="button" id="pasteBtn">Liste einfügen</button><button class="btn sm" type="button" id="clearParts">Teile leeren</button></div>
+    <div class="paste" id="pasteBox" hidden>
+      <label for="pasteText">Ein Teil pro Zeile: Name, Länge, Anzahl, Profil. Aus einer Tabelle kopierte Zeilen funktionieren auch.</label>
+      <textarea id="pasteText" placeholder="Pfosten, 1050, 6, 50x50x3&#10;Handlauf, 2440, 2, 50x50x3&#10;1250 x 4"></textarea>
+      <div class="btns"><button class="btn sm pri" type="button" id="pasteAdd">Diese Teile hinzufügen</button></div>
+    </div>
+    <p class="hint">Das Profil hält verschiedene Querschnitte auseinander, etwa ein U150 und ein Rohr 50&times;50. Ein Teil kommt nur auf eine Stange desselben Profils oder auf eine Stange ohne Profil.</p>
+  </div>
+  <div class="blk">
+    <h2>Auf diesem Gerät</h2>
+    <label class="chk"><input type="checkbox" id="remember"> <span>Meine Teile und Einstellungen auf diesem Gerät merken</span></label>
+    <div class="saved" id="savedBox"></div>
+    <p class="hint">Aus, solange Sie es nicht ankreuzen. Gespeicherte Teile und Reststücke bleiben nur in diesem Browser und verlassen ihn nie.</p>
+  </div>
+</section>
+<section class="panel nest-out" aria-label="Schnittplan">
+  <h2>Schnittplan</h2>
+  <div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="nest-about">
+  <h2>So funktioniert die Optimierung</h2>
+  <p>Jedes Teil braucht seine Länge plus eine Schnittbreite, außer dem letzten Stück einer Stange, wenn es genau am Stangenende aufhört. Die nutzbare Länge einer Stange ist ihre Länge minus Endbeschnitt. Bei jeder Änderung laufen zwei Verfahren: Eines füllt jede neue Stange so voll, wie es die übrigen Teile erlauben, das andere legt die längsten Teile zuerst. Angezeigt wird der Plan, der weniger Material braucht, und bei gleichem Verbrauch gewinnt der, der den Verschnitt in weniger, längeren Reststücken lässt.</p>
+  <p>Gleiche Stangen werden zusammengefasst, sodass ein Plan &bdquo;5 &times; Stange 6 m&ldquo; mit einer einzigen Zeichnung zeigt. Reststücke ab Ihrer Behalten-Länge werden zur Wiederverwendung aufgeführt; kürzere sind Abfall.</p>
+  <h3>Kann ich Reststücke aus einem früheren Auftrag verwenden?</h3>
+  <p>Ja. Wählen Sie nach einem Plan Diese Reststücke speichern. Beim nächsten Mal wählen Sie Zuerst als Material verwenden, und die gespeicherten Stücke werden vor jeder neuen Stange geschnitten. Das Speichern ist Ihre Wahl und bleibt auf diesem Gerät.</p>
+  <h3>Kann ich 6-m- und 12-m-Stangen mischen?</h3>
+  <p>Ja. Tragen Sie beide Längen unter Stangen ein. Jede neue Stange bekommt die Länge, die die übrigen Teile am besten füllen. Tragen Sie Wie viele ein, wenn von einer Länge nur noch wenige im Regal liegen.</p>
+  <h3>Geht das auch in Fuß und Zoll?</h3>
+  <p>Stellen Sie Einheiten auf in. Längen lassen sich als 148 1/2, 12' 4-1/2&quot;, 20' oder 3,5 m eingeben.</p>
+  <h3>Ist das genau?</h3>
+  <p>Der Plan ist eine gute praktische Lösung, kein Beweis für die bestmögliche. Bei einer einzigen Stangenlänge ohne Grenze sagt die Seite, ob der Plan schon die kleinstmögliche Zahl Stangen braucht. Prüfen Sie die Längen vor dem Schneiden an Ihrer Zeichnung.</p>
+<p class="guide-link"><a href="/de/zuschnittoptimierung-stangen-rohre/anleitung/">Anleitung: Stahlstangen und Rohre mit möglichst wenig Verschnitt sägen</a></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div data-jsm-footer></div>
+<script src="/app/s/2387e6dc73cb.js"></script>
+<script src="/app/s/8daf03d89777.js"></script>
+<script src="/nesting/nester-text.js"></script>
+<script src="/nesting/nest-engine.js"></script>
+<script src="/nesting/nest-export.js"></script>
+<script src="/assets/app-share.js"></script>
+<script src="/nesting/nester.js"></script>
+</body>
+</html>

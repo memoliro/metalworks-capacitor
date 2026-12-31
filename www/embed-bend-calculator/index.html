@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Embed a Free Sheet Metal Calculator on Your Website | JSM Metal Works</title>
+<meta name="description" content="Add a free bend allowance calculator to your website: copy one line of code. Your visitors get the flat blank length, bend allowance and bend deduction. No account, no ads, no cookies.">
+<link rel="canonical" href="https://jsm-metalworks.com/embed-bend-calculator/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/embed-bend-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/calculateur-de-pliage-a-integrer/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/biege-rechner-zum-einbetten/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/calculadora-de-plegado-para-incrustar/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/gomulebilir-bukum-hesaplayici/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/embed-bend-calculator/" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Embed a Free Sheet Metal Calculator on Your Website">
+<meta property="og:description" content="Add a free bend allowance calculator to your website: copy one line of code. No account, no ads, no cookies; millimetres or inches, dark or light.">
+<meta property="og:url" content="https://jsm-metalworks.com/embed-bend-calculator/">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/185be92e17f6.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Embed a Free Sheet Metal Calculator on Your Website",
+  "url": "https://jsm-metalworks.com/embed-bend-calculator/",
+  "inLanguage": "en",
+  "description": "Add a free bend allowance calculator to your website: copy one line of code. No account, no ads, no cookies; millimetres or inches, dark or light."
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculator is free to embed, with no account and no ads."}}, {"@type": "Question", "name": "Does it track my visitors?", "acceptedAnswer": {"@type": "Answer", "text": "No. The embedded calculator loads no analytics and sets no cookies. It runs in the visitor's browser."}}, {"@type": "Question", "name": "Can I change its size?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The width follows your page up to 720 px; pick a height above, or change the height in the code."}}, {"@type": "Question", "name": "What happens when a visitor opens the full calculator?", "acceptedAnswer": {"@type": "Answer", "text": "The full multi-bend calculator on jsm-metalworks.com opens in a new tab with their numbers filled in, so your page stays open."}}]}
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc wide">
+<article>
+  <p class="crumbs"><a href="/">JSM Metal Works</a> · Embed</p>
+  <h1>Embed a Free Sheet Metal Calculator on Your Website</h1>
+  <p class="lede">Fabrication shops, HVAC and ducting blogs, makers and DIY sites can add our bend allowance calculator to any page. Your visitors enter two leg lengths, the thickness, the inside radius and the material, and get the flat blank length to cut — with the bend allowance and deduction shown. It's free, has no ads and sets no cookies.</p>
+
+  <div class="em-opts">
+    <div class="opt"><label for="optUnits">Units</label><select id="optUnits"><option value="mm" selected>Millimetres</option><option value="in">Inches</option></select></div>
+    <div class="opt"><label for="optTheme">Look</label><select id="optTheme"><option value="dark" selected>Dark</option><option value="light">Light</option></select></div>
+    <div class="opt"><label for="optMat">Material</label><select id="optMat">
+      <option value="mild" selected>Mild steel · K 0.440</option>
+      <option value="ss304">Stainless 304 · K 0.460</option>
+      <option value="al5052">Aluminium 5052-H32 · K 0.415</option>
+      <option value="al6061t6">Aluminium 6061-T6 · K 0.435</option>
+      <option value="al6061o">Aluminium 6061-O · K 0.365</option>
+    </select></div>
+    <div class="opt"><label for="optT">Thickness (<span id="optTUnit">mm</span>)</label><input id="optT" type="number" inputmode="decimal" step="any" min="0" value="2"></div>
+    <div class="opt"><label for="optH">Height</label><select id="optH"><option value="680" selected>680 px</option><option value="760">760 px</option><option value="860">860 px</option></select></div>
+  </div>
+
+  <h2>Preview</h2>
+  <div class="em-preview"><iframe id="emPreview" title="Bend allowance calculator preview" src="/embed/bend-allowance/?units=mm&amp;theme=dark" width="100%" height="680" loading="lazy"></iframe></div>
+
+  <h2>Code to paste</h2>
+  <textarea class="em-code" id="emCode" rows="5" readonly spellcheck="false"></textarea>
+  <p><button type="button" class="em-copy" id="emCopy">Copy the code</button></p>
+
+  <h2>How to add it</h2>
+  <ol>
+    <li>Choose the options above; the preview and the code follow.</li>
+    <li>Copy the code and paste it into your page as HTML: in WordPress, a Custom HTML block; in Wix or Squarespace, an Embed or Code block.</li>
+    <li>Keep the credit line under the calculator. It is how the calculator stays free.</li>
+  </ol>
+
+  <div class="faq">
+    <h2>Questions</h2>
+    <h3>Does it cost anything?</h3>
+    <p>No. The calculator is free to embed, with no account and no ads.</p>
+    <h3>Does it track my visitors?</h3>
+    <p>No. The embedded calculator loads no analytics and sets no cookies. It runs in the visitor's browser.</p>
+    <h3>Can I change its size?</h3>
+    <p>Yes. The width follows your page up to 720 px; pick a height above, or change the height in the code.</p>
+    <h3>What happens when a visitor opens the full calculator?</h3>
+    <p>The full <a href="/multi-bend-sheet-metal/">multi-bend calculator</a> on jsm-metalworks.com opens in a new tab with their numbers filled in, so your page stays open.</p>
+  </div>
+
+  <p class="updated">Published 17 December 2026 · <a href="/blog/">More from the blog</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/footer.js"></script>
+<script src="/site-chrome.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function build(){
+    var units = $("optUnits").value, theme = $("optTheme").value,
+        mat = $("optMat").value, h = $("optH").value;
+    var tDisp = parseFloat(String($("optT").value).replace(",", "."));
+    var tMm = isFinite(tDisp) && tDisp > 0 ? (units === "in" ? tDisp * 25.4 : tDisp) : 2;
+    var q = "?units=" + units + "&theme=" + theme;
+    if (mat !== "mild") q += "&mat=" + mat;
+    if (Math.abs(tMm - 2) > 1e-9) q += "&t=" + String(Math.round(tMm * 1000) / 1000);
+    var src = "https://jsm-metalworks.com/embed/bend-allowance/" + q;
+    $("emPreview").src = "/embed/bend-allowance/" + q;
+    $("emPreview").height = h;
+    $("emCode").value =
+      '<iframe src="' + src + '" width="100%" height="' + h + '" style="border:0;max-width:720px" loading="lazy" title="Bend allowance calculator by JSM Metal Works"></iframe>\n' +
+      '<p><small>Sheet metal calculator by <a href="https://jsm-metalworks.com" target="_blank" rel="noopener">JSM Metal Works</a></small></p>';
+    $("optTUnit").textContent = units;
+  }
+  ["optUnits", "optTheme", "optMat", "optH"].forEach(function(id){ $(id).addEventListener("change", build); });
+  $("optT").addEventListener("input", build);
+  $("optUnits").addEventListener("change", function(){
+    var v = parseFloat(String($("optT").value).replace(",", "."));
+    if (isFinite(v) && v > 0) $("optT").value = String(Math.round(($("optUnits").value === "in" ? v / 25.4 : v * 25.4) * 1000) / 1000);
+    build();
+  });
+  $("emCopy").addEventListener("click", function(){
+    var ta = $("emCode"), btn = $("emCopy");
+    function done(){ btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = "Copy the code"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+    else { ta.select(); document.execCommand("copy"); done(); }
+  });
+  build();
+})();
+</script>
+</body>
+</html>

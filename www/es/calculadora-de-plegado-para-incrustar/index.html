@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t="dark";try{t=localStorage.getItem('pt-theme-v1')||"dark";if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Incruste una calculadora gratuita de chapa en su sitio web | JSM Metal Works</title>
+<meta name="description" content="Añada una calculadora gratuita de tolerancia de plegado a su sitio web: copie una línea de código. Sus visitantes obtienen la longitud de la pieza en bruto plana, la tolerancia de plegado y la deducción de plegado. Sin cuenta, sin anuncios, sin cookies.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/calculadora-de-plegado-para-incrustar/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/embed-bend-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/calculateur-de-pliage-a-integrer/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/biege-rechner-zum-einbetten/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/calculadora-de-plegado-para-incrustar/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/gomulebilir-bukum-hesaplayici/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/embed-bend-calculator/" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Incruste una calculadora gratuita de chapa en su sitio web">
+<meta property="og:description" content="Añada una calculadora gratuita de tolerancia de plegado a su sitio web: copie una línea de código. Sin cuenta, sin anuncios, sin cookies; milímetros o pulgadas, oscuro o claro.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/calculadora-de-plegado-para-incrustar/">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/185be92e17f6.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Incruste una calculadora gratuita de chapa en su sitio web",
+  "url": "https://jsm-metalworks.com/es/calculadora-de-plegado-para-incrustar/",
+  "inLanguage": "en",
+  "description": "Añada una calculadora gratuita de tolerancia de plegado a su sitio web: copie una línea de código. Sin cuenta, sin anuncios, sin cookies; milímetros o pulgadas, oscuro o claro."
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuesta algo?", "acceptedAnswer": {"@type": "Answer", "text": "No. La calculadora es gratuita para incrustar, sin cuenta y sin anuncios."}}, {"@type": "Question", "name": "¿Rastrea a mis visitantes?", "acceptedAnswer": {"@type": "Answer", "text": "No. La calculadora incrustada no carga ningún análisis y no establece cookies. Funciona en el navegador del visitante."}}, {"@type": "Question", "name": "¿Puedo cambiar su tamaño?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El ancho sigue a su página hasta 720 px; elija una altura arriba, o cambie la altura en el código."}}, {"@type": "Question", "name": "¿Qué ocurre cuando un visitante abre la calculadora completa?", "acceptedAnswer": {"@type": "Answer", "text": "La calculadora completa de pliegues múltiples en jsm-metalworks.com se abre en una pestaña nueva con sus números ya introducidos, para que su página permanezca abierta."}}]}
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc wide">
+<article>
+  <p class="crumbs"><a href="/es/">JSM Metal Works</a> · Incrustación</p>
+  <h1>Incruste una calculadora gratuita de chapa en su sitio web</h1>
+  <p class="lede">Los talleres de fabricación, los blogs de climatización y conductos, los makers y los sitios de bricolaje pueden añadir nuestra calculadora de tolerancia de plegado a cualquier página. Sus visitantes introducen dos longitudes de tramo, el espesor, el radio interior y el material, y obtienen la longitud plana de la pieza en bruto a cortar — con la tolerancia de plegado y la deducción mostradas. Es gratuita, no tiene anuncios y no establece cookies.</p>
+
+  <div class="em-opts">
+    <div class="opt"><label for="optUnits">Unidades</label><select id="optUnits"><option value="mm" selected>Millimetres</option><option value="in">Pulgadas</option></select></div>
+    <div class="opt"><label for="optTheme">Aspecto</label><select id="optTheme"><option value="dark" selected>Oscuro</option><option value="light">Claro</option></select></div>
+    <div class="opt"><label for="optMat">Material</label><select id="optMat">
+      <option value="mild" selected>Acero dulce · K 0.440</option>
+      <option value="ss304">Inoxidable 304 · K 0.460</option>
+      <option value="al5052">Aluminio 5052-H32 · K 0.415</option>
+      <option value="al6061t6">Aluminio 6061-T6 · K 0.435</option>
+      <option value="al6061o">Aluminio 6061-O · K 0.365</option>
+    </select></div>
+    <div class="opt"><label for="optT">Espesor (<span id="optTUnit">mm</span>)</label><input id="optT" type="number" inputmode="decimal" step="any" min="0" value="2"></div>
+    <div class="opt"><label for="optH">Altura</label><select id="optH"><option value="680" selected>680 px</option><option value="760">760 px</option><option value="860">860 px</option></select></div>
+  </div>
+
+  <h2>Vista previa</h2>
+  <div class="em-preview"><iframe id="emPreview" title="Vista previa de la calculadora de tolerancia de plegado" src="/embed/bend-allowance/?units=mm&amp;theme=dark" width="100%" height="680" loading="lazy"></iframe></div>
+
+  <h2>Código para pegar</h2>
+  <textarea class="em-code" id="emCode" rows="5" readonly spellcheck="false"></textarea>
+  <p><button type="button" class="em-copy" id="emCopy">Copiar el código</button></p>
+
+  <h2>Cómo añadirla</h2>
+  <ol>
+    <li>Elija las opciones de arriba; la vista previa y el código siguen.</li>
+    <li>Copie el código y péguelo en su página como HTML: en WordPress, un bloque de HTML personalizado; en Wix o Squarespace, un bloque de incrustación o de código.</li>
+    <li>Mantenga la línea de crédito bajo la calculadora. Es lo que permite que la calculadora siga siendo gratuita.</li>
+  </ol>
+
+  <div class="faq">
+    <h2>Preguntas</h2>
+    <h3>¿Cuesta algo?</h3>
+    <p>No. La calculadora es gratuita para incrustar, sin cuenta y sin anuncios.</p>
+    <h3>¿Rastrea a mis visitantes?</h3>
+    <p>No. La calculadora incrustada no carga ningún análisis y no establece cookies. Funciona en el navegador del visitante.</p>
+    <h3>¿Puedo cambiar su tamaño?</h3>
+    <p>Sí. El ancho sigue a su página hasta 720 px; elija una altura arriba, o cambie la altura en el código.</p>
+    <h3>¿Qué ocurre cuando un visitante abre la calculadora completa?</h3>
+    <p>La calculadora completa <a href="/es/chapa-con-varios-plegados/">calculadora de pliegues múltiples</a> en jsm-metalworks.com se abre en una pestaña nueva con sus números ya introducidos, para que su página permanezca abierta.</p>
+  </div>
+
+  <p class="updated">Publicado el 17 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function build(){
+    var units = $("optUnits").value, theme = $("optTheme").value,
+        mat = $("optMat").value, h = $("optH").value;
+    var tDisp = parseFloat(String($("optT").value).replace(",", "."));
+    var tMm = isFinite(tDisp) && tDisp > 0 ? (units === "hacia dentro" ? tDisp * 25.4 : tDisp) : 2;
+    var q = "?units=" + units + "&theme=" + theme;
+    if (mat !== "mild") q += "&mat=" + mat;
+    if (Math.abs(tMm - 2) > 1e-9) q += "&t=" + String(Math.round(tMm * 1000) / 1000);
+    var src = "https://jsm-metalworks.com/embed/bend-allowance/" + q;
+    $("emPreview").src = "/embed/bend-allowance/" + q;
+    $("emPreview").height = h;
+    $("emCode").value =
+      "<iframe src=\"" + src + "\" width=\"100%\" height=\"" + h + "\" style=\"border:0;max-width:720px\" loading=\"lazy\" title=\"Bend allowance calculator by JSM Metal Works\"></iframe>\n" +
+      "<p><small>Sheet metal calculator by <a href=\"https://jsm-metalworks.com\" target=\"_blank\" rel=\"noopener\">JSM Metal Works</a></small></p>";
+    $("optTUnit").textContent = units;
+  }
+  ["optUnits", "optTheme", "optMat", "optH"].forEach(function(id){ $(id).addEventListener("change", build); });
+  $("optT").addEventListener("input", build);
+  $("optUnits").addEventListener("change", function(){
+    var v = parseFloat(String($("optT").value).replace(",", "."));
+    if (isFinite(v) && v > 0) $("optT").value = String(Math.round(($("optUnits").value === "hacia dentro" ? v / 25.4 : v * 25.4) * 1000) / 1000);
+    build();
+  });
+  $("emCopy").addEventListener("click", function(){
+    var ta = $("emCode"), btn = $("emCopy");
+    function done(){ btn.textContent = "Copiado"; setTimeout(function(){ btn.textContent = "Copiar el código"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+    else { ta.select(); document.execCommand("copy"); done(); }
+  });
+  build();
+})();
+</script>
+</body>
+</html>

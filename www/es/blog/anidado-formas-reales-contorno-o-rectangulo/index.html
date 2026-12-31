@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Anidado de formas reales: por qué el contorno real gana al rectángulo | JSM Metal Works</title>
+<meta name="description" content="Cómo el anidado de formas reales coloca las piezas por su contorno real y no por el rectángulo que las rodea: cuatro piezas en U en una plancha en vez de dos, medias lunas con discos en su hueco, la separación explicada y los tres modos de giro, con planes reales de la herramienta gratuita.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/anidado-formas-reales-contorno-o-rectangulo/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/imbrication-formes-reelles-contour-ou-rectangle/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/freiform-schachtelung-kontur-statt-rechteck/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/anidado-formas-reales-contorno-o-rectangulo/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/gercek-sekil-yerlestirme-kontur-ve-dikdortgen/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Anidado de formas reales: por qué el contorno real gana al rectángulo">
+<meta property="og:description" content="Cómo el anidado de formas reales coloca las piezas por su contorno real y no por el rectángulo que las rodea: cuatro piezas en U en una plancha en vez de dos, medias lunas con discos en su hueco, la separación explicada y los tres modos de giro, con planes reales de la herramienta gratuita.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/anidado-formas-reales-contorno-o-rectangulo/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Anidado de formas reales: por qué el contorno real gana al rectángulo",
+  "description": "Cómo el anidado de formas reales coloca las piezas por su contorno real y no por el rectángulo que las rodea: cuatro piezas en U en una plancha en vez de dos, medias lunas con discos en su hueco, la separación explicada y los tres modos de giro, con planes reales de la herramienta gratuita.",
+  "image": "https://jsm-metalworks.com/blog/true-shape-nesting-real-outlines/assets/u-channels.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/anidado-formas-reales-contorno-o-rectangulo/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Cómo funciona · 23 de diciembre de 2026 · 6 min de lectura</p>
+  <h1>Anidado de formas reales: por qué el contorno real gana al rectángulo</h1>
+  <p class="lede">La mayoría de las herramientas de anidado encierran cada pieza en un rectángulo y acomodan los rectángulos. Para placas va bien; para todo lo curvo, entallado o hueco es desperdicio. El anidado de formas reales coloca cada pieza por su contorno real. Cada imagen de abajo es un plan real de la herramienta gratuita de <a href="/es/anidado-formas/">anidado de formas reales</a>, hecho durante sus pruebas, con las medidas que se introdujeron.</p>
+
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/u-channels.png?v=2" alt="Cuatro piezas en U de 600 por 400 mm, anidadas por parejas entrelazadas en una sola plancha de 1400 por 520 mm con separación 0" width="648" height="334" fetchpriority="high">
+    <figcaption>Cuatro piezas en U de 600 × 400 mm en una plancha de 1400 × 520 mm. Como rectángulos, solo caben dos en esta plancha. Por su contorno real, cada pareja se entrelaza y caben las cuatro, con una franja de 40 mm de sobra.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#box">El problema de los rectángulos</a></li>
+    <li><a href="#u">Piezas en U: la mitad de planchas</a></li>
+    <li><a href="#crescent">Medias lunas: misma plancha, retal mucho mejor</a></li>
+    <li><a href="#gap">Qué significa la separación</a></li>
+    <li><a href="#turning">Girar piezas: tres modos</a></li>
+    <li><a href="#try">Pruébelo con sus piezas</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="box">El problema de los rectángulos</h2>
+  <p>Un anidador de rectángulos nunca ve su pieza. Ve el rectángulo más pequeño que la contiene y acomoda esos rectángulos. Para una placa simple es lo mismo. Para un gajo de codo, un desarrollo de cono, una pieza en U o un aro, el rectángulo es sobre todo aire: las esquinas de cada rectángulo son buen metal que el plan no puede usar.</p>
+  <p>El anidado de formas reales trabaja con el contorno mismo. Una curva puede apoyarse en la siguiente, una entalla puede tomar una esquina de la pieza vecina, y un agujero queda abierto para que una pieza más pequeña quepa dentro. La herramienta de este sitio comprueba cada posición sobre los contornos reales y luego empuja cada pieza a lo largo de la plancha hasta que toca el margen de borde u otra pieza a la separación que usted escribió.</p>
+
+  <h2 id="u">Piezas en U: la mitad de planchas</h2>
+  <p>El trabajo de la imagen de arriba: <strong>4 piezas en U de 600 × 400 mm en total, en una plancha de 1400 × 520 mm, separación 0, cualquier ángulo, volteo permitido.</strong></p>
+  <div class="sum">Como rectángulos: un rectángulo de 600 × 400 cabe dos veces en los 1400 mm de largo, pero solo una en los 520 mm de ancho. Eso son <strong>2 piezas por plancha, o sea 2 planchas</strong> para el trabajo.<br>
+  Por el contorno real: una U al derecho, la siguiente volteada y metida dentro, de modo que cada una tiene una pata dentro de la boca de la otra. Dos parejas así lado a lado: <strong>las 4 piezas en 1 plancha</strong>, cubierta al 54.5 %, con una franja de 1400 × 40 mm arriba.</div>
+  <p>No hay nada ingenioso en esto. Un calderero (o un hojalatero, en México) que trazara piezas en U a mano haría lo mismo. Un anidador de rectángulos no puede, porque nunca sabe que el interior de la U está vacío.</p>
+
+  <h2 id="crescent">Medias lunas: misma plancha, retal mucho mejor</h2>
+  <p>El contorno real no siempre reduce el número de planchas. A veces la ganancia es lo que sobra. El trabajo: <strong>2 medias lunas de 474.5 × 600 mm en total y 2 discos de 200 mm, en una plancha de 1200 × 700 mm, separación 10 mm.</strong></p>
+  <figure>
+    <img src="/blog/true-shape-nesting-real-outlines/assets/crescents.png?v=2" alt="Dos medias lunas frente a frente con las puntas cruzadas, dos discos de 200 mm entre ellas y un retal de 474.2 por 700 mm a la derecha de una plancha de 1200 por 700 mm — anidado de chapa" width="648" height="470" loading="lazy" decoding="async">
+    <figcaption>Las dos medias lunas se miran con las puntas cruzadas, y los dos discos quedan en el espacio entre sus huecos. Todo cabe en los primeros 726 mm de la plancha.</figcaption>
+  </figure>
+  <p>Como rectángulos, estas piezas también caben en una plancha: dos rectángulos de media luna lado a lado y los discos apilados al lado ocupan 474.5 + 10 + 474.5 + 10 + 200 = 1169 mm de los 1200 mm de largo. Queda una franja de unos 30 mm, que es chatarra. Por su forma real ocupan unos 726 mm, y el plan guarda un <strong>retal de 474.2 × 700 mm</strong> para el siguiente trabajo. La misma plancha comprada, pero con un trozo de metal que vale la pena guardar en vez de una tira.</p>
+
+  <h2 id="gap">Qué significa la separación</h2>
+  <p>La separación es el ancho de corte más cualquier puente de metal que quiera dejar entre piezas. En una mesa de plasma pueden ser unos milímetros; para piezas que comparten línea de corte puede ser 0. Dos reglas se cumplen en todo plan:</p>
+  <ul>
+    <li><strong>Dos piezas nunca quedan más cerca que la separación.</strong> Se mide sobre los contornos reales, curva contra curva, no entre rectángulos.</li>
+    <li><strong>Las piezas que pueden juntarse se empujan hasta quedar exactamente a la separación.</strong> Con separación 0 se tocan. Las piezas en U de arriba comparten sus bordes sin nada entre ellas.</li>
+  </ul>
+  <p>El margen de borde es otra cosa: la franja que se pierde a lo largo de cada borde de la plancha, por las garras o un canto de laminación irregular. «Guardar retales desde» fija el retal más pequeño que vale la pena guardar, para que el plan no le ofrezca cada tira.</p>
+
+  <h2 id="turning">Girar piezas: tres modos</h2>
+  <p>Cómo puede girar una pieza cambia el plan, por eso la herramienta lo pregunta:</p>
+  <ul>
+    <li><strong>Giros de 90°:</strong> 0°, 90°, 180° y 270°. La elección habitual para placas, pletina y todo lo que encaja sin huecos.</li>
+    <li><strong>Cualquier ángulo:</strong> también otros ángulos, para que las piezas curvas e irregulares se apoyen unas en otras, como las medias lunas de arriba.</li>
+    <li><strong>Respetar la veta:</strong> solo 0° y 180°, para chapa cepillada, con dibujo o con sentido de laminación, donde todas las piezas deben ir igual.</li>
+  </ul>
+  <p>Una casilla aparte permite voltear una pieza, para chapa con las dos caras iguales.</p>
+  <p>Una prueba muestra por qué importa la elección: <strong>6 zancas de escalera de 2600 × 120 mm en planchas de 3000 × 1500 mm, separación 5 mm.</strong></p>
+  <div class="pair">
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-quarter-turns.png?v=2" alt="Giros de 90°: seis tiras de 2600 por 120 mm apiladas en una plancha de 3000 por 1500 mm, con un retal de 3000 por 750 mm encima — anidado de chapa" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Giros de 90°: las seis apiladas rectas en 1 plancha, y un retal de 3000 × 750 mm guardado encima.</figcaption>
+    </figure>
+    <figure>
+      <img src="/blog/true-shape-nesting-real-outlines/assets/stringers-any-angle.png?v=2" alt="Cualquier ángulo durante las pruebas: tres tiras en diagonal por plancha, dos planchas en total — anidado de chapa" width="648" height="415" loading="lazy" decoding="async">
+      <figcaption>Cualquier ángulo, en el momento de las pruebas: las tiras en diagonal, tres por plancha, así que 2 planchas. Desde la actualización del 23 de diciembre, Cualquier ángulo también da el plan de 1 plancha.</figcaption>
+    </figure>
+  </div>
+  <p>Con giros de 90° la respuesta es exacta: seis tiras de 120 mm más cinco separaciones de 5 mm suman 745 mm, y el resto de la plancha, 3000 × 750 mm, se guarda como retal. Cuando se hicieron estas pruebas, Cualquier ángulo buscó una posición en diagonal y terminó en dos planchas. Ese resultado llevó a una actualización, en línea desde el 23 de diciembre de 2026: Cualquier ángulo prueba ahora también la colocación recta, y las mismas seis zancas salen en <strong>1 plancha con el mismo retal de 3000 × 750 mm</strong>. El plan de la derecha se conserva para mostrar lo que detectó la prueba.</p>
+
+  <h2 id="try">Pruébelo con sus piezas</h2>
+  <p>El <a href="/es/anidado-formas/">anidado de formas reales</a> es gratuito, no pide cuenta y funciona en su dispositivo, así que no se sube nada. Las piezas llegan de tres formas: desde cualquier herramienta de desarrollo de Metalworks con Exportar y luego Enviar al anidado de chapas; desde su propio DXF; o como rectángulos, discos y aros escritos por medida. La <a href="/es/anidado-formas/guia/">guía</a> calcula entero un lote de bridas.</p>
+  <p>Si todas sus piezas son rectángulos, el <a href="/es/optimizador-corte-chapas/">anidado de chapas y planchas</a> es más sencillo. Para barras, tubos y pletinas cortadas a medida, use el <a href="/es/optimizador-corte-barras/">anidado de barras y tubos</a>.</p>
+  <p><a class="try" href="/es/anidado-formas/">Abrir el anidado de formas reales</a></p>
+  <p>Más de estas pruebas: <a href="/es/blog/anidar-piezas-dentro-de-agujeros/">anidar piezas dentro de agujeros</a>, <a href="/es/blog/placa-grande-piezas-pequenas-y-dxf/">una placa grande con 220 piezas pequeñas, y contornos DXF</a>, y <a href="/es/blog/como-se-probo-el-anidado-de-formas-reales/">cómo se probó la herramienta</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Preguntas</h2>
+  <h3>¿El anidado de formas reales siempre ahorra planchas?</h3>
+  <p>No. Cuando las piezas son rectángulos, da la misma respuesta que un anidador de rectángulos. Ahorra más en piezas curvas, entalladas y huecas. A veces, como con las medias lunas, el número de planchas es el mismo y la ganancia es un retal mayor.</p>
+  <h3>¿El plan es el mejor posible?</h3>
+  <p>Es una respuesta práctica sólida, no una prueba matemática del mejor. La página prueba otros órdenes de piezas durante unos segundos y muestra el plan que compra menos plancha.</p>
+  <h3>¿Puedo enviar el plan a mi máquina de corte?</h3>
+  <p>Descargar DXF da cada plancha con los contornos de corte, las líneas de plegado y el retal en sus propias capas. Revíselo en su software CAM y añada allí las entradas antes de cortar.</p>
+  </section>
+
+  <p class="updated">Publicado el 23 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="/es/anidado-formas/">El anidado de formas reales</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

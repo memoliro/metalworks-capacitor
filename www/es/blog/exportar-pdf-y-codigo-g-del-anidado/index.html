@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/app/app-boot.js"></script><link rel="stylesheet" href="/app/app-boot.css"><script src="/app/app-tips.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pt-theme-v1')||'dark';if(t==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>Exportar PDF y código G del anidado: la hoja de taller y el archivo de corte | JSM Metal Works</title>
+<meta name="description" content="Cómo descargar un plan de anidado como PDF para imprimir (resumen, lista de corte, un plan a escala por plancha) y como código G para la máquina de corte (G21 o G20, G90, un archivo por plancha, agujeros primero), y qué deja fuera la versión 1.">
+<link rel="canonical" href="https://jsm-metalworks.com/es/blog/exportar-pdf-y-codigo-g-del-anidado/">
+<link rel="alternate" hreflang="en" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<link rel="alternate" hreflang="fr" href="https://jsm-metalworks.com/fr/blog/export-pdf-et-g-code-de-l-imbrication/" />
+<link rel="alternate" hreflang="de" href="https://jsm-metalworks.com/de/blog/pdf-und-g-code-export-fuer-die-schachtelung/" />
+<link rel="alternate" hreflang="es" href="https://jsm-metalworks.com/es/blog/exportar-pdf-y-codigo-g-del-anidado/" />
+<link rel="alternate" hreflang="tr" href="https://jsm-metalworks.com/tr/blog/yerlestirme-pdf-ve-g-kodu-disa-aktarma/" />
+<link rel="alternate" hreflang="x-default" href="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/" />
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JSM Metal Works">
+<meta property="og:title" content="Exportar PDF y código G: la hoja para el taller, el archivo para la máquina">
+<meta property="og:description" content="Cómo descargar un plan de anidado como PDF para imprimir (resumen, lista de corte, un plan a escala por plancha) y como código G para la máquina de corte (G21 o G20, G90, un archivo por plancha, agujeros primero), y qué deja fuera la versión 1.">
+<meta property="og:url" content="https://jsm-metalworks.com/es/blog/exportar-pdf-y-codigo-g-del-anidado/">
+<meta property="og:image" content="https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="icon" type="image/png" href="/favicon.png?v=1" />
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/app/s/e32c1c35c12a.css">
+<link rel="stylesheet" href="/app/s/c31cdb4cf3ec.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Exportar PDF y código G: la hoja para el taller, el archivo para la máquina",
+  "description": "Cómo descargar un plan de anidado como PDF para imprimir (resumen, lista de corte, un plan a escala por plancha) y como código G para la máquina de corte (G21 o G20, G90, un archivo por plancha, agujeros primero), y qué deja fuera la versión 1.",
+  "image": "https://jsm-metalworks.com/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JSM Metal Works",
+    "url": "https://jsm-metalworks.com/"
+  },
+  "mainEntityOfPage": "https://jsm-metalworks.com/es/blog/exportar-pdf-y-codigo-g-del-anidado/"
+}
+</script>
+<style id="headerLogoPilot">
+/* PILOT (page-scoped, 2026-12-16): cone logo in the header in place of the gold "M" mark.
+   memoli judges on the public pages before any sweep. Delete this block to revert. */
+header .brand>svg{display:none}
+header .brand::before{content:"";flex:none;width:79px;height:42px;background:url("/assets/logo-mark-cutout-256.png") center/contain no-repeat}
+</style>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body class="blue docp">
+<main class="doc">
+<article>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="/es/">Inicio</a> › <a href="/es/blog/">Blog</a></nav>
+  <p class="post-meta">Paso a paso · 23 de diciembre de 2026 · 10 min de lectura</p>
+  <h1>Exportar PDF y código G: la hoja para el taller, el archivo para la máquina</h1>
+  <p class="lede">Las tres herramientas de anidado del sitio le dan ahora dos archivos más. El PDF es la hoja de taller: una página de resumen, la lista de corte y un dibujo a escala por plancha, listos para imprimir. El código G es un programa de corte sencillo, un archivo por plan de chapa, para el anidado de chapas y el anidado de formas reales. Los dos se crean en su dispositivo a partir del plan que ve en pantalla, y no se sube nada.</p>
+
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-layout.png?v=2" alt="Página de plan del PDF del anidado de formas reales: seis bridas con un disco en cada agujero y ocho discos sueltos en una plancha de 2000 por 1000 mm, un retal de 558.1 por 1000 mm a la derecha, escala 1:8 en A4 con una barra de escala de 250 mm" width="960" height="596" fetchpriority="high">
+    <figcaption>Página 2 del PDF para el lote de bridas de la guía del anidado de formas reales: la plancha dibujada a escala 1:8 en A4, los números de pieza como en pantalla, el retal que conviene guardar y una barra de escala de 250 mm para medir. Las imágenes de este artículo vienen de la página en inglés; en la página en español, el PDF sale en español.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="En este artículo"><b>En este artículo</b><ol>
+    <li><a href="#what">Dos archivos, dos lectores</a></li>
+    <li><a href="#steps">Paso a paso</a></li>
+    <li><a href="#pdf">Qué contiene el PDF</a></li>
+    <li><a href="#gcode">Qué contiene el código G</a></li>
+    <li><a href="#leftout">Qué deja fuera la versión 1, a propósito</a></li>
+    <li><a href="#tested">Cómo se comprobaron las exportaciones</a></li>
+    <li><a href="#try">Pruébelo con su lote</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ol></nav>
+
+  <h2 id="what">Dos archivos, dos lectores</h2>
+  <p>Un plan de anidado se lee dos veces: lo lee la persona que compra las planchas y ordena las piezas, y lo lee la máquina que las corta. Las dos exportaciones están hechas para esos dos lectores.</p>
+  <ul>
+    <li><strong>El PDF es para las personas.</strong> Es la hoja que se imprime y se cuelga junto a la sierra o la mesa: cuántas planchas o barras comprar, cuánto se pierde, qué piezas van en qué plancha, y un dibujo de cada plan. Está en las tres herramientas: <a href="/es/optimizador-corte-barras/">barras y tubos</a>, <a href="/es/optimizador-corte-chapas/">chapas y planchas</a> y <a href="/es/anidado-formas/">formas reales</a>.</li>
+    <li><strong>El código G es para la máquina.</strong> Es un programa RS274 sencillo, guardado como archivo .nc, que recorre todos los contornos de las piezas de un plan de chapa. Está en el anidado de chapas y en el de formas reales, un archivo por plan de chapa. El anidado de barras no tiene código G, porque las barras se cortan a medida.</li>
+  </ul>
+  <p>Los dos archivos salen del plan que ve en la página. Nada se vuelve a calcular de otra manera, así que el PDF y el código G dicen lo mismo que la pantalla.</p>
+
+  <h2 id="steps">Paso a paso</h2>
+  <ol>
+    <li><strong>Prepare el lote.</strong> En cualquiera de las tres herramientas, escriba su material y sus piezas, envíe piezas desde una herramienta de desarrollo de Metalworks, o abra un DXF.</li>
+    <li><strong>Lea el plan.</strong> Revise las planchas o barras que hay que comprar, la pérdida, los retales y cada plan. La página sigue probando otros planes durante unos segundos, así que espere a que se asiente: los archivos siempre recogen el plan que está en pantalla en el momento de exportar.</li>
+    <li><strong>Descargue el PDF.</strong> Abra el menú Exportar debajo del plan y elija Descargar PDF. El archivo está listo al momento.</li>
+    <li><strong>Descargue el código G</strong> (chapas y formas). En el mismo menú Exportar, elija Descargar código G. Se abre un pequeño recuadro debajo del plan, con un campo de avance y un botón por cada plan de chapa. Escriba su avance y pulse el botón de la plancha que quiera. Un plan que se usa en varias planchas tiene un solo archivo, y su botón dice cuántas veces cortarlo, por ejemplo Chapa 2, cortar 3×.</li>
+  </ol>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/export-menu.png?v=2" alt="El menú de exportación bajo un plan del anidado de formas reales, en la página en inglés, abierto con copiar la lista de corte y el enlace, imprimir, PDF, DXF, código G y CSV, y al lado el recuadro de código G: avance (mm/min) en 1000 y un botón, Sheet 1 (Chapa 1 en la página en español)" width="922" height="398" loading="lazy" decoding="async">
+    <figcaption>En el anidado de formas reales en línea, aquí en la página en inglés: el menú de exportación debajo del plan y el recuadro de código G que abre, con el campo de avance, un botón por plan de chapa y un recordatorio de lo que el archivo contiene y lo que no.</figcaption>
+  </figure>
+  <p>El avance empieza en 1000 mm/min para un lote en milímetros y en 40 in/min para un lote en pulgadas. Si cambia las unidades del lote, el avance se convierte con ellas. Un avance de cero o menos se rechaza, así que ningún archivo sale sin avance.</p>
+
+  <h2 id="pdf">Qué contiene el PDF</h2>
+  <p>La primera página es el resumen. Lleva el nombre de la herramienta, la fecha y la dirección de la página, la separación y el margen de borde usados, y las mismas cuatro cifras que la pantalla: planchas que comprar, superficie de plancha, pérdida con las separaciones incluidas y retales que guardar. Debajo vienen la línea de ocupación y la lista de corte.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-summary.png?v=2" alt="Página de resumen del PDF: 1 plancha nueva que comprar, 2.00 m² de plancha, 53.9 % de pérdida con separaciones, 1 retal que guardar, piezas que cubren el 46.1 % de la plancha, y una fila de la lista de corte: 1× plancha de 2000 por 1000 mm, 6 bridas y 14 discos, retal de 558.1 por 1000 mm — anidado de chapa" width="960" height="297" loading="lazy" decoding="async">
+    <figcaption>Página 1 para el lote de bridas: 1 plancha de 2000 × 1000 mm, 53.9 % de pérdida contando las separaciones, piezas que cubren el 46.1 %, y una fila en la lista de corte con el retal de 558.1 × 1000 mm que conviene guardar.</figcaption>
+  </figure>
+  <p>La lista de corte tiene una fila por plan de chapa: su número, cuántas planchas lo usan, el tamaño de plancha y cuánto se ocupa, las piezas con sus números, y el retal que merece la pena guardar. Después, cada plan tiene su propia página, como la del principio de este artículo:</p>
+  <ul>
+    <li><strong>El dibujo, tal como está planificado.</strong> Las piezas están donde están en pantalla, con los agujeros abiertos, los mismos números y colores, el margen de borde a trazos y el retal sombreado y acotado.</li>
+    <li><strong>Una escala de verdad.</strong> El dibujo se imprime a una escala redonda, como 1:8, que figura escrita, con una barra de escala al lado: puede medir una distancia sobre el papel con una regla. Los lotes en milímetros se imprimen en A4 apaisado y los lotes en pulgadas en Letter apaisado.</li>
+    <li><strong>Números de pieza y líneas de plegado.</strong> Cada pieza lleva su número de la lista de piezas. Las líneas de plegado que llegaron con un desarrollo se dibujan a trazos.</li>
+  </ul>
+  <p>El PDF sale en el idioma de la página que usó, así que la herramienta en español da una hoja en español. Cada página termina con un recordatorio sencillo: compruebe todas las medidas antes de cortar.</p>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/pdf-bars.png?v=2" alt="Página de planes de barras del PDF para tubo cuadrado 40x40x3: 2 barras de 6 m con tres postes de 1450 mm, un larguero de 980 mm y una riostra de 620 mm, desecho de 35 mm; 1 barra con un larguero y ocho riostras, desecho de 33 mm; 1 barra con dos postes y tres largueros, desecho de 145 mm — anidado de chapa" width="960" height="316" loading="lazy" decoding="async">
+    <figcaption>El PDF del anidado de barras dibuja cada barra como una tira, pieza a pieza, con el desecho al final: aquí el ejemplo de la guía de barras, cuatro barras de 6 m de tubo cuadrado 40x40x3.</figcaption>
+  </figure>
+  <p>Para barras y tubos, las páginas de planes se llaman planes de barras, y varias barras comparten página. Cada barra muestra sus piezas en orden a lo largo de la barra, cuántas barras se cortan así y el desecho que queda.</p>
+
+  <h2 id="gcode">Qué contiene el código G</h2>
+  <p>Cada archivo .nc es un plan de chapa. Este es el principio y el final del primer archivo para el ejemplo de la guía del anidado de chapas:</p>
+<pre><code>%
+(Plate and sheet nesting - JSM Metalworks)
+(jsm-metalworks.com/nesting/plates/ - 2026-12-23)
+(Layout 1 of 2: sheet 2500 x 1250 mm)
+(This layout is used on 1 sheet: run this program once per sheet)
+(Units mm, absolute. X0 Y0 = bottom-left corner of the sheet, Y up, as in the DXF)
+(Outlines only: no kerf compensation, no lead-ins. Holes are cut before their part's outline)
+(Feed F1000 mm/min. 22 parts on this sheet)
+G21
+G90
+M5
+(Part 1 of 22: Cap plate 800 x 500 turned)
+(Part 1 outline)
+G0 X10 Y440
+M3
+G1 X510 Y440 F1000
+G1 X510 Y1240
+G1 X10 Y1240
+G1 X10 Y440
+M5
+(Part 2 of 22: Cap plate 800 x 500 turned)
+...
+G0 X0 Y0
+M30
+%</code></pre>
+  <p>Qué hace cada parte:</p>
+  <ul>
+    <li><strong>La cabecera</strong> es una serie de comentarios entre paréntesis: el lote, la fecha, qué plan es y en cuántas planchas se usa, dónde está el cero, qué deja fuera el archivo, el avance y el número de piezas. Los comentarios van en inglés en todos los idiomas, solo con letras sencillas.</li>
+    <li><strong>Unidades y posiciones.</strong> <code>G21</code> para un lote en milímetros, <code>G20</code> para un lote en pulgadas, nunca los dos en un archivo. <code>G90</code> fija posiciones absolutas. X0 Y0 es la esquina inferior izquierda de la plancha, con Y hacia arriba, igual que en el DXF del mismo plan, así que los dos archivos coinciden. Las coordenadas llevan 3 decimales en milímetros y 4 en pulgadas.</li>
+    <li><strong>Un perfil cada vez.</strong> Para cada contorno: un movimiento rápido <code>G0</code> hasta su punto de inicio, <code>M3</code> para encender la herramienta de corte, movimientos <code>G1</code> por toda la vuelta hasta el inicio, y <code>M5</code> para apagarla. El avance que escribió se fija en el primer movimiento de corte. Las curvas se cortan como muchos tramos rectos cortos.</li>
+    <li><strong>Primero los agujeros.</strong> Los agujeros de una pieza se cortan antes que su contorno, para que la pieza siga sujeta a la plancha mientras se corta su interior. Una pieza que está dentro del agujero de otra se corta antes que esa otra.</li>
+    <li><strong>El final.</strong> <code>G0 X0 Y0</code> para volver a la esquina y <code>M30</code> para terminar el programa.</li>
+  </ul>
+  <figure>
+    <img src="/blog/nesting-pdf-and-gcode-export/assets/gcode-plot.png?v=2" alt="El código G del lote de bridas redibujado sobre una plancha de 2000 por 1000 mm: trayectorias de corte doradas para 20 piezas y 6 agujeros, movimientos rápidos a trazos y puntos de inicio numerados del 1 al 26 — anidado de chapa" width="960" height="509" loading="lazy" decoding="async">
+    <figcaption>El código G del lote de bridas redibujado desde el propio archivo: 26 perfiles para 20 piezas, en dorado donde corta y a trazos donde se desplaza. Los perfiles 1 a 6 son los discos que están dentro de los agujeros de las bridas; luego, en cada brida, el agujero va antes que el contorno.</figcaption>
+  </figure>
+  <p>Ese orden importa en el lote de bridas. Seis discos están dentro de los seis agujeros de las bridas. Si el agujero de una brida se cortara primero, el disco de dentro perdería la chapa que lo rodea y podría caer o inclinarse antes de cortarse. Así que primero van los discos, luego el agujero de cada brida y luego el contorno de cada brida.</p>
+
+  <h2 id="leftout">Qué deja fuera la versión 1, a propósito</h2>
+  <p>Esta primera versión corta los contornos tal como están planificados y nada más. Tres cosas quedan fuera a propósito, y la cabecera del archivo lo dice:</p>
+  <ul>
+    <li><strong>Sin compensación de corte.</strong> El corte va sobre el propio contorno. Una pieza sale, por tanto, más pequeña en media anchura de corte por cada lado, y un agujero más grande en lo mismo. Ajuste el desfase en su control numérico, o lleve el DXF a su programa de CAM, cuando eso importe.</li>
+    <li><strong>Sin entradas ni salidas.</strong> Cada perfil empieza y termina sobre sí mismo. Muchos talleres prefieren perforar fuera de la pieza y entrar después, algo que se añade en el control o en el CAM.</li>
+    <li><strong>Sin códigos propios de una máquina.</strong> Sin altura de antorcha, tiempos de perforación, movimientos en Z ni dialecto de control. <code>M3</code> y <code>M5</code> son el encendido y el apagado habituales, pero no todas las máquinas esperan lo mismo.</li>
+  </ul>
+  <p>Tome el archivo como un punto de partida limpio: páselo primero en vacío o sobre un retal, y compruébelo en su propia máquina antes de cortar una plancha entera.</p>
+
+  <h2 id="tested">Cómo se comprobaron las exportaciones</h2>
+  <p>Antes de este artículo, las exportaciones del sitio en línea pasaron una prueba de relectura: los archivos se descargaron, se abrieron y se midieron contra los planes de los que salían.</p>
+  <ul>
+    <li>Cada número impreso en el PDF coincidía exactamente con el plan en pantalla.</li>
+    <li>Los dibujos de planes del PDF, redibujados desde el archivo, quedaban a menos de 0.07 mm del plan en pantalla.</li>
+    <li>Las trayectorias del código G, redibujadas, quedaban a menos de 0.07 mm de las posiciones de las piezas en la página.</li>
+    <li>Los agujeros se cortaron antes que el contorno de su pieza, siempre.</li>
+    <li>Las unidades nunca se mezclaron: los lotes en milímetros dieron archivos en milímetros y los lotes en pulgadas, archivos en pulgadas.</li>
+  </ul>
+  <p>Las imágenes de este artículo también son esos archivos: las páginas del PDF y el dibujo del código G salen del mismo plan de bridas, exportado por la propia herramienta.</p>
+
+  <h2 id="try">Pruébelo con su lote</h2>
+  <p>Las tres herramientas de anidado son gratuitas, no piden cuenta y funcionan en su dispositivo. Cada una tiene una guía con un ejemplo completo que se abre con un clic y se puede exportar enseguida: <a href="/es/optimizador-corte-barras/guia/">barras</a>, <a href="/es/optimizador-corte-chapas/guia/">chapas</a> y <a href="/es/anidado-formas/guia/">formas reales</a>.</p>
+  <p><a class="try" href="/es/optimizador-corte-chapas/">Abrir el anidado de chapas y planchas</a></p>
+  <p>Más sobre el anidado: <a href="/es/blog/anidado-formas-reales-contorno-o-rectangulo/">por qué el contorno real gana al rectángulo</a>, <a href="/es/blog/anidar-piezas-dentro-de-agujeros/">anidar piezas dentro de agujeros</a>, <a href="/es/blog/placa-grande-piezas-pequenas-y-dxf/">una placa grande con 220 piezas pequeñas, y contornos DXF</a>, y <a href="/es/blog/como-se-probo-el-anidado-de-formas-reales/">cómo se probó el anidado de formas reales</a>.</p>
+
+  <section class="faq">
+  <h2 id="faq">Preguntas</h2>
+  <h3>¿Se sube algo al exportar?</h3>
+  <p>No. El PDF y el código G se crean en su dispositivo a partir del plan de la página, igual que el propio plan.</p>
+  <h3>¿Puedo enviar el código G directamente a mi máquina?</h3>
+  <p>Es un programa sencillo, sin compensación de corte ni entradas, así que compruébelo antes: páselo en vacío o sobre un retal, y ajuste el desfase de corte en el control si la medida de la pieza importa. Para un trabajo de CAM terminado, lleve el DXF a su programa de CAM.</p>
+  <h3>¿Por qué el anidado de barras no tiene código G?</h3>
+  <p>Las barras y los tubos se cortan a medida en la sierra, así que el plan es la lista de corte. El PDF del anidado de barras dibuja cada barra con sus piezas en orden y el desecho al final.</p>
+  <h3>¿Qué diferencia hay entre el PDF e Imprimir?</h3>
+  <p>Imprimir envía la página a la impresora tal como se ve en el navegador. El PDF es una hoja de taller de verdad, con página de resumen, lista de corte y un dibujo a escala por plancha, que puede guardar, enviar o imprimir más tarde.</p>
+  </section>
+
+  <p class="updated">Publicado el 23 de diciembre de 2026 · <a href="/es/blog/">Más del blog</a> · <a href="/es/optimizador-corte-chapas/">El anidado de chapas y planchas</a> · <a href="/es/anidado-formas/">El anidado de formas reales</a></p>
+</article>
+</main>
+<div data-jsm-footer></div>
+<script src="/app/s/eadabaaa5e62.js"></script>
+<script src="/app/s/4d76569b6c70.js"></script>
+</body>
+</html>

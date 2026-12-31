@@ -1,0 +1,119 @@
+name: iOS Build & TestFlight
+
+# Builds the JSM Metalworks Capacitor iOS app on a macOS runner and uploads to TestFlight.
+# Triggered manually (workflow_dispatch) so nothing ships without a deliberate run.
+# Adapted from the proven JSM Image / Deeniy workflow (same Apple team, same distribution cert).
+# Secrets required (Settings -> Secrets and variables -> Actions):
+#   IOS_P12_PASSWORD           - password for the .p12 (same one as Deeniy's)
+#   IOS_MOBILEPROVISION_BASE64 - base64 of Metalworks_App_Store.mobileprovision
+#   ASC_API_KEY_ID             - App Store Connect API Key ID (same key as Deeniy: 8TYD7A627B)
+#   ASC_API_ISSUER_ID          - App Store Connect Issuer ID (same as Deeniy's)
+#   ASC_API_KEY_P8_BASE64      - base64 of AuthKey_8TYD7A627B.p8 (same file as Deeniy's)
+# The distribution .p12 is COMMITTED at ios-signing/metalworks-dist.p12
+# (same pattern as Deeniy / JSM Image, approved 2026-11-10: the .p12 is
+# password-protected and useless without the password, which stays ONLY in
+# the secret above).
+# www/ is the offline app copy built from the metal-works repo
+# (python3 scripts/app_bundle.py there) and committed here, as in jsm-image-capacitor.
+
+# Xcode: runs on the xcode-27 runner image and selects Xcode 27.2 explicitly.
+# Apple requires the iOS 27 SDK / Xcode 27 for uploads from April 2027 (ITMS-90725).
+# Standing rule: bump to a required SDK's Xcode the moment runners carry it - never at the deadline.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          xcodebuild -version
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Capacitor iOS
+        run: npx cap sync ios
+
+      - name: Install signing certificate
+        env:
+          P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+        run: |
+          cp ios-signing/metalworks-dist.p12 /tmp/metalworks-dist.p12
+          security create-keychain -p "" /tmp/build.keychain
+          security set-keychain-settings -lut 21600 /tmp/build.keychain
+          security unlock-keychain -p "" /tmp/build.keychain
+          security import /tmp/metalworks-dist.p12 -k /tmp/build.keychain -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "" /tmp/build.keychain
+          security list-keychains -d user -s /tmp/build.keychain
+          security default-keychain -s /tmp/build.keychain
+
+      - name: Install provisioning profile
+        env:
+          PROFILE_BASE64: ${{ secrets.IOS_MOBILEPROVISION_BASE64 }}
+        run: |
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          echo "$PROFILE_BASE64" | base64 --decode > ~/Library/MobileDevice/Provisioning\ Profiles/Metalworks_App_Store.mobileprovision
+
+      - name: Build archive
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -archivePath /tmp/Metalworks.xcarchive \
+            -destination "generic/platform=iOS" \
+            CODE_SIGN_STYLE=manual \
+            CODE_SIGN_IDENTITY="iPhone Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="Metalworks App Store" \
+            DEVELOPMENT_TEAM=9D8PNGH43Z
+
+      - name: Export IPA
+        run: |
+          cat > /tmp/ExportOptions.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>9D8PNGH43Z</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.jsm.metalworks</key>
+              <string>Metalworks App Store</string>
+            </dict>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath /tmp/Metalworks.xcarchive \
+            -exportOptionsPlist /tmp/ExportOptions.plist \
+            -exportPath /tmp/ipa
+
+      - name: Upload to TestFlight
+        env:
+          API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          API_KEY_P8_BASE64: ${{ secrets.ASC_API_KEY_P8_BASE64 }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "$API_KEY_P8_BASE64" | base64 --decode > ~/.appstoreconnect/private_keys/AuthKey_${API_KEY_ID}.p8
+          xcrun altool --upload-app \
+            -f /tmp/ipa/App.ipa \
+            -t ios \
+            --apiKey "$API_KEY_ID" \
+            --apiIssuer "$API_ISSUER_ID"
